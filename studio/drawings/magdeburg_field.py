@@ -200,9 +200,17 @@ def dust():
     return image
 
 
+def contact_shadow():
+    mask = Image.new("L", (256, 256), 0)
+    ImageDraw.Draw(mask).ellipse([44, 44, 212, 212], fill=190)
+    image = Image.new("RGBA", mask.size, (22, 18, 10, 255))
+    image.putalpha(mask.filter(ImageFilter.GaussianBlur(24)))
+    return image
+
+
 def draw(folder):
     pictures = {"stone": stone(), "roof": roof(), "wood": timber_wood(), "ground": ground(), "hills": hills(),
-                "flag": flag(), "dust": dust()}
+                "flag": flag(), "dust": dust(), "shadow": contact_shadow()}
     for i in range(3):
         pictures[f"house_{i}"] = house(i)
         pictures[f"tree_{i}"] = tree(i + 2)

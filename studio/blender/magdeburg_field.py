@@ -87,8 +87,8 @@ def _town(rng, stone, tiles, textures):
         arch_window = [(gx + dx + ex, WALL_Y - 0.52, z) for ex, z in ((-0.1, 2.15), (0.1, 2.15), (0.1, 2.55),
                                                                     (0, 2.68), (-0.1, 2.55))]
         c.mesh_object("window", arch_window, [(0, 1, 2, 3, 4)], dark)
-    _spire(gx, WALL_Y + 0.15, 3.0, 1.2, 1.7, tiles)
-    c.cylinder("knob", 0.07, 0.26, (gx, WALL_Y + 0.15, 4.76), gold)
+    _spire(gx, WALL_Y + 0.15, 3.0, 1.2, 1.0, tiles)
+    c.cylinder("knob", 0.07, 0.26, (gx, WALL_Y + 0.15, 4.06), gold)
     # Round towers.
     for tx, radius, height in ((1.9, 0.62, 2.8), (-8.0, 0.7, 2.7), (7.5, 0.7, 2.9)):
         ring = [(tx + radius * math.cos(math.pi + math.pi * i / 10), WALL_Y - radius * 0.2
@@ -246,25 +246,28 @@ def _flag(textures):
     return wave
 
 
-def _trestle(wood, x, y, top):
-    """A plank on splayed legs with two posts that cradle the ball, leaving room under it for a ring."""
+def _trestle(wood, x, y, top, shade):
+    """A plain square stool with a low wooden ring on it, in which a 50 cm ball rests with its
+    middle 0.18 above `top`. Everything that holds it is underneath."""
 
     def beam(size, location, rotation=(0, 0, 0)):
         obj = c.box("trestle", size, location, wood, bevel=0.012, rotation=rotation)
         c.hull(obj, 0.006)
 
-    plank = top - 0.2
-    beam((0.6, 0.28, 0.065), (x, y, plank - 0.033))
-    for dx in (-0.17, 0.17):
-        beam((0.06, 0.2, 0.19), (x + dx, y, plank + 0.08))
-        beam((0.085, 0.22, 0.04), (x + dx * 0.97, y, top - 0.014), (0, math.radians(-38 if dx < 0 else 38), 0))
-    for dx in (-0.22, 0.22):
-        for dy in (-0.09, 0.09):
+    plank = top - 0.075
+    beam((0.38, 0.38, 0.06), (x, y, plank - 0.03))
+    around = [(x + 0.14 * math.cos(i * math.tau / 32), y + 0.14 * math.sin(i * math.tau / 32), top - 0.057)
+              for i in range(33)]
+    c.tube("trestle_ring", around, 0.025, wood)
+    c.tube("trestle_ring_ink", around, 0.031, c.ink_hull_material()).visible_shadow = False
+    ground = c.card("trestle_shadow", 1.0, 0.62, shade, location=(x, y, 0.014))
+    ground.rotation_euler = (math.pi / 2, 0, 0)
+    ground.visible_shadow = False
+    for dx in (-0.13, 0.13):
+        for dy in (-0.11, 0.11):
             length = plank - 0.05
-            beam((0.065, 0.065, length), (x + dx * 1.16, y + dy * 1.5, length / 2),
-                 (math.radians(5 if dy < 0 else -5), math.radians(7 if dx < 0 else -7), 0))
-    for dy in (-0.12, 0.12):
-        beam((0.52, 0.035, 0.05), (x, y + dy, plank * 0.45))
+            beam((0.055, 0.055, length), (x + dx * 1.2, y + dy * 1.2, length / 2),
+                 (math.radians(5 if dy < 0 else -5), math.radians(6 if dx < 0 else -6), 0))
 
 
 def _sky_and_sun():
@@ -342,7 +345,9 @@ def build(textures, place):
     _stores(wood)
     wave = _flag(textures)
     if "trestle" in place:
-        _trestle(wood, *place["trestle"])
+        shade = _cutout(textures, "shadow")
+        shade.surface_render_method = "BLENDED"
+        _trestle(wood, *place["trestle"], shade)
     drift = _sky_and_sun()
 
     mote = c.flat_material("mote", "fff0c4")

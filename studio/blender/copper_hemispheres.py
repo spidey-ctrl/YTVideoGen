@@ -10,12 +10,13 @@ Place settings (times are seconds from the start of the Shot; "keys" means one v
     yaw      keys: degrees the whole ball is turned round its upright axis
     tap      keys: 0 shut, 1 open
     seal     true shows the waxed leather ring between the rims (on the left half while apart)
+    bare     true leaves off the tap, lugs and pull rings: nothing but the two bowls and their seam
     section  true cuts away the front, showing the hollow inside
     ropes    metres of rope running out from each pull ring (0 for none)
-    knock    second at which the halves strike: they jolt and strokes flash round the seam
+    knock    second at which the halves strike: they jolt
 
-It publishes empties other assets can hold on to: <name>.hold_left, <name>.hold_right (outer
-front of each half), <name>.ring_left, <name>.ring_right.
+It publishes empties other assets can hold on to: <name>.hold_left, <name>.hold_right (the outer
+bar of each pull ring), <name>.ring_left, <name>.ring_right (its lowest point).
 """
 
 import math
@@ -140,6 +141,7 @@ def build(textures, place):
     leather = c.flat_material("seal_leather", "5a3620")
     hemp = c.flat_material("rope_hemp", "b98f52")
     section = place.get("section", False)
+    bare = place.get("bare", False)
     # Cut away the quarter turns that face the camera (-y).
     start, sweep = (-math.pi / 2, math.pi) if section else (0.0, math.tau)
 
@@ -150,33 +152,32 @@ def build(textures, place):
         halves.append(half)
         # (x outward from the rim, radius, material of the band that starts here)
         profile = [(RADIUS * math.sin(a), RADIUS * math.cos(a), 0)
-                   for a in (math.radians(d) for d in (*range(90, 8, -4), 6.5))]
-        profile[-1] = (profile[-1][0], profile[-1][1], 1)
-        profile += [(0.031, RADIUS + 0.017, 1), (0.0025, RADIUS + 0.017, 1), (0.0025, RADIUS - WALL, 2)]
+                   for a in (math.radians(d) for d in (*range(90, 5, -4), 4.0))]
+        # A thin plain lip at the meeting edge: enough to read as a bowl's rim, with nothing on it.
+        profile += [(0.017, RADIUS + 0.0008, 1), (0.015, RADIUS + 0.009, 1), (0.0025, RADIUS + 0.009, 1),
+                    (0.0025, RADIUS - WALL, 2)]
         profile += [((RADIUS - WALL) * math.sin(a), (RADIUS - WALL) * math.cos(a), 2)
                     for a in (math.radians(d) for d in range(6, 91, 6))]
         _turned(f"{name}_dome_{label}", [(x * side, r, m) for x, r, m in profile], [outer, rim, inner, rim],
                 half, start=start, sweep=sweep)
-        # A raised band near the rim, then the lug and pull ring at the far end. No screws, no rivets.
-        if not section:
-            _ring(f"{name}_band_{label}", math.sqrt(RADIUS ** 2 - 0.085 ** 2) + 0.002, 0.007, brass, half,
-                  (0.085 * side, 0, 0), ink=0.004)
-        lug = [(RADIUS - 0.012, 0.0, 0), (RADIUS - 0.012, 0.052, 0), (RADIUS + 0.012, 0.045, 0),
-               (RADIUS + 0.026, 0.022, 0), (RADIUS + 0.036, 0.0, 0)]
-        _turned(f"{name}_lug_{label}", [(x * side, r, m) for x, r, m in lug], [brass], half, segments=32,
-                outline=0.005)
-        _ring(f"{name}_pull_{label}", 0.044, 0.011, brass, half, ((RADIUS + 0.062) * side, 0, -0.012), plane="xz")
+        # The lug and pull ring at the far end, and the tap. No screws, no rivets.
         rings.append(c.empty(f"{name}.ring_{label}"))
-        if side == 1:
-            tap = c.empty(f"{name}_tap", TAP_DIRECTION * (RADIUS - 0.004), half)
-            tap.rotation_euler = TAP_DIRECTION.to_track_quat("X", "Z").to_euler()
-            stem = [(0.0, 0.0, 0), (0.0, 0.03, 0), (0.012, 0.019, 0), (0.07, 0.019, 0), (0.07, 0.026, 0),
-                    (0.088, 0.026, 0), (0.088, 0.0, 0)]
-            _turned(f"{name}_stem", stem, [brass], tap, segments=24, outline=0.0045)
-            handle = c.empty(f"{name}_handle", (0.05, 0, 0), tap)
-            taps.append(handle)
-            key = c.cylinder(f"{name}_key", 0.009, 0.092, (0, 0, 0), brass, handle, rotation=(math.pi / 2, 0, 0))
-            c.hull(key, 0.004)
+        if not bare:
+            lug = [(RADIUS - 0.012, 0.0, 0), (RADIUS - 0.012, 0.052, 0), (RADIUS + 0.012, 0.045, 0),
+                   (RADIUS + 0.026, 0.022, 0), (RADIUS + 0.036, 0.0, 0)]
+            _turned(f"{name}_lug_{label}", [(x * side, r, m) for x, r, m in lug], [brass], half, segments=32,
+                    outline=0.005)
+            _ring(f"{name}_pull_{label}", 0.044, 0.011, brass, half, ((RADIUS + 0.062) * side, 0, -0.012), plane="xz")
+            if side == 1:
+                tap = c.empty(f"{name}_tap", TAP_DIRECTION * (RADIUS - 0.004), half)
+                tap.rotation_euler = TAP_DIRECTION.to_track_quat("X", "Z").to_euler()
+                stem = [(0.0, 0.0, 0), (0.0, 0.03, 0), (0.012, 0.019, 0), (0.07, 0.019, 0), (0.07, 0.026, 0),
+                        (0.088, 0.026, 0), (0.088, 0.0, 0)]
+                _turned(f"{name}_stem", stem, [brass], tap, segments=24, outline=0.0045)
+                handle = c.empty(f"{name}_handle", (0.05, 0, 0), tap)
+                taps.append(handle)
+                key = c.cylinder(f"{name}_key", 0.009, 0.092, (0, 0, 0), brass, handle, rotation=(math.pi / 2, 0, 0))
+                c.hull(key, 0.004)
         if place.get("ropes"):
             reach = place["ropes"]
             for label_, radius, material in (("rope", 0.014, hemp), ("rope_ink", 0.02, c.ink_hull_material())):
@@ -184,18 +185,17 @@ def build(textures, place):
                                                      -0.012 + 0.02 * k) for k in range(5)], radius, material, half)
 
     seal = None
-    if place.get("seal", True):
+    if place.get("seal", False):
         seal = c.empty(f"{name}_seal", parent=ball)
         path = [(0, (RADIUS + 0.016) * math.cos(a), (RADIUS + 0.016) * math.sin(a))
                 for a in (start + sweep * i / 48 for i in range(49))]
         c.tube(f"{name}_leather", path, 0.0065, leather, seal)
 
     holds = [c.empty(f"{name}.hold_{label}") for label in ("left", "right")]
-    burst = None
-    if "knock" in place:
-        mat = c.image_material("knock", textures / "copper_hemispheres_knock.png", flat=True)
-        burst = c.card(f"{name}_burst", 1.0, 1.0, mat)
-        burst.visible_shadow = False
+    # Its sun shadow would fall as a stray dark shape between the holder's legs.
+    for obj in bpy.context.scene.collection.objects:
+        if obj.name.startswith(f"{name}_"):
+            obj.visible_shadow = False
 
     def animate(view):
         t = view["t"]
@@ -215,7 +215,7 @@ def build(textures, place):
             half.rotation_euler = (0, 0, show * side)
             local = Matrix.Translation(half.location) @ half.rotation_euler.to_matrix().to_4x4()
             placed = Matrix.Translation(centre) @ ball.rotation_euler.to_matrix().to_4x4() @ local
-            hold.location = placed @ Vector((side * 0.205, -0.2, -0.065))
+            hold.location = placed @ Vector((side * (RADIUS + 0.098), 0, -0.016))
             ring.location = placed @ Vector((side * (RADIUS + 0.062), 0, -0.056))
         axes = bpy.context.scene.camera.rotation_euler.to_matrix()
         for mat in (outer, inner, rim, brass):
@@ -226,13 +226,6 @@ def build(textures, place):
         if seal:
             seal.location = (-gap, 0, 0)
             seal.rotation_euler = (0, 0, -show)
-        if burst:
-            on = 0 <= struck < 0.2
-            burst.hide_render = burst.hide_viewport = not on
-            toward = view["camera"] - centre
-            burst.location = centre + toward.normalized() * 0.32
-            burst.rotation_euler = (-toward).to_track_quat("Y", "Z").to_euler()
-            burst.scale = (0.62 + struck * 1.2 if on else 1.0,) * 3
         return None
 
     return animate

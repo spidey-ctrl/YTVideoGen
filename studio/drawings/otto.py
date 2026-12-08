@@ -199,10 +199,11 @@ def _mouth(image, expression, mouth, mx, my):
     elif expression == "surprised":
         draw.ellipse(box(mx - 24, my - 6, mx + 24, my + 46), fill=MOUTH, outline=INK, width=10 * SS)
     else:
-        bend = {"eager": [(-46, 4), (0, 30), (46, 4)], "calm_smile": [(-50, 6), (0, 28), (50, 4)],
-                "raised_eyebrow": [(-42, 20), (4, 22), (48, -2)], "frown": [(-40, 26), (0, 6), (40, 26)],
-                "determined": [(-42, 18), (0, 12), (42, 18)]}.get(expression, [(-34, 14), (0, 18), (34, 14)])
-        line(draw, curve(*[(mx + x, my + y) for x, y in bend]), 13)
+        # A single short line, well clear of the moustache so no white shape is closed in between.
+        bend = {"eager": [(-34, 24), (0, 36), (34, 24)], "calm_smile": [(-30, 31), (6, 35), (40, 20)],
+                "raised_eyebrow": [(-30, 34), (4, 34), (38, 20)], "frown": [(-32, 40), (0, 26), (32, 40)],
+                "determined": [(-32, 32), (0, 28), (32, 32)]}.get(expression, [(-28, 30), (0, 33), (28, 30)])
+        line(draw, curve(*[(mx + x, my + y) for x, y in bend]), 12)
 
 
 @functools.lru_cache(maxsize=None)
@@ -262,6 +263,28 @@ def head(expression, facing, mouth):
     return image
 
 
+def _collar(image):
+    collar = [(150, 36), (260, 62), (370, 36), (446, 100), (462, 170), (366, 190), (276, 164), (260, 132),
+              (244, 164), (154, 190), (58, 170), (74, 100)]
+    draw = shape(image, collar, LINEN, 12, round_=False, shade=LINEN_SHADE)
+    for x0, x1, y0, y1 in ((66, 150, 162, 182), (162, 240, 182, 160), (280, 358, 160, 182), (370, 454, 182, 162)):
+        for k in range(5):
+            x, y = x0 + (x1 - x0) * k / 4, y0 + (y1 - y0) * k / 4
+            draw.ellipse(box(x - 6, y - 10, x + 6, y + 2), fill=LINEN_SHADE)
+
+def collar_flaps():
+    """The outer ends of the collar alone, laid over the tops of the sleeves so that each arm comes
+    out from under it. The middle is left out, so it never covers what he holds."""
+    image = canvas(520, 740)
+    _collar(image)
+    image = image.resize((520, 740), Image.Resampling.LANCZOS)
+    # Only the alpha is cut, after scaling, so no dark fringe shows along the cut.
+    alpha = image.getchannel("A")
+    ImageDraw.Draw(alpha).rectangle([196, 0, 324, 740], fill=0)
+    image.putalpha(alpha)
+    return image
+
+
 def torso():
     """520x740: knee coat, sash, buttons, wide white collar and the mayor's chain."""
     image = canvas(520, 740)
@@ -292,13 +315,8 @@ def torso():
     hem = curve((30, 668), (130, 690), (260, 676), (390, 690), (490, 668))
     line(draw, hem, 24, GOLD)
     line(draw, smooth(body) + smooth(body)[:2], 18)
-    collar = [(150, 36), (260, 62), (370, 36), (446, 100), (462, 170), (366, 190), (276, 164), (260, 132),
-              (244, 164), (154, 190), (58, 170), (74, 100)]
-    draw = shape(image, collar, LINEN, 12, round_=False, shade=LINEN_SHADE)
-    for x0, x1, y0, y1 in ((66, 150, 162, 182), (162, 240, 182, 160), (280, 358, 160, 182), (370, 454, 182, 162)):
-        for k in range(5):
-            x, y = x0 + (x1 - x0) * k / 4, y0 + (y1 - y0) * k / 4
-            draw.ellipse(box(x - 6, y - 10, x + 6, y + 2), fill=LINEN_SHADE)
+    _collar(image)
+    draw = ImageDraw.Draw(image)
     chain = smooth([(100, 112), (122, 205), (172, 270), (260, 304), (348, 270), (398, 205), (420, 112)],
                    closed=False, steps=4)
     for x, y in chain:
@@ -332,6 +350,12 @@ def hand(pose):
         shape(image, [(46, 128), (110, 104), (166, 120), (176, 196), (120, 230), (46, 192)], SKIN, 11, shade=SHADE)
         for (y, reach), droop in zip(((126, 230), (159, 244), (192, 238), (224, 214)), (12, 16, 18, 18)):
             _finger(image, curve((128, y), (reach - 34, y - 2), (reach, y + droop)), 27)
+    elif pose == "cup":
+        # Long relaxed fingers that bend round whatever the palm rests against.
+        _finger(image, curve((98, 126), (140, 70), (200, 58)), 34)
+        shape(image, [(46, 128), (112, 100), (170, 116), (182, 204), (122, 232), (46, 192)], SKIN, 11, shade=SHADE)
+        for y, reach in ((124, 268), (157, 286), (190, 280), (222, 250)):
+            _finger(image, curve((134, y), (reach - 58, y - 8), (reach - 18, y), (reach, y + 22)), 26)
     elif pose == "point":
         shape(image, [(46, 130), (112, 106), (170, 128), (178, 202), (118, 226), (46, 194)], SKIN, 11, shade=SHADE)
         for y in (172, 202):
@@ -371,7 +395,7 @@ def boot():
 
 def shadow():
     mask = Image.new("L", (256, 256), 0)
-    ImageDraw.Draw(mask).ellipse([44, 44, 212, 212], fill=150)
+    ImageDraw.Draw(mask).ellipse([44, 44, 212, 212], fill=205)
     image = Image.new("RGBA", mask.size, (22, 18, 10, 255))
     image.putalpha(mask.filter(ImageFilter.GaussianBlur(24)))
     return image
@@ -383,7 +407,8 @@ def draw(folder):
             for mouth in ("closed", "open"):
                 save(head(expression, facing, mouth), folder / f"otto_head_{facing}_{expression}_{mouth}.png")
     save(torso(), folder / "otto_torso.png")
-    for pose in ("grip", "point", "open", "fist"):
+    collar_flaps().save(folder / "otto_collar.png")
+    for pose in ("grip", "cup", "point", "open", "fist"):
         save(hand(pose), folder / f"otto_hand_{pose}.png")
     save(boot(), folder / "otto_boot.png")
     shadow().save(folder / "otto_shadow.png")

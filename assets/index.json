@@ -68,7 +68,7 @@
       "textures": [
         "otto_*.png"
       ],
-      "description": "Otto, mayor of Magdeburg: drawn puppet with plumed hat, dark coat, white collar and chain; ten expressions, front/right/left faces, posable arms with grip, point, open and fist hands"
+      "description": "Otto, mayor of Magdeburg: drawn puppet with plumed hat, dark coat, white collar and chain; ten expressions, front/right/left faces, posable arms with grip, cup, point, open and fist hands"
     },
     {
       "id": "copper_hemispheres",
@@ -78,7 +78,7 @@
       "textures": [
         "copper_hemispheres_*.png"
       ],
-      "description": "Hero Object: two copper hemispheres, 50 cm across, with pull rings, valve tap and leather seal; apart, joined, cracked, cut-away or slung on ropes"
+      "description": "Hero Object: two copper hemispheres, 50 cm across, joined at one thin seam, with pull rings and valve tap (or bare); apart, joined, cracked, sealed with leather, cut-away or slung on ropes"
     }
   ]
 }

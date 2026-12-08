@@ -1,10 +1,7 @@
-"""Drawings for copper_hemispheres: painted light on copper (looked up by surface direction) and the
-knock burst."""
-
-import math
+"""Drawings for copper_hemispheres: painted light on copper (looked up by surface direction)."""
 
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image
 
 
 def _mix(a, b, w):
@@ -41,24 +38,6 @@ def ball_light(dark, mid, bright, glint):
     return Image.fromarray(image.astype(np.uint8), "RGB")
 
 
-def knock():
-    """Ink-edged gold wedges shown for a moment where the two halves meet. They keep off the top,
-    where a face may be."""
-    size = 512
-    image = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-    draw = ImageDraw.Draw(image)
-    for degrees in (28, 152, 244, 270, 296):
-        a = math.radians(degrees)
-
-        def at(r, side):
-            return (size / 2 + r * math.cos(a) - side * math.sin(a), size / 2 - r * math.sin(a) - side * math.cos(a))
-
-        wedge = [at(168, 0), at(240, 17), at(250, 0), at(240, -17)]
-        draw.polygon(wedge, fill=(255, 232, 120, 255))
-        draw.line(wedge + wedge[:2], fill=(24, 16, 14, 255), width=7, joint="curve")
-    return image
-
-
 def draw(folder):
     ball_light((112, 42, 26), (214, 106, 54), (252, 172, 104), (255, 242, 216)).save(
         folder / "copper_hemispheres_outer.png")
@@ -68,4 +47,3 @@ def draw(folder):
         folder / "copper_hemispheres_rim.png")
     ball_light((92, 62, 22), (204, 154, 56), (250, 212, 108), (255, 248, 210)).save(
         folder / "copper_hemispheres_brass.png")
-    knock().save(folder / "copper_hemispheres_knock.png")
