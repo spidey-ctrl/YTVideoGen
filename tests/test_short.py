@@ -143,7 +143,7 @@ class OneBeat(unittest.TestCase):
         self.assertEqual({name: stage["verdict"] for name, stage in state["stages"].items()},
                          {"voiceover": "PASS", "shots": "PASS", "captions": "PASS", "video": "PASS"})
         status = studio(self.short, self.out, "--status")
-        self.assertIn("Next: review", status.stdout)
+        self.assertIn("Next: check", status.stdout)
         elsewhere = studio(self.short, self.out / "other", "--status")
         self.assertIn("Next: run", elsewhere.stdout)
 

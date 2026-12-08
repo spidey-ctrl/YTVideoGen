@@ -26,7 +26,7 @@ from pathlib import Path
 import numpy as np
 import soundfile
 
-from studio import art, captions, library, versions
+from studio import art, captions, check, library, versions
 from studio.config import (CHARACTER_VOICES, FPS, HEIGHT, NARRATOR_VOICE, OUT_DIR, PACE_MAX, PACE_MIN,
                            REPO_ROOT, VOICE_SPEED, WIDTH, find_ffmpeg)
 from studio.render import encode_frames_to_mp4, run_blender_script
@@ -498,7 +498,20 @@ class Run:
         done = all(stage in state["stages"] for stage in STAGES)
         if not done or not all((self.out / name).is_file() for name in state["outputs"]):
             return "run"
-        return f"review {self.out / (self.name + '.mp4')}"
+        return self.after_making()
+
+    def after_making(self) -> str:
+        """A made video is not finished until it has been checked. An unrun check is a FAIL."""
+        video = self.out / f"{self.name}.mp4"
+        if check.stop_message(self.short):
+            return check.stop_message(self.short)
+        record = self.short / "checks.json"
+        checked = read_json(record) if record.is_file() else {}
+        if checked.get("video") != check.digest(video) or checked["verdict"] == "PENDING":
+            return f"check: python -m studio.check {self.short}"
+        if checked["verdict"] == "FAIL":
+            return "fix " + " | ".join(checked["problems"])
+        return f"show the human {video}"
 
 
 def print_plan(items: list) -> None:
@@ -574,6 +587,9 @@ def main() -> int:
             print(failure)
             return 1
         return 0
+    if check.stop_message(short):
+        print(check.stop_message(short))
+        return 1
     try:
         run.make()
     except Failed as failure:
