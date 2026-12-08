@@ -11,6 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 SCRIPT = {
+    "test": True,  # no Story, so no Approval Stop
     "cast": {"man": "am_onyx"},
     "lines": [
         {"id": "n1", "speaker": "narrator", "text": "The enemy was close, and he was still drilling."},

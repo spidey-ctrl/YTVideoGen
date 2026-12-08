@@ -30,6 +30,7 @@ from studio import art, captions, check, library, versions
 from studio.config import (CHARACTER_VOICES, FPS, HEIGHT, NARRATOR_VOICE, OUT_DIR, PACE_MAX, PACE_MIN,
                            REPO_ROOT, VOICE_SPEED, WIDTH, find_ffmpeg)
 from studio.render import encode_frames_to_mp4, run_blender_script
+from studio.script import gate
 
 STAGES = ("voiceover", "shots", "captions", "video")
 STUDIO = REPO_ROOT / "studio"
@@ -485,6 +486,8 @@ class Run:
 
     def next_step(self) -> str:
         """What happens next, from the saved state. A missing file or changed input means run."""
+        if gate(self.short):
+            return gate(self.short)
         path = self.short / "state.json"
         if not path.is_file():
             return "run"
@@ -576,6 +579,9 @@ def main() -> int:
         return 0
     if check.stop_message(short):
         print(check.stop_message(short))
+        return 1
+    if gate(short):
+        print(gate(short))
         return 1
     try:
         run.make()

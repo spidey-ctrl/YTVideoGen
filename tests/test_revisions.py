@@ -53,7 +53,7 @@ class Revisions(unittest.TestCase):
 
     @classmethod
     def write_short(cls):
-        script = {"cast": {"man": "am_onyx"}, "lines": cls.lines}
+        script = {"test": True, "cast": {"man": "am_onyx"}, "lines": cls.lines}
         shots = {"characters": {"man": "craftsman"}, "stage": STAGE, "shots": cls.shots}
         (cls.short / "script.json").write_text(json.dumps(script), encoding="utf-8")
         (cls.short / "shots.json").write_text(json.dumps(shots), encoding="utf-8")

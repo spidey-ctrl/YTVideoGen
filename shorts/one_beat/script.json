@@ -1,4 +1,5 @@
 {
+  "test": true,
   "hero_object": "the perforated drill board",
   "cast": {"man": "am_onyx"},
   "lines": [
