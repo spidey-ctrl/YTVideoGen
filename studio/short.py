@@ -2,9 +2,13 @@
 
     .venv/Scripts/python -m studio.short shorts/one_beat            make whatever is missing
     .venv/Scripts/python -m studio.short shorts/one_beat --status   say what happens next
+    .venv/Scripts/python -m studio.short shorts/one_beat --plan     list what a run would remake
+    .venv/Scripts/python -m studio.short shorts/one_beat --versions list the earlier versions
+    .venv/Scripts/python -m studio.short shorts/one_beat --restore 1
 
 The Short's folder holds script.json, shots.json and state.json. Each line and Shot is made
 as its own file, stamped with a hash of what it was made from, and kept while that matches.
+For a Revision, edit the script, the Shot list or an asset, then --plan and run.
 """
 
 import argparse
@@ -14,12 +18,14 @@ import json
 import math
 import os
 import subprocess
+import sys
+import tempfile
 from pathlib import Path
 
 import numpy as np
 import soundfile
 
-from studio import art, captions
+from studio import art, captions, library, versions
 from studio.config import (CHARACTER_VOICES, FPS, HEIGHT, NARRATOR_VOICE, OUT_DIR, PACE_MAX, PACE_MIN,
                            REPO_ROOT, VOICE_SPEED, WIDTH, find_ffmpeg)
 from studio.render import encode_frames_to_mp4, run_blender_script
@@ -27,14 +33,15 @@ from studio.render import encode_frames_to_mp4, run_blender_script
 STAGES = ("voiceover", "shots", "captions", "video")
 STUDIO = REPO_ROOT / "studio"
 SHOT_SCRIPT = STUDIO / "blender" / "shot.py"
-# A change to any of these changes the picture.
-PICTURE_SOURCES = [STUDIO / "art.py", STUDIO / "render.py"] + sorted(
-    path for path in (STUDIO / "blender").glob("*.py") if path.name != "look_test.py")
+# A change to any of these changes every Shot. Each asset's own code and drawings are added per Shot.
+SHARED_SOURCES = [SHOT_SCRIPT, STUDIO / "blender" / "common.py", STUDIO / "render.py"]
 # A change to any of these means a made Short is out of date.
-ALL_SOURCES = PICTURE_SOURCES + [STUDIO / f"{name}.py" for name in ("short", "tts", "captions", "config")] \
-    + [captions.FONT_FILE]
+ALL_SOURCES = [STUDIO / f"{name}.py" for name in
+               ("art", "render", "short", "library", "tts", "captions", "config")] \
+    + sorted(path for path in (STUDIO / "blender").glob("*.py") if path.name != "look_test.py") \
+    + [library.INDEX, captions.FONT_FILE]
 FACE_HOLD_FRAMES, BLINK_FRAMES = 36, range(20, 23)  # a new face every 1.2 s, with a blink
-MOUTH_CYCLE_S, MOUTH_OPEN_S = 0.16, 0.10
+MOUTH_CYCLE_FRAMES, MOUTH_OPEN_FRAMES = 5, 3
 PACE_AIM = (PACE_MIN + PACE_MAX) / 2
 PACE_TRIES = RENDER_TRIES = 3  # the first go and two retries
 SPEED_SCALE_LIMITS = (0.8, 1.25)  # further from a voice's own speed it stops sounding natural
@@ -69,6 +76,27 @@ def replace_file(path: Path, data: bytes) -> None:
 
 def stamped(path: Path, key: str) -> bool:
     return path.is_file() and path.read_text() == key
+
+
+def frame_at(seconds: float) -> int:
+    """The nearest frame. Halves round up, so that moving by whole frames moves every result alike."""
+    return math.floor(seconds * FPS + 0.5 + 1e-6)
+
+
+def frames_within(word: dict) -> range:
+    """The frames shown while a word is being spoken."""
+    return range(math.ceil(word["start"] * FPS - 1e-6), math.floor(word["end"] * FPS + 1e-6) + 1)
+
+
+def timeline(spoken: list, lines: list) -> tuple:
+    """The whole Voiceover from its lines, with each word labelled by line and speaker."""
+    from studio import tts
+
+    whole = tts.join(spoken, align=tts.SAMPLE_RATE // FPS)
+    labels = [line for line, speech in zip(lines, spoken) for _ in speech.words]
+    words = [{**w, "line": line["id"], "speaker": line["speaker"]}
+             for w, line in zip(whole.words, labels, strict=True)]
+    return whole, words
 
 
 class Run:
@@ -112,7 +140,7 @@ class Run:
     def stamp(self, name: str, key: str) -> None:
         path = self.out / f"{name}.key"
         if not stamped(path, key):
-            path.write_text(key)
+            replace_file(path, key.encode())
 
     def save_state(self) -> None:
         replace_file(self.short / "state.json", json.dumps(self.state, indent=2).encode())
@@ -157,7 +185,7 @@ class Run:
 
         for attempt in range(PACE_TRIES):
             spoken = self.speak_lines(tts, lines, texts, cast)
-            whole = tts.join(spoken)
+            whole, words = timeline(spoken, lines)
             pace = tts.words_per_second(whole)
             if PACE_MIN <= pace <= PACE_MAX or attempt == PACE_TRIES - 1:
                 break
@@ -166,9 +194,6 @@ class Run:
             self.state["speed_scale"] = round(min(high, max(low, wanted)), 3)
             self.save_state()
 
-        labels = [line for line, speech in zip(lines, spoken) for _ in speech.words]
-        words = [{**w, "line": line["id"], "speaker": line["speaker"]}
-                 for w, line in zip(whole.words, labels, strict=True)]
         self.write("voiceover.wav", _wav(whole.audio, tts.SAMPLE_RATE))
         self.write("words.json", json.dumps(words, indent=1).encode())
         self.state["outputs"] += [f"lines/{line['id']}.{kind}" for line in lines for kind in ("wav", "json")]
@@ -181,14 +206,18 @@ class Run:
         self.verdict("voiceover", problems, words_per_second=round(pace, 2), seconds=round(self.seconds, 2))
         return words
 
+    def line_key(self, line: dict, voice: str) -> str:
+        """A line is spoken again when its own words, voice or speed change, not its neighbours'."""
+        return digest(line["text"], voice, VOICE_SPEED[voice] * self.state["speed_scale"],
+                      (STUDIO / "tts.py").read_bytes())
+
     def speak_lines(self, tts, lines: list, texts: list, cast: dict) -> list:
         """Speak each line into its own file, keeping any that is already up to date."""
         spoken = []
         for index, line in enumerate(lines):
             voice = cast[line["speaker"]]
             speed = VOICE_SPEED[voice] * self.state["speed_scale"]
-            first, last = tts.context(texts, index)
-            key = digest(texts[first:last + 1], index - first, voice, speed, (STUDIO / "tts.py").read_bytes())
+            key = self.line_key(line, voice)
             wav, record = f"lines/{line['id']}.wav", f"lines/{line['id']}.json"
             if not (self.current(wav, key) and (self.out / record).is_file()):
                 speech = tts.speak_line(texts, index, voice, speed)
@@ -204,7 +233,7 @@ class Run:
         return spoken
 
     def plan(self, words: list) -> list:
-        """Each Shot's frames: which face the character wears on every one."""
+        """(Shot, first frame, frames) for each Shot: which face the character wears on every frame."""
         shots = self.shots["shots"]
         starts = []
         for shot in shots:
@@ -212,33 +241,50 @@ class Run:
             of_line = [w for w in words if w["line"] == line]
             if number >= len(of_line):
                 raise Failed("shots", [f"{shot['id']} starts at a word that line {line!r} does not have"])
-            starts.append(round(of_line[number]["start"] * FPS))
+            starts.append(frame_at(of_line[number]["start"]))
         starts[0] = 0
-        ends = starts[1:] + [math.ceil(self.seconds * FPS)]
+        ends = starts[1:] + [math.ceil(self.seconds * FPS - 1e-6)]
         if any(end <= start for start, end in zip(starts, ends)):
             raise Failed("shots", ["the Shots are not in the order their words are spoken"])
 
         characters = self.shots.get("characters", {})
-        dialogue = [w for w in words if w["speaker"] != "narrator"]
+        dialogue = [(w, frames_within(w)) for w in words if w["speaker"] != "narrator"]
         planned = []
         for shot, start, end in zip(shots, starts, ends):
-            on_screen = not (shot.get("hide_character") or shot.get("hands_only"))
+            on_screen = "craftsman" in self.assets_of(shot) \
+                and not (shot.get("hide_character") or shot.get("hands_only"))
             frames = []
             for local, number in enumerate(range(start, end)):
-                t = number / FPS
-                word = next((w for w in dialogue if w["start"] <= t <= w["end"]), None)
+                word, during = next(((w, f) for w, f in dialogue if number in f), (None, None))
                 if word and not (on_screen and characters.get(word["speaker"]) == "craftsman"):
                     raise Failed("shots", [f"line {word['line']!r} is spoken in {shot['id']}, "
                                            f"which does not show {word['speaker']!r}"])
                 held, beat = divmod(local, FACE_HOLD_FRAMES)
                 face = "blink" if beat in BLINK_FRAMES else shot["expressions"][held % len(shot["expressions"])]
-                talking = word and (t - word["start"]) % MOUTH_CYCLE_S < MOUTH_OPEN_S
+                talking = word and (number - during.start) % MOUTH_CYCLE_FRAMES < MOUTH_OPEN_FRAMES
                 frames.append({"face": f"{face}_{'open' if talking else 'closed'}"})
             planned.append((shot, start, frames))
         return planned
 
-    def textures(self) -> Path:
-        folder = self.out / "textures"
+    def assets_of(self, shot: dict) -> list:
+        """A Shot names the assets it shows; without a list it shows all of them."""
+        try:
+            return library.with_what_they_use(shot.get("assets", list(library.assets())))
+        except KeyError as missing:
+            raise Failed("shots", [f"{shot['id']} uses {missing}, which is not in the Asset Library"])
+
+    def job(self, shot: dict, frames: list) -> dict:
+        """Everything that decides how one Shot looks, apart from code and drawings."""
+        return {"shot": {k: v for k, v in shot.items() if k not in ("id", "from", "assets")},
+                "assets": self.assets_of(shot), "stage": self.shots["stage"], "frames": frames,
+                "scale": self.scale, "fps": FPS, "resolution": [WIDTH, HEIGHT]}
+
+    def shot_key(self, job: dict, textures: Path) -> str:
+        return digest(job, *[path.read_bytes() for path in SHARED_SOURCES],
+                      *library.contents(job["assets"], textures))
+
+    def textures(self, folder: Path = None) -> Path:
+        folder = folder or self.out / "textures"
         key = digest((STUDIO / "art.py").read_bytes())
         stamp = folder / "key"
         if not stamped(stamp, key):
@@ -260,13 +306,11 @@ class Run:
 
     def render_shots(self, planned: list) -> dict:
         """One video per Shot. Returns each Shot's face boxes, by frame number of the whole video."""
-        sources = [path.read_bytes() for path in PICTURE_SOURCES]
+        textures = self.textures()
         faces, self.shot_keys = {}, []
         for shot, start, frames in planned:
-            job = {"shot": {k: v for k, v in shot.items() if k not in ("id", "from")},
-                   "stage": self.shots["stage"], "frames": frames, "scale": self.scale,
-                   "fps": FPS, "resolution": [WIDTH, HEIGHT]}
-            key = digest(job, *sources)
+            job = self.job(shot, frames)
+            key = self.shot_key(job, textures)
             folder = self.out / "shots" / shot["id"]
             video = f"shots/{shot['id']}.mp4"
             wanted = [folder / f"frame_{n:04d}.png" for n in range(1, len(frames) + 1)]
@@ -275,7 +319,7 @@ class Run:
                 folder.mkdir(parents=True, exist_ok=True)
                 for stale in [*folder.glob("*.png"), folder / "faces.json", self.out / video]:
                     stale.unlink(missing_ok=True)
-                stamp.write_text(key)
+                replace_file(stamp, key.encode())
             self.write(f"shots/{shot['id']}/job.json", json.dumps(job).encode())
 
             missing = [path for path in wanted if not path.is_file()]
@@ -313,6 +357,18 @@ class Run:
         self.state["outputs"].append("captions.ass")
         self.verdict("captions", problems, count=len(shown))
 
+    def video_command(self, planned: list, shot_keys: list) -> tuple:
+        """The ffmpeg command that joins the Short, and the key of what it would make."""
+        length = sum(len(frames) for _, _, frames in planned) / FPS
+        command = [find_ffmpeg(), "-y", "-f", "concat", "-safe", "0", "-i", "shots.txt", "-i", "voiceover.wav",
+                   "-vf", "ass=captions.ass:fontsdir=fonts", "-af", "apad", "-t", f"{length:.4f}",
+                   "-c:v", "libx264", "-preset", "medium", "-crf", "16", "-pix_fmt", "yuv420p",
+                   "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2", "-movflags", "+faststart",
+                   f"{self.name}.part.mp4"]
+        key = digest(shot_keys, command[1:], (self.out / "captions.ass").read_bytes(),
+                     (self.out / "voiceover.wav").read_bytes(), captions.FONT_FILE.read_bytes())
+        return command, key
+
     def join_video(self, planned: list) -> None:
         """Join the Shots, burn in the captions and add the Voiceover."""
         self.stage = "video"
@@ -320,14 +376,8 @@ class Run:
         listing = "".join(f"file 'shots/{shot['id']}.mp4'\n" for shot, _, _ in planned)
         self.write("shots.txt", listing.encode())
         self.write(f"fonts/{captions.FONT_FILE.name}", captions.FONT_FILE.read_bytes())
+        command, key = self.video_command(planned, self.shot_keys)
         length = sum(len(frames) for _, _, frames in planned) / FPS
-        command = [find_ffmpeg(), "-y", "-f", "concat", "-safe", "0", "-i", "shots.txt", "-i", "voiceover.wav",
-                   "-vf", "ass=captions.ass:fontsdir=fonts", "-af", "apad", "-t", f"{length:.4f}",
-                   "-c:v", "libx264", "-preset", "medium", "-crf", "16", "-pix_fmt", "yuv420p",
-                   "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2", "-movflags", "+faststart",
-                   f"{self.name}.part.mp4"]
-        key = digest(self.shot_keys, command[1:], (self.out / "captions.ass").read_bytes(),
-                     (self.out / "voiceover.wav").read_bytes(), captions.FONT_FILE.read_bytes())
         if any(name.startswith("shots/") and name.endswith(".mp4") for name in self.made) \
                 or not self.current(video, key):
             self.unstamp(video)
@@ -341,8 +391,75 @@ class Run:
         self.state["outputs"].append(video)
         self.verdict("video", [], seconds=round(length, 2))
 
+    def pending(self) -> list:
+        """(what, why) a run would remake, found without making anything.
+
+        A changed line has not been spoken yet, so every Shot timed to it is listed.
+        """
+        from studio import tts
+
+        lines = self.script["lines"]
+        items, stale, spoken = [], [], []
+        for line in lines:
+            voice = self.voice_of(line["speaker"])
+            wav, record = self.out / f"lines/{line['id']}.wav", self.out / f"lines/{line['id']}.json"
+            if not (self.current(f"lines/{line['id']}.wav", self.line_key(line, voice)) and record.is_file()):
+                stale.append(line["id"])
+                items.append((f"line {line['id']}", "its audio"))
+            if wav.is_file() and record.is_file():
+                audio, _ = soundfile.read(wav, dtype="float32")
+                spoken.append(tts.Speech(audio, read_json(record)["words"]))
+
+        planned = None
+        if len(spoken) == len(lines):
+            whole, words = timeline(spoken, lines)
+            self.seconds = len(whole.audio) / tts.SAMPLE_RATE
+            try:
+                planned = self.plan(words)
+            except Failed:
+                if not stale:
+                    raise
+        if planned is None:
+            items += [(f"Shot {shot['id']}", "timed once the new lines are spoken")
+                      for shot in self.shots["shots"]]
+            return items + [("captions", "new lines"), ("video", "new lines")]
+
+        keys = []
+        with tempfile.TemporaryDirectory() as scratch:
+            stamp = self.out / "textures" / "key"
+            drawn = stamped(stamp, digest((STUDIO / "art.py").read_bytes()))
+            textures = stamp.parent if drawn else self.textures(Path(scratch))
+            for shot, start, frames in planned:
+                key = self.shot_key(self.job(shot, frames), textures)
+                keys.append(key)
+                folder = self.out / "shots" / shot["id"]
+                numbers = range(start, start + len(frames))
+                timed_to = [w["line"] for w in words if w["line"] in stale
+                            and set(frames_within(w)) & set(numbers)]
+                changed = not stamped(folder / "key", key) or not self.current(f"shots/{shot['id']}.mp4", key) \
+                    or not all((folder / f"frame_{n:04d}.png").is_file() for n in range(1, len(frames) + 1))
+                if timed_to:
+                    items.append((f"Shot {shot['id']}", f"timed to line {timed_to[0]}"))
+                elif changed:
+                    items.append((f"Shot {shot['id']}", "its look or timing changed, or frames are missing"))
+
+        shown = captions.ass(captions.timed(words)).encode()
+        written = self.out / "captions.ass"
+        if stale or not written.is_file() or written.read_bytes() != shown:
+            items.append(("captions", "the words or their times changed"))
+        if items or not self.current(f"{self.name}.mp4", self.video_command(planned, keys)[1]):
+            items.append(("video", "joined again from the above"))
+        return items
+
     def make(self) -> None:
         self.out.mkdir(parents=True, exist_ok=True)
+        items = self.pending()
+        print_plan(items)
+        record = self.out / "made" / "state.json"
+        if items:
+            if versions.complete(self.out):
+                print(f"Kept the previous version as {versions.keep(self.out, self.name)}")
+            record.unlink(missing_ok=True)  # until the run ends, the files are of no one version
         self.save_state()
         words = self.voiceover()
         self.stage = "shots"
@@ -352,6 +469,15 @@ class Run:
         self.join_video(planned)
         self.state["next_step"] = "review"
         self.save_state()
+        self.record_what_was_made()
+
+    def record_what_was_made(self) -> None:
+        """What this version was made from, so that it can be restored."""
+        for file in ("script.json", "shots.json"):
+            self.write(f"made/{file}", (self.short / file).read_bytes())
+        for path in ALL_SOURCES:
+            self.write(f"made/sources/{path.relative_to(REPO_ROOT).as_posix()}", path.read_bytes())
+        self.write("made/state.json", json.dumps(self.state, indent=2).encode())
 
     def next_step(self) -> str:
         """What happens next, from the saved state. A missing file or changed input means run."""
@@ -371,6 +497,28 @@ class Run:
         return f"review {self.out / (self.name + '.mp4')}"
 
 
+def print_plan(items: list) -> None:
+    print("Will remake:" + ("" if items else " nothing"))
+    for what, why in items:
+        print(f"  {what}: {why}")
+    sys.stdout.flush()
+
+
+def summary(made: list) -> str:
+    """The files a run wrote, with each Shot's frames counted rather than listed."""
+    frames, names = {}, []
+    for name in made:
+        if name.startswith("made/"):
+            continue
+        if "/frame_" in name:
+            folder = name.rsplit("/", 1)[0]
+            frames[folder] = frames.get(folder, 0) + 1
+        else:
+            names.append(name)
+    names += [f"{count} frames in {folder}" for folder, count in frames.items()]
+    return ", ".join(names) or "nothing"
+
+
 def _wav(audio: np.ndarray, rate: int) -> bytes:
     buffer = io.BytesIO()
     soundfile.write(buffer, audio, rate, format="WAV", subtype="PCM_16")
@@ -383,13 +531,38 @@ def main() -> int:
     parser.add_argument("--out", type=Path, help="default: out/<name>, or out/<name>/preview at reduced scale")
     parser.add_argument("--scale", type=float, default=1.0, help="render size, for a quick preview")
     parser.add_argument("--status", action="store_true", help="only say what happens next")
+    parser.add_argument("--plan", action="store_true", help="only list what a run would remake")
+    parser.add_argument("--versions", action="store_true", help="list the earlier versions")
+    parser.add_argument("--restore", type=int, metavar="N", help="put version N back")
     args = parser.parse_args()
     short = args.short.resolve()
     default_out = OUT_DIR / short.name / ("preview" if args.scale != 1.0 else "")
-    run = Run(short, (args.out or default_out).resolve(), args.scale)
+    out = (args.out or default_out).resolve()
+
+    if args.versions:
+        for number in versions.numbers(out):
+            script = read_json(versions.folder(out, number) / "made" / "script.json")
+            print(f"{number}: " + " ".join(line["text"] for line in script["lines"]))
+        return 0
+    if args.restore is not None:
+        changed = versions.restore(short, out, args.restore)
+        print(f"Restored version {args.restore}: {out / (short.name + '.mp4')}")
+        if changed:
+            print("These Studio files have changed since then and were left as they are, so a run would "
+                  f"remake from them: {', '.join(changed)}. The old copies are in "
+                  f"{versions.folder(out, args.restore) / 'made' / 'sources'}")
+        return 0
+    run = Run(short, out, args.scale)
 
     if args.status:
         print(f"Next: {run.next_step()}")
+        return 0
+    if args.plan:
+        try:
+            print_plan(run.pending())
+        except Failed as failure:
+            print(failure)
+            return 1
         return 0
     try:
         run.make()
@@ -400,7 +573,7 @@ def main() -> int:
     except Exception as error:  # a crash is a FAIL too, and has to show in the state
         run.record_failure(run.stage, [f"{type(error).__name__}: {error}"])
         raise
-    print(f"Made: {', '.join(run.made) if run.made else 'nothing'}")
+    print(f"Made: {summary(run.made)}")
     print(f"Next: {run.next_step()}")
     return 0
 

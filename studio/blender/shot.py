@@ -50,11 +50,13 @@ def main():
     shot, stage, fps, folder = job["shot"], job["stage"], job["fps"], args.job.parent
 
     scene, camera = c.new_scene(job["resolution"], job["scale"])
-    set_animate = fort_courtyard.build(args.textures)
+    # Only the Shot's own assets are built, so it depends on nothing else.
+    assets = job["assets"]
+    set_animate = fort_courtyard.build(args.textures) if "fort_courtyard" in assets else None
     drill_animate = drill_board.build(args.textures, stage["drill_hole_target_world"],
-                                      stage["drill_axis_world"])
-    man_animate = craftsman.build(args.textures, stage["craftsman_pos"])
-    visible = not shot.get("hide_character", False)
+                                      stage["drill_axis_world"]) if "drill_board" in assets else None
+    man_animate = craftsman.build(args.textures, stage["craftsman_pos"]) if "craftsman" in assets else None
+    visible = man_animate is not None and not shot.get("hide_character", False)
     hands_only = shot.get("hands_only", False)
 
     faces = {}
@@ -65,12 +67,17 @@ def main():
         working = shot["cranking"]
         angle = math.tau * CRANK_TURNS_PER_SECOND * t if working else 0.0
         depth = 0.2 + 0.8 * index / count if working else 0.2
-        grip, knob = drill_animate(t, angle, working, shot["spot"], depth, None, position)
-        effort = math.sin(angle)
-        man_animate(position, shot["facing"], frame["face"], (knob, grip), lean=0.2 + 0.07 * effort,
-                    bob=0.028 * math.cos(angle), tilt=0.07 * effort,
-                    visible=visible, hands_only=hands_only)
-        set_animate(t)
+        if drill_animate:
+            grip, knob = drill_animate(t, angle, working, shot["spot"], depth, None, position)
+        else:
+            grip = knob = Vector(stage["drill_hole_target_world"])
+        if man_animate:
+            effort = math.sin(angle)
+            man_animate(position, shot["facing"], frame["face"], (knob, grip), lean=0.2 + 0.07 * effort,
+                        bob=0.028 * math.cos(angle), tilt=0.07 * effort,
+                        visible=visible, hands_only=hands_only)
+        if set_animate:
+            set_animate(t)
         if visible and not hands_only:
             bpy.context.view_layer.update()
             faces[str(index)] = face_box(scene, camera, shot["facing"])

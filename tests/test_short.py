@@ -51,7 +51,8 @@ def read_json(path: Path):
 
 
 def modified_times(out: Path) -> dict:
-    return {p.relative_to(out).as_posix(): p.stat().st_mtime_ns for p in out.rglob("*") if p.is_file() and p.suffix not in (".log", ".key")}
+    return {p.relative_to(out).as_posix(): p.stat().st_mtime_ns for p in out.rglob("*") if p.is_file() and p.suffix not in (".log", ".key")
+            and p.relative_to(out).parts[0] not in ("made", "versions")}
 
 
 def seconds(stamp: str) -> float:

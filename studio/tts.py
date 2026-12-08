@@ -119,17 +119,22 @@ def speak_line(texts: list, index: int, voice: str, speed: float) -> Speech:
     return _cut(speech, begin, finish, words)
 
 
-def join(parts: list) -> Speech:
-    """Put parts one after another with a short gap, keeping word times correct."""
-    gap = np.zeros(int(LINE_GAP_S * SAMPLE_RATE), dtype=np.float32)
-    audio, words, offset = [], [], 0.0
+def join(parts: list, align: int = 1) -> Speech:
+    """Put parts one after another with a short gap, keeping word times correct.
+
+    Each part starts on a multiple of align samples. With one video frame of samples, a change to
+    one line moves the later lines by whole frames, and their timing against the picture holds.
+    """
+    audio, words, position = [], [], 0
     for number, speech in enumerate(parts):
         if number:
-            audio.append(gap)
-            offset += len(gap) / SAMPLE_RATE
+            start = -(-(position + int(LINE_GAP_S * SAMPLE_RATE)) // align) * align
+            audio.append(np.zeros(start - position, dtype=np.float32))
+            position = start
+        offset = position / SAMPLE_RATE
         words += [{**w, "start": w["start"] + offset, "end": w["end"] + offset} for w in speech.words]
         audio.append(speech.audio)
-        offset += len(speech.audio) / SAMPLE_RATE
+        position += len(speech.audio)
     return Speech(np.concatenate(audio), words)
 
 
