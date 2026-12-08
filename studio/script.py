@@ -19,7 +19,7 @@ from studio.measure import LENGTH_MAX_S, LENGTH_MIN_S
 
 TRIES = 3  # the first script and two retries
 EXPECTED_PACE = (PACE_MIN + PACE_MAX) / 2
-NOT_SOURCES = ("google.", "vertexaisearch", "bing.com", "duckduckgo.com", "/search?", "grounding-api-redirect")
+NOT_SOURCES = ("google.com/url", "vertexaisearch", "bing.com", "duckduckgo.com", "/search?", "grounding-api-redirect")
 CRITIC_CHECKS = {
     "mystery_clear": "A new viewer can say what the mystery is after the first sentence.",
     "easy_to_follow": "It is clear who did what, in plain words, and each sentence causes the next.",
@@ -37,7 +37,7 @@ def _read(path: Path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def version(short: Path) -> str:
+def fingerprint(short: Path) -> str:
     """Identifies this exact script and claim list, however the files happen to be laid out."""
     parts = [_read(short / name) if (short / name).is_file() else None for name in ("script.json", "claims.json")]
     return hashlib.sha256(json.dumps(parts, sort_keys=True).encode()).hexdigest()
@@ -48,7 +48,7 @@ def _record(short: Path) -> dict:
     return _read(path) if path.is_file() else {}
 
 
-def gate(short: Path) -> str:
+def approval_stop(short: Path) -> str:
     """Why nothing further may run for this Short, or nothing if it may.
 
     A test Short, marked "test" in its script, has no Story to approve. A Story has a claim list,
@@ -56,13 +56,13 @@ def gate(short: Path) -> str:
     """
     if _read(short / "script.json").get("test") is True and not (short / "claims.json").is_file():
         return ""
-    if _record(short).get("approval", {}).get("version") == version(short):
+    if _record(short).get("approval", {}).get("version") == fingerprint(short):
         return ""
     return (f"Approval Stop 1: the human has not approved this script. Check it with "
             f"python -m studio.script {short}")
 
 
-def measured(script: dict, claims: dict) -> dict:
+def script_problems(script: dict, claims: dict) -> dict:
     """The checks a script can make: length, word count, voices and sources."""
     lines = script.get("lines", [])
     words = sum(len(line.get("text", "").split()) for line in lines)
@@ -180,15 +180,23 @@ def main() -> int:
         print(f"FAIL: {short} has no {' or '.join(missing)}")
         return 1
     script, claims = _read(short / "script.json"), _read(short / "claims.json")
-    script_id = version(short)
+    script_id = fingerprint(short)
 
     record = _record(short)
     failed = record.get("failed", [])
-    if args.human and len(failed) >= TRIES:
+    # Only a script already judged PASS, and so already shown to the human, can be approved.
+    shown = record.get("version") == script_id and record.get("verdict") == "PASS"
+    if len(failed) >= TRIES:
+        if not args.human:
+            for problem in record.get("problems", []):
+                print(problem)
+            print(f'STOP: this script has failed {len(failed)} times. Show the human what failed and wait. '
+                  f'Resume with: python -m studio.script {short} --human "<their words>"')
+            return 1
         failed = []
         record.setdefault("human", []).append(args.human)
 
-    results = measured(script, claims)
+    results = script_problems(script, claims)
     review = out / "script_review" / script_id[:12]
     judged, unusable = {}, "the script must pass the checks above before the Critic is asked"
     if not any(results.values()):
@@ -205,10 +213,9 @@ def main() -> int:
 
     record.update({"version": script_id, "verdict": verdict, "review": str(review), "problems": problems,
                    "failed": failed})
-    approving = args.approve and not any(results.values()) and not unusable
+    approving = args.approve and shown and verdict == "PASS"
     if approving:
-        # The human may approve over a Critic's FAIL; what they approved over is recorded.
-        record["approval"] = {"version": script_id, "words": args.approve, "critic": verdict, "over": problems}
+        record["approval"] = {"version": script_id, "words": args.approve}
     (short / "script_check.json").write_text(json.dumps(record, indent=1), encoding="utf-8")
 
     words = sum(len(line["text"].split()) for line in script.get("lines", []))
@@ -220,7 +227,7 @@ def main() -> int:
     print(f"Verdict: {'PASS' if verdict == 'PASS' else 'FAIL'}")
     if args.approve:
         if not approving:
-            print("Not approved: the script has not been checked and judged yet.")
+            print("Not approved: only a script that has passed, and been shown to the human, can be approved.")
             return 1
         print(f"Approved: {args.approve}")
         return 0

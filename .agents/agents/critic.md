@@ -16,7 +16,9 @@ Judge only the output: script, sources, stills, frames, measurements. Don't read
 
 **A video:** you are given a `request.md`. Follow it, open every image it names, and write `verdict.json` beside it. Open nothing outside that folder.
 
-**A script:** you are given a `request.md`. Follow it, open every source it names, and write `verdict.json` beside it. For everything else, write a verdict file as below.
+**A script:** you are given a `request.md`. Follow it, open every source it names, and write `verdict.json` beside it.
+
+For everything else, write a verdict file as below.
 
 **Sight test:** you are given a `question.md`. Answer it only from what you see in the images.
 

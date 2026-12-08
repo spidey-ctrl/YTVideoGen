@@ -1,0 +1,13 @@
+{
+ "version": "d51d58c0f24893058c286b73c33fa9e1adb8d7e00b7bdbab64ab27dfb9e85236",
+ "verdict": "PASS",
+ "review": "C:\\Users\\Pavan\\Documents\\anti meth\\YTVideoGen\\out\\story_01\\script_review\\d51d58c0f248",
+ "problems": [],
+ "failed": [],
+ "approval": {
+  "version": "d51d58c0f24893058c286b73c33fa9e1adb8d7e00b7bdbab64ab27dfb9e85236",
+  "words": "yes approve",
+  "critic": "PASS",
+  "over": []
+ }
+}

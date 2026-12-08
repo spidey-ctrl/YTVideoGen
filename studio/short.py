@@ -30,7 +30,7 @@ from studio import art, captions, check, library, versions
 from studio.config import (CHARACTER_VOICES, FPS, HEIGHT, NARRATOR_VOICE, OUT_DIR, PACE_MAX, PACE_MIN,
                            REPO_ROOT, VOICE_SPEED, WIDTH, find_ffmpeg)
 from studio.render import encode_frames_to_mp4, run_blender_script
-from studio.script import gate
+from studio.script import approval_stop
 
 STAGES = ("voiceover", "shots", "captions", "video")
 STUDIO = REPO_ROOT / "studio"
@@ -486,8 +486,9 @@ class Run:
 
     def next_step(self) -> str:
         """What happens next, from the saved state. A missing file or changed input means run."""
-        if gate(self.short):
-            return gate(self.short)
+        waiting = approval_stop(self.short)
+        if waiting:
+            return waiting
         path = self.short / "state.json"
         if not path.is_file():
             return "run"
@@ -565,6 +566,20 @@ def main() -> int:
                   f"remake from them: {', '.join(changed)}. The old copies are in "
                   f"{versions.folder(out, args.restore) / 'made' / 'sources'}")
         return 0
+    # Asked before the Shot list is read: a Story has none until its script is approved.
+    waiting = approval_stop(short)
+    no_shots = "" if (short / "shots.json").is_file() else (
+        f"Shot list: give the director the approved script; it writes {short / 'shots.json'}")
+    if args.status and (waiting or no_shots):
+        print(f"Next: {waiting or no_shots}")
+        return 0
+    if not args.status:
+        # --plan only lists, so it needs nothing but the Shot list.
+        refusal = "" if args.plan else check.stop_message(short) or waiting
+        refusal = refusal or (f"FAIL: no {no_shots}" if no_shots else "")
+        if refusal:
+            print(refusal)
+            return 1
     run = Run(short, out, args.scale)
 
     if args.status:
@@ -577,12 +592,6 @@ def main() -> int:
             print(failure)
             return 1
         return 0
-    if check.stop_message(short):
-        print(check.stop_message(short))
-        return 1
-    if gate(short):
-        print(gate(short))
-        return 1
     try:
         run.make()
     except Failed as failure:

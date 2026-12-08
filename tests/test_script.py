@@ -54,7 +54,6 @@ class Script(unittest.TestCase):
         return self.command()
 
     def short_command(self, *extra):
-        (self.short / "shots.json").write_text(json.dumps({"shots": []}), encoding="utf-8")
         return self.command("studio.short", *extra)
 
     def test_length_and_sources_are_checked_by_script(self):
@@ -74,6 +73,7 @@ class Script(unittest.TestCase):
         self.assertIn("Critic has not judged", first.stdout)
         too_soon = self.command("studio.script", "--approve", "yes")
         self.assertEqual(too_soon.returncode, 1)
+        self.assertNotIn("approval", self.record())
 
         judged = self.judge()
         self.assertEqual(judged.returncode, 0, judged.stdout + judged.stderr)
@@ -85,7 +85,10 @@ class Script(unittest.TestCase):
 
         approved = self.command("studio.script", "--approve", "looks good")
         self.assertEqual(approved.returncode, 0, approved.stdout + approved.stderr)
-        self.assertNotIn("Approval Stop 1", self.short_command("--status").stdout)
+        status = self.short_command("--status")
+        self.assertEqual(status.returncode, 0, status.stdout + status.stderr)
+        self.assertNotIn("Approval Stop 1", status.stdout)
+        self.assertIn("Shot list", status.stdout)
 
         # A changed script is a different script: the approval does not carry over.
         self.write(script_of(229))
@@ -103,8 +106,21 @@ class Script(unittest.TestCase):
             self.assertEqual(result.returncode, 1, result.stdout)
             self.assertIn("the source says copper", result.stdout)
             self.assertEqual("STOP" in result.stdout, attempt == 3, result.stdout)
+        # The stop holds: a further change is not judged, and nothing can be approved.
+        self.write(script_of(231))
+        for extra in ((), ("--approve", "yes")):
+            held = self.command("studio.script", *extra)
+            self.assertEqual(held.returncode, 1, held.stdout)
+            self.assertIn("STOP", held.stdout)
         resumed = self.command("studio.script", "--human", "one more go")
         self.assertNotIn("STOP", resumed.stdout)
+
+    def test_a_script_that_failed_cannot_be_approved(self):
+        self.command()
+        self.judge(no_filler="line n1 is filler")
+        refused = self.command("studio.script", "--approve", "fine")
+        self.assertEqual(refused.returncode, 1, refused.stdout)
+        self.assertNotIn("approval", self.record())
 
 
 if __name__ == "__main__":
