@@ -16,7 +16,8 @@ def build(textures, position):
     glove = c.flat_material("glove", "fdf6ee")
     heads = {(facing, e): c.image_material(f"head_{facing}_{e}", textures / f"head_{facing}_{e}.png",
                                           flat=True)
-             for facing in ("side", "front") for e in EXPRESSIONS}
+             for facing in ("side", "front")
+             for e in (name + mouth for name in EXPRESSIONS for mouth in ("", "_closed", "_open"))}
     root = c.empty("craftsman", position)
     torso = c.card("torso", 0.42, 0.56, c.image_material("torso", textures / "torso.png", flat=True), root)
     head = c.card("head", 0.58, 0.58, heads[("side", "focused_squint")], root)

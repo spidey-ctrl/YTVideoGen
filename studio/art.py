@@ -55,8 +55,11 @@ def _shade(image, mask, color, offset):
     image.alpha_composite(layer)
 
 
-def head(expression, turn):
-    """One head sprite. turn is how far the face looks to screen right, in pixels."""
+def head(expression, turn, mouth=None):
+    """One head sprite. turn is how far the face looks to screen right, in pixels.
+
+    mouth "closed" or "open" replaces the expression's own mouth, for acting Dialogue Lines.
+    """
     image, draw = _canvas(640, 640)
     cx, cy, r = 320, 345, 248
 
@@ -124,7 +127,13 @@ def head(expression, turn):
     _line(draw, [(right[0] - 36, ey + in2), (right[0] + 44, ey + out2)], 19)
 
     mx, my = cx + turn + 10, cy + 112
-    if expression == "surprised_wide":
+    if mouth == "closed":
+        _line(draw, [(mx - 36, my), (mx, my + 8), (mx + 36, my)], 13)
+    elif mouth == "open":
+        draw.ellipse(_s(mx - 44, my - 30, mx + 44, my + 46), fill=(96, 26, 34, 255),
+                     outline=INK, width=12 * SS)
+        draw.chord(_s(mx - 30, my + 2, mx + 30, my + 46), 0, 180, fill=(214, 88, 96, 255))
+    elif expression == "surprised_wide":
         draw.ellipse(_s(mx - 38, my - 40, mx + 38, my + 52), fill=(96, 26, 34, 255),
                      outline=INK, width=12 * SS)
         draw.chord(_s(mx - 28, my + 8, mx + 28, my + 52), 0, 180, fill=(214, 88, 96, 255))
@@ -342,6 +351,9 @@ def build_all(directory: Path) -> None:
     for expression in EXPRESSIONS:
         _save(head(expression, 62), directory / f"head_side_{expression}.png")
         _save(head(expression, 6), directory / f"head_front_{expression}.png")
+        for mouth in ("closed", "open"):
+            _save(head(expression, 62, mouth), directory / f"head_side_{expression}_{mouth}.png")
+            _save(head(expression, 6, mouth), directory / f"head_front_{expression}_{mouth}.png")
     gate_view().save(directory / "gate_view.png")
     _save(torso(), directory / "torso.png")
     _save(banner(), directory / "banner.png")

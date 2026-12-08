@@ -29,3 +29,10 @@ The Studio runs these programs and does not distribute them. Our understanding, 
 ## Music and effects
 
 None yet.
+
+## Fonts
+
+**Poppins ExtraBold**, used for captions. SIL Open Font License 1.1, which allows commercial use.
+Copyright 2020 The Poppins Project Authors. Licence text: `assets/fonts/Poppins-OFL.txt`.
+Source: https://github.com/google/fonts/tree/main/ofl/poppins (downloaded 2026-12-08).
+

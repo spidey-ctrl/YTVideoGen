@@ -1,0 +1,8 @@
+{
+  "cast": {"man": "am_onyx"},
+  "lines": [
+    {"id": "n1", "speaker": "narrator", "text": "The enemy was one day away, and he was still drilling holes."},
+    {"id": "d1", "speaker": "man", "text": "Just three more."},
+    {"id": "n2", "speaker": "narrator", "text": "Nobody in the fort understood why."}
+  ]
+}

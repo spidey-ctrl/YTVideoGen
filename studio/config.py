@@ -16,6 +16,13 @@ WIDTH = 1080
 HEIGHT = 1920
 FPS = 30
 
+PACE_MIN, PACE_MAX = 3.3, 3.7  # spec: spoken words per second
+
+# The voices the human chose in ticket 02, each with the speed that reads at about 3.5 words per second.
+NARRATOR_VOICE = "am_puck"
+CHARACTER_VOICES = ("am_onyx", "am_eric", "af_heart", "af_bella")
+VOICE_SPEED = {"am_puck": 1.102, "am_onyx": 1.162, "am_eric": 1.023, "af_heart": 1.178, "af_bella": 1.221}
+
 BLENDER_CANDIDATES = [
     Path(r"C:\Program Files\Blender Foundation\Blender 5.3\blender.exe"),
     Path(r"C:\Program Files\Blender Foundation\Blender 5.2\blender.exe"),

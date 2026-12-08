@@ -90,8 +90,8 @@ def _cut(speech: Speech, begin: float, finish: float, words: list) -> Speech:
     return Speech(audio[head:tail], moved)
 
 
-def speak_line(texts: list, index: int, voice: str, speed: float) -> Speech:
-    """Speak texts[index]. A short line is spoken along with its neighbours and cut out."""
+def context(texts: list, index: int) -> tuple:
+    """The first and last line that must be spoken together to speak texts[index] well."""
     first = last = index
     # Take earlier lines, then later ones, until there is enough text.
     while len(spoken_words(" ".join(texts[first:last + 1]))) < SHORT_LINE_WORDS:
@@ -101,6 +101,12 @@ def speak_line(texts: list, index: int, voice: str, speed: float) -> Speech:
             last += 1
         else:
             break
+    return first, last
+
+
+def speak_line(texts: list, index: int, voice: str, speed: float) -> Speech:
+    """Speak texts[index]. A short line is spoken along with its neighbours and cut out."""
+    first, last = context(texts, index)
     speech = _speak(" ".join(texts[first:last + 1]), voice, speed)
 
     skip = sum(len(spoken_words(t)) for t in texts[first:index])
@@ -129,3 +135,10 @@ def join(parts: list) -> Speech:
 
 def words_per_second(speech: Speech) -> float:
     return len(speech.words) / (len(speech.audio) / SAMPLE_RATE)
+
+
+def speed_correction(whole: Speech, lines: int, target: float) -> float:
+    """What to multiply the speed by so that these joined lines read at target words per second."""
+    # The gaps between lines stay the same length at any speed, so scale only the speech.
+    gaps = LINE_GAP_S * (lines - 1)
+    return (len(whole.audio) / SAMPLE_RATE - gaps) / (len(whole.words) / target - gaps)

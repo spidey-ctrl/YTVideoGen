@@ -16,10 +16,9 @@ from typing import NamedTuple
 import soundfile
 
 from studio import tts
-from studio.config import OUT_DIR, SHORTS_DIR
+from studio.config import OUT_DIR, PACE_MAX, PACE_MIN, SHORTS_DIR
 
 SCRIPT = SHORTS_DIR / "voice_test" / "script.json"
-PACE_MIN, PACE_MAX = 3.3, 3.7  # spec: spoken words per second
 START_SPEED = 1.2
 PACE_TRIES = 3  # the first read and two retries
 ROLES = {"narrator": "narrator", "male": "man", "female": "woman"}  # sample group -> script speaker
@@ -43,9 +42,7 @@ def read_at_pace(lines: list, voice: str, target: float) -> Reading:
         pace = tts.words_per_second(whole)
         if abs(pace - target) <= 0.05 or attempt == PACE_TRIES - 1:
             return Reading(spoken, speed)
-        # The gaps between lines stay the same length at any speed, so scale only the speech.
-        gaps = tts.LINE_GAP_S * (len(spoken) - 1)
-        speed *= (len(whole.audio) / tts.SAMPLE_RATE - gaps) / (len(whole.words) / target - gaps)
+        speed *= tts.speed_correction(whole, len(spoken), target)
 
 
 def to_ms(seconds: float) -> float:

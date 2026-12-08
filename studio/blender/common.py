@@ -81,6 +81,55 @@ def flat_material(name, color):
     return mat
 
 
+def ease(x):
+    return x * x * (3 - 2 * x)
+
+
+def spline(keys, p):
+    """Camera path: eased between two points, a smooth curve (Catmull-Rom) through more."""
+    points = [Vector(k) for k in keys]
+    if len(points) == 2:
+        return points[0].lerp(points[1], ease(p))
+    at = min(p, 0.9999) * (len(points) - 1)
+    i, u = int(at), at - int(at)
+    p0, p1 = points[max(i - 1, 0)], points[i]
+    p2, p3 = points[i + 1], points[min(i + 2, len(points) - 1)]
+    return 0.5 * (2 * p1 + (p2 - p0) * u + (2 * p0 - 5 * p1 + 4 * p2 - p3) * u * u
+                  + (3 * p1 - p0 - 3 * p2 + p3) * u * u * u)
+
+
+def new_scene(resolution, scale):
+    """An empty EEVEE scene with its camera; returns (scene, camera)."""
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    scene = bpy.context.scene
+    scene.render.engine = "BLENDER_EEVEE"
+    scene.eevee.taa_render_samples = 24
+    scene.eevee.use_shadows = True
+    scene.render.resolution_x, scene.render.resolution_y = resolution
+    scene.render.resolution_percentage = round(scale * 100)
+    scene.render.image_settings.file_format = "PNG"
+    scene.render.image_settings.compression = 15
+    scene.view_settings.view_transform = "Standard"
+    camera = link(bpy.data.objects.new("camera", bpy.data.cameras.new("camera")))
+    scene.camera = camera
+    camera.data.sensor_fit = "VERTICAL"
+    camera.data.sensor_height = 36.0
+    camera.data.dof.use_dof = True
+    return scene, camera
+
+
+def aim(camera, shot, p):
+    """Place the camera p (0..1) of the way along the Shot's path; returns its position."""
+    position = spline(shot["cam"], p)
+    target = spline(shot["look"], p)
+    camera.location = position
+    camera.rotation_euler = (target - position).to_track_quat("-Z", "Y").to_euler()
+    camera.data.lens = shot["focal_mm"]
+    camera.data.dof.focus_distance = (target - position).length
+    camera.data.dof.aperture_fstop = shot["f_stop"]
+    return position
+
+
 def link(obj, parent=None):
     bpy.context.scene.collection.objects.link(obj)
     if parent:

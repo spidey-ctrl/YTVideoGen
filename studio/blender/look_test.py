@@ -7,13 +7,13 @@ import sys
 from pathlib import Path
 
 import bpy
-from mathutils import Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import craftsman  # noqa: E402
 import drill_board  # noqa: E402
 import fort_courtyard  # noqa: E402
+from common import aim, ease, new_scene  # noqa: E402
 
 CRANK_TURNS_PER_SECOND = 1.7
 
@@ -28,10 +28,6 @@ def options():
     return parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
 
 
-def ease(x):
-    return x * x * (3 - 2 * x)
-
-
 def expression_at(shot, frame):
     if "expression_keyframes" in shot:
         passed = [k["expr"] for k in shot["expression_keyframes"] if k["frame"] <= frame]
@@ -43,19 +39,6 @@ def expression_at(shot, frame):
     beat = (frame - shot["frame_start"]) % 40
     other = {"focused_squint": "effort_grit", "effort_grit": "focused_squint"}
     return other.get(shot["expression"], shot["expression"]) if 26 <= beat < 36 else shot["expression"]
-
-
-def spline(keys, p):
-    """Camera path: eased between two points, a smooth curve (Catmull-Rom) through more."""
-    points = [Vector(k) for k in keys]
-    if len(points) == 2:
-        return points[0].lerp(points[1], ease(p))
-    at = min(p, 0.9999) * (len(points) - 1)
-    i, u = int(at), at - int(at)
-    p0, p1 = points[max(i - 1, 0)], points[i]
-    p2, p3 = points[i + 1], points[min(i + 2, len(points) - 1)]
-    return 0.5 * (2 * p1 + (p2 - p0) * u + (2 * p0 - 5 * p1 + 4 * p2 - p3) * u * u
-                  + (3 * p1 - p0 - 3 * p2 + p3) * u * u * u)
 
 
 def drilling_at(shot, frame):
@@ -82,28 +65,12 @@ def main():
     contract = plan["coordinate_contract"]
     fps = plan["fps"]
 
-    bpy.ops.wm.read_factory_settings(use_empty=True)
-    scene = bpy.context.scene
-    scene.render.engine = "BLENDER_EEVEE"
-    scene.eevee.taa_render_samples = 24
-    scene.eevee.use_shadows = True
-    scene.render.resolution_x, scene.render.resolution_y = plan["resolution"]
-    scene.render.resolution_percentage = round(args.scale * 100)
-    scene.render.image_settings.file_format = "PNG"
-    scene.render.image_settings.compression = 15
-    scene.view_settings.view_transform = "Standard"
+    scene, camera = new_scene(plan["resolution"], args.scale)
 
     set_animate = fort_courtyard.build(args.textures)
     drill_animate = drill_board.build(args.textures, contract["drill_hole_target_world"],
                                       contract["drill_axis_world"])
     man_animate = craftsman.build(args.textures, contract["craftsman_pos"])
-
-    camera = bpy.data.objects.new("camera", bpy.data.cameras.new("camera"))
-    scene.collection.objects.link(camera)
-    scene.camera = camera
-    camera.data.sensor_fit = "VERTICAL"
-    camera.data.sensor_height = 36.0
-    camera.data.dof.use_dof = True
 
     wanted = {int(f) for f in args.stills.split(",")} if args.stills else None
     angle = 0.0
@@ -120,13 +87,7 @@ def main():
                 continue
 
             p = (frame - shot["frame_start"]) / (shot["frame_end"] - shot["frame_start"])
-            position = spline(shot["cam"], p)
-            target = spline(shot["look"], p)
-            camera.location = position
-            camera.rotation_euler = (target - position).to_track_quat("-Z", "Y").to_euler()
-            camera.data.lens = shot["focal_mm"]
-            camera.data.dof.focus_distance = (target - position).length
-            camera.data.dof.aperture_fstop = shot["f_stop"]
+            position = aim(camera, shot, p)
 
             spot, depth = drilling_at(shot, frame)
             burst = (frame - stop) / fps if stop and frame >= stop else None
