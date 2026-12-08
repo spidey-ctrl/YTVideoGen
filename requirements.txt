@@ -1,0 +1,10 @@
+# Python 3.12 (kokoro does not support 3.13 or later).
+#   uv venv .venv --python 3.12
+#   uv pip install --python .venv -r requirements.txt
+# The first run downloads the Kokoro model and voices from Hugging Face.
+kokoro==0.9.4
+soundfile
+numpy
+pillow
+opencv-python
+en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
