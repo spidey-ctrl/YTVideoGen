@@ -26,6 +26,11 @@
         "n1",
         0
       ],
+      "assets": [
+        "fort_courtyard",
+        "drill_board",
+        "craftsman"
+      ],
       "focal_mm": 42.0,
       "f_stop": 3.5,
       "cam": [
@@ -65,6 +70,11 @@
       "from": [
         "n1",
         6
+      ],
+      "assets": [
+        "fort_courtyard",
+        "drill_board",
+        "craftsman"
       ],
       "focal_mm": 52.0,
       "f_stop": 2.2,
@@ -107,6 +117,11 @@
         "d1",
         0
       ],
+      "assets": [
+        "fort_courtyard",
+        "drill_board",
+        "craftsman"
+      ],
       "focal_mm": 50.0,
       "f_stop": 2.4,
       "cam": [
@@ -146,6 +161,11 @@
       "from": [
         "n2",
         0
+      ],
+      "assets": [
+        "fort_courtyard",
+        "drill_board",
+        "craftsman"
       ],
       "focal_mm": 40.0,
       "f_stop": 4.0,

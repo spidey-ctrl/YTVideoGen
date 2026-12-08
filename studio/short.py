@@ -20,6 +20,7 @@ import os
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 import numpy as np
@@ -192,6 +193,7 @@ class Run:
             low, high = SPEED_SCALE_LIMITS
             wanted = self.state["speed_scale"] * tts.speed_correction(whole, len(lines), PACE_AIM)
             self.state["speed_scale"] = round(min(high, max(low, wanted)), 3)
+            print(f"{pace:.2f} words per second: speaking every line again at a corrected speed", flush=True)
             self.save_state()
 
         self.write("voiceover.wav", _wav(whole.audio, tts.SAMPLE_RATE))
@@ -232,7 +234,7 @@ class Run:
 
         return spoken
 
-    def plan(self, words: list) -> list:
+    def shot_frames(self, words: list) -> list:
         """(Shot, first frame, frames) for each Shot: which face the character wears on every frame."""
         shots = self.shots["shots"]
         starts = []
@@ -415,7 +417,7 @@ class Run:
             whole, words = timeline(spoken, lines)
             self.seconds = len(whole.audio) / tts.SAMPLE_RATE
             try:
-                planned = self.plan(words)
+                planned = self.shot_frames(words)
             except Failed:
                 if not stale:
                     raise
@@ -437,6 +439,7 @@ class Run:
                 timed_to = [w["line"] for w in words if w["line"] in stale
                             and set(frames_within(w)) & set(numbers)]
                 changed = not stamped(folder / "key", key) or not self.current(f"shots/{shot['id']}.mp4", key) \
+                    or not (folder / "faces.json").is_file() \
                     or not all((folder / f"frame_{n:04d}.png").is_file() for n in range(1, len(frames) + 1))
                 if timed_to:
                     items.append((f"Shot {shot['id']}", f"timed to line {timed_to[0]}"))
@@ -447,7 +450,8 @@ class Run:
         written = self.out / "captions.ass"
         if stale or not written.is_file() or written.read_bytes() != shown:
             items.append(("captions", "the words or their times changed"))
-        if items or not self.current(f"{self.name}.mp4", self.video_command(planned, keys)[1]):
+        if items or not (written.is_file() and (self.out / "voiceover.wav").is_file()) \
+                or not self.current(f"{self.name}.mp4", self.video_command(planned, keys)[1]):
             items.append(("video", "joined again from the above"))
         return items
 
@@ -463,7 +467,7 @@ class Run:
         self.save_state()
         words = self.voiceover()
         self.stage = "shots"
-        planned = self.plan(words)
+        planned = self.shot_frames(words)
         faces = self.render_shots(planned)
         self.caption_file(words, planned, faces)
         self.join_video(planned)
@@ -501,6 +505,9 @@ def print_plan(items: list) -> None:
     print("Will remake:" + ("" if items else " nothing"))
     for what, why in items:
         print(f"  {what}: {why}")
+    if any(what.startswith("line ") for what, _ in items):
+        print(f"If the new audio puts the pace outside {PACE_MIN}-{PACE_MAX} words per second, "
+              "every line is spoken again and more Shots may be remade.")
     sys.stdout.flush()
 
 
@@ -541,12 +548,15 @@ def main() -> int:
 
     if args.versions:
         for number in versions.numbers(out):
-            script = read_json(versions.folder(out, number) / "made" / "script.json")
-            print(f"{number}: " + " ".join(line["text"] for line in script["lines"]))
+            kept = versions.folder(out, number)
+            script = read_json(kept / "made" / "script.json")
+            made = time.strftime("%d %b %H:%M", time.localtime((kept / f"{short.name}.mp4").stat().st_mtime))
+            print(f"{number}: made {made}: " + " ".join(line["text"] for line in script["lines"]))
         return 0
     if args.restore is not None:
-        changed = versions.restore(short, out, args.restore)
+        changed, edits = versions.restore(short, out, args.restore)
         print(f"Restored version {args.restore}: {out / (short.name + '.mp4')}")
+        print(f"The script and Shot list as they were just now are saved in {edits}")
         if changed:
             print("These Studio files have changed since then and were left as they are, so a run would "
                   f"remake from them: {', '.join(changed)}. The old copies are in "

@@ -65,10 +65,18 @@ def keep(out: Path, name: str) -> int:
     return number
 
 
-def restore(short: Path, out: Path, number: int) -> list:
+def _copy(source: Path, target: Path) -> None:
+    target.parent.mkdir(parents=True, exist_ok=True)
+    part = target.with_name(target.name + ".part")
+    shutil.copyfile(source, part)
+    os.replace(part, target)
+
+
+def restore(short: Path, out: Path, number: int) -> tuple:
     """Put a kept version back, with its script and Shot list.
 
-    Returns the Studio files that have changed since that version; they are not put back.
+    Returns the Studio files that have changed since that version, which are not put back, and
+    the folder where the script and Shot list from just before the restore were saved.
     """
     kept = folder(out, number)
     if not kept.is_dir():
@@ -76,21 +84,24 @@ def restore(short: Path, out: Path, number: int) -> list:
     name = short.name
     if complete(out):
         keep(out, name)
-    # Edits that were never made into a version would otherwise be lost.
+    # Edits that were never made into a version would otherwise be lost. Each restore gets its own folder.
+    count = 1
+    while (edits := out / "versions" / f"before_restore_{count}").exists():
+        count += 1
     for file in ("script.json", "shots.json"):
-        target = out / "versions" / "before_restore" / file
-        target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(short / file, target)
+        _copy(short / file, edits / file)
 
     for file in list(_files(out, name)):
         (out / file).unlink()
     for file in list(_files(kept, name)):
         _link(kept / file, out / file)
     for file in ("script.json", "shots.json", "state.json"):
-        shutil.copyfile(kept / "made" / file, short / file)
+        _copy(kept / "made" / file, short / file)
 
     sources = kept / "made" / "sources"
-    return [path.relative_to(sources).as_posix() for path in sorted(sources.rglob("*"))
-            if path.is_file() and not (
-                (REPO_ROOT / path.relative_to(sources)).is_file()
-                and (REPO_ROOT / path.relative_to(sources)).read_bytes() == path.read_bytes())]
+    changed = []
+    for path in sorted(sources.rglob("*")):
+        now = REPO_ROOT / path.relative_to(sources)
+        if path.is_file() and not (now.is_file() and now.read_bytes() == path.read_bytes()):
+            changed.append(path.relative_to(sources).as_posix())
+    return changed, edits

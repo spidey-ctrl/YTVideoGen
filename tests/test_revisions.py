@@ -112,6 +112,8 @@ class Revisions(unittest.TestCase):
     def test_4_an_earlier_version_can_be_recovered(self):
         versions = self.command("--versions")
         self.assertIn("1:", versions.stdout, versions.stdout + versions.stderr)
+        self.lines[1]["text"] = "An edit that was never made."
+        self.write_short()
         restored = self.command("--restore", "1")
         self.assertEqual(restored.returncode, 0, restored.stdout + restored.stderr)
         self.assertEqual((self.out / "beat.mp4").read_bytes(), self.first_video)
@@ -119,6 +121,19 @@ class Revisions(unittest.TestCase):
         self.assertEqual(script["lines"][0]["text"], LINES[0]["text"])
         # The asset was changed after version 1, and the human is told.
         self.assertIn("art.py", restored.stdout)
+        # A second restore must not overwrite the edit the first one saved.
+        self.assertEqual(self.command("--restore", "2").returncode, 0)
+        saved = [path.read_text(encoding="utf-8") for path in (self.out / "versions").glob("before_restore*/script.json")]
+        self.assertTrue(any("never made" in text for text in saved))
+
+    def test_5_a_lost_voiceover_file_is_made_again(self):
+        (self.out / "voiceover.wav").unlink()
+        plan = self.command("--plan")
+        self.assertEqual(plan.returncode, 0, plan.stdout + plan.stderr)
+        self.assertIn("  video:", plan.stdout)
+        run = self.command()
+        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+        self.assertTrue((self.out / "voiceover.wav").is_file())
 
 
 if __name__ == "__main__":

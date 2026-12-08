@@ -1,13 +1,13 @@
 {
   "short": "one_beat",
-  "inputs": "a0463c9ce8c441743f8fb4f08d9258659d941bde0bc896ded8170500904449f7",
+  "inputs": "c5feb8c3aec8fa83491a42dd304f4ac7060d8bd5c3c3dd66a88e6eb15d2cab98",
   "out": "C:\\Users\\Pavan\\Documents\\anti meth\\YTVideoGen\\out\\one_beat",
   "speed_scale": 0.884,
   "stages": {
     "voiceover": {
       "verdict": "PASS",
-      "words_per_second": 3.64,
-      "seconds": 5.76
+      "words_per_second": 3.61,
+      "seconds": 5.82
     },
     "shots": {
       "verdict": "PASS",
@@ -19,7 +19,7 @@
     },
     "video": {
       "verdict": "PASS",
-      "seconds": 5.77
+      "seconds": 5.83
     }
   },
   "outputs": [
@@ -128,6 +128,7 @@
     "shots/s02/frame_0047.png",
     "shots/s02/frame_0048.png",
     "shots/s02/frame_0049.png",
+    "shots/s02/frame_0050.png",
     "shots/s03.mp4",
     "shots/s03/frame_0001.png",
     "shots/s03/frame_0002.png",
@@ -159,6 +160,7 @@
     "shots/s03/frame_0028.png",
     "shots/s03/frame_0029.png",
     "shots/s03/frame_0030.png",
+    "shots/s03/frame_0031.png",
     "shots/s04.mp4",
     "shots/s04/frame_0001.png",
     "shots/s04/frame_0002.png",
