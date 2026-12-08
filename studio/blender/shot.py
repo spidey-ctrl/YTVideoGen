@@ -5,6 +5,7 @@ Shot. Frames already on disk are kept, so an interrupted render carries on where
 """
 
 import argparse
+import importlib
 import json
 import math
 import os
@@ -41,6 +42,62 @@ def face_box(scene, camera, facing):
                                   max(p.x for p in points), 1 - min(p.y for p in points))]
 
 
+def screen_box(scene, camera, points):
+    """The rectangle those world points cover on screen, as fractions from the top left."""
+    seen = [world_to_camera_view(scene, camera, point) for point in points]
+    return [round(v, 4) for v in (min(p.x for p in seen), 1 - max(p.y for p in seen),
+                                  max(p.x for p in seen), 1 - min(p.y for p in seen))]
+
+
+def render_frame(scene, folder, index):
+    target = folder / f"frame_{index + 1:04d}.png"
+    if not target.exists():
+        # Written under another name first, so a half-written frame is never mistaken for one.
+        scene.render.filepath = str(folder / "partial.png")
+        bpy.ops.render.render(write_still=True)
+        os.replace(scene.render.filepath, target)
+
+
+def write_faces(folder, faces):
+    record = json.dumps(faces)
+    path = folder / "faces.json"
+    if not path.exists() or path.read_text(encoding="utf-8") != record:
+        part = folder / "faces.part"
+        part.write_text(record, encoding="utf-8")
+        os.replace(part, path)
+
+
+def staged(job, textures, folder):
+    """A Shot that places assets by name.
+
+    Each asset is a module here with build(textures, place), returning animate(view). view holds
+    the seconds and the share of the Shot gone by, the camera's position and, for a character, the
+    face to wear. animate returns the corners of the eyes and mouth in the world, or None.
+    """
+    shot, fps = job["shot"], job["fps"]
+    scene, camera = c.new_scene(job["resolution"], job["scale"])
+    placed = [(entry, importlib.import_module(entry["asset"]).build(textures, entry)) for entry in shot["place"]]
+    count = len(job["frames"])
+    faces = {}
+    for index, frame in enumerate(job["frames"]):
+        p = index / max(1, count - 1)
+        position = c.aim(camera, shot, p)
+        shown = []
+        for entry, animate in placed:
+            corners = animate({"t": index / fps, "p": p, "camera": position,
+                               "face": frame["faces"].get(entry.get("name"))})
+            if corners:
+                shown.append(corners)
+        if "only" in job and index not in job["only"]:
+            continue
+        bpy.context.view_layer.update()
+        boxes = [screen_box(scene, camera, corners) for corners in shown]
+        if boxes:
+            faces[str(index)] = boxes
+        render_frame(scene, folder, index)
+    write_faces(folder, faces)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--job", type=Path, required=True)
@@ -48,6 +105,9 @@ def main():
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
     job = json.loads(args.job.read_text(encoding="utf-8"))
     shot, stage, fps, folder = job["shot"], job["stage"], job["fps"], args.job.parent
+    if "place" in shot:
+        staged(job, args.textures, folder)
+        return
 
     scene, camera = c.new_scene(job["resolution"], job["scale"])
     # Only the Shot's own assets are built, so it depends on nothing else.
@@ -80,21 +140,11 @@ def main():
             set_animate(t)
         if visible and not hands_only:
             bpy.context.view_layer.update()
-            faces[str(index)] = face_box(scene, camera, shot["facing"])
+            faces[str(index)] = [face_box(scene, camera, shot["facing"])]
+        if "only" not in job or index in job["only"]:
+            render_frame(scene, folder, index)
 
-        target = folder / f"frame_{index + 1:04d}.png"
-        if not target.exists():
-            # Written under another name first, so a half-written frame is never mistaken for one.
-            scene.render.filepath = str(folder / "partial.png")
-            bpy.ops.render.render(write_still=True)
-            os.replace(scene.render.filepath, target)
-
-    record = json.dumps(faces)
-    path = folder / "faces.json"
-    if not path.exists() or path.read_text(encoding="utf-8") != record:
-        part = folder / "faces.part"
-        part.write_text(record, encoding="utf-8")
-        os.replace(part, path)
+    write_faces(folder, faces)
 
 
 main()

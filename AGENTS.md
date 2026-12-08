@@ -34,6 +34,8 @@ A Story starts with the `writer`: three proposals in `shorts/<id>/proposals.md`,
 
 After approval, `python -m studio.short shorts/<id> --voice` makes the Voiceover and word times, which the `director` needs for the Shot list.
 
+The `director` writes the Shot plan to `shot_plan.json`. The `builder` makes the assets and turns the plan into the renderable `shots.json`, and looks at a frame with `python -m studio.still shorts/<id> <shot> --at 0.5`.
+
 Before trusting a Critic on a new model, test its sight: `python -m studio.sight make out/sight_test`, give the `critic` its `question.md`, then `python -m studio.sight grade out/sight_test`. If it fails, stop and tell the human.
 
 After a run, check the video: `python -m studio.check shorts/<id>`, give the `critic` the `request.md` it names, then run the check again. The Short's `script.json` names its `hero_object`.

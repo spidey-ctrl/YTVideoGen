@@ -42,6 +42,7 @@ SHARED_SOURCES = [SHOT_SCRIPT, STUDIO / "blender" / "common.py", STUDIO / "rende
 ALL_SOURCES = [STUDIO / f"{name}.py" for name in
                ("art", "render", "short", "library", "tts", "captions", "config")] \
     + sorted(path for path in (STUDIO / "blender").glob("*.py") if path.name != "look_test.py") \
+    + sorted((STUDIO / "drawings").glob("*.py")) \
     + [library.INDEX, captions.FONT_FILE]
 FACE_HOLD_FRAMES, BLINK_FRAMES = 36, range(20, 23)  # a new face every 1.2 s, with a blink
 MOUTH_CYCLE_FRAMES, MOUTH_OPEN_FRAMES = 5, 3
@@ -256,6 +257,9 @@ class Run:
         dialogue = [(w, frames_within(w)) for w in words if w["speaker"] != "narrator"]
         planned = []
         for shot, start, end in zip(shots, starts, ends):
+            if "place" in shot:
+                planned.append((shot, start, self.staged_frames(shot, start, end, dialogue)))
+                continue
             on_screen = "craftsman" in self.assets_of(shot) \
                 and not (shot.get("hide_character") or shot.get("hands_only"))
             frames = []
@@ -271,6 +275,30 @@ class Run:
             planned.append((shot, start, frames))
         return planned
 
+    def staged_frames(self, shot: dict, start: int, end: int, dialogue: list) -> list:
+        """Which face each placed character wears on every frame of a Shot that places its assets."""
+        placed = shot["place"]
+        unknown = sorted({entry["asset"] for entry in placed} - set(self.assets_of(shot)))
+        if unknown:
+            raise Failed("shots", [f"{shot['id']} places {', '.join(unknown)}, missing from its assets list"])
+        acting = {entry["name"]: entry["expressions"] for entry in placed if entry.get("expressions")}
+        characters = self.shots.get("characters", {})
+        frames = []
+        for local, number in enumerate(range(start, end)):
+            word, during = next(((w, f) for w, f in dialogue if number in f), (None, None))
+            speaking = characters.get(word["speaker"]) if word else None
+            if word and speaking not in acting:
+                raise Failed("shots", [f"line {word['line']!r} is spoken in {shot['id']}, "
+                                       f"which does not show {word['speaker']!r}"])
+            held, beat = divmod(local, FACE_HOLD_FRAMES)
+            talking = word and (number - during.start) % MOUTH_CYCLE_FRAMES < MOUTH_OPEN_FRAMES
+            faces = {}
+            for name, expressions in acting.items():
+                face = "blink" if beat in BLINK_FRAMES else expressions[held % len(expressions)]
+                faces[name] = f"{face}_{'open' if talking and name == speaking else 'closed'}"
+            frames.append({"faces": faces})
+        return frames
+
     def assets_of(self, shot: dict) -> list:
         """A Shot names the assets it shows; without a list it shows all of them."""
         try:
@@ -281,20 +309,24 @@ class Run:
     def job(self, shot: dict, frames: list) -> dict:
         """Everything that decides how one Shot looks, apart from code and drawings."""
         return {"shot": {k: v for k, v in shot.items() if k not in ("id", "from", "assets")},
-                "assets": self.assets_of(shot), "stage": self.shots["stage"], "frames": frames,
+                "assets": self.assets_of(shot), "stage": self.shots.get("stage", {}), "frames": frames,
                 "scale": self.scale, "fps": FPS, "resolution": [WIDTH, HEIGHT]}
 
     def shot_key(self, job: dict, textures: Path) -> str:
         return digest(job, *[path.read_bytes() for path in SHARED_SOURCES],
                       *library.contents(job["assets"], textures))
 
+    def textures_key(self) -> str:
+        return digest(*[path.read_bytes() for path in [STUDIO / "art.py", *library.drawing_scripts()]])
+
     def textures(self, folder: Path = None) -> Path:
         folder = folder or self.out / "textures"
-        key = digest((STUDIO / "art.py").read_bytes())
+        key = self.textures_key()
         stamp = folder / "key"
         if not stamped(stamp, key):
             stamp.unlink(missing_ok=True)
             art.build_all(folder)
+            library.draw(folder)
             stamp.write_text(key)
         return folder
 
@@ -352,8 +384,8 @@ class Run:
         top, bottom = captions.BAND
         for start, end, text in shown:
             covered = [n for n in range(math.ceil(start * FPS), math.ceil(end * FPS))
-                       if n in faces and faces[n][1] < bottom and faces[n][3] > top
-                       and faces[n][0] < 1 and faces[n][2] > 0]
+                       if any(box[1] < bottom and box[3] > top and box[0] < 1 and box[2] > 0
+                              for box in faces.get(n, []))]
             if covered:
                 shot, start, _ = [entry for entry in planned if entry[1] <= covered[0]][-1]
                 frame = self.out / "shots" / shot["id"] / f"frame_{covered[0] - start + 1:04d}.png"
@@ -432,7 +464,7 @@ class Run:
         keys = []
         with tempfile.TemporaryDirectory() as scratch:
             stamp = self.out / "textures" / "key"
-            drawn = stamped(stamp, digest((STUDIO / "art.py").read_bytes()))
+            drawn = stamped(stamp, self.textures_key())
             textures = stamp.parent if drawn else self.textures(Path(scratch))
             for shot, start, frames in planned:
                 key = self.shot_key(self.job(shot, frames), textures)

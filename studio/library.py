@@ -1,5 +1,6 @@
 """The Asset Library as the renderer sees it: which code and drawings make up each asset."""
 
+import importlib.util
 import json
 from fnmatch import fnmatch
 from pathlib import Path
@@ -11,6 +12,19 @@ INDEX = REPO_ROOT / "assets" / "index.json"
 
 def assets() -> dict:
     return {asset["id"]: asset for asset in json.loads(INDEX.read_text(encoding="utf-8"))["assets"]}
+
+
+def drawing_scripts() -> list:
+    """Each asset's own drawing code, for the assets that have any."""
+    return sorted(REPO_ROOT / asset["draw"] for asset in assets().values() if "draw" in asset)
+
+
+def draw(folder: Path) -> None:
+    for path in drawing_scripts():
+        spec = importlib.util.spec_from_file_location(f"drawing_{path.stem}", path)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        module.draw(folder)
 
 
 def with_what_they_use(wanted: list) -> list:

@@ -1,0 +1,69 @@
+"""Studio command: render one frame of one Shot, to look at an asset or a framing.
+
+    .venv/Scripts/python -m studio.still shorts/<id> s07 [--at 0.5] [--scale 0.5]
+
+The frame is timed from the Voiceover, so make that first (studio.short --voice). Stills go to
+out/<id>/stills and touch nothing a run keeps.
+"""
+
+import argparse
+import json
+import shutil
+import tempfile
+from pathlib import Path
+
+import soundfile
+
+from studio.config import OUT_DIR
+from studio.render import run_blender_script
+from studio.short import SHOT_SCRIPT, Failed, Run, read_json
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("short", type=Path, help="the Short's folder")
+    parser.add_argument("shot", help="the Shot's id")
+    parser.add_argument("--at", type=float, default=0.5, help="share of the Shot gone by, 0 to 1")
+    parser.add_argument("--out", type=Path, help="default: out/<name>")
+    parser.add_argument("--scale", type=float, default=0.5)
+    args = parser.parse_args()
+    short = args.short.resolve()
+    out = (args.out or OUT_DIR / short.name).resolve()
+    if not (out / "words.json").is_file() or not (out / "voiceover.wav").is_file():
+        print(f"FAIL: no Voiceover in {out}. Make it with python -m studio.short {short} --voice")
+        return 1
+
+    run = Run(short, out, args.scale)
+    sound = soundfile.info(out / "voiceover.wav")
+    run.seconds = sound.frames / sound.samplerate
+    try:
+        planned = {shot["id"]: (shot, frames) for shot, _, frames in run.shot_frames(read_json(out / "words.json"))}
+        if args.shot not in planned:
+            print(f"FAIL: no Shot {args.shot!r}")
+            return 1
+        shot, frames = planned[args.shot]
+        index = round(min(1.0, max(0.0, args.at)) * (len(frames) - 1))
+        job = {**run.job(shot, frames), "only": [index]}
+    except Failed as failure:
+        print(failure)
+        return 1
+
+    stills = out / "stills"
+    stills.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory() as name:
+        folder = Path(name)
+        (folder / "job.json").write_text(json.dumps(job), encoding="utf-8")
+        _, code = run_blender_script(SHOT_SCRIPT, ["--job", str(folder / "job.json"),
+                                                   "--textures", str(run.textures())], log_path=stills / "render.log")
+        frame = folder / f"frame_{index + 1:04d}.png"
+        if code != 0 or not frame.is_file():
+            print(f"FAIL: the still did not render; see {stills / 'render.log'}")
+            return 1
+        target = stills / f"{args.shot}_{index + 1:04d}.png"
+        shutil.copy(frame, target)
+    print(target)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

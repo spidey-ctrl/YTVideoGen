@@ -1,0 +1,1025 @@
+{
+ "shots": [
+  {
+   "id": "s01",
+   "from": [
+    "n1",
+    0
+   ],
+   "start": 0.0,
+   "end": 1.63,
+   "words": "He joined two copper bowls with",
+   "set": "magdeburg_field",
+   "on_screen": "Otto holds one copper half in each hand, rims facing, his face just above them. Open field and town wall behind.",
+   "action": "He swings the two halves together and they meet on 'bowls' with a knock; his eyebrows jump and he grins at the join.",
+   "framing": "Medium close-up, front three-quarter. Ball fills the middle width at 50-60% height, face in the upper third.",
+   "camera": "Fast push in on the join.",
+   "assets": [
+    "magdeburg_field",
+    "otto",
+    "copper_hemispheres"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s02",
+   "from": [
+    "n1",
+    6
+   ],
+   "start": 1.63,
+   "end": 3.26,
+   "words": "no glue and no screws,",
+   "set": "magdeburg_field",
+   "on_screen": "The joined ball, its seam running down the middle, Otto's two hands and chin.",
+   "action": "On 'glue' he runs a fingertip down the bare seam; on 'screws' he gives the ball a quarter turn to show there are none, then lets go with open palms.",
+   "framing": "Extreme close-up of the seam, from slightly below. Chin and smile at the top edge.",
+   "camera": "Slow arc about 20 degrees round the ball.",
+   "assets": [
+    "magdeburg_field",
+    "otto",
+    "copper_hemispheres"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s03",
+   "from": [
+    "n1",
+    11
+   ],
+   "start": 3.26,
+   "end": 5.03,
+   "words": "then had sixteen horses try to",
+   "set": "magdeburg_field",
+   "on_screen": "The ball hanging in mid-air between two taut ropes, a line of eight horses on each side running back into depth.",
+   "action": "Horses stamp, toss heads and step into their harnesses one after another; ropes snap tight on the ball.",
+   "framing": "High wide shot (about 25 degrees down), looking diagonally along the rope so both teams fit the tall frame; ball at centre.",
+   "camera": "Crane up and pull back to reveal both full teams.",
+   "assets": [
+    "magdeburg_field",
+    "horse",
+    "copper_hemispheres"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s04",
+   "from": [
+    "n1",
+    17
+   ],
+   "start": 5.03,
+   "end": 6.72,
+   "words": "tear them apart. This was Otto,",
+   "set": "magdeburg_field",
+   "on_screen": "The ball close in front, straining ropes both ways, rumps of the nearest horses; Otto standing behind the ball.",
+   "action": "Horses heave outwards and the ball jerks but stays whole. On 'Otto' he steps up behind it, plants a hand on his hip and points at it.",
+   "framing": "Low angle, ball in the lower middle, Otto's face in the upper third when he arrives.",
+   "camera": "Tilt up from the ball to Otto's face.",
+   "assets": [
+    "magdeburg_field",
+    "horse",
+    "copper_hemispheres",
+    "otto"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s05",
+   "from": [
+    "n2",
+    3
+   ],
+   "start": 6.72,
+   "end": 8.62,
+   "words": "a German mayor chasing something most",
+   "set": "otto_workshop",
+   "on_screen": "Otto in his workshop with mayor's chain, holding a glass flask up to the window light; the pump and one copper half on the bench beside him.",
+   "action": "He straightens the chain, then lifts the flask, taps it and peers into the empty inside with one eye.",
+   "framing": "Medium shot, side three-quarter.",
+   "camera": "Slow dolly sideways past the bench, copper half passing in the foreground.",
+   "assets": [
+    "otto_workshop",
+    "otto",
+    "copper_hemispheres",
+    "vacuum_pump"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s06",
+   "from": [
+    "n2",
+    9
+   ],
+   "start": 8.62,
+   "end": 10.91,
+   "words": "scholars rejected: empty space.",
+   "set": "otto_workshop",
+   "on_screen": "Scholar in black gown with a thick book marches in; Otto in the foreground with the empty flask; a copper half on the bench.",
+   "action": "On 'rejected' the scholar shakes his head and claps the book shut; on 'empty space' Otto turns the flask upside down and shrugs at its emptiness.",
+   "framing": "Two-shot in depth: flask and Otto near left, scholar further right, both faces above mid-frame.",
+   "camera": "Rack from the scholar to the flask while easing in.",
+   "assets": [
+    "otto_workshop",
+    "otto",
+    "scholar",
+    "copper_hemispheres",
+    "vacuum_pump"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s07",
+   "from": [
+    "d1",
+    0
+   ],
+   "start": 10.91,
+   "end": 12.6,
+   "words": "Nature will never allow it!",
+   "set": "otto_workshop",
+   "on_screen": "Scholar's face and raised finger; the copper half on the bench at the lower edge.",
+   "action": "He jabs his finger upward on 'never' and slaps the book on 'it', mouth moving with the words.",
+   "framing": "Close-up from slightly below, face in the upper half.",
+   "camera": "Quick push in.",
+   "assets": [
+    "otto_workshop",
+    "scholar",
+    "copper_hemispheres"
+   ],
+   "speaker_face_visible": "scholar"
+  },
+  {
+   "id": "s08",
+   "from": [
+    "d2",
+    0
+   ],
+   "start": 12.6,
+   "end": 14.2,
+   "words": "Then let us ask nature.",
+   "set": "otto_workshop",
+   "on_screen": "Otto's face, with a copper half in his hands.",
+   "action": "He smiles, picks the half up from the bench, raises one eyebrow and taps its rim on 'nature', mouth moving.",
+   "framing": "Close-up from the opposite side to the last Shot, eye level.",
+   "camera": "Slow push in with a slight arc.",
+   "assets": [
+    "otto_workshop",
+    "otto",
+    "copper_hemispheres"
+   ],
+   "speaker_face_visible": "mayor"
+  },
+  {
+   "id": "s09",
+   "from": [
+    "n3",
+    0
+   ],
+   "start": 14.2,
+   "end": 16.33,
+   "words": "First, he pumped water out of a wooden barrel.",
+   "set": "otto_workshop",
+   "on_screen": "Upright wooden barrel full of water with a brass hand pump on top; Otto working the handle; copper half on a shelf behind.",
+   "action": "He pumps the handle up and down twice; water spurts from the spout into a bucket on each downstroke.",
+   "framing": "Full shot, front three-quarter, barrel and whole puppet.",
+   "camera": "Dolly in toward the spout.",
+   "assets": [
+    "otto_workshop",
+    "otto",
+    "water_barrel",
+    "copper_hemispheres"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s10",
+   "from": [
+    "n4",
+    0
+   ],
+   "start": 16.33,
+   "end": 18.33,
+   "words": "But water and air crept in through the wood.",
+   "set": "otto_workshop",
+   "on_screen": "Close on the barrel's wooden staves; Otto's ear and eye beside them.",
+   "action": "Drops bead on the cracks and trickle inward on a cut-away window in the barrel; air bubbles squeeze through the grain and rise. Otto leans in, frowns.",
+   "framing": "Close-up of the wood with the cut-away, Otto's face upper right.",
+   "camera": "Slow push into the cut-away.",
+   "assets": [
+    "otto_workshop",
+    "otto",
+    "water_barrel",
+    "air_marks"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s11",
+   "from": [
+    "n6",
+    0
+   ],
+   "start": 18.33,
+   "end": 20.23,
+   "words": "So he started pumping out the air itself.",
+   "set": "otto_workshop",
+   "on_screen": "Otto, the barrel, and the iron-and-brass air pump; a copper half on the shelf behind.",
+   "action": "He shoves the barrel aside, drags the pump to the middle and seizes its lever, face set; first pull on 'air', wisps leave the nozzle.",
+   "framing": "Medium-wide, low angle.",
+   "camera": "Pan following the pump from the barrel to centre.",
+   "assets": [
+    "otto_workshop",
+    "otto",
+    "water_barrel",
+    "vacuum_pump",
+    "copper_hemispheres"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s12",
+   "from": [
+    "n7",
+    0
+   ],
+   "start": 20.23,
+   "end": 22.73,
+   "words": "His new pump used a piston to drag air out,",
+   "set": "otto_workshop",
+   "on_screen": "Cut-away pump cylinder showing the piston and the air dots in front of it; Otto's hands on the lever above.",
+   "action": "He pulls the lever: the piston slides down and air dots stream after it out of the vessel. On 'drag air out' they are pushed out of the exhaust.",
+   "framing": "Close side view of the cylinder, vertical in the tall frame.",
+   "camera": "Camera tracks down with the piston.",
+   "assets": [
+    "otto_workshop",
+    "vacuum_pump",
+    "air_marks",
+    "otto"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s13",
+   "from": [
+    "n7",
+    10
+   ],
+   "start": 22.73,
+   "end": 24.8,
+   "words": "and little flaps to stop it coming back.",
+   "set": "otto_workshop",
+   "on_screen": "Two little leather flaps in the cut-away pipe, air dots on both sides.",
+   "action": "Piston goes back up: one flap lifts to let dots out, the other slaps shut; dots trying to return bump against it and bounce off.",
+   "framing": "Extreme close-up of the flaps, straight on.",
+   "camera": "Small push in, then a nudge sideways on the slap.",
+   "assets": [
+    "otto_workshop",
+    "vacuum_pump",
+    "air_marks"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s14",
+   "from": [
+    "n8",
+    0
+   ],
+   "start": 24.8,
+   "end": 27.26,
+   "words": "To show off that pump, he designed a ball from two",
+   "set": "otto_workshop",
+   "on_screen": "Otto at the drawing bench beside the pump, a sheet with a drawn circle split in two, then the real halves.",
+   "action": "He pats the pump, bends over the sheet and sweeps a compass round a circle, then draws a line down its middle and holds the sheet up, pleased.",
+   "framing": "Over-the-shoulder, high angle onto the bench, face seen in profile.",
+   "camera": "Crane down from the pump to the drawing.",
+   "assets": [
+    "otto_workshop",
+    "otto",
+    "vacuum_pump",
+    "copper_hemispheres"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s15",
+   "from": [
+    "n8",
+    11
+   ],
+   "start": 27.26,
+   "end": 29.67,
+   "words": "copper halves, about twenty inches wide.",
+   "set": "otto_workshop",
+   "on_screen": "Two large copper halves on the bench; Otto behind them with a knotted measuring cord.",
+   "action": "On 'halves' he stands both on the bench rim to rim; on 'twenty inches wide' he stretches the cord across the full width between his hands, about as wide as his chest.",
+   "framing": "Medium close-up, straight on, halves filling the width, face above.",
+   "camera": "Slow pull back to give the size against his body.",
+   "assets": [
+    "otto_workshop",
+    "otto",
+    "copper_hemispheres"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s16",
+   "from": [
+    "n9",
+    0
+   ],
+   "start": 29.67,
+   "end": 31.5,
+   "words": "He sealed the rims with waxed leather,",
+   "set": "otto_workshop",
+   "on_screen": "One half lying rim up, a waxed leather ring in Otto's hands, a candle and wax pot.",
+   "action": "He lays the leather ring on the rim, presses it round with his thumb, then lowers the second half on top.",
+   "framing": "High close-up looking down on the rim, face at the top.",
+   "camera": "Orbit a quarter turn round the rim.",
+   "assets": [
+    "otto_workshop",
+    "otto",
+    "copper_hemispheres"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s17",
+   "from": [
+    "n9",
+    7
+   ],
+   "start": 31.5,
+   "end": 33.47,
+   "words": "pumped out the air, and shut the valve.",
+   "set": "otto_workshop",
+   "on_screen": "The closed ball on the pump, its valve tap at the side, Otto at the lever.",
+   "action": "He hauls the lever, air dots flow from the ball down the hose; on 'shut' he grabs the tap and turns it a quarter, then wipes his brow.",
+   "framing": "Medium shot, side view, ball and tap in the middle.",
+   "camera": "Push from the lever to the tap.",
+   "assets": [
+    "otto_workshop",
+    "otto",
+    "copper_hemispheres",
+    "vacuum_pump",
+    "air_marks"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s18",
+   "from": [
+    "n10",
+    0
+   ],
+   "start": 33.47,
+   "end": 35.57,
+   "words": "Finally, to test its grip, eight horses",
+   "set": "magdeburg_field",
+   "on_screen": "Otto carrying the ball by its ring onto the field, horses being walked into place behind.",
+   "action": "He heaves the ball along, sets it on a trestle and hooks a rope to its ring; horses clop in behind him.",
+   "framing": "Low full shot, ball leading in the foreground.",
+   "camera": "Track backwards ahead of him.",
+   "assets": [
+    "magdeburg_field",
+    "otto",
+    "copper_hemispheres",
+    "horse"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s19",
+   "from": [
+    "n10",
+    7
+   ],
+   "start": 35.57,
+   "end": 38.0,
+   "words": "lined up on one side, and eight on the other.",
+   "set": "magdeburg_field",
+   "on_screen": "Both teams of eight, ball slung between them in the middle, town wall behind.",
+   "action": "The left team walks into line on 'one side'; the camera finds the right team doing the same on 'the other'; each last horse stamps into place.",
+   "framing": "Wide side view from slightly high.",
+   "camera": "Whip pan left team to right team, then pull back to show both.",
+   "assets": [
+    "magdeburg_field",
+    "horse",
+    "copper_hemispheres"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s20",
+   "from": [
+    "d3",
+    0
+   ],
+   "start": 38.0,
+   "end": 39.59,
+   "words": "Now, pull! Hooves dug into the",
+   "set": "magdeburg_field",
+   "on_screen": "Otto's face and raised arm in the near foreground, a team and the ball behind him.",
+   "action": "He calls with mouth moving, chops his arm down on 'pull'; the horses lunge and their hooves bite the ground, dust cards puff up.",
+   "framing": "Medium close-up of Otto, face upper third, horses' legs visible past his shoulder.",
+   "camera": "Jolt back on 'pull', then drop toward the hooves.",
+   "assets": [
+    "magdeburg_field",
+    "otto",
+    "horse",
+    "copper_hemispheres"
+   ],
+   "speaker_face_visible": "mayor"
+  },
+  {
+   "id": "s21",
+   "from": [
+    "n11",
+    4
+   ],
+   "start": 39.59,
+   "end": 41.3,
+   "words": "dirt, and the harnesses creaked.",
+   "set": "magdeburg_field",
+   "on_screen": "Leather collar, buckles and traces on a straining horse, the rope running to the ball in the distance.",
+   "action": "Hooves skid back a step, the strap stretches and the buckle shifts; the horse lowers its head and blows.",
+   "framing": "Close-up along the rope from ground level.",
+   "camera": "Slide along the rope toward the ball.",
+   "assets": [
+    "magdeburg_field",
+    "horse",
+    "copper_hemispheres"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s22",
+   "from": [
+    "n12",
+    0
+   ],
+   "start": 41.3,
+   "end": 42.96,
+   "words": "But the ball would not open. What is",
+   "set": "magdeburg_field",
+   "on_screen": "The ball huge between the ropes; the scholar peering over it from behind.",
+   "action": "The ball trembles but the seam stays closed. The scholar leans in, jaw drops, lifts his spectacles and starts to ask, mouth moving.",
+   "framing": "Ball in the lower half, scholar's face above it.",
+   "camera": "Push in past the seam up to his face.",
+   "assets": [
+    "magdeburg_field",
+    "scholar",
+    "copper_hemispheres",
+    "horse"
+   ],
+   "speaker_face_visible": "scholar"
+  },
+  {
+   "id": "s23",
+   "from": [
+    "d4",
+    2
+   ],
+   "start": 42.96,
+   "end": 44.49,
+   "words": "holding it shut? The answer",
+   "set": "magdeburg_field",
+   "on_screen": "Scholar's baffled face, the ball and horses behind him.",
+   "action": "He points back at the ball and scratches his head under his cap, mouth moving, then looks up and around.",
+   "framing": "Tight close-up, slight dutch tilt.",
+   "camera": "Arc round his head.",
+   "assets": [
+    "magdeburg_field",
+    "scholar",
+    "copper_hemispheres",
+    "horse"
+   ],
+   "speaker_face_visible": "scholar"
+  },
+  {
+   "id": "s24",
+   "from": [
+    "n13",
+    2
+   ],
+   "start": 44.49,
+   "end": 46.08,
+   "words": "surrounded them. Air is always",
+   "set": "magdeburg_field",
+   "on_screen": "The whole field: Otto, scholar, ball and horses, with pale blue air wisps fading in all round them.",
+   "action": "Wisps drift in everywhere; Otto opens both arms to the sky and the scholar turns on the spot to look.",
+   "framing": "High wide shot.",
+   "camera": "Pull up and out.",
+   "assets": [
+    "magdeburg_field",
+    "scholar",
+    "otto",
+    "copper_hemispheres",
+    "horse",
+    "air_marks"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s25",
+   "from": [
+    "n14",
+    3
+   ],
+   "start": 46.08,
+   "end": 48.2,
+   "words": "pushing on everything, from every side.",
+   "set": "magdeburg_field",
+   "on_screen": "Otto, scholar and ball with blue push arrows of air pressing from above, below and both sides.",
+   "action": "Arrows nudge Otto's hat down, flatten the scholar's gown and press on the ball, each in turn on 'every side'.",
+   "framing": "Medium-wide, eye level, ball between the two men.",
+   "camera": "Quick quarter orbit.",
+   "assets": [
+    "magdeburg_field",
+    "otto",
+    "scholar",
+    "copper_hemispheres",
+    "air_marks"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s26",
+   "from": [
+    "n15",
+    0
+   ],
+   "start": 48.2,
+   "end": 49.95,
+   "words": "Usually, air inside a ball pushes",
+   "set": "magdeburg_field",
+   "on_screen": "The ball cut open in section, full of blue air dots, arrows outside; Otto's fingers on one half and face above.",
+   "action": "Inside dots bump outward and their arrows grow on 'pushes' until they match the outside arrows one for one.",
+   "framing": "Close-up, section of the ball face on.",
+   "camera": "Push into the inside of the ball.",
+   "assets": [
+    "magdeburg_field",
+    "otto",
+    "copper_hemispheres",
+    "air_marks"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s27",
+   "from": [
+    "n15",
+    6
+   ],
+   "start": 49.95,
+   "end": 51.47,
+   "words": "back, so you never notice.",
+   "set": "magdeburg_field",
+   "on_screen": "The balanced ball with equal arrows in and out; Otto holding one half.",
+   "action": "He lifts one half off with two fingers, shrugs without noticing anything, and sets it back.",
+   "framing": "Medium shot, three-quarter.",
+   "camera": "Gentle pull back.",
+   "assets": [
+    "magdeburg_field",
+    "otto",
+    "copper_hemispheres",
+    "air_marks"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s28",
+   "from": [
+    "n16",
+    0
+   ],
+   "start": 51.47,
+   "end": 53.73,
+   "words": "But Otto had removed most of that inside air.",
+   "set": "magdeburg_field",
+   "on_screen": "The cut-away ball joined by hose to the pump; Otto at the lever.",
+   "action": "He works the lever twice; the inside dots pour down the hose until only three are left drifting, and the inside arrows shrink away.",
+   "framing": "Medium close-up, ball upper middle, Otto's face beside it.",
+   "camera": "Slow push toward the emptying ball.",
+   "assets": [
+    "magdeburg_field",
+    "otto",
+    "copper_hemispheres",
+    "vacuum_pump",
+    "air_marks"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s29",
+   "from": [
+    "n17",
+    0
+   ],
+   "start": 53.73,
+   "end": 55.24,
+   "words": "With little left to push back, the",
+   "set": "magdeburg_field",
+   "on_screen": "Cut-away ball with three lonely dots inside and big outside arrows.",
+   "action": "The three dots tap feebly at the wall; their tiny arrows fail against the large ones closing in.",
+   "framing": "Extreme close-up of the inside.",
+   "camera": "Drift with one dot.",
+   "assets": [
+    "magdeburg_field",
+    "copper_hemispheres",
+    "air_marks"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s30",
+   "from": [
+    "n17",
+    7
+   ],
+   "start": 55.24,
+   "end": 56.74,
+   "words": "outside air squeezed the halves",
+   "set": "magdeburg_field",
+   "on_screen": "The whole ball, big blue arrows all round, ropes pulling both ways and horses behind.",
+   "action": "On 'squeezed' every arrow slams inward and the two halves clamp tight, pushing a ring of dust off the seam, while the ropes tug uselessly.",
+   "framing": "Straight-on medium shot, ball centred, symmetrical.",
+   "camera": "Fast pull back on the squeeze.",
+   "assets": [
+    "magdeburg_field",
+    "copper_hemispheres",
+    "air_marks",
+    "horse"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s31",
+   "from": [
+    "n17",
+    12
+   ],
+   "start": 56.74,
+   "end": 58.51,
+   "words": "together. Can I try? The child",
+   "set": "magdeburg_field",
+   "on_screen": "A child beside the ball, now resting on a trestle; the valve tap at her eye level.",
+   "action": "She tugs off her cap, steps up, looks from the ball to off-screen Otto, asks with mouth moving and points at the tap.",
+   "framing": "Close-up, child's face upper half, ball filling one side.",
+   "camera": "Tilt up from the tap to her face.",
+   "assets": [
+    "magdeburg_field",
+    "child",
+    "copper_hemispheres"
+   ],
+   "speaker_face_visible": "child"
+  },
+  {
+   "id": "s32",
+   "from": [
+    "n18",
+    2
+   ],
+   "start": 58.51,
+   "end": 60.21,
+   "words": "twisted the valve, and air rushed back",
+   "set": "magdeburg_field",
+   "on_screen": "The child's two hands on the tap, her face just above.",
+   "action": "She grips and twists the tap with her tongue out; on 'rushed' air wisps whoosh into the opening and her hair blows toward it.",
+   "framing": "Close-up from the side opposite the last Shot.",
+   "camera": "Push in on the tap with a short shake on the rush.",
+   "assets": [
+    "magdeburg_field",
+    "child",
+    "copper_hemispheres",
+    "air_marks"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s33",
+   "from": [
+    "n18",
+    9
+   ],
+   "start": 60.21,
+   "end": 62.11,
+   "words": "in. What sixteen horses could not pull",
+   "set": "magdeburg_field",
+   "on_screen": "The ball on its trestle with the child; behind, tired horses and the two men watching.",
+   "action": "The seam cracks open a finger's width; horses hang their heads and snort, Otto folds his arms smiling, the scholar's book slips from his hands.",
+   "framing": "Wide, low angle, child and ball small-large in front of the big horses.",
+   "camera": "Sweep from the horses down to the child.",
+   "assets": [
+    "magdeburg_field",
+    "child",
+    "copper_hemispheres",
+    "horse",
+    "otto",
+    "scholar"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s34",
+   "from": [
+    "n19",
+    6
+   ],
+   "start": 62.11,
+   "end": 64.05,
+   "words": "apart, a child opened easily.",
+   "set": "magdeburg_field",
+   "on_screen": "The child holding one copper half in each hand, both hollow insides showing.",
+   "action": "She lifts the halves apart with no effort, holds them up either side of her face and beams, then peeks into one empty bowl.",
+   "framing": "Medium close-up, mirroring the first Shot's composition.",
+   "camera": "Slow pull back, ending on the two halves.",
+   "assets": [
+    "magdeburg_field",
+    "child",
+    "copper_hemispheres"
+   ],
+   "speaker_face_visible": null
+  }
+ ],
+ "missing_assets": [
+  {
+   "id": "magdeburg_field",
+   "kind": "set",
+   "description": "Open field outside 1650s Magdeburg: trodden dirt and grass, town wall, gabled roofs and spires, sky, a wooden trestle for the ball, dust puff cards.",
+   "poses_or_expressions": [
+    "trestle empty",
+    "dust puff"
+   ],
+   "used_in": [
+    "s01",
+    "s02",
+    "s03",
+    "s04",
+    "s18",
+    "s19",
+    "s20",
+    "s21",
+    "s22",
+    "s23",
+    "s24",
+    "s25",
+    "s26",
+    "s27",
+    "s28",
+    "s29",
+    "s30",
+    "s31",
+    "s32",
+    "s33",
+    "s34"
+   ]
+  },
+  {
+   "id": "otto_workshop",
+   "kind": "set",
+   "description": "Otto's 17th-century workshop: plank floor, workbench, shelves, window light, drawing sheet with compass, glass flask, measuring cord, candle and wax pot, bucket.",
+   "poses_or_expressions": [
+    "drawing sheet blank",
+    "drawing sheet with split circle"
+   ],
+   "used_in": [
+    "s05",
+    "s06",
+    "s07",
+    "s08",
+    "s09",
+    "s10",
+    "s11",
+    "s12",
+    "s13",
+    "s14",
+    "s15",
+    "s16",
+    "s17"
+   ]
+  },
+  {
+   "id": "otto",
+   "kind": "character",
+   "description": "Otto, mayor of Magdeburg: drawn puppet, dark 17th-century coat, white collar, mayor's chain, hat, moustache and pointed beard; posable limbs, front and side faces.",
+   "poses_or_expressions": [
+    "neutral",
+    "proud grin",
+    "frown",
+    "effort",
+    "determined",
+    "talking mouths open/closed",
+    "raised eyebrow",
+    "calm smile",
+    "arms: hold half in each hand, pump lever, point, chop down, arms wide, folded, shrug"
+   ],
+   "used_in": [
+    "s01",
+    "s02",
+    "s04",
+    "s05",
+    "s06",
+    "s08",
+    "s09",
+    "s10",
+    "s11",
+    "s12",
+    "s14",
+    "s15",
+    "s16",
+    "s17",
+    "s18",
+    "s20",
+    "s24",
+    "s25",
+    "s26",
+    "s27",
+    "s28",
+    "s33"
+   ]
+  },
+  {
+   "id": "scholar",
+   "kind": "character",
+   "description": "Scholar: older drawn puppet, long black gown, white ruff, skull cap, spectacles, thick book (held, shut, dropped).",
+   "poses_or_expressions": [
+    "scoffing",
+    "talking mouths open/closed",
+    "indignant",
+    "astonished jaw-drop",
+    "baffled",
+    "arms: raised finger, slap book, lift spectacles, scratch head, point"
+   ],
+   "used_in": [
+    "s06",
+    "s07",
+    "s22",
+    "s23",
+    "s24",
+    "s25",
+    "s33"
+   ]
+  },
+  {
+   "id": "child",
+   "kind": "character",
+   "description": "Child (voiced by a girl): small drawn puppet in a 17th-century dress and cap, loose hair that can swap to a blown card.",
+   "poses_or_expressions": [
+    "curious",
+    "talking mouths open/closed",
+    "concentrating tongue out",
+    "beaming",
+    "hair blown",
+    "arms: point, twist tap, lift a half in each hand"
+   ],
+   "used_in": [
+    "s31",
+    "s32",
+    "s33",
+    "s34"
+   ]
+  },
+  {
+   "id": "horse",
+   "kind": "character",
+   "description": "Draught horse card with leather collar, traces and rope, jointed legs, in two or three coat colours so sixteen copies do not look cloned; side and rear three-quarter views.",
+   "poses_or_expressions": [
+    "stand",
+    "walk",
+    "strain pulling, head low",
+    "hoof stamp and skid",
+    "head toss",
+    "tired, head hanging",
+    "close-up collar and buckle"
+   ],
+   "used_in": [
+    "s03",
+    "s04",
+    "s18",
+    "s19",
+    "s20",
+    "s21",
+    "s22",
+    "s23",
+    "s24",
+    "s30",
+    "s33"
+   ]
+  },
+  {
+   "id": "copper_hemispheres",
+   "kind": "prop",
+   "description": "Hero Object: two 3D copper hemispheres about 50 cm across, with pull rings, one valve tap with hose stub, and a waxed leather seal ring; a section version showing the inside.",
+   "poses_or_expressions": [
+    "apart",
+    "joined",
+    "sealing with leather ring",
+    "tap open",
+    "tap shut",
+    "cut-away section",
+    "cracked open slightly",
+    "slung between ropes"
+   ],
+   "used_in": [
+    "s01",
+    "s02",
+    "s03",
+    "s04",
+    "s05",
+    "s06",
+    "s07",
+    "s08",
+    "s09",
+    "s11",
+    "s14",
+    "s15",
+    "s16",
+    "s17",
+    "s18",
+    "s19",
+    "s20",
+    "s21",
+    "s22",
+    "s23",
+    "s24",
+    "s25",
+    "s26",
+    "s27",
+    "s28",
+    "s29",
+    "s30",
+    "s31",
+    "s32",
+    "s33",
+    "s34"
+   ]
+  },
+  {
+   "id": "vacuum_pump",
+   "kind": "prop",
+   "description": "Guericke air pump: tripod, brass cylinder, piston, lever, hose, with a cut-away showing piston and two leather flap valves.",
+   "poses_or_expressions": [
+    "lever up",
+    "lever down",
+    "cut-away piston stroke",
+    "flap open",
+    "flap shut"
+   ],
+   "used_in": [
+    "s05",
+    "s06",
+    "s11",
+    "s12",
+    "s13",
+    "s14",
+    "s17",
+    "s28"
+   ]
+  },
+  {
+   "id": "water_barrel",
+   "kind": "prop",
+   "description": "Wooden water barrel with brass hand pump and spout; a cut-away window showing water inside the staves.",
+   "poses_or_expressions": [
+    "pumping, water spurting",
+    "cut-away with drips and bubbles seeping in"
+   ],
+   "used_in": [
+    "s09",
+    "s10",
+    "s11"
+   ]
+  },
+  {
+   "id": "air_marks",
+   "kind": "prop",
+   "description": "Flat drawn air cards, one style everywhere: pale blue wisps, round dots and push arrows, keyframed only (no simulation); water drops and bubbles.",
+   "poses_or_expressions": [
+    "wisp",
+    "dot",
+    "push arrow large",
+    "push arrow small",
+    "drop",
+    "bubble"
+   ],
+   "used_in": [
+    "s10",
+    "s12",
+    "s13",
+    "s17",
+    "s24",
+    "s25",
+    "s26",
+    "s27",
+    "s28",
+    "s29",
+    "s30",
+    "s32"
+   ]
+  }
+ ]
+}
