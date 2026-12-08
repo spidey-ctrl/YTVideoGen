@@ -19,7 +19,7 @@ def group(words: list) -> list:
     for word in words:
         current = captions[-1] if captions else None
         if (current and len(current) < MAX_WORDS and current[-1]["line"] == word["line"]
-                and current[-1]["word"][-1] not in ".,!?;:"
+                and current[-1]["word"].rstrip("\"'\u201d\u2019)")[-1:] not in tuple(".,!?;:\u2026\u2014")
                 and len(" ".join(w["word"] for w in current + [word])) <= MAX_LETTERS):
             current.append(word)
         else:

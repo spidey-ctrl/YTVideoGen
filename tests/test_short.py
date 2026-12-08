@@ -1,4 +1,4 @@
-"""One beat, from script to finished clip, checked through the Studio command only."""
+"""One beat, from script to finished video, checked through the Studio command only."""
 
 import json
 import re
@@ -51,7 +51,7 @@ def read_json(path: Path):
 
 
 def modified_times(out: Path) -> dict:
-    return {p.relative_to(out).as_posix(): p.stat().st_mtime_ns for p in out.rglob("*") if p.is_file() and p.suffix != ".log"}
+    return {p.relative_to(out).as_posix(): p.stat().st_mtime_ns for p in out.rglob("*") if p.is_file() and p.suffix not in (".log", ".key")}
 
 
 def seconds(stamp: str) -> float:
@@ -76,7 +76,7 @@ class OneBeat(unittest.TestCase):
     def setUp(self):
         self.assertEqual(self.first.returncode, 0, self.first.stdout + self.first.stderr)
 
-    def test_1_each_line_and_shot_is_a_file_and_the_clip_is_voiced(self):
+    def test_1_each_line_and_shot_is_a_file_and_the_video_is_voiced(self):
         for name in ("lines/n1.wav", "lines/d1.wav", "shots/s01.mp4", "shots/s02.mp4", "beat.mp4"):
             self.assertTrue((self.out / name).is_file(), name)
         self.assertEqual(read_json(self.out / "lines/n1.json")["voice"], "am_puck")
@@ -140,9 +140,21 @@ class OneBeat(unittest.TestCase):
     def test_6_the_state_says_what_happens_next(self):
         state = read_json(self.short / "state.json")
         self.assertEqual({name: stage["verdict"] for name, stage in state["stages"].items()},
-                         {"voiceover": "PASS", "shots": "PASS", "captions": "PASS", "clip": "PASS"})
+                         {"voiceover": "PASS", "shots": "PASS", "captions": "PASS", "video": "PASS"})
         status = studio(self.short, self.out, "--status")
         self.assertIn("Next: review", status.stdout)
+        elsewhere = studio(self.short, self.out / "other", "--status")
+        self.assertIn("Next: run", elsewhere.stdout)
+
+    def test_7_a_caption_over_the_face_fails(self):
+        # Aiming the camera high drops the character's face to where the captions are.
+        low_face = {**SHOTS["shots"][1], "look": [[-0.24, 0.14, 1.55], [-0.31, 0.14, 1.57]],
+                    "cam": [[0.1, -2.65, 1.2], [0.0, -2.3, 1.18]], "focal_mm": 50.0}
+        make_short(Path(self.temp.name), shots={**SHOTS, "shots": [SHOTS["shots"][0], low_face]})
+        result = studio(self.short, self.out)
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("covers eyes or mouth", result.stdout)
+        self.assertEqual(read_json(self.short / "state.json")["stages"]["captions"]["verdict"], "FAIL")
 
 
 class FailedChecks(unittest.TestCase):

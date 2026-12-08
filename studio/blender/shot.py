@@ -85,7 +85,9 @@ def main():
     record = json.dumps(faces)
     path = folder / "faces.json"
     if not path.exists() or path.read_text(encoding="utf-8") != record:
-        path.write_text(record, encoding="utf-8")
+        part = folder / "faces.part"
+        part.write_text(record, encoding="utf-8")
+        os.replace(part, path)
 
 
 main()

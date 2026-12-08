@@ -24,12 +24,15 @@ from studio.config import (CHARACTER_VOICES, FPS, HEIGHT, NARRATOR_VOICE, OUT_DI
                            REPO_ROOT, VOICE_SPEED, WIDTH, find_ffmpeg)
 from studio.render import encode_frames_to_mp4, run_blender_script
 
-STAGES = ("voiceover", "shots", "captions", "clip")
+STAGES = ("voiceover", "shots", "captions", "video")
 STUDIO = REPO_ROOT / "studio"
 SHOT_SCRIPT = STUDIO / "blender" / "shot.py"
 # A change to any of these changes the picture.
-PICTURE_SOURCES = [STUDIO / "art.py"] + [STUDIO / "blender" / f"{name}.py" for name in
-                   ("shot", "common", "craftsman", "drill_board", "fort_courtyard", "valley")]
+PICTURE_SOURCES = [STUDIO / "art.py", STUDIO / "render.py"] + sorted(
+    path for path in (STUDIO / "blender").glob("*.py") if path.name != "look_test.py")
+# A change to any of these means a made Short is out of date.
+ALL_SOURCES = PICTURE_SOURCES + [STUDIO / f"{name}.py" for name in ("short", "tts", "captions", "config")] \
+    + [captions.FONT_FILE]
 FACE_HOLD_FRAMES, BLINK_FRAMES = 36, range(20, 23)  # a new face every 1.2 s, with a blink
 MOUTH_CYCLE_S, MOUTH_OPEN_S = 0.16, 0.10
 PACE_AIM = (PACE_MIN + PACE_MAX) / 2
@@ -39,6 +42,10 @@ SPEED_SCALE_LIMITS = (0.8, 1.25)  # further from a voice's own speed it stops so
 
 class Failed(Exception):
     """A check did not pass; the run stops here."""
+
+    def __init__(self, stage: str, problems: list):
+        super().__init__(f"FAIL {stage}: " + "; ".join(problems))
+        self.stage, self.problems = stage, problems
 
 
 def digest(*parts) -> str:
@@ -52,6 +59,18 @@ def read_json(path: Path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def replace_file(path: Path, data: bytes) -> None:
+    """Write a whole file or none of it, so an interruption never leaves half a file."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    part = path.with_name(path.name + ".part")
+    part.write_bytes(data)
+    os.replace(part, path)
+
+
+def stamped(path: Path, key: str) -> bool:
+    return path.is_file() and path.read_text() == key
+
+
 class Run:
     def __init__(self, short: Path, out: Path, scale: float):
         self.short, self.out, self.scale = short, out, scale
@@ -59,14 +78,19 @@ class Run:
         self.script = read_json(short / "script.json")
         self.shots = read_json(short / "shots.json")
         self.made = []
+        self.stage = STAGES[0]
+        for kind, entries in (("line", self.script["lines"]), ("Shot", self.shots["shots"])):
+            ids = [entry["id"] for entry in entries]
+            if len(set(ids)) != len(ids):
+                raise SystemExit(f"FAIL: two {kind}s have the same id")
         previous = short / "state.json"
         # The speed adjustment is kept, so that editing one line does not re-speak the others.
         speed_scale = read_json(previous).get("speed_scale", 1.0) if previous.is_file() else 1.0
-        self.state = {"short": self.name, "inputs": self.inputs(), "speed_scale": speed_scale,
+        self.state = {"short": self.name, "inputs": self.inputs(), "out": str(out), "speed_scale": speed_scale,
                       "stages": {}, "outputs": [], "next_step": "run"}
 
     def inputs(self) -> str:
-        return digest(self.script, self.shots, self.scale)
+        return digest(self.script, self.shots, self.scale, *[path.read_bytes() for path in ALL_SOURCES])
 
     # Files
 
@@ -75,23 +99,23 @@ class Run:
         path = self.out / name
         if path.is_file() and path.read_bytes() == data:
             return
-        path.parent.mkdir(parents=True, exist_ok=True)
-        part = path.with_name(path.name + ".part")
-        part.write_bytes(data)
-        os.replace(part, path)
+        replace_file(path, data)
         self.made.append(name)
 
     def current(self, name: str, key: str) -> bool:
-        stamp = self.out / f"{name}.key"
-        return (self.out / name).is_file() and stamp.is_file() and stamp.read_text() == key
+        return (self.out / name).is_file() and stamped(self.out / f"{name}.key", key)
+
+    def unstamp(self, name: str) -> None:
+        """Before remaking a file, so that an interruption cannot leave it looking current."""
+        (self.out / f"{name}.key").unlink(missing_ok=True)
 
     def stamp(self, name: str, key: str) -> None:
         path = self.out / f"{name}.key"
-        if not (path.is_file() and path.read_text() == key):
+        if not stamped(path, key):
             path.write_text(key)
 
     def save_state(self) -> None:
-        (self.short / "state.json").write_text(json.dumps(self.state, indent=2), encoding="utf-8")
+        replace_file(self.short / "state.json", json.dumps(self.state, indent=2).encode())
 
     def verdict(self, stage: str, problems: list, **facts) -> None:
         """Record a stage's result, and stop the run if it failed."""
@@ -101,7 +125,12 @@ class Run:
             self.state["next_step"] = f"fix {stage}"
         self.save_state()
         if problems:
-            raise Failed(f"FAIL {stage}: " + "; ".join(problems))
+            raise Failed(stage, problems)
+
+    def record_failure(self, stage: str, problems: list) -> None:
+        self.state["stages"][stage] = {"verdict": "FAIL", "problems": problems}
+        self.state["next_step"] = f"fix {stage}"
+        self.save_state()
 
     # Stages
 
@@ -110,7 +139,7 @@ class Run:
             return NARRATOR_VOICE
         voice = self.script.get("cast", {}).get(speaker)
         if voice not in CHARACTER_VOICES:
-            raise Failed(f"FAIL voiceover: cast {speaker!r} with one of {', '.join(CHARACTER_VOICES)}")
+            raise Failed("voiceover", [f"cast {speaker!r} with one of {', '.join(CHARACTER_VOICES)}"])
         return voice
 
     def voiceover(self) -> list:
@@ -124,7 +153,7 @@ class Run:
         texts = [line["text"] for line in lines]
         cast = {line["speaker"]: self.voice_of(line["speaker"]) for line in lines}
         if len(set(cast.values())) != len(cast):
-            raise Failed("FAIL voiceover: every speaker needs a different voice")
+            raise Failed("voiceover", ["every speaker needs a different voice"])
 
         for attempt in range(PACE_TRIES):
             spoken = self.speak_lines(tts, lines, texts, cast)
@@ -147,7 +176,8 @@ class Run:
 
         self.seconds = len(whole.audio) / tts.SAMPLE_RATE
         problems = [] if PACE_MIN <= pace <= PACE_MAX else [
-            f"{pace:.2f} words per second, outside {PACE_MIN}-{PACE_MAX}; the script needs rewording"]
+            f"{pace:.2f} words per second, outside {PACE_MIN}-{PACE_MAX}; the script needs rewording. "
+            f"Listen: {self.out / 'voiceover.wav'}"]
         self.verdict("voiceover", problems, words_per_second=round(pace, 2), seconds=round(self.seconds, 2))
         return words
 
@@ -162,6 +192,7 @@ class Run:
             wav, record = f"lines/{line['id']}.wav", f"lines/{line['id']}.json"
             if not (self.current(wav, key) and (self.out / record).is_file()):
                 speech = tts.speak_line(texts, index, voice, speed)
+                self.unstamp(wav)
                 self.write(wav, _wav(speech.audio, tts.SAMPLE_RATE))
                 words = [{"word": w["word"], "start": float(w["start"]), "end": float(w["end"])}
                          for w in speech.words]
@@ -180,12 +211,12 @@ class Run:
             line, number = shot["from"]
             of_line = [w for w in words if w["line"] == line]
             if number >= len(of_line):
-                raise Failed(f"FAIL shots: {shot['id']} starts at a word that line {line!r} does not have")
+                raise Failed("shots", [f"{shot['id']} starts at a word that line {line!r} does not have"])
             starts.append(round(of_line[number]["start"] * FPS))
         starts[0] = 0
         ends = starts[1:] + [math.ceil(self.seconds * FPS)]
         if any(end <= start for start, end in zip(starts, ends)):
-            raise Failed("FAIL shots: the Shots are not in the order their words are spoken")
+            raise Failed("shots", ["the Shots are not in the order their words are spoken"])
 
         characters = self.shots.get("characters", {})
         dialogue = [w for w in words if w["speaker"] != "narrator"]
@@ -197,8 +228,8 @@ class Run:
                 t = number / FPS
                 word = next((w for w in dialogue if w["start"] <= t <= w["end"]), None)
                 if word and not (on_screen and characters.get(word["speaker"]) == "craftsman"):
-                    raise Failed(f"FAIL shots: line {word['line']!r} is spoken in {shot['id']}, "
-                                 f"which does not show {word['speaker']!r}")
+                    raise Failed("shots", [f"line {word['line']!r} is spoken in {shot['id']}, "
+                                           f"which does not show {word['speaker']!r}"])
                 held, beat = divmod(local, FACE_HOLD_FRAMES)
                 face = "blink" if beat in BLINK_FRAMES else shot["expressions"][held % len(shot["expressions"])]
                 talking = word and (t - word["start"]) % MOUTH_CYCLE_S < MOUTH_OPEN_S
@@ -210,7 +241,8 @@ class Run:
         folder = self.out / "textures"
         key = digest((STUDIO / "art.py").read_bytes())
         stamp = folder / "key"
-        if not (stamp.is_file() and stamp.read_text() == key):
+        if not stamped(stamp, key):
+            stamp.unlink(missing_ok=True)
             art.build_all(folder)
             stamp.write_text(key)
         return folder
@@ -227,7 +259,7 @@ class Run:
         self.verdict("shots", [f"{shot} did not render in {RENDER_TRIES} tries; see {folder / 'render.log'}"])
 
     def render_shots(self, planned: list) -> dict:
-        """One video per Shot. Returns each Shot's face boxes, by frame number of the whole clip."""
+        """One video per Shot. Returns each Shot's face boxes, by frame number of the whole video."""
         sources = [path.read_bytes() for path in PICTURE_SOURCES]
         faces, self.shot_keys = {}, []
         for shot, start, frames in planned:
@@ -239,7 +271,7 @@ class Run:
             video = f"shots/{shot['id']}.mp4"
             wanted = [folder / f"frame_{n:04d}.png" for n in range(1, len(frames) + 1)]
             stamp = folder / "key"
-            if not (stamp.is_file() and stamp.read_text() == key):
+            if not stamped(stamp, key):
                 folder.mkdir(parents=True, exist_ok=True)
                 for stale in [*folder.glob("*.png"), folder / "faces.json", self.out / video]:
                     stale.unlink(missing_ok=True)
@@ -252,6 +284,7 @@ class Run:
                 self.made += [path.relative_to(self.out).as_posix() for path in missing]
 
             if missing or not self.current(video, key):
+                self.unstamp(video)
                 part = self.out / "shots" / f"{shot['id']}.part.mp4"
                 encode_frames_to_mp4(str(folder / "frame_%04d.png"), part)
                 os.replace(part, self.out / video)
@@ -263,7 +296,8 @@ class Run:
         self.verdict("shots", [], count=len(planned))
         return faces
 
-    def caption_file(self, words: list, faces: dict) -> None:
+    def caption_file(self, words: list, planned: list, faces: dict) -> None:
+        self.stage = "captions"
         shown = captions.timed(words)
         problems = [f"{text!r} is wider than the frame" for text in captions.too_wide(shown)]
         top, bottom = captions.BAND
@@ -272,12 +306,16 @@ class Run:
                        if n in faces and faces[n][1] < bottom and faces[n][3] > top
                        and faces[n][0] < 1 and faces[n][2] > 0]
             if covered:
-                problems.append(f"{text!r} covers eyes or mouth at {covered[0] / FPS:.2f}s")
+                shot, start, _ = [entry for entry in planned if entry[1] <= covered[0]][-1]
+                frame = self.out / "shots" / shot["id"] / f"frame_{covered[0] - start + 1:04d}.png"
+                problems.append(f"{text!r} covers eyes or mouth at {covered[0] / FPS:.2f}s, see {frame}")
         self.write("captions.ass", captions.ass(shown).encode())
         self.state["outputs"].append("captions.ass")
         self.verdict("captions", problems, count=len(shown))
 
-    def clip(self, planned: list) -> None:
+    def join_video(self, planned: list) -> None:
+        """Join the Shots, burn in the captions and add the Voiceover."""
+        self.stage = "video"
         video = f"{self.name}.mp4"
         listing = "".join(f"file 'shots/{shot['id']}.mp4'\n" for shot, _, _ in planned)
         self.write("shots.txt", listing.encode())
@@ -292,24 +330,26 @@ class Run:
                      (self.out / "voiceover.wav").read_bytes(), captions.FONT_FILE.read_bytes())
         if any(name.startswith("shots/") and name.endswith(".mp4") for name in self.made) \
                 or not self.current(video, key):
+            self.unstamp(video)
             done = subprocess.run(command, cwd=self.out, capture_output=True, text=True)
-            (self.out / "clip.log").write_text(done.stderr, encoding="utf-8")
+            (self.out / "video.log").write_text(done.stderr, encoding="utf-8")
             if done.returncode != 0:
-                self.verdict("clip", [f"ffmpeg failed; see {self.out / 'clip.log'}"])
+                self.verdict("video", [f"ffmpeg failed; see {self.out / 'video.log'}"])
             os.replace(self.out / f"{self.name}.part.mp4", self.out / video)
             self.stamp(video, key)
             self.made.append(video)
         self.state["outputs"].append(video)
-        self.verdict("clip", [], seconds=round(length, 2))
+        self.verdict("video", [], seconds=round(length, 2))
 
     def make(self) -> None:
         self.out.mkdir(parents=True, exist_ok=True)
         self.save_state()
         words = self.voiceover()
+        self.stage = "shots"
         planned = self.plan(words)
         faces = self.render_shots(planned)
-        self.caption_file(words, faces)
-        self.clip(planned)
+        self.caption_file(words, planned, faces)
+        self.join_video(planned)
         self.state["next_step"] = "review"
         self.save_state()
 
@@ -319,8 +359,8 @@ class Run:
         if not path.is_file():
             return "run"
         state = read_json(path)
-        if state["inputs"] != self.inputs():
-            return "run (the script or Shot list changed)"
+        if state["inputs"] != self.inputs() or state.get("out") != str(self.out):
+            return "run (the script, Shot list, Studio code or settings changed since the last run)"
         failed = [f"{name}: {'; '.join(s['problems'])}" for name, s in state["stages"].items()
                   if s["verdict"] == "FAIL"]
         if failed:
@@ -354,14 +394,12 @@ def main() -> int:
     try:
         run.make()
     except Failed as failure:
-        # A failure found before its stage was recorded still has to show in the state.
-        stage = str(failure).split()[1].rstrip(":")
-        if stage not in run.state["stages"]:
-            run.state["stages"][stage] = {"verdict": "FAIL", "problems": [str(failure)]}
-            run.state["next_step"] = f"fix {stage}"
-            run.save_state()
+        run.record_failure(failure.stage, failure.problems)
         print(failure)
         return 1
+    except Exception as error:  # a crash is a FAIL too, and has to show in the state
+        run.record_failure(run.stage, [f"{type(error).__name__}: {error}"])
+        raise
     print(f"Made: {', '.join(run.made) if run.made else 'nothing'}")
     print(f"Next: {run.next_step()}")
     return 0

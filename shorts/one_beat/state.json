@@ -1,6 +1,7 @@
 {
   "short": "one_beat",
-  "inputs": "0748049611351284e2031c6914bee5b409256273fa18b17e49637324a98a8c5a",
+  "inputs": "a0463c9ce8c441743f8fb4f08d9258659d941bde0bc896ded8170500904449f7",
+  "out": "C:\\Users\\Pavan\\Documents\\anti meth\\YTVideoGen\\out\\one_beat",
   "speed_scale": 0.884,
   "stages": {
     "voiceover": {
@@ -16,7 +17,7 @@
       "verdict": "PASS",
       "count": 10
     },
-    "clip": {
+    "video": {
       "verdict": "PASS",
       "seconds": 5.77
     }
