@@ -1,4 +1,5 @@
 {
+  "hero_object": "the perforated drill board",
   "cast": {"man": "am_onyx"},
   "lines": [
     {"id": "n1", "speaker": "narrator", "text": "The enemy was one day away, and he was still drilling holes."},

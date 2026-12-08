@@ -59,6 +59,27 @@ def stop_message(short: Path) -> str:
     return STOPPED.format(count=len(failed), short=short) if len(failed) >= TRIES else ""
 
 
+def next_step(short: Path, video: Path) -> str:
+    """What follows a made video. A video is not finished until checked: an unrun check is a FAIL."""
+    stopped = stop_message(short)
+    if stopped:
+        return stopped
+    record = short / "checks.json"
+    checked = json.loads(record.read_text(encoding="utf-8")) if record.is_file() else {}
+    if checked.get("video") != digest(video) or checked["verdict"] == "PENDING":
+        return f"check: python -m studio.check {short}"
+    if checked["verdict"] == "FAIL":
+        return "fix " + " | ".join(checked["problems"])
+    return f"show the human {video}"
+
+
+def stale(short: Path, out: Path) -> list:
+    """The inputs that have changed since the video was made, or were never recorded."""
+    return [name for name in ("script.json", "shots.json")
+            if not (out / "made" / name).is_file()
+            or (out / "made" / name).read_bytes() != (short / name).read_bytes()]
+
+
 def grab(video: Path, seconds: float, target: Path) -> None:
     target.parent.mkdir(parents=True, exist_ok=True)
     subprocess.run([find_ffmpeg(), "-v", "error", "-y", "-ss", f"{seconds:.3f}", "-i", str(video),
@@ -71,9 +92,9 @@ def sheets(video: Path, times: list, folder: Path, prefix: str) -> list:
     """Contact sheets of the frames at these times, each marked with its time."""
     cells = []
     for seconds in times:
-        shot = folder / "frames" / f"{prefix}_{seconds:07.2f}.png"
-        grab(video, seconds, shot)
-        cell = Image.open(shot).convert("RGB").resize(CELL)
+        still = folder / "frames" / f"{prefix}_{seconds:07.2f}.png"
+        grab(video, seconds, still)
+        cell = Image.open(still).convert("RGB").resize(CELL)
         pen = ImageDraw.Draw(cell)
         pen.rectangle([0, 0, 92, 22], fill="black")
         pen.text((6, 5), f"{seconds:.2f} s", fill="white")
@@ -119,8 +140,8 @@ You are the Critic and made none of this. Open every image below. Judge only wha
 {questions}
 
 Judge what a viewer would notice at normal speed, not what is only found by studying one still.
-A FAIL gives the time in seconds and what you saw. A PASS says
-what you looked at. If you cannot see an image, say so and do not pass anything that depends on it.
+A FAIL gives the time in seconds, what you saw and who should fix it (writer, director or builder).
+A PASS says what you looked at. If you cannot see an image, say so and do not pass anything that depends on it.
 
 ## Write verdict.json in this folder
 
@@ -132,11 +153,24 @@ what you looked at. If you cannot see an image, say so and do not pass anything 
 
 {said}
 """, encoding="utf-8")
-    (review / "seal.json").write_text(json.dumps(sight.sealed(seed)), encoding="utf-8")
+    seal = seal_of(review)
+    seal.parent.mkdir(parents=True, exist_ok=True)
+    seal.write_text(json.dumps(sight.sealed(seed)), encoding="utf-8")
+
+
+def seal_of(review: Path) -> Path:
+    """The probe's sealed answers, kept outside the folder the Critic is given."""
+    return review.parent / "seals" / f"{review.name}.json"
 
 
 def read_verdict(review: Path, video_id: str) -> tuple:
-    """(the Critic's results by check, why they cannot be used)."""
+    """(the Critic's results by check, why they cannot be used).
+
+    The first usable verdict on a request is final: rewriting verdict.json cannot turn a FAIL around.
+    """
+    final = seal_of(review).with_suffix(".final.json")
+    if final.is_file():
+        return json.loads(final.read_text(encoding="utf-8")), ""
     path = review / "verdict.json"
     if not path.is_file():
         return {}, f"the Critic has not judged this video; give it {review / 'request.md'}"
@@ -145,8 +179,7 @@ def read_verdict(review: Path, video_id: str) -> tuple:
         checks = verdict["checks"]
         if verdict["video"] != video_id:
             return {}, "the verdict is for a different video"
-        wrong = sight.wrong_answers(verdict.get("probe"),
-                                    json.loads((review / "seal.json").read_text(encoding="utf-8")))
+        wrong = sight.wrong_answers(verdict.get("probe"), json.loads(seal_of(review).read_text(encoding="utf-8")))
         if wrong:
             return {}, f"the Critic did not see the probe frame ({', '.join(wrong)} wrong)"
         missing = [name for name in CRITIC_CHECKS
@@ -156,7 +189,9 @@ def read_verdict(review: Path, video_id: str) -> tuple:
             return {}, f"no verdict with evidence for: {', '.join(missing)}"
     except (ValueError, KeyError, TypeError, AttributeError) as error:
         return {}, f"verdict.json cannot be read ({error!r})"
-    return {name: checks[name] for name in CRITIC_CHECKS}, ""
+    judged = {name: checks[name] for name in CRITIC_CHECKS}
+    final.write_text(json.dumps(judged), encoding="utf-8")
+    return judged, ""
 
 
 def show_failures(video: Path, review: Path, problems: list) -> list:
@@ -186,7 +221,7 @@ def main() -> int:
         video = out / f"{short.name}.mp4"
         record = short / "checks.json"
         script = json.loads((short / "script.json").read_text(encoding="utf-8"))
-        hero = args.hero or script.get("hero_object")
+        hero = script.get("hero_object")  # not --hero: the Short names its own
     else:
         out = (args.out or OUT_DIR / "checks" / target.stem).resolve()
         video, record, hero = target, out / "checks.json", args.hero
@@ -197,26 +232,32 @@ def main() -> int:
         print("FAIL: name the Hero Object (\"hero_object\" in script.json, or --hero)")
         return 1
 
-    old = json.loads(record.read_text(encoding="utf-8")) if record.is_file() else {}
-    failed, said_by_human = old.get("failed", []), old.get("human", [])
-    if args.human:
-        failed, said_by_human = [], said_by_human + [args.human]
+    previous = json.loads(record.read_text(encoding="utf-8")) if record.is_file() else {}
+    failed, human_words = previous.get("failed", []), previous.get("human", [])
+    if args.human and short and stop_message(short):
+        failed, human_words = [], human_words + [args.human]
 
     video_id = digest(video)
-    review = out / "review" / video_id[:12]
-    if old.get("video") == video_id:
-        words, measured = old["words"], old["measured"]
+    shot_seconds = None
+    if short:
+        changed = stale(short, out)
+        if changed:
+            print(f"FAIL: the video was not made from the current {' and '.join(changed)}; run studio.short first")
+            return 1
+        words = json.loads((out / "words.json").read_text(encoding="utf-8"))
+        shots = json.loads((short / "shots.json").read_text(encoding="utf-8"))["shots"]
+        shot_seconds = [len(json.loads((out / "shots" / s["id"] / "job.json").read_text(encoding="utf-8"))
+                            ["frames"]) / FPS for s in shots]
+    elif previous.get("video") == video_id:
+        words = previous["words"]  # transcribing the same file again gives the same words
     else:
-        shot_seconds = None
-        if short:
-            words = json.loads((out / "words.json").read_text(encoding="utf-8"))
-            shots = json.loads((short / "shots.json").read_text(encoding="utf-8"))["shots"]
-            shot_seconds = [len(json.loads((out / "shots" / s["id"] / "job.json").read_text(encoding="utf-8"))
-                                ["frames"]) / FPS for s in shots]
-        else:
-            words = transcribe(video)
-        measured = measure(video, words, shot_seconds)
-    if not (review / "request.md").is_file() or not (review / "seal.json").is_file():
+        words = transcribe(video)
+    measured = measure(video, words, shot_seconds)
+
+    # A new request, and so a new verdict, whenever anything the Critic is asked about changes.
+    asked = hashlib.sha256(json.dumps([video_id, hero, words, CRITIC_CHECKS], sort_keys=True).encode())
+    review = out / "review" / asked.hexdigest()[:12]
+    if not (review / "request.md").is_file() or not seal_of(review).is_file():
         write_request(review, video, video_id, hero, words)
 
     judged, unusable = read_verdict(review, video_id)
@@ -226,11 +267,13 @@ def main() -> int:
     verdict = "FAIL" if problems else "PENDING" if unusable else "PASS"
     if short and verdict == "FAIL" and video_id not in failed:
         failed = failed + [video_id]
+    elif verdict == "PASS":
+        failed = []  # the retries belong to one run of failures, not to the Short for good
 
     record.parent.mkdir(parents=True, exist_ok=True)
     record.write_text(json.dumps(
         {"video": video_id, "verdict": verdict, "review": str(review), "measured": measured,
-         "critic": judged or unusable, "problems": problems, "failed": failed, "human": said_by_human,
+         "critic": judged or unusable, "problems": problems, "failed": failed, "human": human_words,
          "words": words}, indent=1), encoding="utf-8")
 
     for name, c in measured.items():

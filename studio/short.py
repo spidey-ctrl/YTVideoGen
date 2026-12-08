@@ -498,20 +498,7 @@ class Run:
         done = all(stage in state["stages"] for stage in STAGES)
         if not done or not all((self.out / name).is_file() for name in state["outputs"]):
             return "run"
-        return self.after_making()
-
-    def after_making(self) -> str:
-        """A made video is not finished until it has been checked. An unrun check is a FAIL."""
-        video = self.out / f"{self.name}.mp4"
-        if check.stop_message(self.short):
-            return check.stop_message(self.short)
-        record = self.short / "checks.json"
-        checked = read_json(record) if record.is_file() else {}
-        if checked.get("video") != check.digest(video) or checked["verdict"] == "PENDING":
-            return f"check: python -m studio.check {self.short}"
-        if checked["verdict"] == "FAIL":
-            return "fix " + " | ".join(checked["problems"])
-        return f"show the human {video}"
+        return check.next_step(self.short, self.out / f"{self.name}.mp4")
 
 
 def print_plan(items: list) -> None:

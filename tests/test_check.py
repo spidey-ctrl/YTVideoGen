@@ -44,6 +44,9 @@ def make_short(folder: Path, seconds: float, **video):
         (out / "shots" / f"s{number}" / "job.json").write_text(json.dumps({"frames": [{}] * 60}), encoding="utf-8")
     words = [{"word": "word", "start": i / 3.5, "end": (i + 0.8) / 3.5} for i in range(int(seconds * 3.5))]
     (out / "words.json").write_text(json.dumps(words), encoding="utf-8")
+    (out / "made").mkdir(exist_ok=True)  # the copies a run of studio.short leaves
+    for name in ("script.json", "shots.json"):
+        (out / "made" / name).write_bytes((short / name).read_bytes())
     make_video(out / "beat.mp4", seconds, **video)
     return short, out
 
@@ -97,17 +100,30 @@ class GoodVideo(unittest.TestCase):
             result = self.judge(verdict)
             self.assertEqual(result.returncode, 1, result.stdout)
 
-    def test_3_passes_when_measured_and_judged_pass(self):
+    def test_3_a_critic_fail_stops_the_video_and_cannot_be_overwritten(self):
+        verdict = self.good_verdict()
+        verdict["checks"]["placeholder_text"] = {"verdict": "FAIL", "evidence": "[NAME] on a sign at 4.0 s"}
+        for attempt in (verdict, self.good_verdict()):
+            result = self.judge(attempt)
+            self.assertEqual(result.returncode, 1, result.stdout)
+            self.assertIn("[NAME] on a sign", result.stdout)
+
+    def test_4_passes_when_measured_and_judged_pass(self):
+        # A new Hero Object is a new question, so the Critic judges afresh.
+        for path in (self.short / "script.json", self.out / "made" / "script.json"):
+            path.write_text(json.dumps({"hero_object": "the ship", "lines": []}), encoding="utf-8")
+        asked = run("studio.check", self.short, "--out", self.out)
+        self.assertIn("Critic has not judged", asked.stdout)
         result = self.judge(self.good_verdict())
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertEqual(self.report()["verdict"], "PASS")
+        self.assertEqual(self.report()["failed"], [])
 
-    def test_4_a_critic_fail_stops_the_video(self):
-        verdict = self.good_verdict()
-        verdict["checks"]["placeholder_text"] = {"verdict": "FAIL", "evidence": "[NAME] on a sign at 4.0 s"}
-        result = self.judge(verdict)
-        self.assertEqual(result.returncode, 1, result.stdout)
-        self.assertIn("[NAME] on a sign", result.stdout)
+    def test_5_a_video_older_than_its_script_does_not_pass(self):
+        (self.short / "script.json").write_text(json.dumps({"hero_object": "x", "lines": []}), encoding="utf-8")
+        result = run("studio.check", self.short, "--out", self.out)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("not made from the current script.json", result.stdout)
 
 
 class BadVideo(unittest.TestCase):
