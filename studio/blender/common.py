@@ -214,3 +214,56 @@ def set_tube(obj, points):
     for bp, co in zip(obj.data.splines[0].bezier_points, points):
         bp.co = co
         bp.handle_left_type = bp.handle_right_type = "AUTO"
+
+
+def track(value, t):
+    """A Shot setting that may change over time.
+
+    Either one value (number, point or name), or keys [[seconds, value], ...]: numbers and points
+    are eased between keys, anything else switches at its key.
+    """
+    if not (isinstance(value, list) and value and isinstance(value[0], list)):
+        return value
+    if t <= value[0][0]:
+        return value[0][1]
+    for (t0, a), (t1, b) in zip(value, value[1:]):
+        if t < t1:
+            u = ease((t - t0) / (t1 - t0))
+            if isinstance(a, (int, float)):
+                return a + (b - a) * u
+            if isinstance(a, list):
+                return [x + (y - x) * u for x, y in zip(a, b)]
+            return a
+    return value[-1][1]
+
+
+def ink_hull_material():
+    """Shows only the far side of a slightly larger copy of a shape, which draws its ink outline."""
+    mat = bpy.data.materials.get("ink_hull")
+    if mat:
+        return mat
+    mat = flat_material("ink_hull", "140f12")
+    nodes, links = mat.node_tree.nodes, mat.node_tree.links
+    side = nodes.new("ShaderNodeNewGeometry")
+    clear = nodes.new("ShaderNodeBsdfTransparent")
+    mix = nodes.new("ShaderNodeMixShader")
+    emission = next(n for n in nodes if n.type == "EMISSION")
+    links.new(side.outputs["Backfacing"], mix.inputs["Fac"])
+    links.new(clear.outputs[0], mix.inputs[1])
+    links.new(emission.outputs[0], mix.inputs[2])
+    links.new(mix.outputs[0], nodes["Material Output"].inputs["Surface"])
+    mat.surface_render_method = "DITHERED"
+    return mat
+
+
+def hull(obj, width):
+    """Ink outline for a closed mesh: a child copy pushed out along its normals."""
+    mesh = obj.data.copy()
+    normals = [v.normal.copy() for v in obj.data.vertices]
+    for vertex, normal in zip(mesh.vertices, normals):
+        vertex.co += normal * width
+    mesh.materials.clear()
+    mesh.materials.append(ink_hull_material())
+    outline = link(bpy.data.objects.new(obj.name + "_ink", mesh), obj)
+    outline.visible_shadow = False
+    return outline

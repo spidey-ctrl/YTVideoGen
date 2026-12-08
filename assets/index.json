@@ -49,6 +49,36 @@
         "board_face.png",
         "spark.png"
       ]
+    },
+    {
+      "id": "magdeburg_field",
+      "kind": "set",
+      "source": "studio/blender/magdeburg_field.py",
+      "draw": "studio/drawings/magdeburg_field.py",
+      "textures": [
+        "magdeburg_field_*.png"
+      ],
+      "description": "Open field outside 1650s Magdeburg: trodden earth and grass, town wall and towers, gabled houses, cathedral spires, trees, hills, flag, clouds, motes; optional wooden trestle for the ball and dust puffs"
+    },
+    {
+      "id": "otto",
+      "kind": "character",
+      "source": "studio/blender/otto.py",
+      "draw": "studio/drawings/otto.py",
+      "textures": [
+        "otto_*.png"
+      ],
+      "description": "Otto, mayor of Magdeburg: drawn puppet with plumed hat, dark coat, white collar and chain; ten expressions, front/right/left faces, posable arms with grip, point, open and fist hands"
+    },
+    {
+      "id": "copper_hemispheres",
+      "kind": "prop",
+      "source": "studio/blender/copper_hemispheres.py",
+      "draw": "studio/drawings/copper_hemispheres.py",
+      "textures": [
+        "copper_hemispheres_*.png"
+      ],
+      "description": "Hero Object: two copper hemispheres, 50 cm across, with pull rings, valve tap and leather seal; apart, joined, cracked, cut-away or slung on ropes"
     }
   ]
 }
