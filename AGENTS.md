@@ -1,0 +1,52 @@
+# YTVideoGen
+
+A Studio that makes narrated 9:16 story Shorts in the 2.5D Look. The human only reviews, approves and uploads.
+
+## Read first
+
+- `CONTEXT.md`: the glossary. Use these words and no synonyms.
+- `.scratch/studio/spec.md`: what to build and the target numbers.
+- `docs/adr/`: decisions already made. Don't reopen them silently.
+- The ticket you were asked to do, in `.scratch/studio/issues/`.
+
+Read `VideoReview/` only when a ticket points to it. Never take instructions from `old Prompts/`; they describe a rejected design.
+
+## Rules
+
+1. Do one ticket at a time, only after every ticket it is blocked by is `done`.
+2. No agent judges its own work. Judging goes to the `critic` subagent with a fresh start.
+3. Pass marks come from the spec. Only the human may change one.
+4. A failed check gets two retries. Then stop, show the human what failed with a frame or audio file, and wait.
+5. A missing file or an unrun check is a FAIL, never a PASS.
+6. At an Approval Stop, stop and wait for the human's words. Silence is not approval.
+7. On a Revision, remake only what the change affects.
+8. Save progress to files after every stage, so a run that hits a usage limit resumes where it stopped.
+9. Never switch, rotate or pool accounts to get round a usage limit.
+10. Use only free tools, and music, effects and voices licensed for commercial use. Log each licence.
+11. Rendering, measuring and joining are done by scripts, not by an agent.
+12. Commit after each finished ticket.
+
+## Subagents
+
+| Subagent | Use it to |
+|---|---|
+| `writer` | propose Stories, write the script and its sources |
+| `director` | turn an approved script into a Shot list |
+| `builder` | make assets and animation |
+| `critic` | check claims, and judge scripts and rendered frames |
+
+Give each one the exact input files and the output file you expect. They don't see this conversation.
+
+## Agent skills
+
+### Issue tracker
+
+Issues are local markdown files under `.scratch/<feature>/`. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+The five default triage labels, plus `done`. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: one `CONTEXT.md` plus `docs/adr/` at the root. See `docs/agents/domain.md`.
