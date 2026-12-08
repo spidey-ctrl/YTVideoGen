@@ -1,0 +1,20 @@
+{
+  "ticket": "01-look-test",
+  "stage": "done",
+  "attempt": 3,
+  "assets_built": [
+    "fort_courtyard",
+    "valley",
+    "craftsman",
+    "drill_board"
+  ],
+  "critic_assets": null,
+  "render_report": "out/look_test/render_report.json",
+  "critic_render": {
+    "attempt_1": "FAIL, see out/look_test/attempt1/critic_verdict.md",
+    "attempt_2": "FAIL, see out/look_test/attempt2/critic_verdict.md",
+    "attempt_3": "FAIL, see out/look_test/critic_verdict.md"
+  },
+  "decision_record": "docs/adr/0002-blender-for-the-2-5d-look.md",
+  "human_approval": "attempt_3 approved 2026-12-08"
+}

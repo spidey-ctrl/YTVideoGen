@@ -1,0 +1,28 @@
+{
+  "assets": [
+    {
+      "id": "fort_courtyard",
+      "kind": "set",
+      "source": "studio/blender/fort_courtyard.py",
+      "description": "Stone fort courtyard with arch gate, watchtower, crane banner, grass, hand cart and sky"
+    },
+    {
+      "id": "valley",
+      "kind": "set",
+      "source": "studio/blender/valley.py",
+      "description": "Valley beyond the fort wall with fields, road, trees, mountains, a marching army and dust"
+    },
+    {
+      "id": "craftsman",
+      "kind": "character",
+      "source": "studio/blender/craftsman.py",
+      "description": "Drawn puppet in a teal tunic with five expressions, side and front faces, posable limbs"
+    },
+    {
+      "id": "drill_board",
+      "kind": "prop",
+      "source": "studio/blender/drill_board.py",
+      "description": "Perforated board on a stand with a turning hand brace and wood chips"
+    }
+  ]
+}
