@@ -18,14 +18,14 @@ _pipelines = {}
 
 
 @dataclass
-class Clip:
+class Speech:
     audio: np.ndarray
     words: list  # {"word", "start", "end"}, in seconds from the start of audio
 
 
 def spoken_words(text: str) -> list:
-    """The words of a line as written, without free-standing punctuation."""
-    return [word for word in text.split() if any(c.isalnum() for c in word)]
+    """The words of a line as written ("&" is one), without free-standing punctuation."""
+    return [word for word in text.split() if not set(word) <= PUNCTUATION]
 
 
 def _pipeline(voice: str) -> KPipeline:
@@ -38,7 +38,7 @@ def _pipeline(voice: str) -> KPipeline:
     return _pipelines[lang]
 
 
-def _speak(text: str, voice: str, speed: float) -> Clip:
+def _speak(text: str, voice: str, speed: float) -> Speech:
     """Synthesise text and match Kokoro's token times to the written words."""
     audio, tokens, offset = [], [], 0.0
     for result in _pipeline(voice)(text, voice=voice, speed=speed):
@@ -62,21 +62,22 @@ def _speak(text: str, voice: str, speed: float) -> Clip:
             spans.append((at, cursor, start, end))
 
     words, position = [], 0
+    spoken = set(spoken_words(text))
     for word in text.split():
         first, last = position, position + len(word)
         position = last
-        if not any(c.isalnum() for c in word):
+        if word not in spoken:
             continue
         times = [(start, end) for a, b, start, end in spans if a < last and b > first]
         if not times:
             raise RuntimeError(f"No timing for {word!r} in: {text}")
         words.append({"word": word, "start": min(t[0] for t in times), "end": max(t[1] for t in times)})
-    return Clip(np.concatenate(audio), words)
+    return Speech(np.concatenate(audio), words)
 
 
-def _cut(clip: Clip, begin: float, finish: float, words: list) -> Clip:
+def _cut(speech: Speech, begin: float, finish: float, words: list) -> Speech:
     """Keep begin..finish seconds, drop the silence at both edges and move the word times with it."""
-    audio = clip.audio[int(begin * SAMPLE_RATE):int(finish * SAMPLE_RATE)]
+    audio = speech.audio[int(begin * SAMPLE_RATE):int(finish * SAMPLE_RATE)]
     loud = np.flatnonzero(np.abs(audio) > SILENCE_PEAK)
     if not len(loud):
         raise RuntimeError(f"Silent audio for: {' '.join(w['word'] for w in words)}")
@@ -86,42 +87,45 @@ def _cut(clip: Clip, begin: float, finish: float, words: list) -> Clip:
     length = (tail - head) / SAMPLE_RATE
     moved = [{"word": w["word"], "start": max(w["start"] - shift, 0.0), "end": min(w["end"] - shift, length)}
              for w in words]
-    return Clip(audio[head:tail], moved)
+    return Speech(audio[head:tail], moved)
 
 
-def speak_line(texts: list, index: int, voice: str, speed: float) -> Clip:
-    """Speak texts[index]. A short line is spoken after (or before) its neighbour and cut out."""
+def speak_line(texts: list, index: int, voice: str, speed: float) -> Speech:
+    """Speak texts[index]. A short line is spoken along with its neighbours and cut out."""
     first = last = index
-    if len(spoken_words(texts[index])) < SHORT_LINE_WORDS and len(texts) > 1:
-        if index > 0:
-            first = index - 1
+    # Take earlier lines, then later ones, until there is enough text.
+    while len(spoken_words(" ".join(texts[first:last + 1]))) < SHORT_LINE_WORDS:
+        if first > 0:
+            first -= 1
+        elif last < len(texts) - 1:
+            last += 1
         else:
-            last = index + 1
-    clip = _speak(" ".join(texts[first:last + 1]), voice, speed)
+            break
+    speech = _speak(" ".join(texts[first:last + 1]), voice, speed)
 
     skip = sum(len(spoken_words(t)) for t in texts[first:index])
-    words = clip.words[skip:skip + len(spoken_words(texts[index]))]
-    begin, finish = 0.0, len(clip.audio) / SAMPLE_RATE
+    words = speech.words[skip:skip + len(spoken_words(texts[index]))]
+    begin, finish = 0.0, len(speech.audio) / SAMPLE_RATE
     if skip:
-        begin = (clip.words[skip - 1]["end"] + words[0]["start"]) / 2
-    if skip + len(words) < len(clip.words):
-        finish = (words[-1]["end"] + clip.words[skip + len(words)]["start"]) / 2
-    return _cut(clip, begin, finish, words)
+        begin = (speech.words[skip - 1]["end"] + words[0]["start"]) / 2
+    if skip + len(words) < len(speech.words):
+        finish = (words[-1]["end"] + speech.words[skip + len(words)]["start"]) / 2
+    return _cut(speech, begin, finish, words)
 
 
-def join(clips: list) -> Clip:
-    """Put clips one after another with a short gap, keeping word times correct."""
+def join(parts: list) -> Speech:
+    """Put parts one after another with a short gap, keeping word times correct."""
     gap = np.zeros(int(LINE_GAP_S * SAMPLE_RATE), dtype=np.float32)
     audio, words, offset = [], [], 0.0
-    for number, clip in enumerate(clips):
+    for number, speech in enumerate(parts):
         if number:
             audio.append(gap)
             offset += len(gap) / SAMPLE_RATE
-        words += [{**w, "start": w["start"] + offset, "end": w["end"] + offset} for w in clip.words]
-        audio.append(clip.audio)
-        offset += len(clip.audio) / SAMPLE_RATE
-    return Clip(np.concatenate(audio), words)
+        words += [{**w, "start": w["start"] + offset, "end": w["end"] + offset} for w in speech.words]
+        audio.append(speech.audio)
+        offset += len(speech.audio) / SAMPLE_RATE
+    return Speech(np.concatenate(audio), words)
 
 
-def words_per_second(clip: Clip) -> float:
-    return len(clip.words) / (len(clip.audio) / SAMPLE_RATE)
+def words_per_second(speech: Speech) -> float:
+    return len(speech.words) / (len(speech.audio) / SAMPLE_RATE)

@@ -1,7 +1,7 @@
 {
   "lines": [
     {"id": "n1", "speaker": "narrator", "text": "Everyone in the village said the old bridge would never hold a loaded cart."},
-    {"id": "d1", "speaker": "man", "text": "Get off it! You'll drown!"},
+    {"id": "d1", "speaker": "man", "text": "Stop! You'll drown!"},
     {"id": "n2", "speaker": "narrator", "text": "But the baker's daughter kept walking, because she had counted every stone, and she knew something that the builders had forgotten."},
     {"id": "d2", "speaker": "woman", "text": "Watch the middle. It gets stronger."},
     {"id": "n3", "speaker": "narrator", "text": "The heavier the cart became, the tighter the stones squeezed together."}

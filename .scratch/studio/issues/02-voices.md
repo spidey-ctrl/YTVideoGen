@@ -16,3 +16,5 @@
 ## Comments
 
 2026-12-08: samples made with `.venv/Scripts/python -m studio.voices`; listen at `out/voices/index.html`. All 13 are inside 3.3-3.7 words per second (`out/voices/report.json`). Licences are in `docs/licences.md`. Waiting for the human to pick the Narrator and the character voices.
+
+Code review finding left open: `studio.voices` writes nothing until every voice is read, so an interrupted run (about 7 minutes) starts again. Ticket 03 covers resuming.

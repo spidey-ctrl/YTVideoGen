@@ -15,8 +15,9 @@ LINES = [
     {"id": "n1", "speaker": "narrator",
      "text": "In 1903, a quiet clerk built a machine that nobody in town believed in."},
     {"id": "d1", "speaker": "man", "text": "It won't work."},
-    {"id": "n2", "speaker": "narrator", "text": "But his sister had already seen the drawings."},
-    {"id": "d2", "speaker": "woman", "text": "Then why is it moving?"},
+    {"id": "d2", "speaker": "woman", "text": "Why not?"},  # two short lines in a row
+    {"id": "n2", "speaker": "narrator", "text": "But his sister & her friend had seen the drawings."},
+    {"id": "d3", "speaker": "woman", "text": "Then why is it moving?"},
 ]
 SCRIPT_WORDS = [word for line in LINES for word in line["text"].split()]
 
@@ -39,6 +40,7 @@ class VoicesCommand(unittest.TestCase):
     def test_samples_come_with_word_timings_at_the_spec_pace(self):
         with tempfile.TemporaryDirectory() as name:
             tmp = Path(name)
+            (tmp / "male_old_voice.wav").write_bytes(b"left by an earlier run")
             result = run_voices(tmp)
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
@@ -57,6 +59,7 @@ class VoicesCommand(unittest.TestCase):
             voices = {w["speaker"]: w["voice"] for w in read_json(tmp / "male_am_onyx.json")["words"]}
             self.assertEqual(voices, {"narrator": "am_michael", "man": "am_onyx", "woman": "af_heart"})
             self.assertEqual(read_json(tmp / "report.json")["verdict"], "PASS")
+            self.assertFalse((tmp / "male_old_voice.wav").exists())
 
     def test_pace_is_adjustable(self):
         seconds = {}

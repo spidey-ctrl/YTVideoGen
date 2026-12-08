@@ -9,7 +9,9 @@ use the first voice listed for them. Open out/voices/index.html to listen.
 
 import argparse
 import json
+import math
 from pathlib import Path
+from typing import NamedTuple
 
 import soundfile
 
@@ -26,16 +28,29 @@ MALE = "am_onyx,am_eric,am_liam,bm_lewis"
 FEMALE = "af_heart,af_bella,af_sarah,bf_emma"
 
 
-def read_at_pace(lines: list, voice: str, target: float) -> tuple:
+class Reading(NamedTuple):
+    spoken: list  # one tts.Speech per script line
+    speed: float
+
+
+def read_at_pace(lines: list, voice: str, target: float) -> Reading:
     """Read every line in one voice, adjusting the speed until the whole read is at the target pace."""
     texts = [line["text"] for line in lines]
     speed = START_SPEED
     for attempt in range(PACE_TRIES):
-        clips = [tts.speak_line(texts, i, voice, speed) for i in range(len(texts))]
-        pace = tts.words_per_second(tts.join(clips))
+        spoken = [tts.speak_line(texts, i, voice, speed) for i in range(len(texts))]
+        whole = tts.join(spoken)
+        pace = tts.words_per_second(whole)
         if abs(pace - target) <= 0.05 or attempt == PACE_TRIES - 1:
-            return clips, speed
-        speed *= target / pace
+            return Reading(spoken, speed)
+        # The gaps between lines stay the same length at any speed, so scale only the speech.
+        gaps = tts.LINE_GAP_S * (len(spoken) - 1)
+        speed *= (len(whole.audio) / tts.SAMPLE_RATE - gaps) / (len(whole.words) / target - gaps)
+
+
+def to_ms(seconds: float) -> float:
+    """Round down to a millisecond, so no word ends after its audio does."""
+    return math.floor(seconds * 1000) / 1000
 
 
 def write_page(out: Path, samples: list) -> None:
@@ -64,8 +79,10 @@ def main() -> int:
                   "female": args.female.split(",")}
     out = args.out
     out.mkdir(parents=True, exist_ok=True)
-    # A run that stops half way must not leave an earlier PASS behind.
-    (out / "report.json").unlink(missing_ok=True)
+    # A run that stops half way must not leave an earlier run's results behind.
+    for pattern in ["report.json", "index.html"] + [f"{g}_*.{kind}" for g in ROLES for kind in ("wav", "json")]:
+        for stale in out.glob(pattern):
+            stale.unlink()
 
     reads = {voice: read_at_pace(lines, voice, args.wps)
              for voices in candidates.values() for voice in voices}
@@ -75,19 +92,19 @@ def main() -> int:
         for voice in voices:
             cast = {speaker: candidates[g][0] for g, speaker in ROLES.items()}
             cast[ROLES[group]] = voice
-            sample = tts.join([reads[cast[line["speaker"]]][0][i] for i, line in enumerate(lines)])
+            sample = tts.join([reads[cast[line["speaker"]]].spoken[i] for i, line in enumerate(lines)])
 
-            labels = [(line, word) for line in lines for word in tts.spoken_words(line["text"])]
-            words = [{"word": w["word"], "start": round(w["start"], 3), "end": round(w["end"], 3),
+            labels = [line for line in lines for _ in tts.spoken_words(line["text"])]
+            words = [{"word": w["word"], "start": to_ms(w["start"]), "end": to_ms(w["end"]),
                       "line": line["id"], "speaker": line["speaker"], "voice": cast[line["speaker"]]}
-                     for w, (line, _) in zip(sample.words, labels, strict=True)]
+                     for w, line in zip(sample.words, labels, strict=True)]
             name = f"{group}_{voice}"
             soundfile.write(out / f"{name}.wav", sample.audio, tts.SAMPLE_RATE)
             (out / f"{name}.json").write_text(json.dumps({"words": words}, indent=1), encoding="utf-8")
 
-            pace = round(tts.words_per_second(sample), 2)
+            pace = tts.words_per_second(sample)
             samples.append({"group": group, "voice": voice, "file": f"{name}.wav",
-                            "speed": round(reads[voice][1], 3), "words_per_second": pace,
+                            "speed": round(reads[voice].speed, 3), "words_per_second": round(pace, 2),
                             "verdict": "PASS" if PACE_MIN <= pace <= PACE_MAX else "FAIL"})
 
     verdict = "PASS" if all(s["verdict"] == "PASS" for s in samples) else "FAIL"
