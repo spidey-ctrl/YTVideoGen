@@ -1,6 +1,7 @@
 """Studio command: turn a Short's script and Shot list into a voiced, captioned video.
 
     .venv/Scripts/python -m studio.short shorts/one_beat            make whatever is missing
+    .venv/Scripts/python -m studio.short shorts/one_beat --voice    only the Voiceover and word times
     .venv/Scripts/python -m studio.short shorts/one_beat --status   say what happens next
     .venv/Scripts/python -m studio.short shorts/one_beat --plan     list what a run would remake
     .venv/Scripts/python -m studio.short shorts/one_beat --versions list the earlier versions
@@ -106,7 +107,8 @@ class Run:
         self.short, self.out, self.scale = short, out, scale
         self.name = short.name
         self.script = read_json(short / "script.json")
-        self.shots = read_json(short / "shots.json")
+        shots = short / "shots.json"  # the Voiceover is made before there is one
+        self.shots = read_json(shots) if shots.is_file() else {"shots": []}
         self.made = []
         self.stage = STAGES[0]
         for kind, entries in (("line", self.script["lines"]), ("Shot", self.shots["shots"])):
@@ -541,6 +543,7 @@ def main() -> int:
     parser.add_argument("short", type=Path, help="the Short's folder")
     parser.add_argument("--out", type=Path, help="default: out/<name>, or out/<name>/preview at reduced scale")
     parser.add_argument("--scale", type=float, default=1.0, help="render size, for a quick preview")
+    parser.add_argument("--voice", action="store_true", help="only make the Voiceover and word times")
     parser.add_argument("--status", action="store_true", help="only say what happens next")
     parser.add_argument("--plan", action="store_true", help="only list what a run would remake")
     parser.add_argument("--versions", action="store_true", help="list the earlier versions")
@@ -568,20 +571,32 @@ def main() -> int:
         return 0
     # Asked before the Shot list is read: a Story has none until its script is approved.
     waiting = approval_stop(short)
+    to_director = f"give the director the approved script and {out / 'words.json'}; it writes {short / 'shots.json'}"
     no_shots = "" if (short / "shots.json").is_file() else (
-        f"Shot list: give the director the approved script; it writes {short / 'shots.json'}")
+        f"Shot list: {to_director}" if (out / "words.json").is_file() else "Shot list: first run with --voice")
     if args.status and (waiting or no_shots):
         print(f"Next: {waiting or no_shots}")
         return 0
     if not args.status:
         # --plan only lists, so it needs nothing but the Shot list.
         refusal = "" if args.plan else check.stop_message(short) or waiting
-        refusal = refusal or (f"FAIL: no {no_shots}" if no_shots else "")
+        refusal = refusal or (f"FAIL: no {no_shots}" if no_shots and not args.voice else "")
         if refusal:
             print(refusal)
             return 1
     run = Run(short, out, args.scale)
 
+    if args.voice:
+        try:
+            out.mkdir(parents=True, exist_ok=True)
+            run.voiceover()
+        except Failed as failure:
+            run.record_failure(failure.stage, failure.problems)
+            print(failure)
+            return 1
+        print(f"Voiceover: {run.seconds:.1f} s, {out / 'voiceover.wav'}")
+        print(f"Next: Shot list: {to_director}")
+        return 0
     if args.status:
         print(f"Next: {run.next_step()}")
         return 0

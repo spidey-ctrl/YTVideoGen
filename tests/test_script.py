@@ -115,6 +115,18 @@ class Script(unittest.TestCase):
         resumed = self.command("studio.script", "--human", "one more go")
         self.assertNotIn("STOP", resumed.stdout)
 
+    def test_the_voiceover_can_be_made_before_there_is_a_shot_list(self):
+        (self.short / "claims.json").unlink()
+        self.write({"test": True, "cast": {"man": "am_onyx"}, "lines": [
+            {"id": "n1", "speaker": "narrator", "text": "The enemy was close, and he was still drilling."},
+            {"id": "d1", "speaker": "man", "text": "Just three more holes."}]})
+        made = self.short_command("--voice")
+        self.assertEqual(made.returncode, 0, made.stdout + made.stderr)
+        words = json.loads((self.out / "words.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(words), 13)
+        self.assertTrue((self.out / "voiceover.wav").is_file())
+        self.assertIn("director", made.stdout)
+
     def test_a_script_that_failed_cannot_be_approved(self):
         self.command()
         self.judge(no_filler="line n1 is filler")
