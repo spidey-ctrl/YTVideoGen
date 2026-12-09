@@ -423,9 +423,9 @@
    "end": 39.59,
    "words": "Now, pull! Hooves dug into the",
    "set": "magdeburg_field",
-   "on_screen": "Otto at the left, face in the top third, facing right and calling to the team. The ball hangs beside him on a thick rope that runs to two horses at the right, hooves digging with dust.",
-   "action": "On 'Now' his mouth is already moving (talking, d3) with his arm raised (@chop_up); on 'pull' he chops it down (@chop_down) and his expression goes eager to effort. The first two horses lunge from stand into strain/dig; their fore hooves paw and bite the ground and dust puffs rise at the lower right on 'Hooves dug'.",
-   "framing": "Medium-wide shot; Otto's face at about 25-30% from the top; two horses at the right, hooves and dust visible, no head cropped.",
+   "on_screen": "Otto at the left, face in the top third, facing right and calling to the team. The ball hangs beside him on a thick rope that runs to the lead horse at the right, hooves digging with dust.",
+   "action": "On 'Now' his mouth is already moving (talking, d3) with his arm raised (@chop_up); on 'pull' he chops it down (@chop_down) and his expression goes eager to effort. The lead horse lunges from stand into strain/dig; their fore hooves paw and bite the ground and dust puffs rise at the lower right on 'Hooves dug'.",
+   "framing": "Medium-wide shot; Otto's face at about 25-30% from the top; the lead horse at the right, hooves and dust visible, no head cropped.",
    "camera": "Start a little higher on Otto's face and arm; on 'pull' a short jolt back, then a slow drop and push of about 0.5 m toward the hooves at the right, keeping his face in the top third.",
    "assets": [
     "magdeburg_field",
@@ -434,7 +434,7 @@
     "copper_hemispheres"
    ],
    "speaker_face_visible": "mayor",
-   "revision_note": "Revised after three Critic fails: the old plan wanted legs past his shoulder and a chop in a Shot the Builder could not stage. Now Otto's raised-to-down chop (presets) is the first beat and the hooves digging with dust (act dig/strain, horses at the right edge) the second, reached by the camera drop. Face stays visible and talking above the captions line; the ball is in view at the left edge. Human decision 2026-12-09: two horses and a thick rope in this Shot."
+   "revision_note": "Revised after three Critic fails: the old plan wanted legs past his shoulder and a chop in a Shot the Builder could not stage. Now Otto's raised-to-down chop (presets) is the first beat and the hooves digging with dust (act dig/strain, horses at the right edge) the second, reached by the camera drop. Face stays visible and talking above the captions line; the ball is in view at the left edge. Human decision 2026-12-09: two horses and a thick rope in this Shot. Human decision 2026-12-09: one horse in this Shot (two do not fit beside Otto in 9:16); the whole team is shown in s18 and s19."
   },
   {
    "id": "s21",
