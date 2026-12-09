@@ -32,3 +32,11 @@ Not started: 7 assets, 32 Shots, animatic and its approval step, music and effec
 
 Frames: `out/story_01/stills_review/recheck2/s03_m.png` and `s20_m.png`. Optional notes the Critic raised and nobody fixed: s17 hand on the tap, s11 wisps at the nozzle, s09 stroke size, s34 grip, s27 hand through the ring.
 
+
+2026-12-09 (Mac): the human said "fix all open items". Two rounds on s03, s09, s11, s20, s27 (cameras, Otto and team placement, s27 hand grip and half-lift gap); fresh Critics judged 7 Shots each (`out/story_01/stills_review/final1`, `final2`, not in git). Round 2: only s27 passes. Stopped under rule 4, waiting for the human.
+
+- s03: ball small at about 56% height; rope looks slack at both ends; the team is cut by the right edge.
+- s20: Otto small in the mid-ground, face about 30% from the top; ball hangs without a visible rope; two horses cut at the right edge.
+- s09: the water bucket is cut by the right edge. s11: Otto never grabs the pump lever, pump and barrel cut at the edges.
+- s17 and s34 were not changed this round, yet they passed round 1 and failed round 2 (s17: pump base and hose cut at the left edge; s34: gloves hover over the bowls). The Critic is not steady on these.
+- The Mac move: Blender, ffmpeg-full, venv; `shots.json` edits are not yet shown in an animatic.
