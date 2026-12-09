@@ -1,13 +1,13 @@
 {
   "short": "story_01",
-  "inputs": "e72c253a6cc6c4ff46b5a27af394d71340078f5a9510566cd3053c9d263bf8b0",
-  "out": "C:\\Users\\Pavan\\Documents\\anti meth\\YTVideoGen\\out\\story_01",
+  "inputs": "66770c8489554315b2bae902cb97a1e485a9068c262c53b0cfa8572c07d05825",
+  "out": "C:\\Users\\Pavan\\Documents\\anti meth\\YTVideoGen\\out\\story_01\\preview",
   "speed_scale": 0.935,
   "stages": {
     "voiceover": {
       "verdict": "PASS",
       "words_per_second": 3.56,
-      "seconds": 64.05
+      "seconds": 64.08
     }
   },
   "outputs": [
