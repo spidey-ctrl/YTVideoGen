@@ -25,3 +25,10 @@ Not started: 7 assets, 32 Shots, animatic and its approval step, music and effec
 
 2026-12-09: the human answered "1" (one more fix, then continue). The collar fix passed: the Critic (fresh) passed all five checks on 10 frames of s01 and s02 (`out/story_01/stills_review/slice1d/`). Open, minor: s02's first 1.5 s barely changes (spec: a visible pose or expression change at least every 1.5 s), the fingertip is slightly off the seam in two frames, and both Shots use a locked front camera.
 
+2026-12-09: all assets built (field, Otto, copper hemispheres, scholar, child, horse, workshop, water barrel, pump, air marks) and all 34 Shots merged in `shorts/story_01/shots.json`. Fresh Critics judged every Shot (`out/story_01/stills_review/merged`, `recheck1`, `recheck2`). 32 of 34 pass. Stopped under rule 4, waiting for the human: s03 and s20 still fail after two retries.
+
+- s03 ("then had sixteen horses try to"): only one team of 5-6 horses shows, the other is a cropped head, and the camera is near ground level where the plan wants a high wide shot.
+- s20 ("Now, pull! Hooves dug into the"): no hooves or lunge show, and Otto's arm, hand and expression are identical across the Shot.
+
+Frames: `out/story_01/stills_review/recheck2/s03_m.png` and `s20_m.png`. Optional notes the Critic raised and nobody fixed: s17 hand on the tap, s11 wisps at the nozzle, s09 stroke size, s34 grip, s27 hand through the ring.
+
