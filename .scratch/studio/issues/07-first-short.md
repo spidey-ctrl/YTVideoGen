@@ -23,3 +23,5 @@ The Critic judged those stills three times (first try and two retries). The thir
 
 Not started: 7 assets, 32 Shots, animatic and its approval step, music and effects, title and description, full render. The full test suite has not run since the renderer changed.
 
+2026-12-09: the human answered "1" (one more fix, then continue). The collar fix passed: the Critic (fresh) passed all five checks on 10 frames of s01 and s02 (`out/story_01/stills_review/slice1d/`). Open, minor: s02's first 1.5 s barely changes (spec: a visible pose or expression change at least every 1.5 s), the fingertip is slightly off the seam in two frames, and both Shots use a locked front camera.
+

@@ -208,12 +208,17 @@ def build(textures, place):
             _ribbon(edge, behind, [r + INK_EDGE * size for r in radii], right, above)
 
         # The collar's ends again, in front of the sleeves and exactly over the torso's own.
-        middle = world(torso.location)
-        near = at_depth(middle, layer - 0.01)
-        collar.matrix_world = (Matrix.Translation(near) @ turn.to_4x4()
-                               @ Matrix.Rotation(lean, 4, "Y") @ Matrix.Scale((layer - 0.01) / depth_of(middle), 4))
-
+        # A pointing arm is drawn over the collar, so its forearm and cuff never vanish under it.
         hands = place.get("hands", {})
+        pointing = any((hand_at(hands.get(side, {"to": "@rest"}), t, 1, turn, bob)[1].get("pose")
+                        or PRESET_POSE.get(hand_at(hands.get(side, {"to": "@rest"}), t, 1, turn, bob)[1].get("to")))
+                       == "point" for side in ("left", "right"))
+        collar_depth = layer + 0.3 if pointing else layer - 0.01
+        middle = world(torso.location)
+        near = at_depth(middle, collar_depth)
+        collar.matrix_world = (Matrix.Translation(near) @ turn.to_4x4()
+                               @ Matrix.Rotation(lean, 4, "Y") @ Matrix.Scale(collar_depth / depth_of(middle), 4))
+
         for arm, side in zip(arms, ("left", "right")):
             mirror = -1 if side == "left" else 1
             target, spec = hand_at(hands.get(side, {"to": "@rest"}), t, mirror, turn, bob)
