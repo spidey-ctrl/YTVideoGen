@@ -48,13 +48,17 @@ def _record(short: Path) -> dict:
     return _read(path) if path.is_file() else {}
 
 
+def is_test(short: Path) -> bool:
+    return _read(short / "script.json").get("test") is True and not (short / "claims.json").is_file()
+
+
 def approval_stop(short: Path) -> str:
     """Why nothing further may run for this Short, or nothing if it may.
 
     A test Short, marked "test" in its script, has no Story to approve. A Story has a claim list,
     and no mark lets it skip approval.
     """
-    if _read(short / "script.json").get("test") is True and not (short / "claims.json").is_file():
+    if is_test(short):
         return ""
     if _record(short).get("approval", {}).get("version") == fingerprint(short):
         return ""

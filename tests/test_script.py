@@ -115,6 +115,34 @@ class Script(unittest.TestCase):
         resumed = self.command("studio.script", "--human", "one more go")
         self.assertNotIn("STOP", resumed.stdout)
 
+    def test_the_full_render_waits_for_the_human_to_approve_the_animatic(self):
+        self.command()
+        self.judge()
+        self.command("studio.script", "--approve", "yes")
+        (self.short / "shots.json").write_text(json.dumps({"shots": []}), encoding="utf-8")
+        status = self.command("studio.short", "--status")
+        self.assertIn("Approval Stop 2", status.stdout)
+        refused = self.command("studio.short")
+        self.assertEqual(refused.returncode, 1, refused.stdout)
+        self.assertIn("Approval Stop 2", refused.stdout)
+        self.assertFalse(self.out.joinpath("lines").exists())
+
+        # Nothing can be approved until the animatic of this exact Shot list exists.
+        too_soon = self.command("studio.short", "--approve-animatic", "fine")
+        self.assertEqual(too_soon.returncode, 1, too_soon.stdout)
+        made = self.out / "preview" / "made"
+        made.mkdir(parents=True)
+        for name in ("script.json", "shots.json"):
+            (made / name).write_bytes((self.short / name).read_bytes())
+        (made / "state.json").write_text("{}", encoding="utf-8")
+        approved = self.command("studio.short", "--approve-animatic", "fine")
+        self.assertEqual(approved.returncode, 0, approved.stdout + approved.stderr)
+        self.assertNotIn("Approval Stop 2", self.command("studio.short", "--status").stdout)
+
+        # A changed Shot list is a different animatic.
+        (self.short / "shots.json").write_text(json.dumps({"shots": [], "stage": {"x": 1}}), encoding="utf-8")
+        self.assertIn("Approval Stop 2", self.command("studio.short", "--status").stdout)
+
     def test_the_voiceover_can_be_made_before_there_is_a_shot_list(self):
         (self.short / "claims.json").unlink()
         self.write({"test": True, "cast": {"man": "am_onyx"}, "lines": [

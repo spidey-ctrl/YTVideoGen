@@ -31,7 +31,7 @@ from studio import art, captions, check, library, versions
 from studio.config import (CHARACTER_VOICES, FPS, HEIGHT, NARRATOR_VOICE, OUT_DIR, PACE_MAX, PACE_MIN,
                            REPO_ROOT, VOICE_SPEED, WIDTH, find_ffmpeg)
 from studio.render import encode_frames_to_mp4, run_blender_script
-from studio.script import approval_stop
+from studio.script import approval_stop, is_test
 
 STAGES = ("voiceover", "shots", "captions", "video")
 STUDIO = REPO_ROOT / "studio"
@@ -49,6 +49,39 @@ MOUTH_CYCLE_FRAMES, MOUTH_OPEN_FRAMES = 5, 3
 PACE_AIM = (PACE_MIN + PACE_MAX) / 2
 PACE_TRIES = RENDER_TRIES = 3  # the first go and two retries
 SPEED_SCALE_LIMITS = (0.8, 1.25)  # further from a voice's own speed it stops sounding natural
+
+
+def animatic_version(short: Path) -> str:
+    """Identifies this exact script and Shot list, which is what an animatic shows."""
+    return digest(read_json(short / "script.json"), read_json(short / "shots.json"))
+
+
+def animatic_stop(short: Path, out: Path) -> str:
+    """Approval Stop 2: why the first full-size render may not start yet, or nothing if it may.
+
+    Once a full-size version has been made, later Revisions go straight to the full render.
+    """
+    approval = short / "animatic_approval.json"
+    approved = approval.is_file() and read_json(approval).get("version") == animatic_version(short)
+    if is_test(short) or approved or (out / "made" / "state.json").is_file():
+        return ""
+    return (f"Approval Stop 2: the human has not approved the animatic. Make it with "
+            f"python -m studio.short {short} --scale 0.35, show them, and wait")
+
+
+def approve_animatic(short: Path, full_out: Path, words: str) -> str:
+    """Record the human's approval of the animatic made from the current script and Shot list.
+
+    Returns why not, or nothing if it was recorded.
+    """
+    made = full_out / "preview" / "made"
+    shown = all((made / name).is_file() and (made / name).read_bytes() == (short / name).read_bytes()
+                for name in ("script.json", "shots.json")) and (made / "state.json").is_file()
+    if not shown:
+        return "There is no animatic of this script and Shot list to approve. Make it with --scale 0.35"
+    replace_file(short / "animatic_approval.json",
+                 json.dumps({"version": animatic_version(short), "words": words}, indent=1).encode())
+    return ""
 
 
 class Failed(Exception):
@@ -520,7 +553,7 @@ class Run:
 
     def next_step(self) -> str:
         """What happens next, from the saved state. A missing file or changed input means run."""
-        waiting = approval_stop(self.short)
+        waiting = approval_stop(self.short) or (animatic_stop(self.short, self.out) if self.scale == 1.0 else "")
         if waiting:
             return waiting
         path = self.short / "state.json"
@@ -575,6 +608,8 @@ def main() -> int:
     parser.add_argument("short", type=Path, help="the Short's folder")
     parser.add_argument("--out", type=Path, help="default: out/<name>, or out/<name>/preview at reduced scale")
     parser.add_argument("--scale", type=float, default=1.0, help="render size, for a quick preview")
+    parser.add_argument("--approve-animatic", metavar="WORDS",
+                        help="the human's words approving the animatic, Approval Stop 2")
     parser.add_argument("--voice", action="store_true", help="only make the Voiceover and word times")
     parser.add_argument("--status", action="store_true", help="only say what happens next")
     parser.add_argument("--plan", action="store_true", help="only list what a run would remake")
@@ -601,8 +636,15 @@ def main() -> int:
                   f"remake from them: {', '.join(changed)}. The old copies are in "
                   f"{versions.folder(out, args.restore) / 'made' / 'sources'}")
         return 0
+    if args.approve_animatic:
+        full_out = (args.out or OUT_DIR / short.name).resolve()
+        problem = approve_animatic(short, full_out, args.approve_animatic) if (short / "shots.json").is_file()             else "There is no Shot list yet"
+        print(problem or f"Approved: {args.approve_animatic}")
+        return 1 if problem else 0
     # Asked before the Shot list is read: a Story has none until its script is approved.
     waiting = approval_stop(short)
+    if not waiting and args.scale == 1.0 and (short / "shots.json").is_file():
+        waiting = animatic_stop(short, out)
     to_director = f"give the director the approved script and {out / 'words.json'}; it writes {short / 'shots.json'}"
     no_shots = "" if (short / "shots.json").is_file() else (
         f"Shot list: {to_director}" if (out / "words.json").is_file() else "Shot list: first run with --voice")
