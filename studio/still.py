@@ -1,6 +1,6 @@
 """Studio command: render one frame of one Shot, to look at an asset or a framing.
 
-    .venv/Scripts/python -m studio.still shorts/<id> s07 [--at 0.5] [--scale 0.5]
+    .venv/bin/python -m studio.still shorts/<id> s07 [--at 0.5] [--scale 0.5]
 
 The frame is timed from the Voiceover, so make that first (studio.short --voice). Stills go to
 out/<id>/stills and touch nothing a run keeps.

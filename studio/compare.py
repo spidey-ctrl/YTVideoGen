@@ -101,6 +101,7 @@ def _load_font(size: int) -> ImageFont.ImageFont:
         r"C:\Windows\Fonts\segoeuib.ttf",
         r"C:\Windows\Fonts\arialbd.ttf",
         r"C:\Windows\Fonts\arial.ttf",
+        "/System/Library/Fonts/Supplemental/Arial Bold.ttf",
     ]:
         if Path(candidate).exists():
             return ImageFont.truetype(candidate, size)

@@ -1,7 +1,7 @@
 """Studio command: measure a video and take the Critic's verdict on it. A bad one is stopped.
 
-    .venv/Scripts/python -m studio.check shorts/<id>                    a Short
-    .venv/Scripts/python -m studio.check VIDEO.mp4 --hero "the cart"    any other video
+    .venv/bin/python -m studio.check shorts/<id>                    a Short
+    .venv/bin/python -m studio.check VIDEO.mp4 --hero "the cart"    any other video
 
 The first run measures and writes a request for the Critic. After the Critic has written
 verdict.json beside the request, running again gives the final verdict. A Short gets two retries;
