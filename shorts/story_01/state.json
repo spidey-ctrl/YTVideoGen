@@ -1,6 +1,6 @@
 {
   "short": "story_01",
-  "inputs": "e132b69e58307b2cf010592631c61b604d6addb17c5a6bf68a79af53882689ef",
+  "inputs": "10aa817a2cc61ffb9d46b7d02d980cd08fb3ea0f0fd52c6872420afc72d07234",
   "out": "/Users/bm/work/YTVideoGen/out/story_01/preview",
   "speed_scale": 0.935,
   "stages": {
@@ -2029,6 +2029,7 @@
     "shots/s34/frame_0058.png",
     "shots/s34/frame_0059.png",
     "captions.ass",
+    "mix.wav",
     "story_01.mp4"
   ],
   "next_step": "review"
