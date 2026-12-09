@@ -40,3 +40,5 @@ Frames: `out/story_01/stills_review/recheck2/s03_m.png` and `s20_m.png`. Optiona
 - s09: the water bucket is cut by the right edge. s11: Otto never grabs the pump lever, pump and barrel cut at the edges.
 - s17 and s34 were not changed this round, yet they passed round 1 and failed round 2 (s17: pump base and hose cut at the left edge; s34: gloves hover over the bowls). The Critic is not steady on these.
 - The Mac move: Blender, ffmpeg-full, venv; `shots.json` edits are not yet shown in an animatic.
+
+2026-12-09 (Mac, later): the human chose "1+4". s09, s11, s17 and s34 were reverted to their earlier passing state; s27 keeps its passing fix. s03 and s20 were replanned (fewer horses, thick rope; `shot_plan.json` updated). Fresh Critic, round 3: both FAIL (s03: horses cut at the right edge, rope not visible along the team; s20: face at 40-45% from the top, no visible rope, second horse cut). A last attempt (s03 wide lens with 4 horses uncropped but small; s20 one horse) was not judged. Stopped under rule 4. Root cause: the nearest horse hides the rope in side view and horses are too wide for 9:16; needs a change in studio/blender/horse.py.
