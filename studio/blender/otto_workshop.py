@@ -21,6 +21,8 @@ Place settings (times are seconds from the start of the Shot; "keys" means one v
     candle    [x, y, z]: where the candle's foot is (default right end of the bench); its flame flickers
     bucket    [x, y]: where the wooden bucket stands (default [2.3, 0.6])
     water     keys: 0 empty, 1 full, the water's level in the bucket
+    leather_ring  {"at": keys point, "radius": metres (default 0.262), "width": band width (default 0.045)}: a
+              flat waxed leather ring lying at that point, round the rim of the bowl below. Leave out for none
     contacts  [[x, y, z, size], ...]: soft contact shadows laid on a surface at z (a closed ball on the bench)
     lamp      keys: 0..1 brightness of the window light's shaft (default 1)
 
@@ -268,6 +270,16 @@ def build(textures, place):
             outline=0.004, segments=24)
     c.hull(c.cylinder("pot_wax", 0.066, 0.01, (0, 0, 0.098), w.lit("wax_top", "e8c458", rough=0.5, glow=0.5), pot), 0.0035)
 
+    ring_spec = place.get("leather_ring")
+    ring = None
+    if ring_spec:
+        r_out = ring_spec.get("radius", 0.262)
+        r_in = r_out - ring_spec.get("width", 0.045)
+        ring = c.empty("leather_ring")
+        w.lathe("leather_ring_band", [(r_in, 0.0, 0), (r_out, 0.0, 0), (r_out, 0.022, 0), (r_in, 0.022, 0)],
+                [w.lit("seal_ring_leather", "3a2112", rough=0.4, glow=0.15)], ring, outline=0.004, segments=64)
+        w.no_shadows("leather_ring")
+
     bucket_mat = w.picture("bucket_wood", textures / "otto_workshop_wood.png", rough=0.8, glow=0.15)
     bucket, water_disc, (br0, br1, bh) = _bucket(textures, bucket_mat)
 
@@ -297,6 +309,8 @@ def build(textures, place):
 
     def animate(view):
         t = view["t"]
+        if ring is not None:
+            ring.location = Vector(c.track(ring_spec["at"], t))
         # Flask.
         at = Vector(c.track(place.get("flask", flask_default), t))
         tilt = math.radians(c.track(place.get("flask_tilt", 0.0), t))

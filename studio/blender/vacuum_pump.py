@@ -16,6 +16,8 @@ settings (times are seconds from the start of the Shot; "keys" means one value o
              its left). The hose sags between
     sag      metres the hose hangs below the straight line (default 0.18)
     hose_radius  metres (default 0.026)
+    hose_via  four points the hose passes through, in world space, between its start and hose_to
+              (so it can loop behind the ball); the sag is then not used
 
 It publishes empties, updated every frame, for hands and for air_marks:
     <name>.handle      where Otto grips the lever
@@ -204,7 +206,11 @@ def build(textures, place):
         else:
             target = c.track(target, t)
             end = bpy.data.objects[target].location.copy() if isinstance(target, str) else Vector(target)
-        path = _hose_path(start_point, end, place.get("sag", 0.18))
+        via = place.get("hose_via")
+        if via:
+            path = [start_point, *(Vector(p) for p in via), end]
+        else:
+            path = _hose_path(start_point, end, place.get("sag", 0.18))
         w.set_inked_tube(hose, path)
         radius = place.get("hose_radius", 0.026)
         hose[0].data.bevel_depth, hose[1].data.bevel_depth = radius, radius + 0.005
@@ -212,6 +218,11 @@ def build(textures, place):
             marks[label].location = point
         marks["hose_end"].location = path[-1]
         end_cap.location = path[-1]
+        # The brass collar lies along the hose's last stretch and is a little wider than the hose.
+        along = (path[-1] - path[-2]).normalized()
+        end_cap.rotation_euler = along.to_track_quat("Z", "Y").to_euler()
+        grow = (radius + 0.012) / 0.03
+        end_cap.scale = (grow, grow, 1.0)
         return None
 
     return animate
