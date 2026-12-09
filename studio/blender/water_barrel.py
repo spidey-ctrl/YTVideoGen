@@ -11,6 +11,8 @@ Shot; "keys" means one value or [[seconds, value], ...]):
     pump     keys: 0 handle raised, 1 handle pulled down. Water runs from the spout on each downstroke
     pour_to  point or object name the water falls to (default: 0.7 m below the spout)
     window   false leaves off the cut-away window
+    level    keys: where the water's surface stands in the window, as a share of the window's inner height
+             from its top (default 0.2, the drawn level; larger is lower). Moves <name>.water_top too
 
 It publishes empties, updated every frame, for hands and for air_marks (the window is 0.46 m wide
 and 0.60 m tall, centred on <name>.window):
@@ -119,6 +121,13 @@ def build(textures, place):
         local[f"crack_{k}_out"] = _px(x0 + spread * OUTSIDE, y0 + (y1 - y0) * frac)
         local[f"crack_{k}_in"] = _px(x0 + spread * WALL_END, y0 + (y1 - y0) * frac + 12)
 
+    # The water level: the drawn water is covered from its top down to the level by a card of the empty colour.
+    air = c.flat_material(f"{name}_air", "f6ecd2")
+    air_card = c.card(f"{name}_air", 1.0, 1.0, air, root, (0, WIN_Y - 0.02, WIN_Z))
+    surface = c.card(f"{name}_surface", 1.0, 1.0, water_light, root, (0, WIN_Y - 0.021, WIN_Z))
+    cover_px = (257, 427)
+    top_px = y0 + (y1 - y0) * WATER_TOP - 6
+
     stream = w.inked_tube(f"{name}_stream", [Vector((0, 0, 0))] * 4, 0.016, water, None, ink=0.004)
     jet = c.tube(f"{name}_jet", [Vector((0, 0, 0))] * 4, 0.007, water_light)
     w.no_shadows(f"{name}_")
@@ -143,6 +152,15 @@ def build(textures, place):
         for label, point in local.items():
             marks[label].location = world(point)
         marks["spout"].location = world(SPOUT)
+        level_px = y0 + (y1 - y0) * max(WATER_TOP, c.track(place.get("level", WATER_TOP), t))
+        a, b = _px(cover_px[0], top_px), _px(cover_px[1], level_px)
+        air_card.hide_render = surface.hide_render = level_px <= top_px + 8
+        air_card.location = (0, WIN_Y - 0.02, (a.z + b.z) / 2)
+        air_card.scale = (b.x - a.x, 1, max(a.z - b.z, 0.001))
+        air_card.location.x = (a.x + b.x) / 2
+        surface.location = ((a.x + b.x) / 2, WIN_Y - 0.021, b.z)
+        surface.scale = (b.x - a.x, 1, 0.012)
+        marks["water_top"].location = world(_px(x0 + spread * (WALL_END + 1) / 2, level_px))
 
         before = c.track(place.get("pump", 0.0), t - 0.05)
         after = c.track(place.get("pump", 0.0), t + 0.05)
