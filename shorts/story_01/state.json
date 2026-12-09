@@ -1,13 +1,13 @@
 {
   "short": "story_01",
-  "inputs": "10aa817a2cc61ffb9d46b7d02d980cd08fb3ea0f0fd52c6872420afc72d07234",
-  "out": "/Users/bm/work/YTVideoGen/out/story_01/preview",
+  "inputs": "a62cc11bb766d129ec8ac5594dcc8756641c2efed70a1cd95e59c7453721e280",
+  "out": "/Users/bm/work/YTVideoGen/out/story_01",
   "speed_scale": 0.935,
   "stages": {
     "voiceover": {
       "verdict": "PASS",
       "words_per_second": 3.56,
-      "seconds": 64.08
+      "seconds": 64.05
     },
     "shots": {
       "verdict": "PASS",
@@ -19,7 +19,7 @@
     },
     "video": {
       "verdict": "PASS",
-      "seconds": 64.1
+      "seconds": 64.07
     }
   },
   "outputs": [
@@ -1857,7 +1857,6 @@
     "shots/s31/frame_0051.png",
     "shots/s31/frame_0052.png",
     "shots/s31/frame_0053.png",
-    "shots/s31/frame_0054.png",
     "shots/s32.mp4",
     "shots/s32/frame_0001.png",
     "shots/s32/frame_0002.png",
