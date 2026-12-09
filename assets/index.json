@@ -79,6 +79,97 @@
         "copper_hemispheres_*.png"
       ],
       "description": "Hero Object: two copper hemispheres, 50 cm across, joined at one thin seam, with pull rings and valve tap (or bare); apart, joined, cracked, sealed with leather, cut-away or slung on ropes"
+    },
+    {
+      "id": "scholar",
+      "kind": "character",
+      "source": "studio/blender/scholar.py",
+      "draw": "studio/drawings/scholar.py",
+      "textures": [
+        "scholar_*.png"
+      ],
+      "description": "Scholar: older drawn puppet, long black gown to the ground, white ruff, skull cap, round spectacles, thick book (held, opened, shut, dropped); six expressions plus blink, talking mouths, posable arms and hands. Also holds the puppet rig the child uses."
+    },
+    {
+      "id": "child",
+      "kind": "character",
+      "source": "studio/blender/child.py",
+      "draw": "studio/drawings/child.py",
+      "uses": [
+        "scholar"
+      ],
+      "textures": [
+        "child_*.png"
+      ],
+      "description": "Child: small drawn puppet in a 17th-century red dress, apron and linen cap, long loose hair that swaps to a blown card, cap that comes off, four expressions plus blink, talking mouths, posable arms and hands."
+    },
+    {
+      "id": "workshop_parts",
+      "kind": "library",
+      "source": "studio/blender/workshop_parts.py",
+      "description": "Shared helpers of the workshop assets: lit painted materials, upright turned solids (whole or cut away), inked boxes and tubes"
+    },
+    {
+      "id": "air_marks",
+      "kind": "effect",
+      "source": "studio/blender/air_marks.py",
+      "draw": "studio/drawings/air_marks.py",
+      "textures": [
+        "air_marks_*.png"
+      ],
+      "uses": [
+        "workshop_parts"
+      ],
+      "description": "Flat drawn pale-blue air and water marks: wisps, dots, streams of dots, push arrows, drops and bubbles; keyframed cards that face the camera, usable inside the cut-away ball and pump and round characters"
+    },
+    {
+      "id": "vacuum_pump",
+      "kind": "prop",
+      "source": "studio/blender/vacuum_pump.py",
+      "draw": "studio/drawings/vacuum_pump.py",
+      "textures": [
+        "vacuum_pump_*.png"
+      ],
+      "uses": [
+        "workshop_parts"
+      ],
+      "description": "Otto's air pump: brass cylinder cut away to show the piston, two leather flap valves in cut-away side pipes, wooden stand, lever that rocks with the stroke, hose to the ball"
+    },
+    {
+      "id": "water_barrel",
+      "kind": "prop",
+      "source": "studio/blender/water_barrel.py",
+      "draw": "studio/drawings/water_barrel.py",
+      "textures": [
+        "water_barrel_*.png"
+      ],
+      "uses": [
+        "workshop_parts"
+      ],
+      "description": "Wooden water barrel with iron hoops, a brass hand pump and spout that pours on each downstroke, and a framed cut-away window showing the cracked wall and the water inside"
+    },
+    {
+      "id": "otto_workshop",
+      "kind": "set",
+      "source": "studio/blender/otto_workshop.py",
+      "draw": "studio/drawings/otto_workshop.py",
+      "textures": [
+        "otto_workshop_*.png"
+      ],
+      "uses": [
+        "workshop_parts"
+      ],
+      "description": "Otto's workshop: plank floor, plastered timber walls, window with light shaft, shelves of jars and books, chart, rug, crates, workbench with glass flask, drawing sheet and compass, knotted cord, candle and wax pot, bucket"
+    },
+    {
+      "id": "horse",
+      "kind": "character",
+      "source": "studio/blender/horse.py",
+      "draw": "studio/drawings/horse.py",
+      "textures": [
+        "horse_*.png"
+      ],
+      "description": "Draught horse: drawn puppet with jointed legs, leather collar, trace strap and rope, in bay, chestnut and grey coats; side and rear views; stand, walk, strain, stamp, skid, toss, tired; hoof dust; one entry can place a whole team of eight with a rope to the ball"
     }
   ]
 }
