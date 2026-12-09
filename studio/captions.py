@@ -10,17 +10,24 @@ FONT_SIZE = 112
 OUTLINE = 9
 CENTRE_Y = 0.70
 BAND = (CENTRE_Y - 0.04, CENTRE_Y + 0.04)  # the share of the frame height the text covers
-MAX_WORDS, MAX_LETTERS = 3, 15
+MAX_WORDS = 3
+FIT = 0.96  # the widest a caption may be, as a share of the frame width
+
+
+def fits(text: str) -> bool:
+    """Whether the text, with its outline, stays inside the frame at the caption size."""
+    font = ImageFont.truetype(str(FONT_FILE), FONT_SIZE)
+    return font.getlength(text) + 2 * OUTLINE <= WIDTH * FIT
 
 
 def group(words: list) -> list:
-    """Split timed words into captions, breaking at punctuation and at the end of each line."""
+    """Split timed words into captions, breaking at punctuation, at the end of each line and at the frame's width."""
     captions = []
     for word in words:
         current = captions[-1] if captions else None
         if (current and len(current) < MAX_WORDS and current[-1]["line"] == word["line"]
                 and current[-1]["word"].rstrip("\"'\u201d\u2019)")[-1:] not in tuple(".,!?;:\u2026\u2014")
-                and len(" ".join(w["word"] for w in current + [word])) <= MAX_LETTERS):
+                and fits(" ".join(w["word"] for w in current + [word]))):
             current.append(word)
         else:
             captions.append([word])
@@ -44,8 +51,7 @@ def timed(words: list) -> list:
 
 def too_wide(captions: list) -> list:
     """Captions whose text would be cut off by the frame."""
-    font = ImageFont.truetype(str(FONT_FILE), FONT_SIZE)
-    return [text for _, _, text in captions if font.getlength(text) + 2 * OUTLINE > WIDTH * 0.96]
+    return [text for _, _, text in captions if not fits(text)]
 
 
 def _stamp(seconds: float) -> str:
