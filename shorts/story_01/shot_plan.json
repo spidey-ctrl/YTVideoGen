@@ -52,16 +52,17 @@
    "end": 5.03,
    "words": "then had sixteen horses try to",
    "set": "magdeburg_field",
-   "on_screen": "The ball hanging in mid-air between two taut ropes, a line of eight horses on each side running back into depth.",
-   "action": "Horses stamp, toss heads and step into their harnesses one after another; ropes snap tight on the ball.",
-   "framing": "High wide shot (about 25 degrees down), looking diagonally along the rope so both teams fit the tall frame; ball at centre.",
-   "camera": "Crane up and pull back to reveal both full teams.",
+   "on_screen": "The copper ball hangs on its rope in the lower left foreground. From its ring one rope runs away to the right into depth, along ONE team of eight horses standing in a line in side view, town wall behind. Only this team is shown; both teams are shown in s18 and s19.",
+   "action": "The rope starts slack, sagging. The horses step into harness one after another down the line (stagger), then lean hard into it; the rope lifts and snaps taut on 'try to' and the ball jerks a little. The nearest horses toss heads and stamp, dust puffs at their hooves.",
+   "framing": "Low, raked three-quarter side view, camera about 1.3 m up and only slightly down, looking along the team from just beside the ball. Ball fills the lower-left third at 55-70% height, rope crossing the middle, the eight horses shrinking into depth on the right. No horse cropped at the frame edge.",
+   "camera": "Slow push along the rope toward the team, about 1 m, with a small shake as the rope snaps taut.",
    "assets": [
     "magdeburg_field",
     "horse",
     "copper_hemispheres"
    ],
-   "speaker_face_visible": null
+   "speaker_face_visible": null,
+   "revision_note": "Revised after three Critic fails: the old plan asked for both teams of eight in one tall frame, which the Builder could not draw. Now one team of eight plus the ball and rope say 'horses try to tear it apart'; the slack-to-taut rope and staggered stepping into harness give the change inside 1.7 s. Sixteen horses are shown in s18 and s19."
   },
   {
    "id": "s04",
@@ -422,17 +423,18 @@
    "end": 39.59,
    "words": "Now, pull! Hooves dug into the",
    "set": "magdeburg_field",
-   "on_screen": "Otto's face and raised arm in the near foreground, a team and the ball behind him.",
-   "action": "He calls with mouth moving, chops his arm down on 'pull'; the horses lunge and their hooves bite the ground, dust cards puff up.",
-   "framing": "Medium close-up of Otto, face upper third, horses' legs visible past his shoulder.",
-   "camera": "Jolt back on 'pull', then drop toward the hooves.",
+   "on_screen": "Otto in the left foreground, face in the top third, facing right and calling toward the team. The copper ball sits at the far left edge, its rope running past him to the first horses, whose front legs and hooves fill the lower right.",
+   "action": "On 'Now' his mouth is already moving (talking, d3) with his arm raised (@chop_up); on 'pull' he chops it down (@chop_down) and his expression goes eager to effort. The first two horses lunge from stand into strain/dig; their fore hooves paw and bite the ground and dust puffs rise at the lower right on 'Hooves dug'.",
+   "framing": "Medium shot, Otto's face centre at about 25% from the top throughout (well above the caption line at 62-70%); chopping arm in the middle height; horses' front legs, hooves and dust in the bottom-right quarter below the caption line.",
+   "camera": "Start a little higher on Otto's face and arm; on 'pull' a short jolt back, then a slow drop and push of about 0.5 m toward the hooves at the right, keeping his face in the top third.",
    "assets": [
     "magdeburg_field",
     "otto",
     "horse",
     "copper_hemispheres"
    ],
-   "speaker_face_visible": "mayor"
+   "speaker_face_visible": "mayor",
+   "revision_note": "Revised after three Critic fails: the old plan wanted legs past his shoulder and a chop in a Shot the Builder could not stage. Now Otto's raised-to-down chop (presets) is the first beat and the hooves digging with dust (act dig/strain, horses at the right edge) the second, reached by the camera drop. Face stays visible and talking above the captions line; the ball is in view at the left edge."
   },
   {
    "id": "s21",
