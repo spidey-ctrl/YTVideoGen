@@ -1,7 +1,7 @@
 """Studio command for ticket 02: the same short script in several voices, to pick by ear.
 
-    .venv/Scripts/python -m studio.voices            all candidates, into out/voices
-    .venv/Scripts/python -m studio.voices --wps 3.4  a slower read
+    .venv/bin/python -m studio.voices            all candidates, into out/voices
+    .venv/bin/python -m studio.voices --wps 3.4  a slower read
 
 Each sample is the whole script with one role's voice changed. The other two roles
 use the first voice listed for them. Open out/voices/index.html to listen.

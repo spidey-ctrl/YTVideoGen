@@ -1,8 +1,8 @@
 """Studio command: check a Short's script, take the Critic's verdict, and record the human's approval.
 
-    .venv/Scripts/python -m studio.script shorts/<id>                      check, and ask the Critic
-    .venv/Scripts/python -m studio.script shorts/<id> --approve "<words>"  Approval Stop 1
-    .venv/Scripts/python -m studio.script shorts/<id> --human "<words>"    resume after a STOP
+    .venv/bin/python -m studio.script shorts/<id>                      check, and ask the Critic
+    .venv/bin/python -m studio.script shorts/<id> --approve "<words>"  Approval Stop 1
+    .venv/bin/python -m studio.script shorts/<id> --human "<words>"    resume after a STOP
 
 The Short's folder holds script.json and claims.json. Length, word count and sources are checked
 here; the Critic checks every claim against its source and judges the script. Approval belongs to

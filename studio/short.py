@@ -1,11 +1,11 @@
 """Studio command: turn a Short's script and Shot list into a voiced, captioned video.
 
-    .venv/Scripts/python -m studio.short shorts/one_beat            make whatever is missing
-    .venv/Scripts/python -m studio.short shorts/one_beat --voice    only the Voiceover and word times
-    .venv/Scripts/python -m studio.short shorts/one_beat --status   say what happens next
-    .venv/Scripts/python -m studio.short shorts/one_beat --plan     list what a run would remake
-    .venv/Scripts/python -m studio.short shorts/one_beat --versions list the earlier versions
-    .venv/Scripts/python -m studio.short shorts/one_beat --restore 1
+    .venv/bin/python -m studio.short shorts/one_beat            make whatever is missing
+    .venv/bin/python -m studio.short shorts/one_beat --voice    only the Voiceover and word times
+    .venv/bin/python -m studio.short shorts/one_beat --status   say what happens next
+    .venv/bin/python -m studio.short shorts/one_beat --plan     list what a run would remake
+    .venv/bin/python -m studio.short shorts/one_beat --versions list the earlier versions
+    .venv/bin/python -m studio.short shorts/one_beat --restore 1
 
 The Short's folder holds script.json, shots.json and state.json. Each line and Shot is made
 as its own file, stamped with a hash of what it was made from, and kept while that matches.

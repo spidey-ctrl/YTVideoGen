@@ -24,6 +24,7 @@ CHARACTER_VOICES = ("am_onyx", "am_eric", "af_heart", "af_bella")
 VOICE_SPEED = {"am_puck": 1.102, "am_onyx": 1.162, "am_eric": 1.023, "af_heart": 1.178, "af_bella": 1.221}
 
 BLENDER_CANDIDATES = [
+    Path("/Applications/Blender.app/Contents/MacOS/Blender"),
     Path(r"C:\Program Files\Blender Foundation\Blender 5.3\blender.exe"),
     Path(r"C:\Program Files\Blender Foundation\Blender 5.2\blender.exe"),
     Path(r"C:\Program Files\Blender Foundation\Blender 5.0\blender.exe"),
@@ -43,6 +44,9 @@ def find_blender() -> Path:
 
 def find_ffmpeg() -> str:
     """Return the ffmpeg executable path."""
+    keg = Path("/opt/homebrew/opt/ffmpeg-full/bin/ffmpeg")  # macOS: plain brew ffmpeg lacks libass
+    if keg.exists():
+        return str(keg)
     found = shutil.which("ffmpeg")
     if not found:
         raise FileNotFoundError("ffmpeg not found on PATH")
@@ -51,6 +55,9 @@ def find_ffmpeg() -> str:
 
 def find_ffprobe() -> str:
     """Return the ffprobe executable path."""
+    keg = Path("/opt/homebrew/opt/ffmpeg-full/bin/ffprobe")  # macOS: plain brew ffmpeg lacks libass
+    if keg.exists():
+        return str(keg)
     found = shutil.which("ffprobe")
     if not found:
         raise FileNotFoundError("ffprobe not found on PATH")

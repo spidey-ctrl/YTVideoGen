@@ -1,7 +1,7 @@
 """Studio command: prove that the Critic can see images before trusting what it says about them.
 
-    .venv/Scripts/python -m studio.sight make DIR    draw random frames into DIR
-    .venv/Scripts/python -m studio.sight grade DIR   grade DIR/answers.json
+    .venv/bin/python -m studio.sight make DIR    draw random frames into DIR
+    .venv/bin/python -m studio.sight grade DIR   grade DIR/answers.json
 
 The Critic reads the frames and writes answers.json. Only salted hashes of the right answers are
 saved, so there is no answer file to read instead of looking.
