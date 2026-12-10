@@ -1,0 +1,283 @@
+"""Drawings for gentleman: a generic 18th-century man in the same ink-outlined style as franklin, in three costumes.
+
+    pringle     powdered white wig with side rolls, long face, plain brown coat
+    brownrigg   dark blue coat and a round black hat over short brown hair, broad ruddy face
+    grey        grey wig and a dark slate coat, for the seated men of the Royal Society
+
+Every file starts with gentleman_<costume>_ (the rig takes a costume's pictures by that prefix): heads by facing
+and expression (nobody speaks, so open and closed mouths are the same drawing, except that a surprised
+face is drawn with its mouth open), the coat, hands in the coat's sleeves, a shoe and a shadow.
+"""
+
+import functools
+import math
+
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
+
+from studio.drawings.franklin import shoe as _franklin_shoe
+from studio.drawings.otto import (INK, LINEN, LINEN_SHADE, SS, WHITE, box, canvas, curve, line, pts, save,
+                                  shadow as _shadow, shape, smooth)
+from studio.drawings.scholar import SKIN, SKIN_SHADE, WRINKLE, hand as _scholar_hand
+
+BRASS = (222, 176, 66, 255)
+MOUTH = (110, 40, 44, 255)
+
+FACINGS = {"front": 0, "right": 58, "left": -58, "profile_right": 100, "profile_left": -100}
+EXPRESSIONS = ["neutral", "listening", "intent", "surprised", "reading", "smile", "blink"]
+CX, CY = 400, 500
+
+COSTUMES = {
+    "pringle": {
+        "rx": 206, "ry": 268, "skin": (252, 240, 226, 255), "shade": SKIN_SHADE,
+        "wig": (250, 248, 244, 255), "wig_shade": (190, 190, 210, 255), "wig_line": (150, 150, 176, 255),
+        "brow": (214, 212, 222, 255), "nose": 1.25,
+        "coat": (118, 76, 46, 255), "light": (172, 120, 78, 255), "deep": (64, 38, 24, 255),
+        "vest": (238, 226, 192, 255), "vest_shade": (192, 178, 142, 255), "buttons": "wood",
+    },
+    "brownrigg": {
+        "rx": 254, "ry": 232, "skin": (252, 226, 206, 255), "shade": (190, 140, 140, 255),
+        "hat": (44, 42, 60, 255), "hat_light": (104, 100, 128, 255), "hair": (110, 78, 52, 255),
+        "hair_dark": (66, 44, 32, 255), "brow": (96, 66, 46, 255), "nose": 1.0,
+        "coat": (40, 60, 126, 255), "light": (84, 112, 188, 255), "deep": (16, 26, 62, 255),
+        "vest": (226, 204, 156, 255), "vest_shade": (180, 156, 112, 255), "buttons": "brass",
+    },
+    "grey": {
+        "rx": 226, "ry": 252, "skin": (250, 236, 222, 255), "shade": SKIN_SHADE,
+        "wig": (206, 206, 214, 255), "wig_shade": (148, 148, 170, 255), "wig_line": (112, 112, 138, 255),
+        "brow": (170, 170, 186, 255), "nose": 1.1,
+        "coat": (76, 76, 92, 255), "light": (126, 126, 150, 255), "deep": (30, 30, 42, 255),
+        "vest": (214, 208, 192, 255), "vest_shade": (170, 164, 148, 255), "buttons": "brass",
+    },
+}
+
+
+def _eye(image, x, y, kind, dx, dy, lid, w, skin=SKIN):
+    """One big eye, w how wide it looks (1 facing us, less turned away)."""
+    draw = ImageDraw.Draw(image)
+    rx, ry = 46 * w, 40
+    if kind == "shut":
+        line(draw, curve((x - 40 * w, y - 2), (x, y + 14), (x + 40 * w, y - 2)), 9)
+        return
+    if kind == "happy":
+        line(draw, curve((x - 42 * w, y + 10), (x, y - 18), (x + 42 * w, y + 10)), 10)
+        return
+    draw.ellipse(box(x - rx, y - ry, x + rx, y + ry), fill=WHITE, outline=INK, width=7 * SS)
+    px, py = x + dx * w, y + dy
+    r = 19
+    draw.ellipse(box(px - r * w, py - r, px + r * w, py + r), fill=INK)
+    draw.ellipse(box(px + 2, py - r + 3, px + 9, py - r + 10), fill=WHITE)
+    if lid:
+        top = y - ry - 2
+        draw.chord(box(x - rx - 3, y - ry - 3, x + rx + 3, y + ry + 3), 180, 360, fill=skin)
+        draw.rectangle(box(x - rx - 3, top, x + rx + 3, top + (2 * ry + 4) * lid), fill=skin)
+        line(draw, [(x - rx - 3, top + (2 * ry + 4) * lid), (x + rx + 3, top + (2 * ry + 4) * lid)], 8)
+
+
+def _ellipse(cx, cy, rx, ry, count=36):
+    return [(cx + rx * math.cos(i * math.tau / count), cy + ry * math.sin(i * math.tau / count)) for i in range(count)]
+
+
+def _face(k):
+    out = []
+    for i in range(64):
+        a = i * math.tau / 64
+        x, y = k["rx"] * math.cos(a), k["ry"] * math.sin(a)
+        if y > 0:
+            x *= 1 - 0.18 * (y / k["ry"]) ** 2
+        out.append((CX + x, CY + y))
+    return out
+
+
+def _wig_back(image, k, turn):
+    """The mass of the wig behind the head, down to the shoulders, with a black bow at the nape."""
+    s = -turn * 0.35
+    mass = [(CX + s + x, CY + y) for x, y in
+            [(-150, -250), (-270, -190), (-310, -40), (-300, 120), (-286, 250), (-190, 330), (0, 300), (190, 330),
+             (286, 250), (300, 120), (310, -40), (270, -190), (150, -250)]]
+    shape(image, mass, k["wig"], 15, shade=k["wig_shade"])
+
+
+def _wig_front(image, k, turn):
+    """The dome over the brow with its centre parting, and a roll of curls over each ear."""
+    s = turn * 0.22
+    dome = [(CX + s + x, CY + y) for x, y in
+            [(-k["rx"] - 40, -30), (-k["rx"] - 50, -190), (-190, -310), (-80, -372), (0, -386), (80, -372), (190, -310),
+             (k["rx"] + 50, -190), (k["rx"] + 40, -30), (k["rx"] * 0.7, -190), (150, -214), (24, -238), (-30, -214),
+             (-150, -208), (-k["rx"] * 0.72, -186)]]
+    draw = shape(image, dome, k["wig"], 15, shade=k["wig_shade"])
+    # Rows of curled powder along the dome, as bold inked arcs.
+    for r, depth in enumerate((-250, -300, -340)):
+        for i in range(-2, 3):
+            x = CX + s + i * 78 - (r % 2) * 38
+            line(draw, curve((x - 34, CY + depth + 44), (x, CY + depth), (x + 34, CY + depth + 44)), 7, k["wig_line"])
+    for side in (-1, 1):
+        if abs(turn) > 90 and side * turn > 0:
+            continue  # in profile the face turns away from that roll
+        far = 1.0 - max(0.0, side * -turn) / 260  # the roll on the far side of a turned head shows less
+        for j, dy in enumerate((20, 100, 178)):
+            roll = _ellipse(CX + s * 0.4 + side * (k["rx"] + 34 - j * 10 - side * turn * 0.1), CY + dy,
+                            62 * far, 46)
+            d = shape(image, roll, k["wig"], 13, shade=k["wig_shade"])
+            x = CX + s * 0.4 + side * (k["rx"] + 34 - j * 10 - side * turn * 0.1)
+            line(d, curve((x - 34 * far, CY + dy - 10), (x, CY + dy + 16), (x + 34 * far, CY + dy - 8)), 6, k["wig_line"])
+
+
+def _hat(image, k, turn):
+    """A round black hat: a wide brim over the brow, a tall round crown with a band and a buckle."""
+    s = turn * 0.2
+    for side in (-1, 1):  # short brown hair at the sides, under the brim
+        x = CX + side * (k["rx"] - 6) + s * 0.3
+        tuft = [(x - side * 40, CY - 220), (x + side * 46, CY - 150), (x + side * 70, CY - 10), (x + side * 56, CY + 70),
+                (x + side * 10, CY + 40), (x - side * 30, CY - 20)]
+        d = shape(image, tuft, k["hair"], 13, shade=k["hair_dark"])
+        line(d, curve((x + side * 10, CY - 100), (x + side * 30, CY), (x + side * 22, CY + 50)), 6, k["hair_dark"])
+    crown = [(CX + s + x, CY + y) for x, y in
+             [(-190, -258), (-206, -340), (-160, -410), (-70, -448), (0, -454), (70, -448), (160, -410), (206, -340),
+              (190, -258)]]
+    brim = _ellipse(CX + s, CY - 262, 318, 58, 48)
+    shape(image, brim, k["hat"], 15, shade=(18, 16, 28, 255), light=k["hat_light"])
+    d = shape(image, crown, k["hat"], 15, shade=(18, 16, 28, 255), light=k["hat_light"])
+    band = [(CX + s - 198, CY - 290), (CX + s, CY - 272), (CX + s + 198, CY - 290), (CX + s + 204, CY - 328),
+            (CX + s, CY - 312), (CX + s - 204, CY - 328)]
+    shape(image, band, (178, 130, 52, 255), 10, round_=False, shade=(110, 76, 26, 255))
+    d = ImageDraw.Draw(image)
+    d.rounded_rectangle(box(CX + s - 30, CY - 330, CX + s + 30, CY - 272), radius=6 * SS, fill=BRASS, outline=INK,
+                        width=8 * SS)
+    d.rounded_rectangle(box(CX + s - 14, CY - 314, CX + s + 14, CY - 288), radius=4 * SS, fill=(60, 46, 30, 255))
+
+
+@functools.lru_cache(maxsize=None)
+def _bare_head(costume, facing):
+    k = COSTUMES[costume]
+    turn = FACINGS[facing]
+    image = canvas(800, 900)
+    if "wig" in k:
+        _wig_back(image, k, turn)
+    shape(image, _face(k), k["skin"], 17, shade=k["shade"], light=(255, 222, 168, 255))
+    ex = CX + turn
+    face = _face(k)
+    for x in (ex - 0.5 * k["rx"], ex + 0.5 * k["rx"]):  # round cheeks
+        blush = Image.new("L", image.size, 0)
+        ImageDraw.Draw(blush).ellipse(box(x - 46, CY + 66, x + 46, CY + 122), fill=80)
+        layer = Image.new("RGBA", image.size, (232, 108, 108, 255))
+        inside = Image.new("L", image.size, 0)
+        ImageDraw.Draw(inside).polygon(pts(face), fill=255)
+        layer.putalpha(ImageChops.multiply(blush.filter(ImageFilter.GaussianBlur(14 * SS)), inside))
+        image.alpha_composite(layer)
+    draw = ImageDraw.Draw(image)
+    line(draw, curve((ex - 80, CY + k["ry"] - 36), (ex, CY + k["ry"] - 14), (ex + 80, CY + k["ry"] - 36)), 6, WRINKLE)
+    if "wig" in k:
+        _wig_front(image, k, turn)
+    else:
+        _hat(image, k, turn)
+    return image
+
+
+EYES = {"neutral": ("open", 0, 3, 0.15), "listening": ("open", 12, 0, 0.0), "intent": ("open", 0, 5, 0.35),
+        "surprised": ("open", 0, 0, 0.0), "reading": ("open", 0, 11, 0.5), "smile": ("happy", 0, 0, 0),
+        "blink": ("shut", 0, 0, 0)}
+# Height of each brow end above the eye line: left outer, left inner, right inner, right outer.
+BROWS = {"neutral": (-88, -92, -92, -88), "listening": (-98, -108, -108, -98), "intent": (-84, -66, -66, -84),
+         "surprised": (-128, -142, -142, -128), "reading": (-80, -82, -82, -80), "smile": (-98, -102, -102, -98),
+         "blink": (-88, -92, -92, -88)}
+
+
+def _mouth(image, expression, mx, my, w):
+    draw = ImageDraw.Draw(image)
+    if expression == "surprised":
+        draw.ellipse(box(mx - 34 * w, my - 8, mx + 34 * w, my + 66), fill=MOUTH, outline=INK, width=10 * SS)
+        draw.ellipse(box(mx - 18 * w, my + 36, mx + 18 * w, my + 60), fill=(218, 92, 98, 255))
+    elif expression == "smile":
+        line(draw, curve((mx - 60 * w, my - 2), (mx - 28 * w, my + 26), (mx + 28 * w, my + 26), (mx + 60 * w, my - 2)), 13)
+    elif expression == "intent":
+        line(draw, curve((mx - 40 * w, my + 16), (mx, my + 12), (mx + 40 * w, my + 16)), 14)
+    elif expression == "listening":
+        line(draw, curve((mx - 24 * w, my + 14), (mx, my + 20), (mx + 24 * w, my + 14)), 13)
+    else:
+        line(draw, curve((mx - 36 * w, my + 12), (mx, my + 18), (mx + 36 * w, my + 12)), 13)
+
+
+def head(costume, expression, facing):
+    k = COSTUMES[costume]
+    turn = FACINGS[facing]
+    image = _bare_head(costume, facing).copy()
+    sx = 1 - abs(turn) / 400
+    ex, ey = CX + turn, CY - 14
+    far = max(0.28, 1 - abs(turn) / 190)
+    left_w, right_w = (far, 1.0) if turn > 0 else (1.0, far) if turn < 0 else (1.0, 1.0)
+    lean = turn * 0.32
+    n = k["nose"]  # the nose, a soft bulb whose tip points the way the face is turned
+    nose = [(ex + lean * 0.4 + x * (1 + 0.2 * (n - 1)), ey + y * n) for x, y in
+            [(-16, 44), (14, 52), (24 + lean, 96), (6 + lean, 124), (-26 + lean * 0.6, 116), (-34, 80)]]
+    shape(image, nose, k["skin"], 9, shade=k["shade"], light=(255, 220, 168, 255))
+    kind, dx, dy, lid = EYES[expression]
+    spread = 0.40 * k["rx"]
+    for x, w in ((ex - spread * sx * 1.1, left_w), (ex + spread * sx * 1.1, right_w)):
+        _eye(image, x, ey, kind, dx, dy, lid, w, k["skin"])
+    draw = ImageDraw.Draw(image)
+    lo, li, ri, ro = BROWS[expression]
+    hair = k.get("brow")
+    for a, b in (((ex - 134 * sx, ey + lo), (ex - 34 * sx, ey + li)), ((ex + 34 * sx, ey + ri), (ex + 134 * sx, ey + ro))):
+        mid = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2 - 7)
+        line(draw, curve(a, mid, b), 32, INK)
+        line(draw, curve(a, mid, b), 19, hair)
+    _mouth(image, expression, ex + turn * 0.12, CY + 136, sx)
+    return image
+
+
+def coat(costume):
+    """520x740: a knee-length coat open over a waistcoat, with a white neck-cloth."""
+    k = COSTUMES[costume]
+    image = canvas(520, 740)
+    body = [(150, 44), (260, 30), (370, 44), (432, 96), (452, 220), (446, 380), (486, 540), (512, 700), (400, 724),
+            (260, 712), (120, 724), (8, 700), (34, 540), (74, 380), (68, 220), (88, 96)]
+    shape(image, body, k["coat"], 0, shade=k["deep"], light=k["light"])
+    draw = ImageDraw.Draw(image)
+    vest = [(190, 90), (260, 118), (330, 90), (350, 300), (360, 520), (260, 552), (160, 520), (170, 300)]
+    shape(image, vest, k["vest"], 11, shade=k["vest_shade"], round_=False)
+    draw = ImageDraw.Draw(image)
+    button = BRASS if k["buttons"] == "brass" else (150, 110, 70, 255)
+    for y in range(150, 540, 56):
+        draw.ellipse(box(250, y - 11, 272, y + 11), fill=button, outline=INK, width=5 * SS)
+    for side in (-1, 1):
+        x = 260 + side * 104
+        lapel = [(260 + side * 70, 88), (260 + side * 120, 64), (260 + side * 170, 120), (260 + side * 100, 300),
+                 (260 + side * 100, 540), (260 + side * 96, 700), (260 + side * 70, 700), (260 + side * 74, 520),
+                 (260 + side * 82, 300)]
+        shape(image, lapel, k["light"], 10, round_=False, shade=k["deep"])
+        draw = ImageDraw.Draw(image)
+        for y in (200, 270, 340, 410):
+            draw.ellipse(box(x + side * 18 - 9, y - 9, x + side * 18 + 9, y + 9), fill=button, outline=INK, width=4 * SS)
+        line(draw, [(x + side * 14, 468), (x + side * 112, 480)], 13)
+        line(draw, curve((x + side * 8, 560), (x + side * 40, 640), (x + side * 36, 706)), 7, k["deep"])
+    for j in range(3):
+        y = 130 + j * 34
+        frill = curve((200, y), (230, y + 14), (260, y + 4), (290, y + 14), (320, y))
+        line(draw, frill, 14)
+        line(draw, frill, 8, LINEN)
+    cloth = [(176, 40), (260, 56), (344, 40), (362, 96), (300, 126), (260, 112), (220, 126), (158, 96)]
+    shape(image, cloth, LINEN, 11, shade=LINEN_SHADE, round_=False)
+    line(ImageDraw.Draw(image), [(260, 66), (260, 114)], 5, LINEN_SHADE)
+    draw = ImageDraw.Draw(image)
+    line(draw, smooth(body) + smooth(body)[:2], 17)
+    return image
+
+
+def hand(costume, pose):
+    k = COSTUMES[costume]
+    return _scholar_hand(pose, skin=k["skin"], sleeve=k["coat"], sleeve_light=k["light"], sleeve_deep=k["deep"],
+                         cuff=LINEN, cuff_shade=LINEN_SHADE, finger=1.0, creases=False)
+
+
+def draw(folder):
+    for costume in COSTUMES:
+        for facing in FACINGS:
+            for expression in EXPRESSIONS:
+                picture = head(costume, expression, facing)
+                for mouth in ("closed", "open"):
+                    save(picture, folder / f"gentleman_{costume}_head_{facing}_{expression}_{mouth}.png")
+        save(coat(costume), folder / f"gentleman_{costume}_coat.png")
+        for pose in ("grip", "cup", "point", "open", "fist"):
+            save(hand(costume, pose), folder / f"gentleman_{costume}_hand_{pose}.png")
+        save(_franklin_shoe(), folder / f"gentleman_{costume}_shoe.png")
+        _shadow().save(folder / f"gentleman_{costume}_shadow.png")

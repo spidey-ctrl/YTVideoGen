@@ -215,6 +215,66 @@
         "bamboo_cane_*.png"
       ],
       "description": "Hero Object of the Franklin Story: yellow-green bamboo walking cane with bold dark rings, iron foot and a hollow top joint closed by a cork. Whole-cane view (a card facing the camera: upright, tilted, leaning, cork in or out, gold oil stream, falling drop, bead at the rim; publishes grip, tip, mouth and joint for hands to hold) and a cut-away view of the top joint full of gold oil that sloshes, with the cork twisting out and a bead at the rim."
+    },
+    {
+      "id": "gentleman",
+      "kind": "character",
+      "source": "studio/blender/gentleman.py",
+      "draw": "studio/drawings/gentleman.py",
+      "uses": [
+        "franklin",
+        "scholar"
+      ],
+      "textures": [
+        "gentleman_*.png"
+      ],
+      "description": "Generic 18th-century gentleman in franklin's ink-outlined style on the scholar's puppet rig, three costumes chosen per Shot: pringle (brown coat, powdered white wig with side rolls, long face), brownrigg (dark blue coat, round black hat, broad face) and grey (slate coat, grey wig, for seated Royal Society men); can stand, walk or sit (hips lowered, lap hidden by furniture); seven expressions (neutral, listening, intent, surprised, reading, smile, blink), front, three-quarter and profile faces, posable arms and grip, cup, point, open and fist hands that hold a letter, cane or quill. No talking mouth."
+    },
+    {
+      "id": "clapham_pond",
+      "kind": "set",
+      "source": "studio/blender/clapham_pond.py",
+      "draw": "studio/drawings/clapham_pond.py",
+      "uses": [
+        "water_surface_cutaway"
+      ],
+      "textures": [
+        "clapham_pond_*.png"
+      ],
+      "description": "Clapham Common pond in the 1770s: small round pond with a muddy bank, tiled green grass, a bending dirt path, six bare winter oaks, gorse in flower, a hazy far treeline and terraces of old red-brick houses under a pale overcast sky (no fells, no reeds); the water shows drifting chop, and a calm glassy patch with a gold film edge that can grow. Publishes <name>.patch and <name>.pond."
+    },
+    {
+      "id": "study_room",
+      "kind": "set",
+      "source": "studio/blender/study_room.py",
+      "draw": "studio/drawings/study_room.py",
+      "uses": [
+        "workshop_parts"
+      ],
+      "textures": [
+        "study_room_*.png"
+      ],
+      "description": "18th-century interior with three dressings: study (desk with drawers, chair, window with light shaft, shelves of books, candle), society (Royal Society hall: red curtain, tall arched windows, carved lectern, benches down the sides and in two tiers at the back, wall lamps) and print (screw press with a pullable bar, type case, bound volume on a table, ink slab, printed sheets hung to dry, window, lamps)."
+    },
+    {
+      "id": "letter",
+      "kind": "prop",
+      "source": "studio/blender/letter.py",
+      "draw": "studio/drawings/letter.py",
+      "textures": [
+        "letter_*.png"
+      ],
+      "description": "Paper and pen props as big bold cards: a folded sheet with a red wax seal, the same sheet half unfolded and fully open with squiggled unreadable handwriting, a printed page of dark type lines, a goose quill and an ink pot with a quill. Stands, tilts, lies flat or leans on a desk; publishes grip, edge_left, edge_right, top, bottom, centre and seal for one or two hands to hold."
+    },
+    {
+      "id": "teaspoon",
+      "kind": "prop",
+      "source": "studio/blender/teaspoon.py",
+      "draw": "studio/drawings/teaspoon.py",
+      "textures": [
+        "teaspoon_*.png"
+      ],
+      "description": "Small silver spoon drawn big, held by its handle: gold oil in the dish slides to the lip as it tips, bulges into a bead and drips; drops fall with rings spreading where they land. Publishes grip, lip and bowl."
     }
   ]
 }

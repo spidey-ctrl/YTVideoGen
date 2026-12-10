@@ -1,0 +1,277 @@
+"""Drawings for clapham_pond: a pale overcast London sky, a tiling grass tile and a tiling dirt-path tile, three bare
+gnarled oaks, two gorse bushes with yellow flowers, two terraces of old red-brick houses and a hazy far treeline.
+
+Same flat ink-outlined style as derwent_water. Everything but the sky, grass and path has a transparent background.
+"""
+
+import math
+import random
+
+from PIL import Image, ImageDraw, ImageFilter
+
+INK = (36, 30, 34, 255)
+
+
+def _jitter(color, amount, rng):
+    d = rng.randint(-amount, amount)
+    return tuple(max(0, min(255, v + d)) for v in color[:3]) + (255,)
+
+
+def sky():
+    """2048 x 1024: pale grey-blue overhead, warm pale yellow near the horizon, big flat inked clouds."""
+    rng = random.Random(21)
+    image = Image.new("RGBA", (2048, 1024), (0, 0, 0, 255))
+    draw = ImageDraw.Draw(image)
+    top, bottom = (150, 182, 206), (246, 236, 208)
+    for y in range(1024):
+        u = (y / 1023) ** 1.5
+        draw.line([(0, y), (2048, y)], fill=tuple(round(top[i] + (bottom[i] - top[i]) * u) for i in range(3)) + (255,))
+    for _ in range(8):
+        cx, cy, size = rng.randint(100, 1950), rng.randint(300, 820), rng.randint(130, 260)
+        blobs = [(cx + rng.randint(-size, size), cy + rng.randint(-size // 5, size // 6), rng.randint(size // 3, size // 2))
+                 for _ in range(6)]
+        for grow, color in ((10, (132, 146, 168, 255)), (0, (252, 250, 246, 255))):
+            for x, y, r in blobs:
+                draw.ellipse([x - r - grow, y - r // 2 - grow, x + r + grow, y + r // 2 + grow], fill=color)
+        for x, y, r in blobs:
+            draw.ellipse([x - r + 10, y + 4, x + r - 10, y + r // 2 - 4], fill=(218, 224, 234, 255))
+    return image
+
+
+def grass():
+    """512 x 512, tiles both ways: mid green with darker and lighter patches and inked blade tufts."""
+    rng = random.Random(22)
+    image = Image.new("RGBA", (512, 512), (108, 150, 66, 255))
+    draw = ImageDraw.Draw(image)
+    for _ in range(46):
+        x, y, r = rng.randrange(512), rng.randrange(512), rng.randint(40, 90)
+        color = rng.choice([(92, 134, 56), (126, 168, 76), (100, 142, 62), (136, 172, 84)])
+        for dx in (-512, 0, 512):
+            for dy in (-512, 0, 512):
+                draw.ellipse([x + dx - r, y + dy - r * 0.6, x + dx + r, y + dy + r * 0.6], fill=color)
+    for _ in range(170):
+        x, y = rng.randrange(512), rng.randrange(512)
+        for dx in (-512, 0, 512):
+            for dy in (-512, 0, 512):
+                px, py = x + dx, y + dy
+                for k in (-1, 0, 1):
+                    draw.line([(px + k * 9, py), (px + k * 12 + rng.randint(-4, 4), py - rng.randint(22, 34))],
+                              fill=INK, width=7)
+                for k in (-1, 0, 1):
+                    draw.line([(px + k * 9, py - 2), (px + k * 12, py - 22)], fill=_jitter((70, 112, 44), 14, rng), width=3)
+    return image
+
+
+def path():
+    """512 x 512 tile of packed tan earth with flints and wheel ruts; tiles both ways."""
+    rng = random.Random(23)
+    image = Image.new("RGBA", (512, 512), (186, 150, 104, 255))
+    draw = ImageDraw.Draw(image)
+    for _ in range(40):
+        x, y, r = rng.randrange(512), rng.randrange(512), rng.randint(30, 70)
+        color = rng.choice([(170, 134, 92), (200, 166, 120), (178, 142, 98)])
+        for dx in (-512, 0, 512):
+            for dy in (-512, 0, 512):
+                draw.ellipse([x + dx - r, y + dy - r * 0.5, x + dx + r, y + dy + r * 0.5], fill=color)
+    for _ in range(150):
+        x, y = rng.randrange(512), rng.randrange(512)
+        rx, ry = rng.randint(9, 20), rng.randint(6, 12)
+        color = _jitter(rng.choice([(142, 128, 112), (206, 196, 176), (120, 104, 90)]), 10, rng)
+        for dx in (-512, 0, 512):
+            for dy in (-512, 0, 512):
+                draw.ellipse([x + dx - rx, y + dy - ry, x + dx + rx, y + dy + ry], fill=color, outline=INK, width=3)
+    return image
+
+
+def oak(seed):
+    """1024 x 1024: a bare winter oak, thick gnarled boughs that fork and thin to twigs, a few brown leaves."""
+    rng = random.Random(30 + seed)
+    image = Image.new("RGBA", (1024, 1024), (0, 0, 0, 0))
+    segments = []  # (x0, y0, x1, y1, w0, w1)
+
+    def bough(x, y, angle, length, width, depth):
+        points = [(x, y)]
+        for k in range(1, 6):
+            angle += rng.uniform(-0.2, 0.2)
+            x += math.sin(angle) * length / 5
+            y -= math.cos(angle) * length / 5
+            points.append((x, y))
+        for k in range(5):
+            w0 = width * (1 - 0.35 * k / 5)
+            w1 = width * (1 - 0.35 * (k + 1) / 5)
+            segments.append((*points[k], *points[k + 1], w0, w1))
+        if depth <= 0 or width < 3:
+            return
+        forks = 2 if depth > 1 else rng.choice((2, 3))
+        for f in range(forks):
+            spread = rng.uniform(0.35, 0.75) * (1 if f % 2 == 0 else -1)
+            bough(x, y, angle + spread, length * rng.uniform(0.66, 0.82), width * rng.uniform(0.6, 0.72), depth - 1)
+        # a side branch part way up
+        if depth > 2 and rng.random() < 0.8:
+            mx, my = points[3]
+            bough(mx, my, angle + rng.choice((-1, 1)) * rng.uniform(0.9, 1.3), length * 0.6, width * 0.5, depth - 2)
+
+    bough(512, 980, rng.uniform(-0.05, 0.05), 190, 70, 5)
+    draw = ImageDraw.Draw(image)
+    # Roots flaring at the foot.
+    for side in (-1, 1):
+        draw.polygon([(512 + side * 30, 920), (512 + side * 130, 996), (512 + side * 60, 1004), (512, 960)], fill=INK)
+    for pass_, grow in ((0, 12), (1, 0)):
+        for x0, y0, x1, y1, w0, w1 in segments:
+            color = INK if pass_ == 0 else (124, 98, 80, 255)
+            for (ax, ay, wa), (bx, by, wb) in (((x0, y0, w0), (x1, y1, w1)),):
+                draw.line([(ax, ay), (bx, by)], fill=color, width=int((wa + wb) / 2 + grow))
+                r = (wb + grow * (1 if pass_ == 0 else 0)) / 2
+                draw.ellipse([bx - r, by - r, bx + r, by + r], fill=color)
+        if pass_ == 1:
+            for side in (-1, 1):
+                draw.polygon([(512 + side * 28, 926), (512 + side * 114, 990), (512 + side * 58, 996), (512, 960)],
+                             fill=(124, 98, 80, 255))
+    # Shade down the right of every thick bough, light along the left, moss at the foot.
+    for x0, y0, x1, y1, w0, w1 in segments:
+        if w1 > 16:
+            draw.line([(x0 + w0 * 0.22, y0), (x1 + w1 * 0.22, y1)], fill=(86, 64, 54, 255), width=int(w1 * 0.3))
+            draw.line([(x0 - w0 * 0.22, y0), (x1 - w1 * 0.22, y1)], fill=(166, 142, 118, 255), width=int(w1 * 0.16))
+    for _ in range(9):
+        x, y, r = 512 + rng.randint(-40, 40), rng.randint(780, 960), rng.randint(10, 22)
+        draw.ellipse([x - r, y - r * 0.7, x + r, y + r * 0.7], fill=(96, 138, 64, 255), outline=INK, width=4)
+    # A scatter of brown winter leaves at the ends of the twigs.
+    tips = [s for s in segments if s[5] < 9]
+    for x0, y0, x1, y1, w0, w1 in rng.sample(tips, min(len(tips), 46)):
+        r = rng.randint(9, 15)
+        draw.ellipse([x1 - r - 3, y1 - r - 3, x1 + r + 3, y1 + r + 3], fill=INK)
+        draw.ellipse([x1 - r, y1 - r, x1 + r, y1 + r], fill=_jitter((176, 118, 54), 16, rng))
+    return image
+
+
+def gorse(seed):
+    """512 x 384: a dome of dark spiky green with bright yellow flowers, bold ink all round."""
+    rng = random.Random(40 + seed)
+    image = Image.new("RGBA", (512, 384), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(image)
+    outline = []
+    for i in range(0, 181, 5):
+        a = math.radians(180 + i)
+        r = 1 + 0.07 * math.sin(i * 0.7) + rng.uniform(-0.03, 0.03)
+        outline.append((256 + 236 * r * math.cos(a), 360 + 300 * r * math.sin(a) * 0.82))
+    poly = outline + [(500, 366), (12, 366)]
+    draw.polygon(poly, fill=INK)
+    # Spines poking out of the outline.
+    for x, y in outline[::2]:
+        dx, dy = (x - 256) / 236, (y - 360) / 300
+        draw.line([(x, y), (x + dx * 22 + rng.randint(-5, 5), y + dy * 22)], fill=INK, width=8)
+    inner = [(256 + (x - 256) * 0.95, 360 + (y - 360) * 0.95) for x, y in outline] + [(486, 360), (26, 360)]
+    draw.polygon(inner, fill=(72, 112, 54, 255))
+    for _ in range(60):
+        x, y = rng.randint(50, 462), rng.randint(110, 350)
+        if ((x - 256) / 230) ** 2 + ((y - 360) / 240) ** 2 < 0.8:
+            draw.line([(x, y), (x + rng.randint(-26, 26), y - rng.randint(16, 40))], fill=(52, 88, 40, 255), width=6)
+    for _ in range(54):
+        x, y = rng.randint(50, 462), rng.randint(110, 346)
+        if ((x - 256) / 226) ** 2 + ((y - 360) / 236) ** 2 < 0.85:
+            r = rng.randint(10, 15)
+            draw.ellipse([x - r - 3, y - r - 3, x + r + 3, y + r + 3], fill=INK)
+            draw.ellipse([x - r, y - r, x + r, y + r], fill=_jitter((250, 214, 40), 12, rng))
+            draw.ellipse([x - r * 0.5, y - r * 0.6, x + r * 0.1, y - r * 0.1], fill=(255, 244, 150, 255))
+    return image
+
+
+def houses(seed):
+    """2048 x 700: a terrace of old red-brick houses, tall sash windows, doors, slate roofs and chimneys."""
+    rng = random.Random(50 + seed)
+    image = Image.new("RGBA", (2048, 700), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(image)
+    x = 30
+    base = 690
+    while x < 1900:
+        width = rng.randint(300, 420)
+        if x + width > 2030:
+            width = 2030 - x
+            if width < 260:
+                break
+        floors = rng.choice((2, 3))
+        height = 200 * floors + 40
+        top = base - height
+        brick = rng.choice([(176, 84, 58), (160, 74, 52), (190, 100, 66), (150, 80, 62)])
+        # Slate roof above the wall, a chimney or two, then the wall.
+        roof_h = rng.randint(110, 150)
+        roof = [(x - 14, top + 6), (x + width / 2, top - roof_h), (x + width + 14, top + 6)]
+        for sx in (0.22, 0.74):
+            cx = x + width * sx
+            draw.rectangle([cx - 24, top - roof_h * (0.55 if sx < 0.5 else 0.5) - 70, cx + 24, top - roof_h * 0.2], fill=INK)
+            draw.rectangle([cx - 17, top - roof_h * (0.55 if sx < 0.5 else 0.5) - 64, cx + 17, top - roof_h * 0.2], fill=brick)
+            draw.rectangle([cx - 24, top - roof_h * (0.55 if sx < 0.5 else 0.5) - 78, cx + 24, top - roof_h * (0.55 if sx < 0.5 else 0.5) - 62],
+                           fill=(120, 60, 46, 255), outline=INK, width=4)
+        draw.polygon(roof, fill=INK)
+        draw.polygon([(x - 2, top + 4), (x + width / 2, top - roof_h + 14), (x + width + 2, top + 4)], fill=(78, 84, 104, 255))
+        for k in range(1, 5):
+            y = top + 4 - roof_h * k / 5.2
+            draw.line([(x + width / 2 - (width / 2) * (1 - k / 5.2), y), (x + width / 2 + (width / 2) * (1 - k / 5.2), y)],
+                      fill=(56, 62, 82, 255), width=4)
+        draw.rectangle([x - 4, top, x + width + 4, base], fill=INK)
+        draw.rectangle([x + 6, top + 8, x + width - 6, base - 6], fill=brick)
+        # Brick courses, a lit left edge and a shaded right edge.
+        for y in range(top + 20, base - 6, 24):
+            draw.line([(x + 6, y), (x + width - 6, y)], fill=_jitter((120, 56, 40), 8, rng), width=3)
+        draw.rectangle([x + 6, top + 8, x + 26, base - 6], fill=_jitter((214, 128, 88), 6, rng))
+        draw.rectangle([x + width - 30, top + 8, x + width - 6, base - 6], fill=(124, 56, 44, 255))
+        # Tall white sash windows with dark panes, and a door with a fanlight.
+        cols = 2 if width < 360 else 3
+        for floor in range(floors):
+            for ci in range(cols):
+                if floor == 0 and ci == cols // 2 and cols == 3:
+                    continue
+                wx = x + width * (ci + 0.5) / cols
+                wy = base - 70 - floor * 200 - 70
+                if floor == 0 and ci == 0 and cols == 2:
+                    continue
+                draw.rectangle([wx - 44, wy - 80, wx + 44, wy + 74], fill=INK)
+                draw.rectangle([wx - 38, wy - 74, wx + 38, wy + 68], fill=(250, 248, 240, 255))
+                for gx in (-1, 0, 1):
+                    for gy in (-1, 0):
+                        draw.rectangle([wx - 32 + (gx + 1) * 22, wy - 68 + (gy + 1) * 66, wx - 12 + (gx + 1) * 22,
+                                        wy - 6 + (gy + 1) * 66], fill=(52, 64, 92, 255) if rng.random() > 0.2 else (200, 150, 70, 255))
+        dx = x + width * (0.5 if cols == 3 else 0.25)
+        draw.rectangle([dx - 40, base - 196, dx + 40, base - 6], fill=INK)
+        draw.rectangle([dx - 33, base - 188, dx + 33, base - 6], fill=rng.choice([(40, 74, 62, 255), (30, 44, 80, 255), (96, 40, 40, 255)]))
+        draw.pieslice([dx - 33, base - 222, dx + 33, base - 156], 180, 360, fill=(250, 232, 170, 255), outline=INK, width=4)
+        draw.ellipse([dx + 14, base - 100, dx + 24, base - 90], fill=(222, 176, 66, 255))
+        # A string course at each floor and a pale step.
+        for floor in range(1, floors):
+            draw.rectangle([x + 6, base - floor * 200 - 12, x + width - 6, base - floor * 200 + 2], fill=(230, 214, 190, 255))
+        draw.rectangle([x - 12, base - 14, x + width + 12, base], fill=(200, 192, 180, 255), outline=INK, width=4)
+        x += width + rng.randint(-6, 4)
+    return image
+
+
+def treeline():
+    """2048 x 320: far bare trees and hedges in a hazy grey-brown, a thin web of branches over a pale mass."""
+    rng = random.Random(60)
+    image = Image.new("RGBA", (2048, 320), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(image)
+    for _ in range(26):
+        cx, base, size = rng.randint(0, 2048), 318, rng.randint(120, 250)
+        draw.ellipse([cx - size * 0.8, base - size * 0.95, cx + size * 0.8, base + size * 0.3], fill=(150, 134, 134, 255))
+        draw.ellipse([cx - size * 0.5, base - size * 1.1, cx + size * 0.5, base - size * 0.3], fill=(164, 148, 146, 255))
+        for _ in range(70):
+            a = rng.uniform(-1.1, 1.1)
+            r = size * rng.uniform(0.3, 1.0)
+            x1, y1 = cx + math.sin(a) * r, base - 40 - math.cos(a) * r * 0.9
+            draw.line([(cx, base), (x1, y1)], fill=(104, 90, 96, 255), width=rng.randint(3, 6))
+            draw.line([(x1, y1), (x1 + rng.randint(-30, 30), y1 - rng.randint(10, 40))], fill=(120, 104, 108, 255), width=3)
+    draw.rectangle([0, 286, 2048, 320], fill=(88, 108, 70, 255))
+    mist = Image.new("RGBA", image.size, (206, 214, 214, 90)).filter(ImageFilter.GaussianBlur(4))
+    mist.putalpha(Image.composite(mist.getchannel("A"), Image.new("L", image.size, 0), image.getchannel("A")))
+    return Image.alpha_composite(image, mist)
+
+
+def draw(folder):
+    sky().save(folder / "clapham_pond_sky.png")
+    grass().save(folder / "clapham_pond_grass.png")
+    path().save(folder / "clapham_pond_path.png")
+    for i in range(3):
+        oak(i).save(folder / f"clapham_pond_oak_{i}.png")
+    for i in range(2):
+        gorse(i).save(folder / f"clapham_pond_gorse_{i}.png")
+        houses(i).save(folder / f"clapham_pond_houses_{i}.png")
+    treeline().save(folder / "clapham_pond_treeline.png")

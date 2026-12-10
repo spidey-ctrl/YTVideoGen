@@ -653,6 +653,653 @@
    ]
   },
   {
+   "id": "s07",
+   "from": [
+    "n3",
+    6
+   ],
+   "assets": [
+    "derwent_water",
+    "gentleman",
+    "franklin",
+    "bamboo_cane"
+   ],
+   "focal_mm": 28,
+   "f_stop": 8,
+   "cam": [
+    [
+     -6.655,
+     -1.0,
+     1.4
+    ],
+    [
+     -6.655,
+     -0.8,
+     1.4
+    ]
+   ],
+   "look": [
+    [
+     -6.655,
+     3.0,
+     2.1
+    ],
+    [
+     -6.655,
+     3.0,
+     2.1
+    ]
+   ],
+   "place": [
+    {
+     "asset": "derwent_water",
+     "name": "lake",
+     "span": 2.09,
+     "viewer": [
+      -6.655,
+      -1.0
+     ]
+    },
+    {
+     "asset": "bamboo_cane",
+     "name": "cane",
+     "hold": 0.82,
+     "at": [
+      [
+       0,
+       [
+        -7.25,
+        1.95,
+        0.84
+       ]
+      ],
+      [
+       0.6,
+       [
+        -7.15,
+        1.95,
+        0.9
+       ]
+      ],
+      [
+       1.2,
+       [
+        -7.25,
+        1.95,
+        0.84
+       ]
+      ],
+      [
+       2.0,
+       [
+        -7.2,
+        1.95,
+        0.84
+       ]
+      ]
+     ],
+     "tilt": [
+      [
+       0,
+       6
+      ],
+      [
+       0.6,
+       -14
+      ],
+      [
+       1.2,
+       6
+      ],
+      [
+       2.0,
+       6
+      ]
+     ]
+    },
+    {
+     "asset": "franklin",
+     "name": "franklin",
+     "at": [
+      -7.5,
+      1.85,
+      0.02
+     ],
+     "facing": "right",
+     "cues": [
+      [
+       0,
+       "neutral"
+      ],
+      [
+       0.6,
+       "wry_smile"
+      ]
+     ],
+     "hands": {
+      "right": [
+       [
+        0,
+        {
+         "to": "cane.grip",
+         "pose": "grip",
+         "angle": -6,
+         "elbow": [
+          0.1,
+          -0.1
+         ]
+        }
+       ],
+       [
+        0.6,
+        {
+         "to": "cane.grip",
+         "pose": "grip",
+         "angle": 14,
+         "elbow": [
+          0.1,
+          -0.1
+         ]
+        }
+       ],
+       [
+        1.2,
+        {
+         "to": "cane.grip",
+         "pose": "grip",
+         "angle": -6,
+         "elbow": [
+          0.1,
+          -0.1
+         ]
+        }
+       ],
+       [
+        2.0,
+        {
+         "to": "cane.grip",
+         "pose": "grip",
+         "angle": -6,
+         "elbow": [
+          0.1,
+          -0.1
+         ]
+        }
+       ]
+      ],
+      "left": {
+       "to": "@hip"
+      }
+     }
+    },
+    {
+     "asset": "gentleman",
+     "name": "pringle",
+     "costume": "pringle",
+     "at": [
+      -6.82,
+      2.15,
+      0.02
+     ],
+     "facing": "right",
+     "cues": [
+      [
+       0,
+       "neutral"
+      ],
+      [
+       0.4,
+       "smile"
+      ]
+     ],
+     "march": [
+      [
+       0,
+       1
+      ],
+      [
+       0.5,
+       0.0
+      ]
+     ],
+     "hands": {
+      "right": [
+       [
+        0,
+        {
+         "body": [
+          0.18,
+          0.5
+         ],
+         "pose": "fist",
+         "elbow": [
+          0.05,
+          -0.1
+         ]
+        }
+       ],
+       [
+        0.6,
+        {
+         "body": [
+          0.12,
+          0.95
+         ],
+         "pose": "open",
+         "elbow": [
+          0.1,
+          -0.1
+         ]
+        }
+       ],
+       [
+        1.4,
+        {
+         "body": [
+          0.12,
+          0.95
+         ],
+         "pose": "open",
+         "elbow": [
+          0.1,
+          -0.1
+         ]
+        }
+       ],
+       [
+        1.9,
+        {
+         "body": [
+          0.18,
+          0.5
+         ],
+         "pose": "fist",
+         "elbow": [
+          0.05,
+          -0.1
+         ]
+        }
+       ]
+      ],
+      "left": {
+       "body": [
+        0.18,
+        0.5
+       ],
+       "pose": "fist",
+       "elbow": [
+        0.05,
+        -0.1
+       ]
+      }
+     }
+    },
+    {
+     "asset": "gentleman",
+     "name": "brownrigg",
+     "costume": "brownrigg",
+     "at": [
+      -6.14,
+      1.95,
+      0.02
+     ],
+     "facing": [
+      [
+       0,
+       "front"
+      ],
+      [
+       0.9,
+       "left"
+      ]
+     ],
+     "cues": [
+      [
+       0,
+       "neutral"
+      ],
+      [
+       0.9,
+       "intent"
+      ]
+     ],
+     "hands": {
+      "left": {
+       "body": [
+        0.18,
+        0.5
+       ],
+       "pose": "fist",
+       "elbow": [
+        0.05,
+        -0.1
+       ]
+      },
+      "right": [
+       [
+        0,
+        {
+         "body": [
+          0.18,
+          0.5
+         ],
+         "pose": "fist",
+         "elbow": [
+          0.05,
+          -0.1
+         ]
+        }
+       ],
+       [
+        1.0,
+        {
+         "body": [
+          0.14,
+          1.3
+         ],
+         "pose": "point",
+         "angle": 70,
+         "elbow": [
+          0.1,
+          0.0
+         ]
+        }
+       ],
+       [
+        2.0,
+        {
+         "body": [
+          0.14,
+          1.3
+         ],
+         "pose": "point",
+         "angle": 70,
+         "elbow": [
+          0.1,
+          0.0
+         ]
+        }
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "from": [
+    "n4",
+    0
+   ],
+   "assets": [
+    "derwent_water"
+   ],
+   "placeholder": true,
+   "focal_mm": 35,
+   "f_stop": 8,
+   "cam": [
+    [
+     -7.4,
+     -0.6,
+     0.72
+    ],
+    [
+     -7.3,
+     -0.1,
+     0.78
+    ]
+   ],
+   "look": [
+    [
+     -6,
+     4,
+     1.0
+    ],
+    [
+     -6,
+     4,
+     1.0
+    ]
+   ],
+   "place": [
+    {
+     "asset": "derwent_water",
+     "name": "lake",
+     "span": 2.0,
+     "viewer": [
+      -7.4,
+      -0.6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "from": [
+    "n5",
+    0
+   ],
+   "assets": [
+    "study_room",
+    "scholar",
+    "letter"
+   ],
+   "focal_mm": 35,
+   "f_stop": 8,
+   "cam": [
+    [
+     0.4,
+     -0.9,
+     1.3
+    ],
+    [
+     0.42,
+     -0.6,
+     1.3
+    ]
+   ],
+   "look": [
+    [
+     0.4,
+     2.1,
+     1.1
+    ],
+    [
+     0.42,
+     2.1,
+     1.1
+    ]
+   ],
+   "place": [
+    {
+     "asset": "study_room",
+     "name": "room",
+     "dressing": "study",
+     "desk": [
+      0.75,
+      1.5
+     ],
+     "candle": [
+      -0.05,
+      1.35,
+      0.77
+     ]
+    },
+    {
+     "asset": "letter",
+     "name": "inkpot",
+     "item": "inkpot",
+     "at": [
+      1.15,
+      1.3,
+      0.775
+     ],
+     "size": 1.6
+    },
+    {
+     "asset": "letter",
+     "name": "note",
+     "item": "folded",
+     "hold": "left",
+     "size": 1.5,
+     "at": [
+      0.65,
+      1.9,
+      1.0
+     ]
+    },
+    {
+     "asset": "scholar",
+     "name": "farish",
+     "at": [
+      0.85,
+      2.12,
+      -0.09
+     ],
+     "facing": "right",
+     "cues": [
+      [
+       0,
+       "neutral"
+      ],
+      [
+       0.35,
+       "astonished"
+      ]
+     ],
+     "lean": [
+      [
+       0,
+       0
+      ],
+      [
+       0.8,
+       -0.08
+      ],
+      [
+       1.6,
+       -0.08
+      ]
+     ],
+     "hands": {
+      "left": {
+       "to": "note.edge_left",
+       "pose": "grip",
+       "angle": 0,
+       "elbow": [
+        -0.05,
+        -0.2
+       ]
+      },
+      "right": [
+       [
+        0,
+        {
+         "to": "note.edge_right",
+         "pose": "grip",
+         "angle": 0,
+         "elbow": [
+          0.05,
+          -0.2
+         ]
+        }
+       ],
+       [
+        0.5,
+        {
+         "to": "note.edge_right",
+         "pose": "grip",
+         "angle": 0,
+         "elbow": [
+          0.05,
+          -0.2
+         ]
+        }
+       ],
+       [
+        0.8,
+        {
+         "body": [
+          0.2,
+          1.42
+         ],
+         "pose": "cup",
+         "angle": 100,
+         "elbow": [
+          0.2,
+          0.0
+         ]
+        }
+       ],
+       [
+        1.6,
+        {
+         "body": [
+          0.2,
+          1.42
+         ],
+         "pose": "cup",
+         "angle": 100,
+         "elbow": [
+          0.2,
+          0.0
+         ]
+        }
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "from": [
+    "n5",
+    6
+   ],
+   "assets": [
+    "derwent_water"
+   ],
+   "placeholder": true,
+   "focal_mm": 35,
+   "f_stop": 8,
+   "cam": [
+    [
+     -7.4,
+     -0.6,
+     0.72
+    ],
+    [
+     -7.3,
+     -0.1,
+     0.78
+    ]
+   ],
+   "look": [
+    [
+     -6,
+     4,
+     1.0
+    ],
+    [
+     -6,
+     4,
+     1.0
+    ]
+   ],
+   "place": [
+    {
+     "asset": "derwent_water",
+     "name": "lake",
+     "span": 2.0,
+     "viewer": [
+      -7.4,
+      -0.6
+     ]
+    }
+   ]
+  },
+  {
    "id": "s15",
    "from": [
     "n8",
@@ -1192,6 +1839,1086 @@
      "viewer": [
       0,
       -0.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s22",
+   "from": [
+    "n12",
+    0
+   ],
+   "assets": [
+    "clapham_pond",
+    "franklin",
+    "bamboo_cane"
+   ],
+   "focal_mm": 28,
+   "f_stop": 11,
+   "cam": [
+    [
+     -4.2,
+     -2.5,
+     2.0
+    ],
+    [
+     -3.4,
+     -2.5,
+     2.0
+    ]
+   ],
+   "look": [
+    [
+     0.4,
+     8.2,
+     0.2
+    ],
+    [
+     1.2,
+     8.2,
+     0.2
+    ]
+   ],
+   "place": [
+    {
+     "asset": "clapham_pond",
+     "name": "pond",
+     "span": 2.26
+    },
+    {
+     "asset": "bamboo_cane",
+     "name": "cane",
+     "hold": 0.82,
+     "at": [
+      [
+       0,
+       [
+        -2.65,
+        2.95,
+        0.84
+       ]
+      ],
+      [
+       1.4,
+       [
+        -1.15,
+        5.15,
+        0.84
+       ]
+      ],
+      [
+       2.26,
+       [
+        -1.15,
+        5.15,
+        0.84
+       ]
+      ]
+     ],
+     "tilt": [
+      [
+       0,
+       10
+      ],
+      [
+       0.7,
+       -8
+      ],
+      [
+       1.4,
+       10
+      ],
+      [
+       1.6,
+       10
+      ],
+      [
+       2.26,
+       40
+      ]
+     ]
+    },
+    {
+     "asset": "franklin",
+     "name": "franklin",
+     "at": [
+      [
+       0,
+       [
+        -3.1,
+        3.0,
+        0.02
+       ]
+      ],
+      [
+       1.4,
+       [
+        -1.6,
+        5.2,
+        0.02
+       ]
+      ],
+      [
+       2.26,
+       [
+        -1.6,
+        5.2,
+        0.02
+       ]
+      ]
+     ],
+     "march": [
+      [
+       0,
+       1
+      ],
+      [
+       1.4,
+       1
+      ],
+      [
+       1.6,
+       0
+      ]
+     ],
+     "facing": [
+      [
+       0,
+       "right"
+      ],
+      [
+       1.4,
+       "front"
+      ]
+     ],
+     "cues": [
+      [
+       0,
+       "neutral"
+      ],
+      [
+       1.5,
+       "raised_brow"
+      ]
+     ],
+     "hands": {
+      "right": [
+       [
+        0,
+        {
+         "to": "cane.grip",
+         "pose": "grip",
+         "angle": -10,
+         "elbow": [
+          0.1,
+          -0.1
+         ]
+        }
+       ],
+       [
+        0.7,
+        {
+         "to": "cane.grip",
+         "pose": "grip",
+         "angle": 8,
+         "elbow": [
+          0.1,
+          -0.1
+         ]
+        }
+       ],
+       [
+        1.4,
+        {
+         "to": "cane.grip",
+         "pose": "grip",
+         "angle": -10,
+         "elbow": [
+          0.1,
+          -0.1
+         ]
+        }
+       ],
+       [
+        1.6,
+        {
+         "to": "cane.grip",
+         "pose": "grip",
+         "angle": -10,
+         "elbow": [
+          0.1,
+          -0.1
+         ]
+        }
+       ],
+       [
+        2.26,
+        {
+         "to": "cane.grip",
+         "pose": "grip",
+         "angle": -40,
+         "elbow": [
+          0.1,
+          -0.1
+         ]
+        }
+       ]
+      ],
+      "left": {
+       "to": "@hip"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "s23",
+   "from": [
+    "n13",
+    0
+   ],
+   "assets": [
+    "clapham_pond",
+    "franklin",
+    "bamboo_cane",
+    "teaspoon"
+   ],
+   "focal_mm": 38,
+   "f_stop": 16,
+   "cam": [
+    [
+     0.35,
+     4.6,
+     1.45
+    ],
+    [
+     0.4,
+     4.85,
+     1.4
+    ]
+   ],
+   "look": [
+    [
+     0.55,
+     6.3,
+     0.95
+    ],
+    [
+     0.55,
+     6.3,
+     0.95
+    ]
+   ],
+   "place": [
+    {
+     "asset": "clapham_pond",
+     "name": "pond",
+     "span": 1.36,
+     "trees": "none"
+    },
+    {
+     "asset": "teaspoon",
+     "name": "spoon",
+     "at": [
+      0.4,
+      6.0,
+      1.05
+     ],
+     "tilt": [
+      [
+       0,
+       2
+      ],
+      [
+       0.5,
+       10
+      ],
+      [
+       0.9,
+       24
+      ],
+      [
+       1.36,
+       30
+      ]
+     ],
+     "fill": [
+      [
+       0,
+       0.55
+      ],
+      [
+       1.36,
+       0.5
+      ]
+     ],
+     "size": 1.6,
+     "bead": [
+      [
+       0,
+       0
+      ],
+      [
+       0.5,
+       0
+      ],
+      [
+       0.75,
+       1.0
+      ],
+      [
+       1.36,
+       0.8
+      ]
+     ],
+     "drip": {
+      "at": 0.75,
+      "every": 0.45,
+      "count": 3,
+      "to_z": 0.02,
+      "size": 1.6
+     }
+    },
+    {
+     "asset": "bamboo_cane",
+     "name": "cane",
+     "hold": 0.82,
+     "at": [
+      -0.85,
+      6.5,
+      0.84
+     ],
+     "tilt": -5
+    },
+    {
+     "asset": "franklin",
+     "name": "franklin",
+     "at": [
+      -0.45,
+      6.6,
+      0.02
+     ],
+     "facing": "right",
+     "cues": [
+      [
+       0,
+       "reading"
+      ],
+      [
+       0.4,
+       "watching"
+      ]
+     ],
+     "hands": {
+      "right": [
+       [
+        0,
+        {
+         "to": "spoon.grip",
+         "pose": "grip",
+         "angle": -92,
+         "elbow": [
+          0.0,
+          0.2
+         ]
+        }
+       ],
+       [
+        0.3,
+        {
+         "to": "spoon.grip",
+         "pose": "grip",
+         "angle": -96,
+         "elbow": [
+          0.0,
+          0.2
+         ]
+        }
+       ],
+       [
+        0.6,
+        {
+         "to": "spoon.grip",
+         "pose": "grip",
+         "angle": -102,
+         "elbow": [
+          0.0,
+          0.2
+         ]
+        }
+       ],
+       [
+        0.9,
+        {
+         "to": "spoon.grip",
+         "pose": "grip",
+         "angle": -112,
+         "elbow": [
+          0.0,
+          0.2
+         ]
+        }
+       ],
+       [
+        1.2,
+        {
+         "to": "spoon.grip",
+         "pose": "grip",
+         "angle": -118,
+         "elbow": [
+          0.0,
+          0.2
+         ]
+        }
+       ],
+       [
+        1.36,
+        {
+         "to": "spoon.grip",
+         "pose": "grip",
+         "angle": -120,
+         "elbow": [
+          0.0,
+          0.2
+         ]
+        }
+       ]
+      ],
+      "left": {
+       "to": "cane.grip",
+       "pose": "grip",
+       "angle": 5,
+       "elbow": [
+        0.1,
+        -0.1
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "s24",
+   "from": [
+    "n13",
+    5
+   ],
+   "assets": [
+    "derwent_water"
+   ],
+   "placeholder": true,
+   "focal_mm": 35,
+   "f_stop": 8,
+   "cam": [
+    [
+     -7.4,
+     -0.6,
+     0.72
+    ],
+    [
+     -7.3,
+     -0.1,
+     0.78
+    ]
+   ],
+   "look": [
+    [
+     -6,
+     4,
+     1.0
+    ],
+    [
+     -6,
+     4,
+     1.0
+    ]
+   ],
+   "place": [
+    {
+     "asset": "derwent_water",
+     "name": "lake",
+     "span": 2.0,
+     "viewer": [
+      -7.4,
+      -0.6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s26",
+   "from": [
+    "n14",
+    0
+   ],
+   "assets": [
+    "study_room",
+    "gentleman",
+    "letter"
+   ],
+   "focal_mm": 40,
+   "f_stop": 2.8,
+   "cam": [
+    [
+     0.0,
+     -2.4,
+     1.75
+    ],
+    [
+     0.0,
+     -1.7,
+     1.7
+    ]
+   ],
+   "look": [
+    [
+     0.0,
+     2.8,
+     1.4
+    ],
+    [
+     0.0,
+     2.8,
+     1.4
+    ]
+   ],
+   "place": [
+    {
+     "asset": "study_room",
+     "name": "hall",
+     "dressing": "society"
+    },
+    {
+     "asset": "gentleman",
+     "name": "m1",
+     "costume": "grey",
+     "seated": true,
+     "at": [
+      -1.15,
+      4.45,
+      0.0
+     ],
+     "facing": "front",
+     "cues": [
+      [
+       0,
+       "listening"
+      ]
+     ],
+     "hands": {
+      "left": {
+       "body": [
+        0.04,
+        0.8
+       ],
+       "pose": "fist",
+       "elbow": [
+        0.12,
+        -0.12
+       ]
+      },
+      "right": {
+       "body": [
+        0.04,
+        0.8
+       ],
+       "pose": "fist",
+       "elbow": [
+        0.12,
+        -0.12
+       ]
+      }
+     }
+    },
+    {
+     "asset": "gentleman",
+     "name": "m2",
+     "costume": "grey",
+     "seated": true,
+     "at": [
+      1.15,
+      4.45,
+      0.0
+     ],
+     "facing": "front",
+     "cues": [
+      [
+       0,
+       "neutral"
+      ]
+     ],
+     "hands": {
+      "left": {
+       "body": [
+        0.04,
+        0.8
+       ],
+       "pose": "fist",
+       "elbow": [
+        0.12,
+        -0.12
+       ]
+      },
+      "right": {
+       "body": [
+        0.04,
+        0.8
+       ],
+       "pose": "fist",
+       "elbow": [
+        0.12,
+        -0.12
+       ]
+      }
+     }
+    },
+    {
+     "asset": "gentleman",
+     "name": "m3",
+     "costume": "grey",
+     "seated": true,
+     "at": [
+      -0.55,
+      5.3,
+      0.25
+     ],
+     "facing": "front",
+     "cues": [
+      [
+       0,
+       "intent"
+      ]
+     ],
+     "hands": {
+      "left": {
+       "body": [
+        0.04,
+        0.8
+       ],
+       "pose": "fist",
+       "elbow": [
+        0.12,
+        -0.12
+       ]
+      },
+      "right": {
+       "body": [
+        0.04,
+        0.8
+       ],
+       "pose": "fist",
+       "elbow": [
+        0.12,
+        -0.12
+       ]
+      }
+     }
+    },
+    {
+     "asset": "gentleman",
+     "name": "m4",
+     "costume": "grey",
+     "seated": true,
+     "at": [
+      0.6,
+      5.3,
+      0.25
+     ],
+     "facing": "front",
+     "cues": [
+      [
+       0,
+       "neutral"
+      ]
+     ],
+     "hands": {
+      "left": {
+       "body": [
+        0.04,
+        0.8
+       ],
+       "pose": "fist",
+       "elbow": [
+        0.12,
+        -0.12
+       ]
+      },
+      "right": {
+       "body": [
+        0.04,
+        0.8
+       ],
+       "pose": "fist",
+       "elbow": [
+        0.12,
+        -0.12
+       ]
+      }
+     }
+    },
+    {
+     "asset": "letter",
+     "name": "sheet",
+     "hold": "left",
+     "size": 1.05,
+     "item": [
+      [
+       0,
+       "folded"
+      ],
+      [
+       0.4,
+       "half"
+      ],
+      [
+       0.8,
+       "open"
+      ]
+     ],
+     "at": [
+      [
+       0,
+       [
+        -0.18,
+        2.5,
+        1.05
+       ]
+      ],
+      [
+       0.5,
+       [
+        -0.18,
+        2.5,
+        1.2
+       ]
+      ],
+      [
+       1.61,
+       [
+        -0.18,
+        2.5,
+        1.2
+       ]
+      ]
+     ]
+    },
+    {
+     "asset": "gentleman",
+     "name": "brownrigg",
+     "costume": "brownrigg",
+     "at": [
+      0.0,
+      2.85,
+      0.02
+     ],
+     "facing": "front",
+     "cues": [
+      [
+       0,
+       "neutral"
+      ],
+      [
+       0.5,
+       "reading"
+      ]
+     ],
+     "hands": {
+      "left": [
+       [
+        0,
+        {
+         "to": "sheet.edge_left",
+         "pose": "grip",
+         "angle": 0
+        }
+       ],
+       [
+        1.61,
+        {
+         "to": "sheet.edge_left",
+         "pose": "grip",
+         "angle": 0
+        }
+       ]
+      ],
+      "right": [
+       [
+        0,
+        {
+         "to": "sheet.edge_right",
+         "pose": "grip",
+         "angle": 0
+        }
+       ],
+       [
+        0.8,
+        {
+         "to": "sheet.edge_right",
+         "pose": "grip",
+         "angle": 0
+        }
+       ],
+       [
+        1.2,
+        {
+         "body": [
+          0.34,
+          1.3
+         ],
+         "pose": "open",
+         "angle": 80,
+         "elbow": [
+          0.15,
+          -0.05
+         ]
+        }
+       ],
+       [
+        1.61,
+        {
+         "body": [
+          0.34,
+          1.3
+         ],
+         "pose": "open",
+         "angle": 80,
+         "elbow": [
+          0.15,
+          -0.05
+         ]
+        }
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "s27",
+   "from": [
+    "n14",
+    4
+   ],
+   "assets": [
+    "derwent_water"
+   ],
+   "placeholder": true,
+   "focal_mm": 35,
+   "f_stop": 8,
+   "cam": [
+    [
+     -7.4,
+     -0.6,
+     0.72
+    ],
+    [
+     -7.3,
+     -0.1,
+     0.78
+    ]
+   ],
+   "look": [
+    [
+     -6,
+     4,
+     1.0
+    ],
+    [
+     -6,
+     4,
+     1.0
+    ]
+   ],
+   "place": [
+    {
+     "asset": "derwent_water",
+     "name": "lake",
+     "span": 2.0,
+     "viewer": [
+      -7.4,
+      -0.6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s29",
+   "from": [
+    "n14",
+    14
+   ],
+   "assets": [
+    "study_room",
+    "gentleman",
+    "letter"
+   ],
+   "focal_mm": 24,
+   "f_stop": 11,
+   "cam": [
+    [
+     -1.0,
+     -1.1,
+     1.5
+    ],
+    [
+     -0.95,
+     -0.9,
+     1.5
+    ]
+   ],
+   "look": [
+    [
+     -0.8,
+     1.9,
+     1.4
+    ],
+    [
+     -0.8,
+     1.9,
+     1.4
+    ]
+   ],
+   "place": [
+    {
+     "asset": "study_room",
+     "name": "shop",
+     "dressing": "print",
+     "press": [
+      -0.5,
+      1.9
+     ],
+     "bar": [
+      [
+       0,
+       0.2
+      ],
+      [
+       1.0,
+       0.4
+      ],
+      [
+       2.4,
+       0.4
+      ]
+     ]
+    },
+    {
+     "asset": "letter",
+     "name": "page",
+     "item": "printed",
+     "hold": "left",
+     "size": 1.0,
+     "at": [
+      [
+       0,
+       [
+        -1.32,
+        1.5,
+        0.95
+       ]
+      ],
+      [
+       1.0,
+       [
+        -1.32,
+        1.5,
+        1.1
+       ]
+      ],
+      [
+       2.4,
+       [
+        -1.32,
+        1.5,
+        1.1
+       ]
+      ]
+     ]
+    },
+    {
+     "asset": "gentleman",
+     "name": "printer",
+     "costume": "grey",
+     "at": [
+      -1.32,
+      1.6,
+      0.02
+     ],
+     "facing": "right",
+     "cues": [
+      [
+       0,
+       "intent"
+      ]
+     ],
+     "hands": {
+      "right": {
+       "to": "shop.press_bar",
+       "pose": "grip",
+       "angle": 0,
+       "elbow": [
+        0.1,
+        -0.15
+       ]
+      },
+      "left": {
+       "to": "page.grip",
+       "pose": "grip",
+       "angle": 0,
+       "elbow": [
+        -0.1,
+        -0.15
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "s30",
+   "from": [
+    "n15",
+    0
+   ],
+   "assets": [
+    "derwent_water"
+   ],
+   "placeholder": true,
+   "focal_mm": 35,
+   "f_stop": 8,
+   "cam": [
+    [
+     -7.4,
+     -0.6,
+     0.72
+    ],
+    [
+     -7.3,
+     -0.1,
+     0.78
+    ]
+   ],
+   "look": [
+    [
+     -6,
+     4,
+     1.0
+    ],
+    [
+     -6,
+     4,
+     1.0
+    ]
+   ],
+   "place": [
+    {
+     "asset": "derwent_water",
+     "name": "lake",
+     "span": 2.0,
+     "viewer": [
+      -7.4,
+      -0.6
      ]
     }
    ]

@@ -16,3 +16,19 @@ What did pass: s05 (the same joint drawn as the big cutaway card) passes all 7 c
 ## Placeholder Shots
 
 s02, s03 and s06 in shots.json are marked placeholder. They only set the lengths of s01 and s05 in the test list and must be replaced by the Director's real Shots in the full Shot list.
+
+## s07 (the three men by the shore): known fail
+
+Failed the fresh Critic after 3 rounds (out/story_02/stills_review/assets1, assets2, assets3; not in git). Last verdict (assets3): contact, motion, look and props_readable PASS; shows_the_words, framing and no_cropping FAIL.
+- shows_the_words: the three men stand in a row and do not walk; Pringle never tips his hat (he wears a wig, so the plan's action does not fit him); Brownrigg only raises a finger and does not point at the water.
+- framing: faces sit in the middle or lower half with a large empty sky above; the plan wants them in the upper half.
+- no_cropping: Franklin's head is cut by the left edge, and all three men's legs are cut at the bottom edge.
+- Cause: three full-height men side by side do not fit a 9:16 frame at a size where faces are clear. The plan probably needs revising (fewer people in the frame, or two Shots), which is the Director's job.
+
+## s29 (the print shop): known fail
+
+Failed after 3 rounds. Last verdict (assets3): everything PASS except framing. The frames show a wide full-figure shot (wig to shoes, the whole press, floor) where the plan asks for a close-up on the press and the lifted page. The press, bar and page now read clearly. Not drawn: an ink roller, a bound volume, lamps.
+
+## New assets that pass
+
+gentleman, clapham_pond, study_room (study, society and print dressings), letter and teaspoon each pass in at least one Shot: s09 (study, letter), s22 (pond), s23 (teaspoon) and s26 (society hall, grey-wigged men) pass all 7 checks in the last verdict.

@@ -38,8 +38,13 @@ Place settings, "cutaway" view:
     slosh       {"t": second the cane is tipped, "amp": radians (default 0.22), "freq": 7.0}
     cork        keys 0..1: how far the cork has twisted out
     bead        keys 0..1: the gold bead at the mouth
-    size        scale (default 1)
+    size        scale (default 1; drawn at half of it)
     fat         how much taller the chamber and wall are drawn than life (default 1), for a clear diagram
+    backdrop    "room" (default: window, table) or "none", to stand the joint in front of another set
+    open        true: no cork in the mouth; the mouth is drawn open, a dark hollow in a gold rim
+    pour        {"at", "to_z", "width", "drop_size", "ring_size", "sideways"} as the cane's "drop": the oil runs from
+                the open mouth in a stream, with a drop and rings where it lands; "stream" keys 0..1 as the cane's
+    cork_at     [x, y, z] (and cork_size): a loose cork drawn there, e.g. held in a hand
 """
 
 import math
@@ -261,7 +266,8 @@ def _cane(textures, place):
 
 def _cutaway(textures, place):
     name = place.get("name", "joint")
-    size = float(place.get("size", 1.0))
+    # Drawn at half the size the setting says (long-standing: s05 was tuned with this).
+    size = float(place.get("size", 1.0)) * 0.5
     fat = float(place.get("fat", 1.0))
     rad, thick = RAD * fat, WALL * fat
     centre = Vector(place.get("at", (0, 0, 0)))
@@ -287,6 +293,30 @@ def _cutaway(textures, place):
     ink_bead, bead = part("ink_bead", INK), part("bead", OIL)
     bead_shine = part("bead_shine", OIL_LIGHT)
     half = LONG / 2
+    is_open = bool(place.get("open", False))
+    ink_rim, rim = part("ink_rim", INK), part("rim", OIL)
+    ink_mouth, mouth_dark = part("ink_mouth", INK), part("mouth_dark", "3a2410")
+    materials = {}
+
+    def drawn(file):
+        if file not in materials:
+            materials[file] = c.image_material(file, textures / f"{file}.png", flat=True)
+        return materials[file]
+
+    pour = place.get("pour")
+    if pour is not None:
+        stream = c.mesh_object(f"{name}_stream", [], [], c.flat_material(f"{name}_oil", OIL))
+        stream_ink = c.mesh_object(f"{name}_stream_ink", [], [], c.flat_material(f"{name}_oil_ink", INK))
+        drop = c.card(f"{name}_drop", 0.05, 0.075, drawn("bamboo_cane_drop"))
+        ripples = [(c.mesh_object(f"{name}_ripple{k}", [], [], c.flat_material(f"{name}_ripple{k}", "eaf5fa")),
+                    c.mesh_object(f"{name}_ripple_ink{k}", [], [], c.flat_material(f"{name}_ripple_ink{k}", "2b4358")))
+                   for k in range(2)]
+        for obj in (drop, stream, stream_ink, *[o for pair in ripples for o in pair]):
+            obj.visible_shadow = False
+    loose = None
+    if place.get("cork_at") is not None:
+        loose = c.card(f"{name}_loose", 0.05, 0.0667, drawn("bamboo_cane_cork"))
+        loose.visible_shadow = False
     fibre = part("fibre", "a2ae44")
     fibre_stub = part("fibre_stub", "a2ae44")
     rng = random.Random(5)
@@ -299,6 +329,8 @@ def _cutaway(textures, place):
     brng = random.Random(9)
 
     def flat(label, poly, colour, ink=None, width=0.006):
+        if place.get("backdrop", "room") == "none":
+            return None
         if ink:
             flat(label + "_ink", _outward(poly, width), ink)
         layer_count[0] += 1
@@ -332,10 +364,10 @@ def _cutaway(textures, place):
     for k, (x, z, w) in enumerate(((-0.3, 0.1, 0.18), (0.1, 0.04, 0.24), (0.32, 0.12, 0.14), (-0.1, 0.0, 0.2))):
         flat(f"glint{k}", _rect(x - w / 2, z - 0.006, x + w / 2, z + 0.006, 0.005), "b9d3de")
     flat("bank", [(WX0, WZ0), (WX1, WZ0), (WX1, 0.0), (0.3, 0.04), (0.0, 0.0), (-0.25, 0.05), (WX0, 0.1)], "3e6b40", "1d2f20")
-    for k, (x, z, size) in enumerate(((-0.4, 0.08, 1.0), (-0.28, 0.06, 0.75), (0.38, 0.05, 0.9), (0.46, 0.0, 0.7), (0.15, 0.03, 0.5))):
-        flat(f"trunk{k}", _rect(x - 0.012 * size, z - 0.06 * size, x + 0.012 * size, z + 0.07 * size), "4a3320", "1d1410", 0.004)
+    for k, (x, z, tree) in enumerate(((-0.4, 0.08, 1.0), (-0.28, 0.06, 0.75), (0.38, 0.05, 0.9), (0.46, 0.0, 0.7), (0.15, 0.03, 0.5))):
+        flat(f"trunk{k}", _rect(x - 0.012 * tree, z - 0.06 * tree, x + 0.012 * tree, z + 0.07 * tree), "4a3320", "1d1410", 0.004)
         for j, (dx, dz, r) in enumerate(((0, 0.15, 0.07), (-0.05, 0.1, 0.055), (0.05, 0.11, 0.055))):
-            flat(f"crown{k}_{j}", _circle(x + dx * size, z + dz * size, r * size, r * size, 20), ("3f7a45", "356a3c", "4a8a4c")[j],
+            flat(f"crown{k}_{j}", _circle(x + dx * tree, z + dz * tree, r * tree, r * tree, 20), ("3f7a45", "356a3c", "4a8a4c")[j],
                  "1d2f20", 0.004)
     # The window frame and the wall around it.
     plaster = "dcc9a3"
@@ -388,6 +420,8 @@ def _cutaway(textures, place):
 
         out = twist * 0.036
         end = half - 0.045  # the chamber stops where the cork starts
+        if is_open:
+            end = half - 0.012
         # The stalk to the left: a stretch of bamboo with its own ring, cut off in a zigzag.
         cut = -half - 0.2
         quads, quads_stub = [], []
@@ -444,11 +478,16 @@ def _cutaway(textures, place):
         # The closed node at the left end.
         draw(node, _rect(-half - 0.012, -rad - thick - 0.006, -half + 0.022, rad + thick + 0.006, 0.01), ink_node)
         # The cork, twisting out of the mouth a little at a time.
-        cork_poly = _rect(end - 0.004 + out, -rad * 0.96, half + 0.026 + out, rad * 0.96, 0.01)
-        draw(cork, cork_poly, ink_cork)
-        for k, mark in enumerate(cork_marks):
-            v = rad * 0.62 * math.sin(twist * 5.0 + k * 2.1)
-            set_poly(mark, _rect(end + 0.02 + out, v - 0.0035, half + 0.012 + out, v + 0.0035), next(order))
+        if is_open:
+            # No cork: the mouth is a dark hollow inside a gold rim, seen end on.
+            draw(rim, _circle(half + 0.004, 0, 0.034, rad + thick * 0.9, 28), ink_rim)
+            draw(mouth_dark, _circle(half + 0.012, 0, 0.02, rad * 0.86, 28), ink_mouth)
+        else:
+            cork_poly = _rect(end - 0.004 + out, -rad * 0.96, half + 0.026 + out, rad * 0.96, 0.01)
+            draw(cork, cork_poly, ink_cork)
+            for k, mark in enumerate(cork_marks):
+                v = rad * 0.62 * math.sin(twist * 5.0 + k * 2.1)
+                set_poly(mark, _rect(end + 0.02 + out, v - 0.0035, half + 0.012 + out, v + 0.0035), next(order))
         # A gold bead gathering at the rim below the cork.
         r = 0.026 * bead_size
         if r > 0.002:
@@ -459,6 +498,69 @@ def _cutaway(textures, place):
             set_poly(bead, [(0, 0), (0, 0), (0, 0)], next(order))
             set_poly(ink_bead, [(0, 0), (0, 0), (0, 0)], next(order))
             set_poly(bead_shine, [(0, 0), (0, 0), (0, 0)], next(order))
+        if pour is not None:
+            _pour(pour, view, world(half + 0.012, -rad * 0.75, 30), c.track(place.get("stream", 0.0), t),
+                  stream, stream_ink, drop, ripples)
+        if loose is not None:
+            eye = Vector(c.track(place["cork_at"], t))
+            yawd = math.atan2(camera.x - eye.x, -(camera.y - eye.y))
+            loose.matrix_world = (Matrix.Translation(eye) @ Matrix.Rotation(yawd, 4, "Z")
+                                  @ Matrix.Rotation(place.get("cork_roll", 0.4), 4, "Y")
+                                  @ Matrix.Scale(place.get("cork_size", 1.0), 4))
         return None
 
     return animate
+
+
+def _pour(spec, view, mouth_pos, amount, stream, stream_ink, drop, ripples):
+    """The gold stream from a mouth, its falling drop, and the rings where it lands (as in the cane view)."""
+    t, camera = view["t"], view["camera"]
+    right = Vector((1, 0, 0))
+    drop.hide_render = True
+    for obj in (stream, stream_ink, *[o for pair in ripples for o in pair]):
+        obj.hide_render = True
+    if amount <= 0:
+        return
+    water = spec.get("to_z", 0.0)
+    flight = math.sqrt(2 * max(mouth_pos.z - water, 0.05) / G)
+    fall = t - spec["at"]
+    sideways = right * spec.get("sideways", 0.45)
+
+    def along(tau):
+        return mouth_pos + sideways * tau + Vector((0, 0, -0.5 * G * tau * tau))
+
+    if 0 <= fall < flight:
+        drop.hide_render = False
+        eye = along(fall)
+        yawd = math.atan2(camera.x - eye.x, -(camera.y - eye.y))
+        drop.matrix_world = Matrix.Translation(eye) @ Matrix.Rotation(yawd, 4, "Z") @ Matrix.Scale(spec.get("drop_size", 1.0), 4)
+    head = min(max(fall - 0.07, 0.0), flight)
+    if head > 0.01:
+        path = [along(head * i / 22) for i in range(23)]
+        width = spec.get("width", 0.011) * amount
+        radii = [width * (1 - 0.55 * i / 22) for i in range(23)]
+        scholar._ribbon(stream, path, radii, right, Vector((0, 0, 1)))
+        behind = [p + Vector((camera - p)).normalized() * -0.004 for p in path]
+        scholar._ribbon(stream_ink, behind, [r + 0.0045 for r in radii], right, Vector((0, 0, 1)))
+        stream.hide_render = stream_ink.hide_render = False
+    if fall > flight:
+        land = along(flight)
+        land.z = water + 0.004
+        for k, (fill, edge) in enumerate(ripples):
+            since = fall - flight - 0.22 * k
+            if since <= 0:
+                continue
+            radius = (0.05 + 0.26 * (1 - math.exp(-2.0 * since))) * spec.get("ring_size", 1.0)
+            thick = 0.011 * spec.get("ring_size", 1.0)
+            for obj, grow in ((edge, thick + 0.006), (fill, thick)):
+                count = 40
+                verts, faces = [], []
+                for i in range(count):
+                    a = i * math.tau / count
+                    for r in (radius - grow, radius + grow):
+                        verts.append(land + Vector((r * math.cos(a), r * math.sin(a), 0.0 if obj is fill else -0.002)))
+                for i in range(count):
+                    j = (i + 1) % count
+                    faces.append((2 * i, 2 * i + 1, 2 * j + 1, 2 * j))
+                _fill(obj, verts, faces)
+                obj.hide_render = False
