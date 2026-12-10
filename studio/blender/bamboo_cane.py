@@ -23,6 +23,7 @@ Place settings, "cane" view (times in seconds from the start of the Shot; "keys"
                 (default 0), "width" of the stream (0.011 m), "drop_size" and "ring_size" (1 each)}; the stream's head follows it
                 down, and rings spread over the water where it lands
     bead        keys 0..1: a gold bead at the top rim
+    girth       how much fatter the cane is drawn than life (default 1), to make the open mouth read
     cork_at     [x, y, z] (and cork_size): where the cork that came out lies or is held, drawn there
 
 It publishes empties other assets can hold on to: <name>.grip (where a hand closes on it, `hold` metres from
@@ -38,6 +39,7 @@ Place settings, "cutaway" view:
     cork        keys 0..1: how far the cork has twisted out
     bead        keys 0..1: the gold bead at the mouth
     size        scale (default 1)
+    fat         how much taller the chamber and wall are drawn than life (default 1), for a clear diagram
 """
 
 import math
@@ -137,13 +139,14 @@ def _cane(textures, place):
         return materials[file]
 
     root = c.empty(f"{name}_root")
-    stick = c.card(f"{name}_stick", CARD_W, LENGTH, drawn("bamboo_cane_stick_cork"), root, (0, 0, LENGTH / 2))
+    stick = c.card(f"{name}_stick", CARD_W * place.get("girth", 1.0), LENGTH, drawn("bamboo_cane_stick_cork"), root,
+                   (0, 0, LENGTH / 2))
     stick.visible_shadow = False
     grip, tip, mouth, joint, knock, knock2 = (c.empty(f"{name}.{label}") for label in ("grip", "tip", "mouth", "joint", "knock", "knock2"))
     drop = c.card(f"{name}_drop", 0.05, 0.075, drawn("bamboo_cane_drop"))
     bead = c.card(f"{name}_bead", 0.05, 0.075, drawn("bamboo_cane_drop"))
-    loose_ink = c.card(f"{name}_loose_ink", 0.062, 0.084, c.flat_material(f"{name}_loose_ink", INK))
-    loose = c.card(f"{name}_loose", 0.05, 0.072, c.flat_material(f"{name}_loose", CORK))
+    loose_ink = c.card(f"{name}_loose_ink", 0.001, 0.001, c.flat_material(f"{name}_loose_ink", INK))
+    loose = c.card(f"{name}_loose", 0.05, 0.0667, drawn("bamboo_cane_cork"))
     for obj in (loose_ink, loose):
         obj.hide_render = True
     gold = c.flat_material(f"{name}_oil", OIL)
@@ -259,6 +262,8 @@ def _cane(textures, place):
 def _cutaway(textures, place):
     name = place.get("name", "joint")
     size = float(place.get("size", 1.0))
+    fat = float(place.get("fat", 1.0))
+    rad, thick = RAD * fat, WALL * fat
     centre = Vector(place.get("at", (0, 0, 0)))
     layers = []
 
@@ -387,31 +392,31 @@ def _cutaway(textures, place):
         cut = -half - 0.2
         quads, quads_stub = [], []
         for u0, length, across, strip in fibres:
-            v = (RAD + WALL * (0.15 + 0.6 * across)) * (1 if strip else -1)
+            v = (rad + thick * (0.15 + 0.6 * across)) * (1 if strip else -1)
             target = quads if u0 > -half + 0.03 else quads_stub
             target.append(_rect(u0, v - 0.0012, u0 + length, v + 0.0012))
         for k in range(10):
             u0 = cut + 0.03 + k * 0.014
-            v = (RAD + WALL * (0.2 + 0.5 * ((k * 37) % 10) / 10)) * (1 if k % 2 else -1)
+            v = (rad + thick * (0.2 + 0.5 * ((k * 37) % 10) / 10)) * (1 if k % 2 else -1)
             quads_stub.append(_rect(u0, v - 0.0012, u0 + 0.05, v + 0.0012))
-        zig = [(cut + (0.012 if k % 2 else -0.004), -RAD - WALL + (2 * (RAD + WALL)) * k / 8) for k in range(9)]
-        stalk = [(-half, -RAD - WALL * 0.9), (-half, RAD + WALL * 0.9)] + zig[::-1]
+        zig = [(cut + (0.012 if k % 2 else -0.004), -rad - thick + (2 * (rad + thick)) * k / 8) for k in range(9)]
+        stalk = [(-half, -rad - thick * 0.9), (-half, rad + thick * 0.9)] + zig[::-1]
         draw(stub, stalk, ink_stub)
-        draw(stub_dark, _rect(cut + 0.016, -RAD - WALL * 0.9 + 0.002, -half, -RAD - WALL * 0.3, 0.003))
+        draw(stub_dark, _rect(cut + 0.016, -rad - thick * 0.9 + 0.002, -half, -rad - thick * 0.3, 0.003))
         if quads_stub:
             d = next(order)
             _fill(fibre_stub, [world(u, v, d) for q in quads_stub for u, v in q],
                   [tuple(range(4 * i, 4 * i + 4)) for i in range(len(quads_stub))])
         r2 = -half - 0.1
-        draw(ring2, _rect(r2 - 0.022, -RAD - WALL - 0.012, r2 + 0.022, RAD + WALL + 0.012, 0.012), ink_ring2)
+        draw(ring2, _rect(r2 - 0.022, -rad - thick - 0.012, r2 + 0.022, rad + thick + 0.012, 0.012), ink_ring2)
         # Outer wall with its light and dark strips, then the hollow chamber inside it.
-        draw(wall, _rect(-half, -RAD - WALL, half + 0.004, RAD + WALL, 0.014), ink_body)
-        draw(wall_dark, _rect(-half + 0.01, -RAD - WALL + 0.002, half, -RAD - WALL * 0.45, 0.004))
-        draw(wall_light, _rect(-half + 0.01, RAD + WALL * 0.35, half, RAD + WALL - 0.003, 0.004))
+        draw(wall, _rect(-half, -rad - thick, half + 0.004, rad + thick, 0.014), ink_body)
+        draw(wall_dark, _rect(-half + 0.01, -rad - thick + 0.002, half, -rad - thick * 0.45, 0.004))
+        draw(wall_light, _rect(-half + 0.01, rad + thick * 0.35, half, rad + thick - 0.003, 0.004))
         d = next(order)
         _fill(fibre, [world(u, v, d) for q in quads for u, v in q],
               [tuple(range(4 * i, 4 * i + 4)) for i in range(len(quads))])
-        draw(hollow, _rect(-half + 0.016, -RAD, end + 0.012, RAD, 0.012), ink_hollow)
+        draw(hollow, _rect(-half + 0.016, -rad, end + 0.012, rad, 0.012), ink_hollow)
 
         # The oil lies level in the world while the joint tips, and sloshes after it is tipped.
         slosh = place.get("slosh", {})
@@ -419,7 +424,7 @@ def _cutaway(textures, place):
         decay = math.exp(-since * 1.6) if since >= 0 else 0.0
         phi = slosh.get("amp", 0.22) * decay * math.sin(slosh.get("freq", 7.0) * since) if since >= 0 else 0.0
         m = math.tan(phi)
-        level = (place.get("fill", 0.9) - 0.5) * 2 * RAD
+        level = (place.get("fill", 0.9) - 0.5) * 2 * rad
         top = []
         u0, u1 = -half + 0.016, end + 0.012
         count = 36
@@ -427,29 +432,29 @@ def _cutaway(textures, place):
             u = u0 + (u1 - u0) * i / count
             v = (level + u * (m * cs - sn)) / (cs + m * sn)
             v += 0.006 * decay * math.sin(26 * u + 9 * since) if since >= 0 else 0.0
-            top.append((u, max(-RAD, min(RAD, v))))
-        poly = top + [(u1, -RAD), (u0, -RAD)]
+            top.append((u, max(-rad, min(rad, v))))
+        poly = top + [(u1, -rad), (u0, -rad)]
         draw(oil, poly, ink_oil)
-        shine = [(u, min(RAD - 0.004, v - 0.012)) for u, v in top[6:-6] if v - 0.012 > -RAD + 0.01]
+        shine = [(u, min(rad - 0.004, v - 0.012)) for u, v in top[6:-6] if v - 0.012 > -rad + 0.01]
         if len(shine) > 3:
             band = [(u, v) for u, v in shine] + [(u, v - 0.006) for u, v in reversed(shine)]
             set_poly(oil_shine, band, next(order))
         else:
             set_poly(oil_shine, [(0, 0), (0, 0), (0, 0)], next(order))
         # The closed node at the left end.
-        draw(node, _rect(-half - 0.012, -RAD - WALL - 0.006, -half + 0.022, RAD + WALL + 0.006, 0.01), ink_node)
+        draw(node, _rect(-half - 0.012, -rad - thick - 0.006, -half + 0.022, rad + thick + 0.006, 0.01), ink_node)
         # The cork, twisting out of the mouth a little at a time.
-        cork_poly = _rect(end - 0.004 + out, -RAD * 0.96, half + 0.026 + out, RAD * 0.96, 0.01)
+        cork_poly = _rect(end - 0.004 + out, -rad * 0.96, half + 0.026 + out, rad * 0.96, 0.01)
         draw(cork, cork_poly, ink_cork)
         for k, mark in enumerate(cork_marks):
-            v = RAD * 0.62 * math.sin(twist * 5.0 + k * 2.1)
+            v = rad * 0.62 * math.sin(twist * 5.0 + k * 2.1)
             set_poly(mark, _rect(end + 0.02 + out, v - 0.0035, half + 0.012 + out, v + 0.0035), next(order))
         # A gold bead gathering at the rim below the cork.
         r = 0.026 * bead_size
         if r > 0.002:
-            bx, bz = half + 0.014 + out, -RAD - WALL - r * 0.4
-            draw(bead, _circle(bx, bz, r, r * 1.25), ink_bead)
-            set_poly(bead_shine, _circle(bx - r * 0.3, bz + r * 0.35, r * 0.28, r * 0.28, 12), next(order))
+            bx, bz = half + 0.014 + out, -rad - thick - r * 0.4 / fat
+            draw(bead, _circle(bx, bz, r, r * 1.25 / fat), ink_bead)
+            set_poly(bead_shine, _circle(bx - r * 0.3, bz + r * 0.35 / fat, r * 0.28, r * 0.28 / fat, 12), next(order))
         else:
             set_poly(bead, [(0, 0), (0, 0), (0, 0)], next(order))
             set_poly(ink_bead, [(0, 0), (0, 0), (0, 0)], next(order))

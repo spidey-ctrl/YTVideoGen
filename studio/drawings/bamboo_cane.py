@@ -63,9 +63,26 @@ def stick(cork):
         line(draw, [(LEFT + 24, 28), (LEFT + 24, TOP)], 7, (236, 200, 146, 255))
         line(draw, [(LEFT + 8, TOP + 24), (RIGHT - 8, TOP + 24)], 8)
     else:
-        draw.ellipse(box(LEFT - 4, TOP - 34, RIGHT + 4, TOP + 34), fill=BAMBOO, outline=INK, width=9 * SS)
-        draw.ellipse(box(LEFT + 14, TOP - 20, RIGHT - 14, TOP + 22), fill=(58, 36, 16, 255), outline=INK, width=6 * SS)
-        line(draw, curve((LEFT + 24, TOP - 8), (90, TOP - 14), (RIGHT - 24, TOP - 8)), 5, (110, 78, 36, 255))
+        # An open mouth: a wide bamboo rim, a deep dark hollow, and a gold ring of oil round the lip.
+        draw.ellipse(box(LEFT - 6, TOP - 40, RIGHT + 6, TOP + 40), fill=BAMBOO, outline=INK, width=9 * SS)
+        draw.ellipse(box(LEFT + 8, TOP - 28, RIGHT - 8, TOP + 28), fill=GOLD, outline=INK, width=6 * SS)
+        draw.ellipse(box(LEFT + 20, TOP - 20, RIGHT - 20, TOP + 20), fill=(34, 20, 8, 255), outline=INK, width=6 * SS)
+        line(draw, curve((LEFT + 30, TOP - 8), (90, TOP - 14), (RIGHT - 30, TOP - 8)), 5, (90, 62, 28, 255))
+        line(draw, curve((LEFT + 14, TOP - 18), (LEFT + 24, TOP - 26), (LEFT + 44, TOP - 28)), 5, GOLD_LIGHT)
+    return image
+
+
+def cork_loose():
+    """The cork on its own, 120 x 160: a tan stopper with a darker top face, grain dots and an ink line."""
+    image = canvas(120, 160)
+    draw = ImageDraw.Draw(image)
+    draw.rounded_rectangle(box(18, 30, 102, 148), radius=14 * SS, fill=CORK, outline=INK, width=8 * SS)
+    draw.ellipse(box(18, 10, 102, 52), fill=(226, 184, 124, 255), outline=INK, width=8 * SS)
+    rng = random.Random(3)
+    for _ in range(22):
+        x, y = rng.randint(30, 90), rng.randint(64, 138)
+        draw.ellipse(box(x - 4, y - 3, x + 4, y + 3), fill=CORK_DARK)
+    line(draw, [(34, 62), (34, 136)], 6, (240, 208, 152, 255))
     return image
 
 
@@ -83,3 +100,4 @@ def draw(folder):
     save(stick(True), folder / "bamboo_cane_stick_cork.png")
     save(stick(False), folder / "bamboo_cane_stick_open.png")
     save(drop(), folder / "bamboo_cane_drop.png")
+    save(cork_loose(), folder / "bamboo_cane_cork.png")
