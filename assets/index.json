@@ -170,6 +170,25 @@
         "horse_*.png"
       ],
       "description": "Draught horse: drawn puppet with jointed legs, leather collar, trace strap and rope, in bay, chestnut and grey coats; side and rear views; stand, walk, strain, stamp, skid, toss, tired; hoof dust; one entry can place a whole team of eight with a rope to the ball"
+    },
+    {
+      "id": "water_surface_cutaway",
+      "kind": "prop",
+      "source": "studio/blender/water_surface_cutaway.py",
+      "description": "Mechanism picture for water and an oil film: a see-through glass slice of water seen from the side, or the same water from straight above. Meshes recomputed every frame: tiny wind ripples growing into rounded waves, a thin gold film that flattens the water under it with gold dots and push arrows, a floating leaf, a gold drop and spreading film from above. Pair with air_marks for wind wisps"
+    },
+    {
+      "id": "derwent_water",
+      "kind": "set",
+      "source": "studio/blender/derwent_water.py",
+      "draw": "studio/drawings/derwent_water.py",
+      "uses": [
+        "water_surface_cutaway"
+      ],
+      "textures": [
+        "derwent_water_*.png"
+      ],
+      "description": "First version of Derwent Water: grey-blue lake under a drawn sky with three ridges of wooded fells, reed clumps, a pebble shore at the left; chop drawn as raised crests that come and go, and a glassy calm patch with a gold film edge that can spread"
     }
   ]
 }

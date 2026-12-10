@@ -1,0 +1,387 @@
+{
+ "characters": {},
+ "shots": [
+  {
+   "id": "s15",
+   "from": [
+    "n8",
+    6
+   ],
+   "assets": [
+    "water_surface_cutaway",
+    "air_marks"
+   ],
+   "focal_mm": 35,
+   "f_stop": 11,
+   "cam": [
+    [
+     -0.35,
+     -1.15,
+     0.1
+    ],
+    [
+     -0.2,
+     -0.8,
+     0.1
+    ]
+   ],
+   "look": [
+    [
+     -0.35,
+     0,
+     -0.07
+    ],
+    [
+     -0.2,
+     0,
+     -0.07
+    ]
+   ],
+   "place": [
+    {
+     "asset": "water_surface_cutaway",
+     "name": "water",
+     "view": "side",
+     "span": 2.0,
+     "ripple": [
+      [
+       0,
+       0.004
+      ],
+      [
+       2.0,
+       0.009
+      ]
+     ],
+     "wave": 0.03
+    },
+    {
+     "asset": "air_marks",
+     "name": "air",
+     "wisps": [
+      {
+       "box": [
+        -0.9,
+        -0.09,
+        0.05,
+        0.5,
+        -0.09,
+        0.35
+       ],
+       "count": 6,
+       "size": 0.3,
+       "drift": 0.0,
+       "seed": 2,
+       "start": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s16",
+   "from": [
+    "n8",
+    12
+   ],
+   "assets": [
+    "water_surface_cutaway",
+    "air_marks"
+   ],
+   "focal_mm": 35,
+   "f_stop": 11,
+   "cam": [
+    [
+     0.0,
+     -0.95,
+     0.12
+    ],
+    [
+     0.35,
+     -1.35,
+     0.12
+    ]
+   ],
+   "look": [
+    [
+     0.0,
+     0,
+     -0.04
+    ],
+    [
+     0.35,
+     0,
+     -0.04
+    ]
+   ],
+   "place": [
+    {
+     "asset": "water_surface_cutaway",
+     "name": "water",
+     "view": "side",
+     "span": 1.44,
+     "ripple": 0.012,
+     "wave": 0.11,
+     "leaf": [
+      [
+       0,
+       0.05
+      ],
+      [
+       1.44,
+       0.55
+      ]
+     ],
+     "lambda_max": 0.75
+    },
+    {
+     "asset": "air_marks",
+     "name": "air",
+     "wisps": [
+      {
+       "box": [
+        -0.9,
+        -0.09,
+        0.1,
+        0.9,
+        -0.09,
+        0.5
+       ],
+       "count": 7,
+       "size": 0.4,
+       "drift": 0.0,
+       "seed": 3,
+       "start": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s18",
+   "from": [
+    "n10",
+    2
+   ],
+   "assets": [
+    "water_surface_cutaway"
+   ],
+   "focal_mm": 35,
+   "f_stop": 11,
+   "cam": [
+    [
+     0,
+     -0.02,
+     1.1
+    ],
+    [
+     0,
+     -0.02,
+     1.8
+    ]
+   ],
+   "look": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "place": [
+    {
+     "asset": "water_surface_cutaway",
+     "name": "water",
+     "view": "top",
+     "span": 2.62,
+     "drop": 0.3,
+     "film": [
+      [
+       0,
+       0
+      ],
+      [
+       0.35,
+       0.0
+      ],
+      [
+       0.5,
+       0.05
+      ],
+      [
+       2.62,
+       0.85
+      ]
+     ],
+     "dots": 26,
+     "arrows": [
+      [
+       0,
+       0
+      ],
+      [
+       1.1,
+       0
+      ],
+      [
+       1.8,
+       1
+      ]
+     ],
+     "rough": 1
+    }
+   ]
+  },
+  {
+   "id": "s20",
+   "from": [
+    "n11",
+    7
+   ],
+   "assets": [
+    "water_surface_cutaway",
+    "air_marks"
+   ],
+   "focal_mm": 35,
+   "f_stop": 11,
+   "cam": [
+    [
+     -0.03,
+     -1.1,
+     0.1
+    ],
+    [
+     0.03,
+     -1.1,
+     0.1
+    ]
+   ],
+   "look": [
+    [
+     -0.03,
+     0,
+     -0.03
+    ],
+    [
+     0.03,
+     0,
+     -0.03
+    ]
+   ],
+   "place": [
+    {
+     "asset": "water_surface_cutaway",
+     "name": "water",
+     "view": "side",
+     "span": 2.24,
+     "ripple": 0.02,
+     "wave": 0.08,
+     "film": [
+      0.0,
+      1.2
+     ],
+     "streaks": {
+      "lanes": [
+       0.075,
+       0.115,
+       0.16,
+       0.21
+      ],
+      "speed": 0.9,
+      "length": 0.55,
+      "seed": 2
+     }
+    },
+    {
+     "asset": "air_marks",
+     "name": "air",
+     "wisps": [
+      {
+       "box": [
+        -0.7,
+        -0.09,
+        0.12,
+        0.7,
+        -0.09,
+        0.26
+       ],
+       "count": 4,
+       "size": 0.28,
+       "drift": 0.35,
+       "seed": 4,
+       "start": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s21",
+   "from": [
+    "n11",
+    14
+   ],
+   "assets": [
+    "derwent_water"
+   ],
+   "focal_mm": 28,
+   "f_stop": 11,
+   "cam": [
+    [
+     0,
+     -0.5,
+     0.7
+    ],
+    [
+     0,
+     0.2,
+     0.75
+    ]
+   ],
+   "look": [
+    [
+     0,
+     10,
+     -1.0
+    ],
+    [
+     0,
+     10,
+     -1.0
+    ]
+   ],
+   "place": [
+    {
+     "asset": "derwent_water",
+     "name": "lake",
+     "span": 2.37,
+     "patch": {
+      "at": [
+       0,
+       1.2
+      ],
+      "wide": 1.8,
+      "radius": [
+       [
+        0,
+        1.5
+       ],
+       [
+        2.37,
+        1.65
+       ]
+      ]
+     },
+     "viewer": [
+      0,
+      -0.5
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -434,15 +434,14 @@
    "end": 41.47,
    "words": "and leaves the water as smooth as it found it.",
    "set": "derwent_water",
-   "on_screen": "Derwent Water seen wide. The foreground is a calm glassy patch with sky reflected in it; beyond it the lake is rippled. Franklin stands at the left edge, cane in hand, wind wisps blowing over the calm.",
-   "action": "The wisps slide along above the smooth patch and leave it still; Franklin lowers the cane to his side and breathes out with a satisfied smile.",
-   "framing": "Wide shot, low angle from the water, the calm patch filling the lower half, Franklin's figure at the left edge.",
-   "camera": "Slow pull back across the water.",
+   "on_screen": "Derwent Water seen low and close over the water, no wind drawn. In the near foreground is a glassy calm patch with the sky reflected in it, its edge marked by a thin gold line. Beyond the gold edge the lake is choppy, with inked wave crests. Franklin stands small at the left edge in the same low view, bamboo cane in hand.",
+   "action": "Nothing moves on the calm patch, while the choppy water beyond it keeps rocking. Franklin lowers the bamboo cane to his side and breathes out with a satisfied smile.",
+   "framing": "Low, close shot just above the water. The calm gold-edged patch fills the lower half, the choppy water sits above it, and Franklin's small figure stands at the left edge.",
+   "camera": "Slow push-in toward the calm patch.",
    "assets": [
     "derwent_water",
     "franklin",
-    "bamboo_cane",
-    "air_marks"
+    "bamboo_cane"
    ],
    "speaker_face_visible": null
   },
