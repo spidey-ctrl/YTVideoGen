@@ -32,3 +32,9 @@ Failed after 3 rounds. Last verdict (assets3): everything PASS except framing. T
 ## New assets that pass
 
 gentleman, clapham_pond, study_room (study, society and print dressings), letter and teaspoon each pass in at least one Shot: s09 (study, letter), s22 (pond), s23 (teaspoon) and s26 (society hall, grey-wigged men) pass all 7 checks in the last verdict.
+
+## Resolved on 2026-12-10
+
+The Director revised s07, s17 and s29 (shot_plan.json) so that a 9:16 frame can hold them, and the Builder redrew them. A fresh Critic passed all 7 checks on each: s17 in out/story_02/stills_review/revised1, s07 and s29 in revised2 (not in git). s07, s17 and s29 are no longer known fails. Minor notes the Critic left in the evidence: s07 men look slightly sunk in the pebbles and Pringle's wig is about 42 px from the left edge in the last frame; s29 page bottom is about 30 px from the bottom edge; s17 ripple ring runs off the right edge; the pond, study and lectern Shots have flat backgrounds.
+
+Still open: s02, s03, s06, s08, s10, s24, s27 and s30 in shots.json are placeholders and must be replaced by the Director's real Shots in the full Shot list.

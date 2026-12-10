@@ -42,6 +42,10 @@ Place settings, "cutaway" view:
     fat         how much taller the chamber and wall are drawn than life (default 1), for a clear diagram
     backdrop    "room" (default: window, table) or "none", to stand the joint in front of another set
     open        true: no cork in the mouth; the mouth is drawn open, a dark hollow in a gold rim
+    stalk       how much stalk shows left of the joint (default 0.2; 0 draws none, the joint ends in its closed node)
+    reach       with tube: how much longer the tube runs to the left of the usual joint (default 0)
+    tube        true (with open): the joint is drawn as a solid bamboo tube, not cut open: dark node rings along its
+                length and an open mouth that is a dark hollow in a bamboo rim; no oil inside (the oil only pours)
     pour        {"at", "to_z", "width", "drop_size", "ring_size", "sideways"} as the cane's "drop": the oil runs from
                 the open mouth in a stream, with a drop and rings where it lands; "stream" keys 0..1 as the cane's
     cork_at     [x, y, z] (and cork_size): a loose cork drawn there, e.g. held in a hand
@@ -294,7 +298,8 @@ def _cutaway(textures, place):
     bead_shine = part("bead_shine", OIL_LIGHT)
     half = LONG / 2
     is_open = bool(place.get("open", False))
-    ink_rim, rim = part("ink_rim", INK), part("rim", OIL)
+    tube = bool(place.get("tube", False)) and is_open
+    ink_rim, rim = part("ink_rim", INK), part("rim", "dfe27a" if tube else OIL)
     ink_mouth, mouth_dark = part("ink_mouth", INK), part("mouth_dark", "3a2410")
     materials = {}
 
@@ -317,6 +322,7 @@ def _cutaway(textures, place):
     if place.get("cork_at") is not None:
         loose = c.card(f"{name}_loose", 0.05, 0.0667, drawn("bamboo_cane_cork"))
         loose.visible_shadow = False
+    bands = [(part(f"band_ink{i}", INK), part(f"band{i}", RING)) for i in range(4)] if tube else []
     fibre = part("fibre", "a2ae44")
     fibre_stub = part("fibre_stub", "a2ae44")
     rng = random.Random(5)
@@ -423,7 +429,7 @@ def _cutaway(textures, place):
         if is_open:
             end = half - 0.012
         # The stalk to the left: a stretch of bamboo with its own ring, cut off in a zigzag.
-        cut = -half - 0.2
+        cut = -half - float(place.get("stalk", 0.2))
         quads, quads_stub = [], []
         for u0, length, across, strip in fibres:
             v = (rad + thick * (0.15 + 0.6 * across)) * (1 if strip else -1)
@@ -435,22 +441,30 @@ def _cutaway(textures, place):
             quads_stub.append(_rect(u0, v - 0.0012, u0 + 0.05, v + 0.0012))
         zig = [(cut + (0.012 if k % 2 else -0.004), -rad - thick + (2 * (rad + thick)) * k / 8) for k in range(9)]
         stalk = [(-half, -rad - thick * 0.9), (-half, rad + thick * 0.9)] + zig[::-1]
-        draw(stub, stalk, ink_stub)
-        draw(stub_dark, _rect(cut + 0.016, -rad - thick * 0.9 + 0.002, -half, -rad - thick * 0.3, 0.003))
-        if quads_stub:
-            d = next(order)
-            _fill(fibre_stub, [world(u, v, d) for q in quads_stub for u, v in q],
-                  [tuple(range(4 * i, 4 * i + 4)) for i in range(len(quads_stub))])
-        r2 = -half - 0.1
-        draw(ring2, _rect(r2 - 0.022, -rad - thick - 0.012, r2 + 0.022, rad + thick + 0.012, 0.012), ink_ring2)
+        if float(place.get("stalk", 0.2)) > 0:
+            draw(stub, stalk, ink_stub)
+            draw(stub_dark, _rect(cut + 0.016, -rad - thick * 0.9 + 0.002, -half, -rad - thick * 0.3, 0.003))
+            if quads_stub:
+                d = next(order)
+                _fill(fibre_stub, [world(u, v, d) for q in quads_stub for u, v in q],
+                      [tuple(range(4 * i, 4 * i + 4)) for i in range(len(quads_stub))])
+            r2 = -half - 0.1
+            draw(ring2, _rect(r2 - 0.022, -rad - thick - 0.012, r2 + 0.022, rad + thick + 0.012, 0.012), ink_ring2)
         # Outer wall with its light and dark strips, then the hollow chamber inside it.
-        draw(wall, _rect(-half, -rad - thick, half + 0.004, rad + thick, 0.014), ink_body)
-        draw(wall_dark, _rect(-half + 0.01, -rad - thick + 0.002, half, -rad - thick * 0.45, 0.004))
-        draw(wall_light, _rect(-half + 0.01, rad + thick * 0.35, half, rad + thick - 0.003, 0.004))
+        left = -half - (float(place.get("reach", 0.0)) if tube else 0.0)
+        draw(wall, _rect(left, -rad - thick, half + 0.004, rad + thick, 0.014), ink_body)
+        draw(wall_dark, _rect(left + 0.01, -rad - thick + 0.002, half, -rad - thick * 0.45, 0.004))
+        draw(wall_light, _rect(left + 0.01, rad + thick * 0.35, half, rad + thick - 0.003, 0.004))
         d = next(order)
         _fill(fibre, [world(u, v, d) for q in quads for u, v in q],
               [tuple(range(4 * i, 4 * i + 4)) for i in range(len(quads))])
-        draw(hollow, _rect(-half + 0.016, -rad, end + 0.012, rad, 0.012), ink_hollow)
+        if tube:
+            # A solid tube: dark node rings across the wall along its length instead of a chamber.
+            for k, (ink_band, band) in enumerate(bands):
+                u = left + 0.09 + 0.085 * k
+                draw(band, _rect(u - 0.011, -rad - thick - 0.01, u + 0.011, rad + thick + 0.01, 0.008), ink_band)
+        else:
+            draw(hollow, _rect(-half + 0.016, -rad, end + 0.012, rad, 0.012), ink_hollow)
 
         # The oil lies level in the world while the joint tips, and sloshes after it is tipped.
         slosh = place.get("slosh", {})
@@ -468,20 +482,25 @@ def _cutaway(textures, place):
             v += 0.006 * decay * math.sin(26 * u + 9 * since) if since >= 0 else 0.0
             top.append((u, max(-rad, min(rad, v))))
         poly = top + [(u1, -rad), (u0, -rad)]
-        draw(oil, poly, ink_oil)
+        if not tube:
+            draw(oil, poly, ink_oil)
         shine = [(u, min(rad - 0.004, v - 0.012)) for u, v in top[6:-6] if v - 0.012 > -rad + 0.01]
-        if len(shine) > 3:
+        if len(shine) > 3 and not tube:
             band = [(u, v) for u, v in shine] + [(u, v - 0.006) for u, v in reversed(shine)]
             set_poly(oil_shine, band, next(order))
         else:
             set_poly(oil_shine, [(0, 0), (0, 0), (0, 0)], next(order))
         # The closed node at the left end.
-        draw(node, _rect(-half - 0.012, -rad - thick - 0.006, -half + 0.022, rad + thick + 0.006, 0.01), ink_node)
+        draw(node, _rect(left - 0.012, -rad - thick - 0.006, left + 0.022, rad + thick + 0.006, 0.01), ink_node)
         # The cork, twisting out of the mouth a little at a time.
         if is_open:
             # No cork: the mouth is a dark hollow inside a gold rim, seen end on.
-            draw(rim, _circle(half + 0.004, 0, 0.034, rad + thick * 0.9, 28), ink_rim)
-            draw(mouth_dark, _circle(half + 0.012, 0, 0.02, rad * 0.86, 28), ink_mouth)
+            if tube:
+                draw(rim, _circle(half + 0.004, 0, 0.04, rad + thick * 0.95, 28), ink_rim)
+                draw(mouth_dark, _circle(half + 0.012, 0, 0.026, rad * 0.8, 28), ink_mouth)
+            else:
+                draw(rim, _circle(half + 0.004, 0, 0.034, rad + thick * 0.9, 28), ink_rim)
+                draw(mouth_dark, _circle(half + 0.012, 0, 0.02, rad * 0.86, 28), ink_mouth)
         else:
             cork_poly = _rect(end - 0.004 + out, -rad * 0.96, half + 0.026 + out, rad * 0.96, 0.01)
             draw(cork, cork_poly, ink_cork)

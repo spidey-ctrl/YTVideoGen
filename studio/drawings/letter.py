@@ -154,9 +154,6 @@ def printed():
     draw.rectangle(box(70, 240, 140, 330), fill=BLACK)
     draw.rectangle(box(88, 258, 122, 312), fill=PAPER)
     shape(image, [(w // 2 - 70, h - 90), (w // 2, h - 150), (w // 2 + 70, h - 90), (w // 2, h - 60)], BLACK, 0, round_=False)
-    # A wet gleam across the page.
-    for x0 in (w * 0.55, w * 0.62):
-        line(ImageDraw.Draw(image), [(x0, 60), (x0 - 160, 420)], 12, (255, 255, 255, 70))
     return image
 
 
