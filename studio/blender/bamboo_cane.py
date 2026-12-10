@@ -23,6 +23,7 @@ Place settings, "cane" view (times in seconds from the start of the Shot; "keys"
                 (default 0), "width" of the stream (0.011 m), "drop_size" and "ring_size" (1 each)}; the stream's head follows it
                 down, and rings spread over the water where it lands
     bead        keys 0..1: a gold bead at the top rim
+    cork_at     [x, y, z] (and cork_size): where the cork that came out lies or is held, drawn there
 
 It publishes empties other assets can hold on to: <name>.grip (where a hand closes on it, `hold` metres from
 the foot), <name>.tip (the foot), <name>.mouth (the top), <name>.joint (the middle of the top joint), <name>.knock and <name>.knock2 (two spots low on the stick, to tap from). A hand
@@ -114,6 +115,10 @@ def _circle(cx, cy, rx, ry, count=24):
     return [(cx + rx * math.cos(i * math.tau / count), cy + ry * math.sin(i * math.tau / count)) for i in range(count)]
 
 
+def turn_toward(camera, point):
+    return (camera - point).normalized()
+
+
 def build(textures, place):
     if place.get("view", "cane") == "cutaway":
         return _cutaway(textures, place)
@@ -137,6 +142,10 @@ def _cane(textures, place):
     grip, tip, mouth, joint, knock, knock2 = (c.empty(f"{name}.{label}") for label in ("grip", "tip", "mouth", "joint", "knock", "knock2"))
     drop = c.card(f"{name}_drop", 0.05, 0.075, drawn("bamboo_cane_drop"))
     bead = c.card(f"{name}_bead", 0.05, 0.075, drawn("bamboo_cane_drop"))
+    loose_ink = c.card(f"{name}_loose_ink", 0.062, 0.084, c.flat_material(f"{name}_loose_ink", INK))
+    loose = c.card(f"{name}_loose", 0.05, 0.072, c.flat_material(f"{name}_loose", CORK))
+    for obj in (loose_ink, loose):
+        obj.hide_render = True
     gold = c.flat_material(f"{name}_oil", OIL)
     outline = c.flat_material(f"{name}_oil_ink", INK)
     stream = c.mesh_object(f"{name}_stream", [], [], gold)
@@ -180,7 +189,7 @@ def _cane(textures, place):
             height = mouth_pos.z - water
             flight = math.sqrt(2 * max(height, 0.05) / G)
             fall = t - spec["at"]
-            sideways = right * 0.45 * (1 if axis.dot(right) >= 0 else -1) * (1 if abs(tilt) > 0.2 else 0.0)
+            sideways = right * spec.get("sideways", 0.45) * (1 if axis.dot(right) >= 0 else -1) * (1 if abs(tilt) > 0.2 else 0.0)
 
             def along(tau):
                 return mouth_pos + sideways * tau + Vector((0, 0, -0.5 * G * tau * tau))
@@ -223,6 +232,16 @@ def _cane(textures, place):
                             faces.append((2 * i, 2 * i + 1, 2 * j + 1, 2 * j))
                         _fill(obj, verts, faces)
                         obj.hide_render = False
+        spot = place.get("cork_at")
+        if spot is not None:
+            # The cork that came out of the top, lying or held where the Shot says.
+            eye = Vector(c.track(spot, t))
+            yawd = math.atan2(camera.x - eye.x, -(camera.y - eye.y))
+            for k, obj in enumerate((loose_ink, loose)):
+                obj.hide_render = False
+                obj.matrix_world = (Matrix.Translation(eye + Vector((0, 0, 0.02)) + turn_toward(camera, eye) * (0.01 * k))
+                                    @ Matrix.Rotation(yawd, 4, "Z") @ Matrix.Rotation(0.4, 4, "Y")
+                                    @ Matrix.Scale(place.get("cork_size", 1.0), 4))
         size = c.track(place.get("bead", 0.0), t)
         bead.hide_render = size <= 0.02
         if not bead.hide_render:
