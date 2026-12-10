@@ -1,0 +1,86 @@
+{
+ "hero_object": "a bamboo walking cane with oil hidden inside",
+ "cast": {},
+ "lines": [
+  {
+   "id": "n1",
+   "speaker": "narrator",
+   "text": "In 1772, Benjamin Franklin stood at a lake and quieted the waves with oil he kept inside his walking cane."
+  },
+  {
+   "id": "n2",
+   "speaker": "narrator",
+   "text": "The cane was bamboo, and its hollow top joint held the oil."
+  },
+  {
+   "id": "n3",
+   "speaker": "narrator",
+   "text": "Franklin had come to Derwent Water with John Pringle and William Brownrigg."
+  },
+  {
+   "id": "n4",
+   "speaker": "narrator",
+   "text": "They watched the waves go quiet."
+  },
+  {
+   "id": "n5",
+   "speaker": "narrator",
+   "text": "A minister named James Farish heard the story and refused to believe it."
+  },
+  {
+   "id": "n6",
+   "speaker": "narrator",
+   "text": "So he wrote to Brownrigg and asked for a true account."
+  },
+  {
+   "id": "n7",
+   "speaker": "narrator",
+   "text": "Brownrigg passed the letter to Franklin, and Franklin answered with a letter of his own."
+  },
+  {
+   "id": "n8",
+   "speaker": "narrator",
+   "text": "His answer was simple. Wind catches on water and raises tiny wrinkles, the seeds of big waves."
+  },
+  {
+   "id": "n9",
+   "speaker": "narrator",
+   "text": "Oil changes that."
+  },
+  {
+   "id": "n10",
+   "speaker": "narrator",
+   "text": "Oil spreads wide on water, because its own particles push apart."
+  },
+  {
+   "id": "n11",
+   "speaker": "narrator",
+   "text": "Franklin wrote that the wind cannot easily catch on that film. It slides over, and leaves the water as smooth as it found it."
+  },
+  {
+   "id": "n12",
+   "speaker": "narrator",
+   "text": "His other test was at a pond on Clapham Common."
+  },
+  {
+   "id": "n13",
+   "speaker": "narrator",
+   "text": "There, one teaspoon of oil produced an instant calm over a space of several yards square."
+  },
+  {
+   "id": "n14",
+   "speaker": "narrator",
+   "text": "Brownrigg read Franklin's letter to the Royal Society in June 1774, and it was printed in the Philosophical Transactions."
+  },
+  {
+   "id": "n15",
+   "speaker": "narrator",
+   "text": "Franklin's idea behind it all: a small power, working again and again, can produce a great action."
+  },
+  {
+   "id": "n16",
+   "speaker": "narrator",
+   "text": "One small pour, spread wide, and the wind slides by."
+  }
+ ]
+}

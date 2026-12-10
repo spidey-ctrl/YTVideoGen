@@ -97,6 +97,28 @@ class Plan(unittest.TestCase):
         self.plan("move", "a", ok=False)
         self.plan("reject", "a", "--reason", " ", ok=False)
 
+    def test_a_chosen_entry_gets_a_short_folder_and_the_writers_request(self):
+        self.short("story_01")
+        self.add("a")
+        self.assertIn("only a chosen entry", self.plan("start", "a", ok=False))
+        self.plan("move", "a"), self.plan("move", "a")
+        self.plan("start", "a")
+        entry = self.entries()["a"]
+        self.assertEqual(entry["short"], "story_02")
+        request = (self.shorts / "story_02" / "writer_request.md").read_text()
+        self.assertIn("Ball", request)
+        self.assertIn("script.json", request)
+        self.assertFalse((self.shorts / "story_02" / "script.json").exists())
+        self.assertIn("already has the Short", self.plan("start", "a", ok=False))
+
+    def test_no_script_means_the_entry_cannot_become_scripted(self):
+        self.add("a")
+        self.plan("move", "a"), self.plan("move", "a")
+        self.plan("start", "a")
+        said = self.plan("move", "a", ok=False)
+        self.assertIn("no script yet", said)
+        self.assertNotIn("Traceback", said)
+
     def test_bad_metrics_and_duplicate_ids_are_refused(self):
         self.add("a")
         self.plan("metrics", "a", "--watch-through", "62", "--views-7d", "10", ok=False)

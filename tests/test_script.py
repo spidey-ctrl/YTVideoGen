@@ -163,5 +163,13 @@ class Script(unittest.TestCase):
         self.assertNotIn("approval", self.record())
 
 
+    def test_a_short_with_no_script_is_refused_not_crashed(self):
+        (self.short / "script.json").unlink()
+        done = subprocess.run([sys.executable, "-m", "studio.short", str(self.short), "--status"],
+                              cwd=ROOT, capture_output=True, text=True)
+        self.assertNotIn("Traceback", done.stderr)
+        self.assertIn("has no script yet", done.stdout + done.stderr)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -5,6 +5,7 @@
     .venv/bin/python -m studio.plan move ID            move an entry to its next status, if that stage has passed
     .venv/bin/python -m studio.plan reject ID --reason "..."
     .venv/bin/python -m studio.plan metrics ID --watch-through 0.62 --views-7d 1200
+    .venv/bin/python -m studio.plan start ID                 a chosen entry gets its Short folder and the Writer's request
     .venv/bin/python -m studio.plan niche add ID --name "..." --shorts 3     a candidate niche to test
     .venv/bin/python -m studio.plan niche list
 
@@ -57,6 +58,8 @@ def unmet(entry: dict, target: str, shorts_dir: Path) -> str:
     if target in ("scripted", "animatic_approved", "final_approved") and short is None:
         return f"{entry['id']} has no Short yet: add one with --short."
     if target == "scripted":
+        if not (short / "script.json").is_file():
+            return f"no script yet in {short}: give the writer {short / 'writer_request.md'}."
         return approval_stop(short)
     if target == "animatic_approved" and not (short / "animatic_approval.json").is_file():
         return f"Approval Stop 2: no animatic approval in {short}."
@@ -81,6 +84,8 @@ def command_add(plan: dict, args) -> str:
     entry = {"id": entry_id, "title": args.title, "niche": args.niche, "status": "idea", "history": []}
     if args.short:
         entry["short"] = args.short
+    if args.hero_object:
+        entry["hero_object"] = args.hero_object
     stamp(entry, "idea")
     plan["entries"].append(entry)
     return f"Added {entry_id} as idea."
@@ -119,6 +124,52 @@ def command_metrics(plan: dict, args) -> str:
     return f"Metrics saved for {args.id}."
 
 
+def next_short_id(shorts_dir: Path) -> str:
+    numbers = [int(p.name[6:]) for p in shorts_dir.glob("story_[0-9]*") if p.name[6:].isdigit()] if shorts_dir.is_dir() else []
+    return f"story_{max(numbers, default=0) + 1:02d}"
+
+
+def writer_request(entry: dict, short: Path) -> str:
+    sources = "\n".join(f"- {url}" for url in entry.get("sources", [])) or "- none listed: find two durable sources"
+    checked = "The Critic has opened these sources and they support the facts below." if entry.get("sources_checked") \
+        else "These sources have NOT been checked by the Critic yet: open them yourself and cut any claim they don't support."
+    return f"""# Write the script for: {entry['title']}
+
+You are the Writer. Read `CONTEXT.md`, the "Script" section of `.scratch/studio/spec.md` and your role in
+`.agents/agents/writer.md`. This Story was chosen by the human from the Channel Plan (entry `{entry['id']}`,
+niche: {entry['niche']}). Do not propose other Stories.
+
+- Protagonist: {entry.get('protagonist', '(find one person to follow)')}
+- Hero Object: {entry.get('hero_object', '(find one drawable thing)')}
+- Mechanism: {entry.get('mechanism', '(find the cause and effect to show)')}
+- Hook: {entry.get('hook', '(a strange action with something at stake)')}
+
+Sources. {checked}
+
+{sources}
+
+Write `{short / 'script.json'}` and `{short / 'claims.json'}` in the formats in your role file. Then stop: the
+Critic judges them and the human approves them (Approval Stop 1). Check with
+`.venv/bin/python -m studio.script {short}`. You don't approve your own script.
+"""
+
+
+def command_start(plan: dict, args) -> str:
+    entry = find(plan, args.id)
+    if entry["status"] != "chosen":
+        raise SystemExit(f"{args.id} is {entry['status']}: only a chosen entry can start a Short.")
+    if entry.get("short"):
+        raise SystemExit(f"{args.id} already has the Short {entry['short']}.")
+    name = args.short or next_short_id(args.shorts_dir)
+    short = args.shorts_dir / name
+    if short.exists():
+        raise SystemExit(f"{short} already exists.")
+    short.mkdir(parents=True)
+    (short / "writer_request.md").write_text(writer_request(entry, short), encoding="utf-8")
+    entry["short"] = name
+    return f"{args.id} is Short {name}. Give the writer {short / 'writer_request.md'}."
+
+
 def command_niche(plan: dict, args) -> str:
     niches = plan.setdefault("niches", [])
     if args.action == "list":
@@ -150,6 +201,7 @@ def main(argv=None) -> int:
     p.add_argument("--niche", required=True)
     p.add_argument("--id")
     p.add_argument("--short")
+    p.add_argument("--hero-object", help="so that the Plan never proposes the same Story again")
     sub.add_parser("move").add_argument("id")
     p = sub.add_parser("reject")
     p.add_argument("id")
@@ -158,6 +210,9 @@ def main(argv=None) -> int:
     p.add_argument("id")
     p.add_argument("--watch-through", type=float, required=True)
     p.add_argument("--views-7d", type=int, required=True)
+    p = sub.add_parser("start")
+    p.add_argument("id")
+    p.add_argument("--short", help="the Short's folder name; default the next story_NN")
     p = sub.add_parser("niche")
     p.add_argument("action", choices=("add", "list"))
     p.add_argument("id", nargs="?")
@@ -167,7 +222,7 @@ def main(argv=None) -> int:
 
     plan = load(args.plan_file)
     handler = {"list": command_list, "add": command_add, "move": command_move,
-               "reject": command_reject, "metrics": command_metrics, "niche": command_niche}[args.command]
+               "reject": command_reject, "metrics": command_metrics, "niche": command_niche, "start": command_start}[args.command]
     message = handler(plan, args)
     if args.command != "list" and not (args.command == "niche" and args.action == "list"):
         save(args.plan_file, plan)

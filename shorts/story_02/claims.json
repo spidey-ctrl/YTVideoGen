@@ -1,0 +1,121 @@
+{
+ "claims": [
+  {
+   "id": "c1",
+   "claim": "In summer 1772 Franklin, John Pringle and William Brownrigg went to Derwent Water, a lake, where Franklin demonstrated the wave-stilling effect of oil.",
+   "lines": [
+    "n1",
+    "n3"
+   ],
+   "sources": [
+    "https://physicstoday.aip.org/features/oil-on-troubled-waters-benjamin-franklin-and-the-honor-of-dutch-seamen"
+   ],
+   "support": "Franklin demonstrated the wave-stilling effect of a little oil he kept in the hollow upper joint of his bamboo cane."
+  },
+  {
+   "id": "c2",
+   "claim": "Franklin kept the oil in the hollow upper joint of his bamboo cane.",
+   "lines": [
+    "n1",
+    "n2"
+   ],
+   "sources": [
+    "https://physicstoday.aip.org/features/oil-on-troubled-waters-benjamin-franklin-and-the-honor-of-dutch-seamen"
+   ],
+   "support": "a little oil he kept in the hollow upper joint of his bamboo cane"
+  },
+  {
+   "id": "c3",
+   "claim": "At Derwent Water the waves were quieted by the oil.",
+   "lines": [
+    "n4"
+   ],
+   "sources": [
+    "https://physicstoday.aip.org/features/oil-on-troubled-waters-benjamin-franklin-and-the-honor-of-dutch-seamen"
+   ],
+   "support": "The article says the waves were quieted."
+  },
+  {
+   "id": "c4",
+   "claim": "James Farish, a reverend, could not believe the account, and wrote to Brownrigg asking for an authentic one.",
+   "lines": [
+    "n5",
+    "n6"
+   ],
+   "sources": [
+    "https://physicstoday.aip.org/features/oil-on-troubled-waters-benjamin-franklin-and-the-honor-of-dutch-seamen"
+   ],
+   "support": "Farish did not believe the account and wrote to Brownrigg for an authentic one."
+  },
+  {
+   "id": "c5",
+   "claim": "Brownrigg forwarded Farish's letter to Franklin, who replied in his 1773 letter.",
+   "lines": [
+    "n7"
+   ],
+   "sources": [
+    "https://physicstoday.aip.org/features/oil-on-troubled-waters-benjamin-franklin-and-the-honor-of-dutch-seamen"
+   ],
+   "support": "Brownrigg forwarded that letter to Franklin, who replied in his 1773 letter."
+  },
+  {
+   "id": "c6",
+   "claim": "Franklin explained that wind raises small wrinkles, the elements of future waves, and that oil spreads because its particles repel one another.",
+   "lines": [
+    "n8",
+    "n10"
+   ],
+   "sources": [
+    "https://physicstoday.aip.org/features/oil-on-troubled-waters-benjamin-franklin-and-the-honor-of-dutch-seamen"
+   ],
+   "support": "Oil reduces the wind's ability to raise wrinkles ('the elements of future waves'); oil spreads due to 'mutual repulsion between particles of oil'."
+  },
+  {
+   "id": "c7",
+   "claim": "Franklin wrote that the wind cannot easily catch on the oil film, but slides over it and leaves it smooth as it finds it.",
+   "lines": [
+    "n9",
+    "n11",
+    "n16"
+   ],
+   "sources": [
+    "https://physicstoday.aip.org/features/oil-on-troubled-waters-benjamin-franklin-and-the-honor-of-dutch-seamen"
+   ],
+   "support": "the wind 'cannot easily catch upon it, so as to raise the first wrinkles, but slides over it, and leaves it smooth as it finds it'"
+  },
+  {
+   "id": "c8",
+   "claim": "At the pond on Clapham Common, a teaspoon of oil produced an instant calm over a space of several yards square (Franklin's 1774 paper).",
+   "lines": [
+    "n12",
+    "n13"
+   ],
+   "sources": [
+    "https://physicstoday.aip.org/features/oil-on-troubled-waters-benjamin-franklin-and-the-honor-of-dutch-seamen"
+   ],
+   "support": "'a tea spoonful of oil produced an instant calm over a space of several yards square.'"
+  },
+  {
+   "id": "c9",
+   "claim": "Brownrigg read Franklin's letter to the Royal Society on 2 June 1774, and it was published in Philosophical Transactions.",
+   "lines": [
+    "n14"
+   ],
+   "sources": [
+    "https://physicstoday.aip.org/features/oil-on-troubled-waters-benjamin-franklin-and-the-honor-of-dutch-seamen"
+   ],
+   "support": "Brownrigg read that letter to the Royal Society on 2 June 1774 and it was published in Philosophical Transactions."
+  },
+  {
+   "id": "c10",
+   "claim": "Franklin's principle: 'a small power continually operating will produce a great action'.",
+   "lines": [
+    "n15"
+   ],
+   "sources": [
+    "https://physicstoday.aip.org/features/oil-on-troubled-waters-benjamin-franklin-and-the-honor-of-dutch-seamen"
+   ],
+   "support": "Franklin's key principle: a small power continually operating will produce a great action."
+  }
+ ]
+}

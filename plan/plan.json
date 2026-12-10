@@ -4,10 +4,22 @@
    "id": "franklin_oil_cane",
    "title": "The Cane That Calmed a Lake",
    "niche": "Old trick, hidden science",
-   "status": "idea",
+   "status": "scripted",
    "history": [
     {
      "status": "idea",
+     "on": "2026-12-10"
+    },
+    {
+     "status": "shortlisted",
+     "on": "2026-12-10"
+    },
+    {
+     "status": "chosen",
+     "on": "2026-12-10"
+    },
+    {
+     "status": "scripted",
      "on": "2026-12-10"
     }
    ],
@@ -52,7 +64,8 @@
      "reason": "@RicksClips3000 has a Short titled 'Why Sailors Carried Storm Oil' listed at 15M views on a third-party page (revid.ai); I could not open the channel or the video itself, so I only know the title and that number."
     }
    },
-   "sources_checked": true
+   "sources_checked": true,
+   "short": "story_02"
   },
   {
    "id": "cottingley_paper_fairies",
@@ -485,6 +498,40 @@
     }
    },
    "sources_checked": false
+  },
+  {
+   "id": "magdeburg_hemispheres",
+   "title": "A Child Opened What 16 Horses Couldn't",
+   "niche": "Old trick, hidden science",
+   "status": "final_approved",
+   "history": [
+    {
+     "status": "idea",
+     "on": "2026-12-10"
+    },
+    {
+     "status": "shortlisted",
+     "on": "2026-12-10"
+    },
+    {
+     "status": "chosen",
+     "on": "2026-12-10"
+    },
+    {
+     "status": "scripted",
+     "on": "2026-12-10"
+    },
+    {
+     "status": "animatic_approved",
+     "on": "2026-12-10"
+    },
+    {
+     "status": "final_approved",
+     "on": "2026-12-10"
+    }
+   ],
+   "short": "story_01",
+   "hero_object": "the two copper hemispheres"
   }
  ],
  "niches": [
