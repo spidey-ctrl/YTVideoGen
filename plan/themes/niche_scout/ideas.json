@@ -1,0 +1,203 @@
+{
+  "theme": "niche_scout",
+  "ideas": [
+    {
+      "id": "franklin_oil_cane",
+      "title": "The Cane That Calmed a Lake",
+      "niche": "Old trick, hidden science",
+      "protagonist": "Benjamin Franklin",
+      "hero_object": "A bamboo walking cane with oil hidden inside",
+      "mechanism": "Wind drags on a rippled water surface to build waves. A teaspoon of oil spreads into a thin film that the wind slides over, so the ripples die across a wide patch of pond. Shown as a top-down view of the film spreading while wind lines slip past.",
+      "hook": "A man walks to a windy pond, taps his cane on the water, and half the pond goes flat.",
+      "sources": [
+        "https://physicstoday.aip.org/features/oil-on-troubled-waters-benjamin-franklin-and-the-honor-of-dutch-seamen",
+        "https://edu.rsc.org/resources/franklins-teaspoon-of-oil/574.article"
+      ],
+      "scores": {
+        "hook": {"score": 4, "reason": "A man stilling a wind-whipped pond with a cane is a strange action, though the stake is curiosity rather than danger unless the sailors' storm use is brought forward."},
+        "drawable": {"score": 5, "reason": "The cane is one clear object that can be drawn and shown again in the hand, on the water and tilting to pour oil."},
+        "mechanism_shown": {"score": 5, "reason": "The oil film spreading and wind sliding over it is a simple top-down animation that the camera can show directly."},
+        "sourced": {"score": 4, "reason": "Physics Today and the Royal Society of Chemistry both opened and agree on the Clapham pond, the teaspoon and the Royal Society paper; the exact date of the pond trial is uncertain, so the script must avoid a precise year."},
+        "novel": {"score": 5, "reason": "Nothing is in the Plan yet, so this is not a repeat by title or Hero Object."},
+        "fits_the_look": {"score": 4, "reason": "An ink-outlined man in a period coat beside a 3D pond with a flat water plane suits the Look; the oil film needs a simple shader or flat shape."},
+        "proven_elsewhere": {"score": 4, "reason": "@RicksClips3000 has a Short titled 'Why Sailors Carried Storm Oil' listed at 15M views on a third-party page (revid.ai); I could not open the channel or the video itself, so I only know the title and that number."}
+      }
+    },
+    {
+      "id": "haldane_canary_cage",
+      "title": "The Cage That Revived the Canary",
+      "niche": "Old trick, hidden science",
+      "protagonist": "John Scott Haldane",
+      "hero_object": "The canary resuscitation cage with an oxygen cylinder on top",
+      "mechanism": "Carbon monoxide hits a small bird's blood before it hits a miner. When the canary drops, the miner shuts the grilled door and opens the valve so oxygen floods the sealed cage. Shown as gas drifting through a tunnel, then the door and valve closing.",
+      "hook": "Miners carried a bird underground, and when it fell off its perch they sealed it in a cage to save its life.",
+      "sources": [
+        "https://collection.sciencemuseumgroup.org.uk/objects/co8412250/cage-for-reviving-canary-resuscitation-equipment",
+        "https://www.ripleys.com/stories/canary-resuscitator"
+      ],
+      "scores": {
+        "hook": {"score": 4, "reason": "The common idea is that the canary just dies as a warning, so a cage built to bring it back is a surprise with a life at stake."},
+        "drawable": {"score": 5, "reason": "The cage with its glass walls, grilled door and oxygen cylinder is one concrete object that can return in every Shot."},
+        "mechanism_shown": {"score": 5, "reason": "Gas in the tunnel, the bird dropping, the door closing and the oxygen valve are all visible actions."},
+        "sourced": {"score": 3, "reason": "The Science Museum Group object page and Ripley's both opened, but Ripley's is a popular source and the two disagree on dates (1896 to 1986 versus 1911), so the claims must stay vague on who invented the cage and when."},
+        "novel": {"score": 5, "reason": "Nothing is in the Plan yet, so it is not a repeat by title or Hero Object."},
+        "fits_the_look": {"score": 4, "reason": "An ink-outlined miner and a small bird in a 3D tunnel set with a lamp is a good fit; the bird is a new animated asset."},
+        "proven_elsewhere": {"score": 3, "reason": "@RicksClips3000 makes old-practice-with-a-hidden-reason Shorts such as 'What the Grave Bell Really Meant' (12M, per a revid.ai listing); I could not open the channel to confirm how close the format is."}
+      }
+    },
+    {
+      "id": "lind_lemons_salisbury",
+      "title": "Twelve Sailors and Six Cures",
+      "niche": "Old trick, hidden science",
+      "protagonist": "James Lind",
+      "hero_object": "A lemon on a ship's mess table",
+      "mechanism": "Lind split twelve scurvy sufferers into six pairs, each given one different remedy on the same diet. Only the pair given citrus recovered fast. Shown as six pairs at six mess tables, with a visible health bar per pair across the days.",
+      "hook": "A ship's doctor gave twelve dying sailors twelve different cures, including sea water.",
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC539665",
+        "https://www.jameslindlibrary.org/?p=1172"
+      ],
+      "scores": {
+        "hook": {"score": 4, "reason": "Handing six different remedies, one of them sea water, to dying men is a strange action with real stakes."},
+        "drawable": {"score": 4, "reason": "The lemon is one drawable object, though the Story also has six different remedies that must not blur it."},
+        "mechanism_shown": {"score": 4, "reason": "The six-pair comparison is easy to lay out on screen; the reason citrus works (vitamin C) was unknown then and has to be added as a caption or insert."},
+        "sourced": {"score": 3, "reason": "The PMC article and the James Lind Library page both opened, but the PMC article argues the ship's records conflict with Lind's own account, so the claims must follow Lind's report and say so."},
+        "novel": {"score": 5, "reason": "Nothing is in the Plan yet, so this is new by title and Hero Object."},
+        "fits_the_look": {"score": 4, "reason": "Ink-outlined sailors and a doctor in a 3D wooden ship set are a natural fit for the Look."},
+        "proven_elsewhere": {"score": 3, "reason": "@RicksClips3000 has sailor and sea Shorts such as 'Why Sailors Carried Storm Oil' (15M, per a revid.ai listing); I could not open the channel to confirm a similar medical-trial Short exists."}
+      }
+    },
+    {
+      "id": "apollo13_scrubber_adapter",
+      "title": "The Square Filter in a Round Hole",
+      "niche": "Improvised rescue",
+      "protagonist": "Jack Swigert",
+      "hero_object": "The taped-together carbon dioxide canister adapter",
+      "mechanism": "Carbon dioxide builds up in the lunar module's air. A square filter from the command module is taped inside a bag and hose so the fan pulls the cabin air through it, scrubbing the carbon dioxide out. Shown as air arrows through the rig and a rising CO2 meter that falls.",
+      "hook": "Three men in a dying spacecraft had to fit a square filter into a round hole using only what was on board.",
+      "sources": [
+        "https://www.nasa.gov/wp-content/uploads/static/history/SP-350/ch-13-4.html",
+        "https://www.popsci.com/article/technology/greatest-space-hack-ever/"
+      ],
+      "scores": {
+        "hook": {"score": 5, "reason": "A rising carbon dioxide warning and a crew that has only tape, bags and a hose is an immediate strange problem with lives at stake."},
+        "drawable": {"score": 5, "reason": "The adapter is a single cobbled-together object that can be built piece by piece on screen and shown again and again."},
+        "mechanism_shown": {"score": 5, "reason": "Air arrows through the filter and a meter that drops show the cause and effect directly."},
+        "sourced": {"score": 5, "reason": "NASA's own history chapter and Popular Science both opened and agree on the problem, the canister shapes and the hose, tape and bag build; the tube-sock detail is only in Popular Science."},
+        "novel": {"score": 4, "reason": "Not in the Plan, but Apollo 13 is a very well-known event, so the surprise has to come from the adapter and not the mission."},
+        "fits_the_look": {"score": 3, "reason": "Ink-outlined astronauts in a 3D capsule set work, but the lunar module and suits are a large new asset set for the Asset Library."},
+        "proven_elsewhere": {"score": 2, "reason": "@Celyxi has rescue-style titles such as 'Why He Stopped the Manhole Rescue' (1.18M, per vidIQ), but I could not open any video and cannot say a space-engineering Short has done well on any of the six channels."}
+      }
+    },
+    {
+      "id": "gimli_glider_dripstick",
+      "title": "The Jet With Half Its Fuel",
+      "niche": "Improvised rescue",
+      "protagonist": "Captain Robert Pearson",
+      "hero_object": "The fuel dripstick",
+      "mechanism": "The crew measured fuel in litres with a dripstick, then converted it with a pounds factor instead of a kilogram one, so the jet left with about half the fuel it needed. Shown as the dripstick reading turned into the wrong number, then the fuel gauge falling as the engines die.",
+      "hook": "A jet full of passengers lost both engines at 41,000 feet because of one wrong number on a stick.",
+      "sources": [
+        "https://www.aopa.org/news-and-media/all-news/2000/july/pilot/the-gimli-glider",
+        "https://www.damninteresting.com/the-gimli-glider/"
+      ],
+      "scores": {
+        "hook": {"score": 5, "reason": "Both engines failing at cruising height because of one unit mix-up is a strong surprise with every passenger's life at stake."},
+        "drawable": {"score": 4, "reason": "The dripstick is a simple object that can recur, but the jet itself will also dominate the frame."},
+        "mechanism_shown": {"score": 5, "reason": "The wrong conversion step and then the glide and sideslip landing can both be animated clearly."},
+        "sourced": {"score": 3, "reason": "AOPA's article opened but did not mention the dripstick, and the only page that did was Damn Interesting, which is not a primary publisher; a Transportation Safety Board report must be found before approval."},
+        "novel": {"score": 5, "reason": "Nothing is in the Plan yet, so it is not a repeat by title or Hero Object."},
+        "fits_the_look": {"score": 3, "reason": "Ink-outlined pilots in a 3D cockpit are fine, but a jet and runway are large new sets for the Asset Library."},
+        "proven_elsewhere": {"score": 3, "reason": "@Celyxi has 'The Pilot Who Saved a Stadium' (846K, per vidIQ), an aviation-save title; I could not open the video, so I do not know it is similar beyond the title."}
+      }
+    },
+    {
+      "id": "chile_fenix_capsule",
+      "title": "The Capsule That Fit Through a Hole the Size of a Pizza",
+      "niche": "Improvised rescue",
+      "protagonist": "A Chilean Navy capsule engineer (the person must be named from sources before approval)",
+      "hero_object": "The Fenix rescue capsule",
+      "mechanism": "A narrow 54 cm capsule with wheels runs up a drilled shaft and carries one miner at a time, with oxygen and a microphone inside. Shown as a cutaway of the shaft with the capsule rising past layers of rock.",
+      "hook": "Thirty-three men were trapped under 2,300 feet of rock, and the only way out was a metal tube barely wider than a person.",
+      "sources": [
+        "https://www.nasa.gov/history/history-publications-and-resources/oral-histories/chilean-miners-rescue",
+        "https://en.wikipedia.org/wiki/Fénix_capsules"
+      ],
+      "scores": {
+        "hook": {"score": 4, "reason": "Thirty-three trapped men and a tube barely wider than a person is a strong stake, though the event is known and the surprise has to come from the capsule design."},
+        "drawable": {"score": 5, "reason": "The capsule is one clear object with a harness and wheels that returns in every Shot."},
+        "mechanism_shown": {"score": 4, "reason": "A cutaway of the shaft and capsule shows how it climbs; the wheel-damping detail is minor."},
+        "sourced": {"score": 3, "reason": "NASA's History Office page opened and Wikipedia opened, but Wikipedia is not a durable publisher page, and neither names a single person who led the capsule design."},
+        "novel": {"score": 5, "reason": "Nothing is in the Plan yet, so it is not a repeat by title or Hero Object."},
+        "fits_the_look": {"score": 4, "reason": "Ink-outlined miners and a cutaway 3D shaft suit the camera and the Look well."},
+        "proven_elsewhere": {"score": 2, "reason": "@Celyxi has 'Why He Stopped the Manhole Rescue' (1.18M, per vidIQ), a rescue title, but I could not open any video, so I cannot say a similar Story is proven."}
+      }
+    },
+    {
+      "id": "van_meegeren_baked_vermeer",
+      "title": "The Forger Who Baked a Masterpiece",
+      "niche": "Hoax and con",
+      "protagonist": "Han van Meegeren",
+      "hero_object": "The Supper at Emmaus canvas going into an oven",
+      "mechanism": "Oil paint takes decades to harden, so he mixed his paint with Bakelite resin and baked the canvas to make it hard and old-looking. He then rolled it to crack the surface and rubbed ink into the cracks. Shown as a step-by-step bake, roll and ink sequence.",
+      "hook": "A painter put a Vermeer in his oven, and the world's top expert called it genuine.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Han_van_Meegeren",
+        "https://www.essentialvermeer.com/misc/van_meegeren.html"
+      ],
+      "scores": {
+        "hook": {"score": 5, "reason": "Baking a painting in an oven to fool an expert is a strange action, and the stake is a wartime treason charge over a painting that reached Goering."},
+        "drawable": {"score": 5, "reason": "A canvas in a workshop and in an oven is a single, easy-to-draw object that returns throughout."},
+        "mechanism_shown": {"score": 5, "reason": "The Bakelite mix, baking, rolling and ink in the cracks can be shown as four visible steps."},
+        "sourced": {"score": 3, "reason": "Wikipedia and Essential Vermeer both opened and agree on the Bakelite and baking, but neither is a museum or publisher page, and Britannica and Colby returned 403 so the key claims still need a stronger source."},
+        "novel": {"score": 5, "reason": "Nothing is in the Plan yet, so it is not a repeat by title or Hero Object."},
+        "fits_the_look": {"score": 4, "reason": "An ink-outlined painter in a 3D studio with an easel and oven suits the Look; the Vermeer canvas is a flat texture asset."},
+        "proven_elsewhere": {"score": 3, "reason": "@RicksClips3000 has 'How a Mirror Rigged a Horse Race' (5.3M, per a revid.ai listing), a trick-and-fraud title; I could not open the channel to confirm the content."}
+      }
+    },
+    {
+      "id": "cottingley_paper_fairies",
+      "title": "The Girls Who Fooled Sherlock's Author",
+      "niche": "Hoax and con",
+      "protagonist": "Elsie Wright",
+      "hero_object": "A paper fairy cutout on a hatpin",
+      "mechanism": "Elsie drew fairies, cut them out of card and pinned them upright in the grass with hatpins before taking the photograph. Shown as a behind-the-camera reveal that pulls back to show the pins.",
+      "hook": "Two girls photographed fairies, and the man who wrote Sherlock Holmes believed them.",
+      "sources": [
+        "https://www.history.com/articles/cottingley-fairies-altered-photos-hoax",
+        "https://collection.sciencemuseumgroup.org.uk/objects/co469867/cottingley-fairies"
+      ],
+      "scores": {
+        "hook": {"score": 4, "reason": "The author of Sherlock Holmes believing a pair of children's fairy photos is a strong surprise, though little is physically at stake beyond his reputation."},
+        "drawable": {"score": 5, "reason": "A paper fairy on a hatpin is one small object that can be shown from the front and then from behind."},
+        "mechanism_shown": {"score": 5, "reason": "The pull-back reveal of the cutout and pin is the Mechanism and it is shown on screen."},
+        "sourced": {"score": 4, "reason": "History.com and the Science Museum Group both opened and agree on the cutouts and the 1917 photographs, and a Public Domain Review essay also opened; the exact confession date is disputed so the script must avoid it."},
+        "novel": {"score": 5, "reason": "Nothing is in the Plan yet, so it is not a repeat by title or Hero Object."},
+        "fits_the_look": {"score": 5, "reason": "Ink-outlined girls in a 3D garden with a camera on a tripod is an easy fit, and the fairy cutout is a flat drawn asset."},
+        "proven_elsewhere": {"score": 2, "reason": "The only hoax-style title I found was @RicksClips3000's 'How a Mirror Rigged a Horse Race' (5.3M, per revid.ai), and I could not open the channel, so I cannot say a historic photo hoax is proven."}
+      }
+    },
+    {
+      "id": "lustig_eiffel_letter",
+      "title": "The Man Who Sold the Eiffel Tower",
+      "niche": "Hoax and con",
+      "protagonist": "Victor Lustig",
+      "hero_object": "A forged government letter on official stationery",
+      "mechanism": "He had fake ministry stationery printed, invited scrap dealers to a hotel, and told them the tower was to be scrapped in secret. He then asked the winning bidder for a bribe, which made him too embarrassed to go to the police. Shown as the letter, the hotel table and the dealer's growing stack of money.",
+      "hook": "A man with a printed letter sold the Eiffel Tower to a scrap dealer, and the dealer did not report it.",
+      "sources": [
+        "https://www.mentalfloss.com/article/12809/smooth-operator-how-victor-lustig-sold-eiffel-tower",
+        "https://www.ripleys.com/stories/sold-eiffel-tower"
+      ],
+      "scores": {
+        "hook": {"score": 5, "reason": "Selling the Eiffel Tower is an absurd action, and the stake is a man's money and pride."},
+        "drawable": {"score": 4, "reason": "The letter is a clear drawable object, though the tower itself will compete for attention in the frame."},
+        "mechanism_shown": {"score": 4, "reason": "The bribe that makes the victim stay silent is the key step and can be shown, though it is a social mechanism rather than a physical one."},
+        "sourced": {"score": 3, "reason": "Mental Floss and Ripley's both opened and agree on the con, but both are popular sources, they disagree on whether five or six dealers were invited, and the Smithsonian page returned 403."},
+        "novel": {"score": 5, "reason": "Nothing is in the Plan yet, so it is not a repeat by title or Hero Object."},
+        "fits_the_look": {"score": 4, "reason": "An ink-outlined suave man in a 3D hotel suite and a Paris street set suits the Look."},
+        "proven_elsewhere": {"score": 3, "reason": "@Celyxi has 'The Pickpocket Who Gave Everything Back' (8.41M, per vidIQ), a trickster Story; I could not open the video, so the match rests on the title only."}
+      }
+    }
+  ]
+}

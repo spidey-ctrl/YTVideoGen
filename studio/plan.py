@@ -5,6 +5,8 @@
     .venv/bin/python -m studio.plan move ID            move an entry to its next status, if that stage has passed
     .venv/bin/python -m studio.plan reject ID --reason "..."
     .venv/bin/python -m studio.plan metrics ID --watch-through 0.62 --views-7d 1200
+    .venv/bin/python -m studio.plan niche add ID --name "..." --shorts 3     a candidate niche to test
+    .venv/bin/python -m studio.plan niche list
 
 The Plan is one file, plan/plan.json. Each entry is one Story Idea or Story and holds its status,
 the Short it became, the reason if it was rejected, and the metrics the human typed in.
@@ -117,6 +119,18 @@ def command_metrics(plan: dict, args) -> str:
     return f"Metrics saved for {args.id}."
 
 
+def command_niche(plan: dict, args) -> str:
+    niches = plan.setdefault("niches", [])
+    if args.action == "list":
+        return "\n".join(f"{n['id']:<20}{n['shorts']} Shorts  {n['name']}" for n in niches) or "No niches."
+    if not args.id or not args.name or not 3 <= args.shorts <= 4:
+        raise SystemExit("A niche needs an id, a --name and --shorts of 3 or 4.")
+    if any(n["id"] == args.id for n in niches):
+        raise SystemExit(f"{args.id} is already a niche.")
+    niches.append({"id": args.id, "name": args.name, "shorts": args.shorts})
+    return f"Added niche {args.id}: {args.shorts} Shorts to test."
+
+
 def command_list(plan: dict, args) -> str:
     rows = [e for e in plan["entries"] if not args.status or e["status"] == args.status]
     lines = [f"{e['id']:<28}{e['status']:<20}{e['niche']:<20}{e['title']}"
@@ -144,13 +158,18 @@ def main(argv=None) -> int:
     p.add_argument("id")
     p.add_argument("--watch-through", type=float, required=True)
     p.add_argument("--views-7d", type=int, required=True)
+    p = sub.add_parser("niche")
+    p.add_argument("action", choices=("add", "list"))
+    p.add_argument("id", nargs="?")
+    p.add_argument("--name")
+    p.add_argument("--shorts", type=int, default=0, help="how many Shorts to test the niche with, 3 or 4")
     args = parser.parse_args(argv)
 
     plan = load(args.plan_file)
     handler = {"list": command_list, "add": command_add, "move": command_move,
-               "reject": command_reject, "metrics": command_metrics}[args.command]
+               "reject": command_reject, "metrics": command_metrics, "niche": command_niche}[args.command]
     message = handler(plan, args)
-    if args.command != "list":
+    if args.command != "list" and not (args.command == "niche" and args.action == "list"):
         save(args.plan_file, plan)
     print(message)
     return 0
