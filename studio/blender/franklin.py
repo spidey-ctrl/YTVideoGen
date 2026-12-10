@@ -1,0 +1,51 @@
+"""Asset: franklin, Benjamin Franklin in a brown 18th-century coat over a cream waistcoat, with a white
+neck-cloth, grey shoulder-length hair, small round spectacles and no hat. A drawn puppet like otto (it uses
+the scholar's rig), with posable arms and hands that hold a cane, quill, letter or spoon, and stockinged legs.
+Nobody speaks in his Shots, so his mouth never moves.
+
+Place settings (all optional but name; times are seconds from the start of the Shot; "keys" means one
+value or [[seconds, value], ...]):
+
+    at          keys: where he stands, [x, y, z]; give two keys to walk in
+    march       keys: 0 stands, 1 walks: a bounce, a sway and feet that step
+    cues        [[seconds, expression]] replaces the expression from then on; blinks are kept
+    facing      keys: front, right or left (three-quarter turns, the way the face looks on screen), or
+                profile_right / profile_left (nearly side on)
+    lean, bob, tilt   keys: body lean to screen right, body lift, head tilt
+    hands       {"left": keys, "right": keys}, screen left and right. Each value is a hand:
+                {"to": point | object name (e.g. "cane.grip") | "@preset", "pose": grip|cup|point|open|fist,
+                 "body": [out, up] from where he stands, which follows him when he walks,
+                 "angle": degrees on screen (0 right, 90 up), "elbow": [out, up] on screen}
+                Arms and hands are drawn in front of whatever he holds, so a sleeve is never cut.
+                A grip closes round a stick that stands across the hand: to hold a cane tilted `tilt`
+                degrees to screen right, give the hand "angle": -tilt.
+                Presets: @rest, @hip, @point, @chop_up, @chop_down, @wide, @folded, @shrug, @chest, @chin, @brow
+
+Expressions: neutral, wry_smile, raised_brow, thoughtful, satisfied_smile, reading (eyes down, lids low,
+for a letter or a page), watching (eyes wide, looking down at something falling).
+"""
+
+import bpy  # noqa: F401  (the rig runs inside Blender)
+
+import scholar
+
+# The face boxes of the sideways faces, for the rig's caption-clearing corners.
+scholar.FACINGS.update({"profile_right": 150, "profile_left": -150})
+scholar.PRESET_POSE.update({"@chest": "fist", "@chin": "fist", "@brow": "open"})
+
+FRANKLIN = {
+    "prefix": "franklin", "pixel": 0.00108, "head_drop": 50,
+    "hips": 0.66, "shoulder_up": 0.42, "shoulder_out": 0.14, "neck_rise": 0.52, "head_rise": 0.30,
+    "torso_px": (520, 740), "torso_m": 0.00104, "torso_up": 0.172, "torso_file": "coat",
+    "sleeve": 0.040, "sleeve_taper": 0.24, "sleeve_color": "70462a", "hand": 0.19, "front": 0.72,
+    "legs": {"color": "e6dcc4", "top_x": 0.085, "foot_x": 0.13, "foot_z": 0.1, "width": 0.0347, "shoe_drop": -0.038},
+    "shoe": (0.2, 0.134), "shoe_x": 0.13, "shoe_z": 0.05, "shadow": (0.85, 0.5),
+    "presets": {"@rest": (0.34, 0.66), "@hip": (0.24, 0.74), "@point": (0.7, 1.12), "@chop_up": (0.4, 1.78),
+                "@chop_down": (0.52, 0.82), "@wide": (0.78, 1.36), "@folded": (-0.1, 0.98), "@shrug": (0.55, 1.08),
+                "@chest": (0.16, 1.0), "@chin": (0.14, 1.34), "@brow": (0.3, 1.58)},
+    "face_box": ((-150, 150), (-190, 170)),
+}
+
+
+def build(textures, place):
+    return scholar.rig(textures, {**place}, FRANKLIN, None)

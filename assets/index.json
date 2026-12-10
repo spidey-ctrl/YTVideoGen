@@ -189,6 +189,32 @@
         "derwent_water_*.png"
       ],
       "description": "First version of Derwent Water: grey-blue lake under a drawn sky with three ridges of wooded fells, reed clumps, a pebble shore at the left; chop drawn as raised crests that come and go, and a glassy calm patch with a gold film edge that can spread"
+    },
+    {
+      "id": "franklin",
+      "kind": "character",
+      "source": "studio/blender/franklin.py",
+      "draw": "studio/drawings/franklin.py",
+      "uses": [
+        "scholar"
+      ],
+      "textures": [
+        "franklin_*.png"
+      ],
+      "description": "Benjamin Franklin: drawn puppet in a brown 18th-century coat over a cream waistcoat, white neck-cloth, grey shoulder-length hair, small round spectacles, no hat; eight expressions (neutral, wry_smile, raised_brow, thoughtful, satisfied_smile, reading, watching, blink), front, three-quarter and profile faces, stockinged legs that walk, posable arms and grip, cup, point, open and fist hands that hold a cane, quill, letter or spoon. Uses the scholar's puppet rig. No talking mouth."
+    },
+    {
+      "id": "bamboo_cane",
+      "kind": "prop",
+      "source": "studio/blender/bamboo_cane.py",
+      "draw": "studio/drawings/bamboo_cane.py",
+      "uses": [
+        "scholar"
+      ],
+      "textures": [
+        "bamboo_cane_*.png"
+      ],
+      "description": "Hero Object of the Franklin Story: yellow-green bamboo walking cane with bold dark rings, iron foot and a hollow top joint closed by a cork. Whole-cane view (a card facing the camera: upright, tilted, leaning, cork in or out, gold oil stream, falling drop, bead at the rim; publishes grip, tip, mouth and joint for hands to hold) and a cut-away view of the top joint full of gold oil that sloshes, with the cork twisting out and a bead at the rim."
     }
   ]
 }

@@ -11,6 +11,7 @@ y = 100 to 170. Place settings (times in seconds from the start of the Shot):
             times its depth. radius 0 leaves it out. The chop is wiped smooth inside it and a gold
             film edge rings it
     wind    keys: [x, y] unit direction the chop drifts (default [0, -1], toward the viewer)
+    reeds   "all" (default), "far" (only the line along the far shore) or "none": which reeds to draw
 
 It publishes <name>.patch, an empty on the middle of the calm patch, for air_marks.
 """
@@ -163,6 +164,9 @@ def build(textures, place):
         spots.append((x + rng.uniform(-2, 2), 93 + rng.uniform(-1, 2), rng.uniform(3.0, 4.6)))
     for x, y, size in sorted(spots, key=lambda s: -s[1]):
         reed = rng.choice(reed_mats)
+        keep = place.get("reeds", "all")
+        if keep == "none" or (keep == "far" and y <= 85):
+            continue
         card = c.card(f"{name}_reeds", size, size, reed, location=(x, y, size * 0.5 - 0.02))
         card.visible_shadow = False
         if y > 85:

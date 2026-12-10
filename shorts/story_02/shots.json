@@ -2,6 +2,656 @@
  "characters": {},
  "shots": [
   {
+   "id": "s01",
+   "from": [
+    "n1",
+    0
+   ],
+   "assets": [
+    "derwent_water",
+    "franklin",
+    "bamboo_cane"
+   ],
+   "focal_mm": 35,
+   "f_stop": 8,
+   "cam": [
+    [
+     -7.4,
+     -0.6,
+     0.72
+    ],
+    [
+     -7.3,
+     -0.1,
+     0.78
+    ]
+   ],
+   "look": [
+    [
+     -4.836,
+     4.825,
+     1.05
+    ],
+    [
+     -4.548,
+     5.232,
+     1.12
+    ]
+   ],
+   "place": [
+    {
+     "asset": "derwent_water",
+     "name": "lake",
+     "span": 2.45,
+     "viewer": [
+      -7.4,
+      -0.6
+     ]
+    },
+    {
+     "asset": "bamboo_cane",
+     "name": "cane",
+     "hold": 0.85,
+     "at": [
+      [
+       0,
+       [
+        -6.145,
+        1.645,
+        0.837
+       ]
+      ],
+      [
+       0.45,
+       [
+        -6.145,
+        1.645,
+        0.837
+       ]
+      ],
+      [
+       0.8,
+       [
+        -6.145,
+        1.645,
+        1.002
+       ]
+      ],
+      [
+       1.15,
+       [
+        -6.145,
+        1.645,
+        0.868
+       ]
+      ]
+     ],
+     "tilt": [
+      [
+       0,
+       16
+      ],
+      [
+       0.45,
+       16
+      ],
+      [
+       0.8,
+       8
+      ],
+      [
+       1.15,
+       4
+      ]
+     ]
+    },
+    {
+     "asset": "franklin",
+     "name": "franklin",
+     "at": [
+      -6.5,
+      1.9,
+      0.02
+     ],
+     "facing": [
+      [
+       0,
+       "profile_right"
+      ],
+      [
+       0.55,
+       "right"
+      ],
+      [
+       0.95,
+       "front"
+      ]
+     ],
+     "cues": [
+      [
+       0,
+       "neutral"
+      ],
+      [
+       0.5,
+       "raised_brow"
+      ],
+      [
+       1.0,
+       "blink"
+      ],
+      [
+       1.12,
+       "wry_smile"
+      ]
+     ],
+     "bob": [
+      [
+       0,
+       0
+      ],
+      [
+       0.8,
+       0.014
+      ],
+      [
+       1.15,
+       -0.01
+      ],
+      [
+       1.5,
+       0
+      ]
+     ],
+     "lean": [
+      [
+       0,
+       -0.06
+      ],
+      [
+       1.0,
+       0.04
+      ]
+     ],
+     "tilt": [
+      [
+       0,
+       0.0
+      ],
+      [
+       0.6,
+       0.1
+      ],
+      [
+       1.2,
+       -0.08
+      ],
+      [
+       2.0,
+       0.06
+      ]
+     ],
+     "hands": {
+      "right": [
+       [
+        0,
+        {
+         "to": "cane.grip",
+         "pose": "grip",
+         "angle": -16,
+         "elbow": [
+          0.12,
+          -0.1
+         ]
+        }
+       ],
+       [
+        0.45,
+        {
+         "to": "cane.grip",
+         "pose": "grip",
+         "angle": -16,
+         "elbow": [
+          0.12,
+          -0.1
+         ]
+        }
+       ],
+       [
+        0.8,
+        {
+         "to": "cane.grip",
+         "pose": "grip",
+         "angle": -8,
+         "elbow": [
+          0.12,
+          -0.1
+         ]
+        }
+       ],
+       [
+        1.15,
+        {
+         "to": "cane.grip",
+         "pose": "grip",
+         "angle": -4,
+         "elbow": [
+          0.12,
+          -0.1
+         ]
+        }
+       ]
+      ],
+      "left": {
+       "to": "@hip"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "from": [
+    "n1",
+    4
+   ],
+   "assets": [
+    "derwent_water"
+   ],
+   "placeholder": "bounds the neighbouring Shot's length until the Director's real Shot is built",
+   "focal_mm": 35,
+   "f_stop": 8,
+   "cam": [
+    [
+     -7.4,
+     -0.6,
+     0.72
+    ],
+    [
+     -7.3,
+     -0.1,
+     0.78
+    ]
+   ],
+   "look": [
+    [
+     -6,
+     4,
+     1.0
+    ],
+    [
+     -6,
+     4,
+     1.0
+    ]
+   ],
+   "place": [
+    {
+     "asset": "derwent_water",
+     "name": "lake",
+     "span": 2.0,
+     "viewer": [
+      -7.4,
+      -0.6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "from": [
+    "n1",
+    12
+   ],
+   "assets": [
+    "derwent_water"
+   ],
+   "placeholder": "bounds the neighbouring Shot's length until the Director's real Shot is built",
+   "focal_mm": 35,
+   "f_stop": 8,
+   "cam": [
+    [
+     -7.4,
+     -0.6,
+     0.72
+    ],
+    [
+     -7.3,
+     -0.1,
+     0.78
+    ]
+   ],
+   "look": [
+    [
+     -6,
+     4,
+     1.0
+    ],
+    [
+     -6,
+     4,
+     1.0
+    ]
+   ],
+   "place": [
+    {
+     "asset": "derwent_water",
+     "name": "lake",
+     "span": 2.0,
+     "viewer": [
+      -7.4,
+      -0.6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "from": [
+    "n1",
+    18
+   ],
+   "assets": [
+    "derwent_water",
+    "franklin",
+    "bamboo_cane"
+   ],
+   "focal_mm": 35,
+   "f_stop": 8,
+   "cam": [
+    [
+     -6.0,
+     -0.8,
+     0.8
+    ],
+    [
+     -6.0,
+     -0.8,
+     0.78
+    ]
+   ],
+   "look": [
+    [
+     -6.0,
+     2,
+     1.5
+    ],
+    [
+     -6.0,
+     2,
+     0.78
+    ]
+   ],
+   "place": [
+    {
+     "asset": "derwent_water",
+     "name": "lake",
+     "span": 1.92,
+     "viewer": [
+      -6.0,
+      -0.8
+     ]
+    },
+    {
+     "asset": "bamboo_cane",
+     "name": "cane",
+     "hold": 0.3,
+     "at": [
+      -6.0,
+      0.35,
+      0.6
+     ],
+     "tilt": 0
+    },
+    {
+     "asset": "franklin",
+     "name": "franklin",
+     "at": [
+      -5.72,
+      1.55,
+      0.02
+     ],
+     "facing": "left",
+     "cues": [
+      [
+       0,
+       "satisfied_smile"
+      ]
+     ],
+     "tilt": [
+      [
+       0,
+       0.0
+      ],
+      [
+       1.0,
+       0.0
+      ],
+      [
+       1.4,
+       -0.12
+      ]
+     ],
+     "hands": {
+      "left": {
+       "to": "cane.grip",
+       "pose": "grip",
+       "angle": 0,
+       "elbow": [
+        0.28,
+        -0.05
+       ]
+      },
+      "right": [
+       [
+        0,
+        {
+         "to": "@chest",
+         "pose": "fist",
+         "elbow": [
+          0.3,
+          -0.2
+         ]
+        }
+       ],
+       [
+        0.7,
+        {
+         "to": "cane.knock",
+         "pose": "fist",
+         "angle": 0,
+         "elbow": [
+          0.32,
+          -0.22
+         ]
+        }
+       ],
+       [
+        0.95,
+        {
+         "to": "cane.knock2",
+         "pose": "fist",
+         "angle": 0,
+         "elbow": [
+          0.32,
+          -0.22
+         ]
+        }
+       ],
+       [
+        1.15,
+        {
+         "to": "cane.knock",
+         "pose": "fist",
+         "angle": 0,
+         "elbow": [
+          0.32,
+          -0.22
+         ]
+        }
+       ],
+       [
+        1.4,
+        {
+         "to": "cane.knock2",
+         "pose": "fist",
+         "angle": 0,
+         "elbow": [
+          0.32,
+          -0.22
+         ]
+        }
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "from": [
+    "n2",
+    4
+   ],
+   "assets": [
+    "bamboo_cane"
+   ],
+   "focal_mm": 35,
+   "f_stop": 1.2,
+   "cam": [
+    [
+     0.0,
+     -0.74,
+     1.0
+    ],
+    [
+     0.0,
+     -0.7,
+     0.99
+    ]
+   ],
+   "look": [
+    [
+     0.0,
+     0,
+     1.0
+    ],
+    [
+     0.0,
+     0,
+     0.99
+    ]
+   ],
+   "place": [
+    {
+     "asset": "bamboo_cane",
+     "name": "joint",
+     "view": "cutaway",
+     "at": [
+      0,
+      0,
+      1.0
+     ],
+     "tilt": [
+      [
+       0,
+       0
+      ],
+      [
+       0.7,
+       7
+      ],
+      [
+       1.9,
+       7
+      ]
+     ],
+     "fill": 0.92,
+     "slosh": {
+      "t": 0.15,
+      "amp": 0.3,
+      "freq": 7.0
+     },
+     "cork": [
+      [
+       0,
+       0
+      ],
+      [
+       0.6,
+       0
+      ],
+      [
+       1.5,
+       1
+      ]
+     ],
+     "bead": [
+      [
+       0,
+       0
+      ],
+      [
+       1.0,
+       0
+      ],
+      [
+       1.8,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "from": [
+    "n3",
+    0
+   ],
+   "assets": [
+    "derwent_water"
+   ],
+   "placeholder": "bounds the neighbouring Shot's length until the Director's real Shot is built",
+   "focal_mm": 35,
+   "f_stop": 8,
+   "cam": [
+    [
+     -7.4,
+     -0.6,
+     0.72
+    ],
+    [
+     -7.3,
+     -0.1,
+     0.78
+    ]
+   ],
+   "look": [
+    [
+     -6,
+     4,
+     1.0
+    ],
+    [
+     -6,
+     4,
+     1.0
+    ]
+   ],
+   "place": [
+    {
+     "asset": "derwent_water",
+     "name": "lake",
+     "span": 2.0,
+     "viewer": [
+      -7.4,
+      -0.6
+     ]
+    }
+   ]
+  },
+  {
    "id": "s15",
    "from": [
     "n8",
@@ -154,6 +804,188 @@
        "start": 0
       }
      ]
+    }
+   ]
+  },
+  {
+   "id": "s17",
+   "from": [
+    "n9",
+    0
+   ],
+   "assets": [
+    "derwent_water",
+    "franklin",
+    "bamboo_cane"
+   ],
+   "focal_mm": 35,
+   "f_stop": 8,
+   "cam": [
+    [
+     -5.92,
+     -0.8,
+     0.7
+    ],
+    [
+     -5.92,
+     -0.45,
+     0.72
+    ]
+   ],
+   "look": [
+    [
+     -5.92,
+     3,
+     1.0
+    ],
+    [
+     -5.92,
+     3,
+     1.0
+    ]
+   ],
+   "place": [
+    {
+     "asset": "derwent_water",
+     "name": "lake",
+     "span": 1.65,
+     "viewer": [
+      -5.92,
+      -0.8
+     ],
+     "reeds": "none"
+    },
+    {
+     "asset": "bamboo_cane",
+     "name": "cane",
+     "hold": 0.12,
+     "cork": "out",
+     "at": [
+      -5.691,
+      1.819,
+      1.32
+     ],
+     "tilt": [
+      [
+       0,
+       140
+      ],
+      [
+       0.35,
+       165
+      ]
+     ],
+     "stream": [
+      [
+       0,
+       0
+      ],
+      [
+       0.1,
+       0
+      ],
+      [
+       0.3,
+       1
+      ]
+     ],
+     "drop": {
+      "at": 0.1,
+      "to_z": 0.0,
+      "width": 0.022,
+      "drop_size": 1.8,
+      "ring_size": 1.5
+     }
+    },
+    {
+     "asset": "franklin",
+     "name": "franklin",
+     "at": [
+      -6.15,
+      1.9,
+      0.02
+     ],
+     "facing": "profile_right",
+     "cues": [
+      [
+       0,
+       "thoughtful"
+      ],
+      [
+       0.3,
+       "watching"
+      ]
+     ],
+     "tilt": [
+      [
+       0,
+       0
+      ],
+      [
+       0.4,
+       0.08
+      ]
+     ],
+     "hands": {
+      "right": [
+       [
+        0,
+        {
+         "to": "cane.grip",
+         "pose": "grip",
+         "angle": -140,
+         "elbow": [
+          0.18,
+          -0.15
+         ]
+        }
+       ],
+       [
+        0.1,
+        {
+         "to": "cane.grip",
+         "pose": "grip",
+         "angle": -148,
+         "elbow": [
+          0.18,
+          -0.15
+         ]
+        }
+       ],
+       [
+        0.2,
+        {
+         "to": "cane.grip",
+         "pose": "grip",
+         "angle": -157,
+         "elbow": [
+          0.18,
+          -0.15
+         ]
+        }
+       ],
+       [
+        0.3,
+        {
+         "to": "cane.grip",
+         "pose": "grip",
+         "angle": -165,
+         "elbow": [
+          0.18,
+          -0.15
+         ]
+        }
+       ]
+      ],
+      "left": {
+       "to": "@chest",
+       "pose": "fist",
+       "elbow": [
+        0.25,
+        -0.1
+       ]
+      }
+     }
     }
    ]
   },
