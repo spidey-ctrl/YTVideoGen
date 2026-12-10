@@ -4,14 +4,14 @@
 
 **Blocked by:** 04 Revisions, 05 Critic and measured checks, 06 Approved script.
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Director writes the Shot list and the list of missing assets
-- [ ] Builder makes the assets and adds them to the Asset Library index
-- [ ] Animatic approved before the full render
-- [ ] Music and effects added, each licence logged, mix at -14 LUFS stereo
-- [ ] All spec checks pass
-- [ ] The human approves, after any Revisions they ask for
+- [x] Director writes the Shot list and the list of missing assets
+- [x] Builder makes the assets and adds them to the Asset Library index
+- [x] Animatic approved before the full render
+- [x] Music and effects added, each licence logged, mix at -14 LUFS stereo
+- [x] All spec checks pass
+- [x] The human approves, after any Revisions they ask for
 
 ## Comments
 
@@ -50,3 +50,5 @@ Frames: `out/story_01/stills_review/recheck2/s03_m.png` and `s20_m.png`. Optiona
 2026-12-09 (Mac): the human approved the animatic ("approve the animatic"; `shorts/story_01/animatic_approval.json`). Music and effects: the human chose to generate them locally. `studio/soundtrack.py` synthesises the score and 18 kinds of effect, cues in `shorts/story_01/sound.json`, wired into `studio.short` as the `audio` stage (mix.wav; -14.1 LUFS stereo measured on the 0.35 animatic). Licence logged in `docs/licences.md` (generated here, no third-party licence). Next: full-size render, `studio.check`, title and description, Approval Stop 3.
 
 2026-12-09 (Mac): full-size render of story_01 made (`out/story_01/story_01.mp4`, 64.1 s). `studio.check`: all 15 checks PASS, including the fresh Critic's 8 (`out/story_01/review/ef934306eec3`). Title options, description and sources: `shorts/story_01/upload.md`. Full test suite: 38 tests OK. Waiting at Approval Stop 3 for the human's words. Open, minor: s03 shows 4 horses and s20 one (the Critic noted 6-8 horses at 3.5-5 s where the script says sixteen); weakest acting at 4-5 s, 6-6.5 s and 58.5-59.5 s; script lines n1 ("no glue and no screws") and n10 ("to test its grip") are looser than their claims.json sources.
+
+2026-12-10: Approval Stop 3: the human said "approve story_01" (`shorts/story_01/final_approval.json`). Their open minor notes stay open: n1 and n10 looser than their sources; s03 shows 4 horses and s20 one; weakest acting at 4-5 s, 6-6.5 s and 58.5-59.5 s.
