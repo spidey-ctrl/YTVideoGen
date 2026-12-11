@@ -2,120 +2,163 @@
  "claims": [
   {
    "id": "c1",
-   "claim": "In summer 1772 Franklin, John Pringle and William Brownrigg went to Derwent Water, a lake, where Franklin demonstrated the wave-stilling effect of oil.",
+   "claim": "Franklin kept a little oil in the hollow upper joint of his bamboo cane.",
    "lines": [
     "n1",
-    "n3"
+    "n5"
    ],
    "sources": [
-    "https://physicstoday.aip.org/features/oil-on-troubled-waters-benjamin-franklin-and-the-honor-of-dutch-seamen"
+    "https://physicstoday.aip.org/features/oil-on-troubled-waters-benjamin-franklin-and-the-honor-of-dutch-seamen",
+    "https://jimclifford.ca/philosophical-transactions-ocr-1665-1869/articles/jstor-106023/"
    ],
-   "support": "Franklin demonstrated the wave-stilling effect of a little oil he kept in the hollow upper joint of his bamboo cane."
+   "support": "PT: a little oil he kept in the hollow upper joint of his bamboo cane. OCR: 'a little oil in the upper hollow joint of my bamboo cane'. FRAMING: 'strange' in n1 is a framing word; the sources say only that he kept oil in the cane."
   },
   {
    "id": "c2",
-   "claim": "Franklin kept the oil in the hollow upper joint of his bamboo cane.",
+   "claim": "Franklin used a little of his oil on Derwent Water, and the waves were quieted.",
    "lines": [
-    "n1",
-    "n2"
+    "n2",
+    "n5"
    ],
    "sources": [
-    "https://physicstoday.aip.org/features/oil-on-troubled-waters-benjamin-franklin-and-the-honor-of-dutch-seamen"
+    "https://physicstoday.aip.org/features/oil-on-troubled-waters-benjamin-franklin-and-the-honor-of-dutch-seamen",
+    "https://jimclifford.ca/philosophical-transactions-ocr-1665-1869/articles/jstor-106023/"
    ],
-   "support": "a little oil he kept in the hollow upper joint of his bamboo cane"
+   "support": "PT: the waves of Derwent Water were quieted by Franklin's oil. OCR: Farish writes the water 'was instantly calmed, upon pouring in only a very small quantity of oil'."
   },
   {
    "id": "c3",
-   "claim": "At Derwent Water the waves were quieted by the oil.",
+   "claim": "The Reverend James Farish could not believe the account of the Derwent Water experiment; he suspected exaggeration.",
+   "lines": [
+    "n3"
+   ],
+   "sources": [
+    "https://physicstoday.aip.org/features/oil-on-troubled-waters-benjamin-franklin-and-the-honor-of-dutch-seamen",
+    "https://jimclifford.ca/philosophical-transactions-ocr-1665-1869/articles/jstor-106023/"
+   ],
+   "support": "PT: Farish 'could not believe it'. OCR: 'I suspect all of a little exaggeration'."
+  },
+  {
+   "id": "c4",
+   "claim": "Franklin replied to the doubt with his 1773 letter, an elaborate discussion of the effects of oil on water (London, 7 November 1773).",
+   "lines": [
+    "n3",
+    "n6"
+   ],
+   "sources": [
+    "https://physicstoday.aip.org/features/oil-on-troubled-waters-benjamin-franklin-and-the-honor-of-dutch-seamen",
+    "https://jimclifford.ca/philosophical-transactions-ocr-1665-1869/articles/jstor-106023/"
+   ],
+   "support": "PT: Franklin 'responded with the aforementioned 1773 letter, which included an elaborate discussion of the effects of oil on water'. OCR heading: 'London, Nov. 7, 1773'. FRAMING: 'to prove it' (n3) is the narrator's reading of why he replied; the sources show only that he replied with an explanation."
+  },
+  {
+   "id": "c5",
+   "claim": "Farish wrote to William Brownrigg, who had been at Derwent Water, and Brownrigg forwarded the letter to Franklin.",
    "lines": [
     "n4"
    ],
    "sources": [
-    "https://physicstoday.aip.org/features/oil-on-troubled-waters-benjamin-franklin-and-the-honor-of-dutch-seamen"
+    "https://physicstoday.aip.org/features/oil-on-troubled-waters-benjamin-franklin-and-the-honor-of-dutch-seamen",
+    "https://jimclifford.ca/philosophical-transactions-ocr-1665-1869/articles/jstor-106023/"
    ],
-   "support": "The article says the waves were quieted."
+   "support": "PT: Farish wrote to Brownrigg and Brownrigg forwarded that letter to Franklin. OCR heading: 'Extract of a Letter from the Reverend Mr. Farish, to Dr. Brownrigg'. Brownrigg was among the three at Derwent Water (PT)."
   },
   {
-   "id": "c4",
-   "claim": "James Farish, a reverend, could not believe the account, and wrote to Brownrigg asking for an authentic one.",
+   "id": "c6",
+   "claim": "In summer 1772 Franklin, John Pringle and William Brownrigg went to Derwent Water.",
    "lines": [
-    "n5",
-    "n6"
+    "n5"
    ],
    "sources": [
-    "https://physicstoday.aip.org/features/oil-on-troubled-waters-benjamin-franklin-and-the-honor-of-dutch-seamen"
+    "https://physicstoday.aip.org/features/oil-on-troubled-waters-benjamin-franklin-and-the-honor-of-dutch-seamen",
+    "https://jimclifford.ca/philosophical-transactions-ocr-1665-1869/articles/jstor-106023/"
    ],
-   "support": "Farish did not believe the account and wrote to Brownrigg for an authentic one."
+   "support": "PT: 'The three of them went to nearby Derwent Water'. OCR: 'tried upon the Derwent water, in company with Sir John Pringle and Dr. Franklin'."
   },
   {
-   "id": "c5",
-   "claim": "Brownrigg forwarded Farish's letter to Franklin, who replied in his 1773 letter.",
+   "id": "c7",
+   "claim": "Franklin explained that wind raises small wrinkles, which he called the elements of waves.",
    "lines": [
     "n7"
    ],
    "sources": [
-    "https://physicstoday.aip.org/features/oil-on-troubled-waters-benjamin-franklin-and-the-honor-of-dutch-seamen"
+    "https://physicstoday.aip.org/features/oil-on-troubled-waters-benjamin-franklin-and-the-honor-of-dutch-seamen",
+    "https://jimclifford.ca/philosophical-transactions-ocr-1665-1869/articles/jstor-106023/"
    ],
-   "support": "Brownrigg forwarded that letter to Franklin, who replied in his 1773 letter."
-  },
-  {
-   "id": "c6",
-   "claim": "Franklin explained that wind raises small wrinkles, the elements of future waves, and that oil spreads because its particles repel one another.",
-   "lines": [
-    "n8",
-    "n10"
-   ],
-   "sources": [
-    "https://physicstoday.aip.org/features/oil-on-troubled-waters-benjamin-franklin-and-the-honor-of-dutch-seamen"
-   ],
-   "support": "Oil reduces the wind's ability to raise wrinkles ('the elements of future waves'); oil spreads due to 'mutual repulsion between particles of oil'."
-  },
-  {
-   "id": "c7",
-   "claim": "Franklin wrote that the wind cannot easily catch on the oil film, but slides over it and leaves it smooth as it finds it.",
-   "lines": [
-    "n9",
-    "n11",
-    "n16"
-   ],
-   "sources": [
-    "https://physicstoday.aip.org/features/oil-on-troubled-waters-benjamin-franklin-and-the-honor-of-dutch-seamen"
-   ],
-   "support": "the wind 'cannot easily catch upon it, so as to raise the first wrinkles, but slides over it, and leaves it smooth as it finds it'"
+   "support": "OCR: wrinkles 'are the elements of future waves'; 'the first wrinkles that I call the elements of waves'."
   },
   {
    "id": "c8",
-   "claim": "At the pond on Clapham Common, a teaspoon of oil produced an instant calm over a space of several yards square (Franklin's 1774 paper).",
+   "claim": "Franklin explained that oil spreads on water because of a mutual repulsion between its particles (his own explanation, attributed in n8).",
    "lines": [
-    "n12",
-    "n13"
+    "n8"
    ],
    "sources": [
-    "https://physicstoday.aip.org/features/oil-on-troubled-waters-benjamin-franklin-and-the-honor-of-dutch-seamen"
+    "https://physicstoday.aip.org/features/oil-on-troubled-waters-benjamin-franklin-and-the-honor-of-dutch-seamen",
+    "https://jimclifford.ca/philosophical-transactions-ocr-1665-1869/articles/jstor-106023/"
    ],
-   "support": "'a tea spoonful of oil produced an instant calm over a space of several yards square.'"
+   "support": "OCR: 'a mutual repulsion between its particles'."
   },
   {
    "id": "c9",
-   "claim": "Brownrigg read Franklin's letter to the Royal Society on 2 June 1774, and it was published in Philosophical Transactions.",
+   "claim": "Franklin wrote that the wind cannot easily catch upon the oil, but slides over it and leaves it smooth as it finds it.",
    "lines": [
-    "n14"
+    "d1",
+    "n12"
    ],
    "sources": [
-    "https://physicstoday.aip.org/features/oil-on-troubled-waters-benjamin-franklin-and-the-honor-of-dutch-seamen"
+    "https://physicstoday.aip.org/features/oil-on-troubled-waters-benjamin-franklin-and-the-honor-of-dutch-seamen",
+    "https://jimclifford.ca/philosophical-transactions-ocr-1665-1869/articles/jstor-106023/"
    ],
-   "support": "Brownrigg read that letter to the Royal Society on 2 June 1774 and it was published in Philosophical Transactions."
+   "support": "PT: 'slides over it, and leaves it smooth as it finds it'; OCR: 'cannot easily catch upon it'."
   },
   {
    "id": "c10",
-   "claim": "Franklin's principle: 'a small power continually operating will produce a great action'.",
+   "claim": "Franklin tested oil on a pond on the common at Clapham; he first tried the leeward side, where the waves were largest, then moved to the windward side.",
    "lines": [
-    "n15"
+    "n9",
+    "n10"
    ],
    "sources": [
-    "https://physicstoday.aip.org/features/oil-on-troubled-waters-benjamin-franklin-and-the-honor-of-dutch-seamen"
+    "https://jimclifford.ca/philosophical-transactions-ocr-1665-1869/articles/jstor-106023/"
    ],
-   "support": "Franklin's key principle: a small power continually operating will produce a great action."
+   "support": "OCR: 'the leeward side of the pond, where the waves were largest'; 'I then went to the windward side'."
+  },
+  {
+   "id": "c11",
+   "claim": "On the Clapham Common pond, not more than a teaspoon of oil produced an instant calm over a space several yards square.",
+   "lines": [
+    "n10"
+   ],
+   "sources": [
+    "https://physicstoday.aip.org/features/oil-on-troubled-waters-benjamin-franklin-and-the-honor-of-dutch-seamen",
+    "https://jimclifford.ca/philosophical-transactions-ocr-1665-1869/articles/jstor-106023/"
+   ],
+   "support": "PT: 'a tea spoonful of oil produced an instant calm over a space of several yards square'; OCR: 'though not more than a tea spoonful'."
+  },
+  {
+   "id": "c12",
+   "claim": "Brownrigg read Franklin's account to the Royal Society on 2 June 1774, and it was printed in the Philosophical Transactions.",
+   "lines": [
+    "n11"
+   ],
+   "sources": [
+    "https://physicstoday.aip.org/features/oil-on-troubled-waters-benjamin-franklin-and-the-honor-of-dutch-seamen",
+    "https://jimclifford.ca/philosophical-transactions-ocr-1665-1869/articles/jstor-106023/"
+   ],
+   "support": "PT: read 'on 2 June 1774' and published in Philosophical Transactions; OCR: vol. 64, 1774, date line 'Redde, Jane 2' (OCR error for 'Read, June 2')."
+  },
+  {
+   "id": "c13",
+   "claim": "Franklin's principle: a small power continually operating will produce a great action.",
+   "lines": [
+    "d2"
+   ],
+   "sources": [
+    "https://physicstoday.aip.org/features/oil-on-troubled-waters-benjamin-franklin-and-the-honor-of-dutch-seamen",
+    "https://jimclifford.ca/philosophical-transactions-ocr-1665-1869/articles/jstor-106023/"
+   ],
+   "support": "OCR: 'A small power continually operating will produce a great action.'"
   }
  ]
 }

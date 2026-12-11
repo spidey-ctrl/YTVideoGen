@@ -103,7 +103,8 @@
        1.15,
        4
       ]
-     ]
+     ],
+     "girth": 1.4
     },
     {
      "asset": "franklin",
@@ -399,7 +400,8 @@
        1.88,
        6
       ]
-     ]
+     ],
+     "girth": 1.4
     },
     {
      "asset": "franklin",
@@ -961,7 +963,8 @@
     4
    ],
    "assets": [
-    "bamboo_cane"
+    "bamboo_cane",
+    "derwent_water"
    ],
    "focal_mm": 35,
    "f_stop": 1.2,
@@ -990,6 +993,16 @@
     ]
    ],
    "place": [
+    {
+     "asset": "derwent_water",
+     "name": "lake",
+     "span": 2.0,
+     "viewer": [
+      0.0,
+      -0.66
+     ],
+     "reeds": "none"
+    },
     {
      "asset": "bamboo_cane",
      "name": "joint",
@@ -1047,7 +1060,8 @@
        1.8,
        1
       ]
-     ]
+     ],
+     "backdrop": "none"
     }
    ]
   },
@@ -1154,7 +1168,8 @@
        1.64,
        6
       ]
-     ]
+     ],
+     "girth": 1.4
     },
     {
      "asset": "franklin",
@@ -1476,7 +1491,8 @@
        2.0,
        6
       ]
-     ]
+     ],
+     "girth": 1.4
     },
     {
      "asset": "franklin",
@@ -1575,17 +1591,28 @@
       ]
      ],
      "hands": {
-      "left": [
+      "left": {
+       "body": [
+        -0.12,
+        1.0
+       ],
+       "pose": "fist",
+       "elbow": [
+        -0.05,
+        -0.1
+       ]
+      },
+      "right": [
        [
         0,
         {
          "body": [
-          -0.18,
-          0.5
+          0.12,
+          1.0
          ],
          "pose": "fist",
          "elbow": [
-          -0.05,
+          0.05,
           -0.1
          ]
         }
@@ -1594,14 +1621,14 @@
         0.6,
         {
          "body": [
-          -0.26,
-          1.5
+          -0.2,
+          1.7
          ],
          "pose": "open",
-         "angle": 100,
+         "angle": 95,
          "elbow": [
-          -0.3,
-          -0.2
+          -0.35,
+          -0.1
          ]
         }
        ],
@@ -1609,29 +1636,18 @@
         2.0,
         {
          "body": [
-          -0.26,
-          1.5
+          -0.2,
+          1.7
          ],
          "pose": "open",
-         "angle": 100,
+         "angle": 95,
          "elbow": [
-          -0.3,
-          -0.2
+          -0.35,
+          -0.1
          ]
         }
        ]
-      ],
-      "right": {
-       "body": [
-        0.18,
-        0.5
-       ],
-       "pose": "fist",
-       "elbow": [
-        0.05,
-        -0.1
-       ]
-      }
+      ]
      }
     },
     {
@@ -1666,8 +1682,8 @@
      "hands": {
       "left": {
        "body": [
-        0.18,
-        0.5
+        0.1,
+        1.0
        ],
        "pose": "fist",
        "elbow": [
@@ -1680,8 +1696,8 @@
         0,
         {
          "body": [
-          0.18,
-          0.5
+          0.1,
+          1.0
          ],
          "pose": "fist",
          "elbow": [
@@ -1834,7 +1850,8 @@
        1.3,
        2
       ]
-     ]
+     ],
+     "girth": 1.4
     },
     {
      "asset": "franklin",
@@ -2001,7 +2018,7 @@
    ],
    "assets": [
     "study_room",
-    "scholar",
+    "gentleman",
     "letter"
    ],
    "focal_mm": 35,
@@ -2040,7 +2057,7 @@
       1.5
      ],
      "candle": [
-      -0.05,
+      -0.5,
       1.35,
       0.77
      ]
@@ -2069,12 +2086,12 @@
      ]
     },
     {
-     "asset": "scholar",
+     "asset": "gentleman",
      "name": "farish",
      "at": [
       0.85,
       2.12,
-      -0.09
+      0.0
      ],
      "facing": "right",
      "cues": [
@@ -2084,7 +2101,7 @@
       ],
       [
        0.35,
-       "astonished"
+       "surprised"
       ]
      ],
      "lean": [
@@ -2167,7 +2184,9 @@
         }
        ]
       ]
-     }
+     },
+     "costume": "minister",
+     "seated": true
     }
    ]
   },
@@ -2734,7 +2753,8 @@
       1.6,
       0.0
      ],
-     "tilt": 4
+     "tilt": 4,
+     "girth": 1.4
     },
     {
      "asset": "letter",
@@ -2991,7 +3011,6 @@
    "assets": [
     "study_room",
     "franklin",
-    "bamboo_cane",
     "letter"
    ],
    "focal_mm": 35,
@@ -3045,16 +3064,6 @@
       0.775
      ],
      "size": 1.6
-    },
-    {
-     "asset": "bamboo_cane",
-     "name": "cane",
-     "tip": [
-      0.2,
-      1.55,
-      0.78
-     ],
-     "tilt": 9
     },
     {
      "asset": "letter",
@@ -3928,33 +3937,25 @@
     },
     {
      "asset": "bamboo_cane",
-     "name": "joint",
-     "view": "cutaway",
-     "backdrop": "none",
-     "open": true,
+     "name": "cane",
+     "girth": 1.4,
+     "hold": 0.3,
      "at": [
-      -3.66,
-      3.05,
-      0.78
+      -3.9,
+      3.0,
+      0.75
      ],
-     "size": 4.3,
-     "fat": 1.0,
      "tilt": [
       [
        0,
-       -60.0
+       125
       ],
       [
        1.65,
-       -64.0
+       128
       ]
      ],
-     "fill": 0.95,
-     "slosh": {
-      "t": 0.0,
-      "amp": 0.12,
-      "freq": 7.0
-     },
+     "cork": "out",
      "stream": [
       [
        0,
@@ -3965,23 +3966,20 @@
        1.0
       ]
      ],
-     "pour": {
+     "drop": {
       "at": 0.0,
       "to_z": 0.0,
-      "width": 0.05,
-      "drop_size": 3.0,
-      "ring_size": 2.4,
+      "width": 0.03,
+      "drop_size": 2.2,
+      "ring_size": 2.0,
       "sideways": 0.5
      },
      "cork_at": [
-      -4.15,
+      -4.2,
       2.95,
-      0.56
+      0.5
      ],
-     "cork_size": 3.0,
-     "tube": true,
-     "stalk": 0,
-     "reach": 0.14
+     "cork_size": 1.5
     },
     {
      "asset": "franklin",
@@ -4014,13 +4012,9 @@
      ],
      "hands": {
       "right": {
-       "to": [
-        -3.91,
-        3.0,
-        0.81
-       ],
+       "to": "cane.grip",
        "pose": "grip",
-       "angle": 60,
+       "angle": -125,
        "elbow": [
         0.3,
         -0.3
@@ -4583,7 +4577,8 @@
        2.37,
        2
       ]
-     ]
+     ],
+     "girth": 1.4
     },
     {
      "asset": "franklin",
@@ -4780,7 +4775,8 @@
        2.26,
        40
       ]
-     ]
+     ],
+     "girth": 1.4
     },
     {
      "asset": "franklin",
@@ -5032,7 +5028,8 @@
       6.5,
       0.84
      ],
-     "tilt": -5
+     "tilt": -5,
+     "girth": 1.4
     },
     {
      "asset": "franklin",
@@ -5406,7 +5403,8 @@
       5.3,
       0.0
      ],
-     "tilt": 0
+     "tilt": 0,
+     "girth": 1.4
     },
     {
      "asset": "franklin",
@@ -5616,7 +5614,7 @@
     {
      "asset": "gentleman",
      "name": "m1",
-     "costume": "grey",
+     "costume": "judge_a",
      "seated": true,
      "at": [
       -1.15,
@@ -5658,7 +5656,7 @@
     {
      "asset": "gentleman",
      "name": "m2",
-     "costume": "grey",
+     "costume": "judge_b",
      "seated": true,
      "at": [
       1.15,
@@ -5700,7 +5698,7 @@
     {
      "asset": "gentleman",
      "name": "m3",
-     "costume": "grey",
+     "costume": "judge_c",
      "seated": true,
      "at": [
       -0.55,
@@ -5742,7 +5740,7 @@
     {
      "asset": "gentleman",
      "name": "m4",
-     "costume": "grey",
+     "costume": "judge_d",
      "seated": true,
      "at": [
       0.6,
@@ -5964,7 +5962,7 @@
     {
      "asset": "gentleman",
      "name": "m1",
-     "costume": "grey",
+     "costume": "judge_a",
      "seated": true,
      "at": [
       -1.2,
@@ -6049,7 +6047,7 @@
     {
      "asset": "gentleman",
      "name": "m2",
-     "costume": "grey",
+     "costume": "judge_b",
      "seated": true,
      "at": [
       -0.4,
@@ -6124,7 +6122,7 @@
     {
      "asset": "gentleman",
      "name": "m3",
-     "costume": "grey",
+     "costume": "judge_c",
      "seated": true,
      "at": [
       0.4,
@@ -6207,7 +6205,7 @@
     {
      "asset": "gentleman",
      "name": "m4",
-     "costume": "grey",
+     "costume": "judge_d",
      "seated": true,
      "at": [
       1.2,
@@ -6831,12 +6829,7 @@
     {
      "asset": "bamboo_cane",
      "name": "cane",
-     "hold": 0.9,
-     "at": [
-      -6.45,
-      1.6,
-      1.0
-     ],
+     "hold": 0.84,
      "tilt": [
       [
        0,
@@ -6846,6 +6839,12 @@
        1.77,
        0
       ]
+     ],
+     "girth": 1.4,
+     "tip": [
+      -6.1,
+      1.7,
+      0.0
      ]
     },
     {
@@ -6896,13 +6895,7 @@
      ],
      "hands": {
       "left": {
-       "to": "cane.joint",
-       "pose": "fist",
-       "angle": 0,
-       "elbow": [
-        -0.05,
-        -0.2
-       ]
+       "to": "@hip"
       },
       "right": [
        [
@@ -7279,7 +7272,8 @@
       2.0,
       0.84
      ],
-     "tilt": 0
+     "tilt": 0,
+     "girth": 1.4
     },
     {
      "asset": "franklin",
@@ -7480,41 +7474,33 @@
     },
     {
      "asset": "bamboo_cane",
-     "name": "joint",
-     "view": "cutaway",
-     "backdrop": "none",
-     "open": true,
+     "name": "cane",
+     "girth": 1.4,
+     "hold": 0.3,
      "at": [
-      -3.66,
-      3.05,
-      0.78
+      -3.9,
+      3.0,
+      0.75
      ],
-     "size": 4.3,
-     "fat": 1.0,
      "tilt": [
       [
        0,
-       -45
+       100
       ],
       [
        0.35,
-       -60
+       125
       ],
       [
        1.9,
-       -64
+       128
       ],
       [
        2.4,
-       -50
+       115
       ]
      ],
-     "fill": 0.95,
-     "slosh": {
-      "t": 0.0,
-      "amp": 0.12,
-      "freq": 7.0
-     },
+     "cork": "out",
      "stream": [
       [
        0,
@@ -7533,23 +7519,20 @@
        0
       ]
      ],
-     "pour": {
+     "drop": {
       "at": 0.15,
       "to_z": 0.0,
-      "width": 0.05,
-      "drop_size": 3.0,
-      "ring_size": 1.5,
+      "width": 0.03,
+      "drop_size": 2.2,
+      "ring_size": 2.0,
       "sideways": 0.5
      },
      "cork_at": [
-      -4.15,
+      -4.2,
       2.95,
-      0.56
+      0.5
      ],
-     "cork_size": 3.0,
-     "tube": true,
-     "stalk": 0,
-     "reach": 0.14
+     "cork_size": 1.5
     },
     {
      "asset": "franklin",
@@ -7586,13 +7569,9 @@
      ],
      "hands": {
       "right": {
-       "to": [
-        -3.91,
-        3.0,
-        0.81
-       ],
+       "to": "cane.grip",
        "pose": "grip",
-       "angle": 60,
+       "angle": -125,
        "elbow": [
         0.3,
         -0.3

@@ -146,12 +146,15 @@ def build(textures, place):
         for corner in (2 * k, 2 * k + 1, 2 * k + 3, 2 * k + 2):
             mesh_uvs.append((verts[corner][0] / 1.4, verts[corner][1] / 1.4))
     c.mesh_object(f"{name}_pebbles", verts, faces, pebbles, uvs=mesh_uvs).visible_shadow = False
-    wet = ws.Ribbons(f"{name}_wet", 1, len(ys), c.flat_material(f"{name}_wet", "28323a"))
-    wv = np.empty((1, len(ys), 2, 3))
-    wv[0, :, 0, 0], wv[0, :, 1, 0] = edge - 0.12, edge + 0.1
-    wv[0, :, :, 1] = ys[:, None]
-    wv[0, :, :, 2] = 0.012
-    wet.set(wv)
+    # The shoreline: a band of wet dark stones that fades toward the water, then a thin pale foam line where the water meets it.
+    for label, colour, lo, hi, z in (("wet", "77838a", -0.32, 0.06, 0.012), ("wetter", "5d6b75", -0.12, 0.06, 0.013),
+                                      ("foam", "cfe2ea", -0.01, 0.07, 0.014)):
+        strip = ws.Ribbons(f"{name}_{label}", 1, len(ys), c.flat_material(f"{name}_{label}", colour))
+        wv = np.empty((1, len(ys), 2, 3))
+        wv[0, :, 0, 0], wv[0, :, 1, 0] = edge + lo, edge + hi
+        wv[0, :, :, 1] = ys[:, None]
+        wv[0, :, :, 2] = z
+        strip.set(wv)
     bank = c.flat_material(f"{name}_bank", "55783c")
     grass = [(-600, -8, 0.4), (float(inner[0]), -8, 0.4)] + [(float(i - 0.2), float(y), 0.4 + 0.02 * float(y)) for y, i in zip(ys, inner)] \
         + [(float(inner[-1]), 96, 2.0), (-600, 96, 2.0)]
@@ -210,7 +213,7 @@ def build(textures, place):
 
     # The calm patch: a hole in the water that shows the mirrored scenery, under a faint dark glass so that the
     # reflection is softened and darker, a few shimmer lines across it, and a gold edge round it.
-    glass = ws.Fans(f"{name}_patch", 1, rim, ws.glass_material(f"{name}_patch_glass", 0.34, "3a617c"))
+    glass = ws.Fans(f"{name}_patch", 1, rim, ws.glass_material(f"{name}_patch_glass", 0.30, "8fa6a4"))
     shimmer_n, shimmer_k = 22, 9
     srng = np.random.default_rng(12)
     shimmer_home = np.stack([srng.uniform(-1, 1, shimmer_n), srng.uniform(-0.9, 0.9, shimmer_n)], axis=1)
@@ -242,7 +245,7 @@ def build(textures, place):
         else:
             mask = np.ones(count)
         size = life * mask * min(1.0, chop)
-        if place.get("clip_chop"):
+        if place.get("clip_chop", True):
             size = size * (xc - length / 2 > shore_x(yc) + BANK_MARGIN)  # crests only on the water, never on the bank
         run = length * size
         high = scale * 0.22 * size
@@ -250,7 +253,7 @@ def build(textures, place):
         taper_k = taper[None, :]
         xk = xc[:, None] + s[None, :] * run[:, None]
         hk = high[:, None] * taper_k
-        for ribbon, lower, upper, grow, y_shift in ((ink, -0.12, 1.25, 1.0, 0.012), (body, 0.0, 1.0, 0.0, 0.0),
+        for ribbon, lower, upper, grow, y_shift in ((ink, -0.05, 1.1, 0.4, 0.006), (body, 0.0, 1.0, 0.0, 0.0),
                                                       (cap, 0.58, 1.0, 0.0, 0.0)):
             v = np.empty((count, points, 2, 3))
             v[:, :, :, 0] = xk[:, :, None]
@@ -286,8 +289,9 @@ def build(textures, place):
 
         have = radius > 0.3
         glass.hide(not have)
-        for part in (ring_ink, ring, ring_shine, shimmer):
+        for part in (ring, ring_shine, shimmer):
             part.hide(not have)
+        ring_ink.hide(True)  # the oil sheen has no ink outline
         marker.location = (centre[0], centre[1], 0.0)
         r = max(radius, 0.01) * (1 + 0.06 * np.sin(2 * angles + 0.4 * t) + 0.035 * np.sin(5 * angles - 0.9 * t + 1.0)
                                  + 0.03 * np.sin(3 * angles + 0.6 * t))
@@ -322,7 +326,7 @@ def build(textures, place):
             rr = np.append(r, r[0])
             away = np.abs(centre[1] + rr * np.sin(closed) - view_y)
             bumpy = 1 + 0.38 * np.sin(7 * closed + 0.8 * t) + 0.22 * np.sin(13 * closed - 1.3 * t + 2.0)
-            lip = np.minimum((0.012 + 0.010 * away) * bumpy, 0.046)
+            lip = np.minimum((0.007 + 0.006 * away) * bumpy, 0.026)
             px = centre[0] + wide * rr * np.cos(closed)
             py = centre[1] + rr * np.sin(closed)
             lip = np.where(px < shore_x(py) + BANK_MARGIN, 0.0, lip)  # no gold edge on the bank

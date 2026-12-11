@@ -1,9 +1,12 @@
 """Asset: gentleman, a generic 18th-century man in franklin's ink-outlined style, on the same puppet rig
 (scholar.rig), in three costumes chosen per Shot:
 
-    pringle     plain brown coat, powdered white wig with side rolls, long face
+    pringle     plain green coat, powdered white wig with side rolls, long face (not brown: Franklin wears brown)
     brownrigg   dark blue coat, round black hat, broad ruddy face
     grey        slate coat and a grey wig, for the seated men of the Royal Society
+    minister    long pale face under a plain black hat, white side hair, heavy white brows, black coat
+    judge_a, judge_b, judge_c, judge_d   four different Royal Society men: round/white wig/burgundy, long/brown wig/green,
+                ruddy/grey wig/spectacles/charcoal, ginger wig/mustard
 
 Place settings are franklin's (times in seconds from the start of the Shot; "keys" means one value or
 [[seconds, value], ...]):
@@ -25,7 +28,8 @@ import bpy  # noqa: F401  (the rig runs inside Blender)
 import franklin
 import scholar
 
-SLEEVES = {"pringle": "70462a", "brownrigg": "283c7e", "grey": "4c4c5c"}
+SLEEVES = {"pringle": "3e624e", "brownrigg": "283c7e", "grey": "4c4c5c", "minister": "24222c", "judge_a": "742a36",
+           "judge_b": "365844", "judge_c": "2c2c36", "judge_d": "806428"}
 SIT_DROP = 0.13
 
 

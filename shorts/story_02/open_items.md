@@ -56,3 +56,21 @@ Failed after the first build and two retries. Latest verdict (full3): in all thr
 
 ## s03 fixed; s11 known fail (2026-12-11)
 After the human chose a Director reframe, s03 became a big cane-top close-up and now passes all 7 checks (out/story_02/stills_review/full6). s11 was reframed (letter, quill, pot, seal, one cuff) and passes contact, motion, no_cropping, props and shows_the_words, but fails framing and look after two retries (full6, full7): the view is high and near top-down with empty desk below, and the desk is a flat green slab with no depth and a filler page that reads as a placeholder. Stopped under rule 4; waiting for the human's decision.
+
+## Revision from the human's animatic review: shared rigs and assets, step 1 (2026-12-11)
+Human-approved scope: B (faces), D (cane), E (ground), F (oil), C (floating arms where the rig allows). Nothing was judged by the Builder; a fresh Critic must judge the new stills (out/story_02/stills, 0.1/0.5/0.9 of every changed Shot). `--plan` on story_01 still says "Will remake: nothing".
+
+### Done
+- B faces (drawings/franklin.py, drawings/gentleman.py, blender/gentleman.py): the eyelid code covered the top half of every eye (half-lidded look); it now covers only the lid fraction, and eyes are open by default. Heads now have a neck and a white neck-cloth, so they sit on the shoulders. Turns were cut to a small sideways look (3/4 = 26 px, profile = 40 px instead of 58 and 150), so glasses, nose and wig no longer slide off the head; the body does the turning. Franklin has one head drawing in every Shot (the "white curly wig" in s07 was Pringle in a brown coat: Pringle's coat is now green). New gentleman costumes: minister (black hat, long pale face, white side hair, heavy brows; used in s09 instead of the scholar) and judge_a..judge_d (different faces, wigs, coats, one with spectacles; used in s26, s27).
+- D cane: every cane-view Shot but s03/s04 now draws it a little thicker (girth 1.4) so it is one object. The pour Shots s17 and s33 no longer use the fat cut-away tube: they use the same cane card with its cork out, held by the hand, the loose cork in the other hand, and the stream from the open top. s05 (cut-away close-up) now has the lake behind it, not the study window and floor. The cane is removed from s13 (study, not held); in s30 it stands at his side instead of across his body.
+- E ground: chop crests are now clipped to the water by default (derwent_water), so no black wave strokes on the pebbles; the dark wedge by the shore is a wet-stone band with a thin pale foam line; the heavy ink on the chop crests is thinner.
+- F oil: the film is a see-through pale-gold sheen with a thin gold edge and no ink outline (derwent_water patch, clapham_pond patch, water_surface_cutaway top and side views). Brown dots and arrows in the top view are pale gold. The orange triangle in s31 is not in the current frames (see the report).
+- C hands: s07 men were sunk in the pebbles so their resting hands showed below the ground line: hands moved up to the belly, Pringle's wave moved to the far side. s09 candle moved away from his hand.
+
+### Still wrong (not fixed)
+- C: s23 (spoon arm enters from the left edge with no body) and s29 (two dark sleeves enter the press shot) need a reframe: Director.
+- Wind ribbons over an indoor face in s13/s14: Director's job, not changed.
+- The oil in the top view (s18) still reads as a flat tan disc in the stills: gold over saturated blue mixes to tan. A glossier or rainbow sheen needs a new drawing.
+- Faces: no real profile or three-quarter drawing exists any more; a character who must look at something in profile looks slightly sideways only. The head is still a round disc; the mouth never moves.
+- Chop crests in the water Shots (s17, s33) are still dark-inked wedges, only thinner.
+- Cane girth: s03 (2.0) and s04 (1.0) were left as they were.

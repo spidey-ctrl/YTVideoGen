@@ -22,7 +22,8 @@ from studio.drawings.scholar import SKIN, SKIN_SHADE, WRINKLE, hand as _scholar_
 BRASS = (222, 176, 66, 255)
 MOUTH = (110, 40, 44, 255)
 
-FACINGS = {"front": 0, "right": 58, "left": -58, "profile_right": 100, "profile_left": -100}
+# Small turns only (see franklin): features of a round drawn head slide off it when it is turned far.
+FACINGS = {"front": 0, "right": 26, "left": -26, "profile_right": 40, "profile_left": -40}
 EXPRESSIONS = ["neutral", "listening", "intent", "surprised", "reading", "smile", "blink"]
 CX, CY = 400, 500
 
@@ -31,7 +32,7 @@ COSTUMES = {
         "rx": 206, "ry": 268, "skin": (252, 240, 226, 255), "shade": SKIN_SHADE,
         "wig": (250, 248, 244, 255), "wig_shade": (190, 190, 210, 255), "wig_line": (150, 150, 176, 255),
         "brow": (214, 212, 222, 255), "nose": 1.25,
-        "coat": (118, 76, 46, 255), "light": (172, 120, 78, 255), "deep": (64, 38, 24, 255),
+        "coat": (62, 98, 78, 255), "light": (104, 146, 118, 255), "deep": (26, 48, 38, 255),
         "vest": (238, 226, 192, 255), "vest_shade": (192, 178, 142, 255), "buttons": "wood",
     },
     "brownrigg": {
@@ -51,6 +52,36 @@ COSTUMES = {
 }
 
 
+def _judge(name, **changes):
+    base = dict(COSTUMES["grey"])
+    base.update(changes)
+    COSTUMES[name] = base
+
+
+# The minister: a long pale face under a plain black hat, white hair at the sides, heavy white brows.
+COSTUMES["minister"] = {
+    "rx": 200, "ry": 282, "skin": (246, 232, 218, 255), "shade": SKIN_SHADE,
+    "hat": (30, 28, 34, 255), "hat_light": (84, 82, 92, 255), "hair": (226, 226, 232, 255),
+    "hair_dark": (150, 150, 166, 255), "brow": (236, 236, 242, 255), "nose": 1.5,
+    "band": (52, 50, 60, 255), "no_buckle": True,
+    "coat": (36, 34, 44, 255), "light": (82, 80, 96, 255), "deep": (14, 12, 22, 255),
+    "vest": (200, 196, 186, 255), "vest_shade": (156, 152, 142, 255), "buttons": "wood",
+}
+# Four judges of the Royal Society, each with his own face, wig and coat.
+_judge("judge_a", rx=256, ry=230, skin=(250, 218, 200, 255), wig=(248, 246, 242, 255), wig_shade=(196, 196, 214, 255),
+       wig_line=(150, 150, 178, 255), brow=(206, 206, 216, 255), nose=0.9, coat=(116, 42, 54, 255),
+       light=(164, 80, 94, 255), deep=(58, 20, 30, 255))
+_judge("judge_b", rx=188, ry=288, skin=(244, 238, 230, 255), wig=(104, 76, 58, 255), wig_shade=(66, 46, 34, 255),
+       wig_line=(40, 28, 20, 255), brow=(70, 50, 40, 255), nose=1.5, coat=(54, 88, 68, 255),
+       light=(94, 136, 106, 255), deep=(24, 46, 34, 255))
+_judge("judge_c", rx=238, ry=246, skin=(244, 202, 178, 255), wig=(186, 190, 202, 255), wig_shade=(132, 136, 152, 255),
+       wig_line=(98, 102, 120, 255), brow=(150, 150, 162, 255), nose=1.25, glasses=True, coat=(44, 44, 54, 255),
+       light=(92, 92, 106, 255), deep=(18, 18, 26, 255))
+_judge("judge_d", rx=212, ry=264, skin=(240, 224, 198, 255), wig=(200, 144, 92, 255), wig_shade=(150, 100, 62, 255),
+       wig_line=(112, 72, 40, 255), brow=(140, 94, 58, 255), nose=0.85, coat=(128, 100, 40, 255),
+       light=(178, 148, 80, 255), deep=(72, 52, 20, 255))
+
+
 def _eye(image, x, y, kind, dx, dy, lid, w, skin=SKIN):
     """One big eye, w how wide it looks (1 facing us, less turned away)."""
     draw = ImageDraw.Draw(image)
@@ -66,11 +97,16 @@ def _eye(image, x, y, kind, dx, dy, lid, w, skin=SKIN):
     r = 19
     draw.ellipse(box(px - r * w, py - r, px + r * w, py + r), fill=INK)
     draw.ellipse(box(px + 2, py - r + 3, px + 9, py - r + 10), fill=WHITE)
-    if lid:
-        top = y - ry - 2
-        draw.chord(box(x - rx - 3, y - ry - 3, x + rx + 3, y + ry + 3), 180, 360, fill=skin)
-        draw.rectangle(box(x - rx - 3, top, x + rx + 3, top + (2 * ry + 4) * lid), fill=skin)
-        line(draw, [(x - rx - 3, top + (2 * ry + 4) * lid), (x + rx + 3, top + (2 * ry + 4) * lid)], 8)
+    if lid:  # an eyelid: skin over the top `lid` of the eye only, never the whole upper half
+        cover = Image.new("L", image.size, 0)
+        cd = ImageDraw.Draw(cover)
+        cd.ellipse(box(x - rx, y - ry, x + rx, y + ry), fill=255)
+        cd.rectangle(box(0, y - ry + 2 * ry * lid, 800, 900), fill=0)
+        image.paste(skin, mask=cover)
+        draw = ImageDraw.Draw(image)
+        edge = y - ry + 2 * ry * lid
+        line(draw, [(x - rx * 0.95, edge), (x + rx * 0.95, edge)], 7)
+        draw.ellipse(box(x - rx, y - ry, x + rx, y + ry), outline=INK, width=7 * SS)
 
 
 def _ellipse(cx, cy, rx, ry, count=36):
@@ -139,11 +175,34 @@ def _hat(image, k, turn):
     d = shape(image, crown, k["hat"], 15, shade=(18, 16, 28, 255), light=k["hat_light"])
     band = [(CX + s - 198, CY - 290), (CX + s, CY - 272), (CX + s + 198, CY - 290), (CX + s + 204, CY - 328),
             (CX + s, CY - 312), (CX + s - 204, CY - 328)]
-    shape(image, band, (178, 130, 52, 255), 10, round_=False, shade=(110, 76, 26, 255))
+    shape(image, band, k.get("band", (178, 130, 52, 255)), 10, round_=False, shade=(110, 76, 26, 255))
     d = ImageDraw.Draw(image)
-    d.rounded_rectangle(box(CX + s - 30, CY - 330, CX + s + 30, CY - 272), radius=6 * SS, fill=BRASS, outline=INK,
-                        width=8 * SS)
-    d.rounded_rectangle(box(CX + s - 14, CY - 314, CX + s + 14, CY - 288), radius=4 * SS, fill=(60, 46, 30, 255))
+    if not k.get("no_buckle"):
+        d.rounded_rectangle(box(CX + s - 30, CY - 330, CX + s + 30, CY - 272), radius=6 * SS, fill=BRASS, outline=INK,
+                            width=8 * SS)
+        d.rounded_rectangle(box(CX + s - 14, CY - 314, CX + s + 14, CY - 288), radius=4 * SS, fill=(60, 46, 30, 255))
+
+
+def _neck(image, k):
+    neck = [(CX - 104, CY + 150), (CX + 104, CY + 150), (CX + 118, CY + 420), (CX - 118, CY + 420)]
+    shape(image, neck, k["skin"], 15, round_=False, shade=k["shade"])
+
+
+def _cloth(image):
+    band = [(CX - 156, CY + 322), (CX - 72, CY + 304), (CX, CY + 316), (CX + 72, CY + 304), (CX + 156, CY + 322),
+            (CX + 166, CY + 420), (CX - 166, CY + 420)]
+    shape(image, band, LINEN, 13, shade=LINEN_SHADE, round_=False)
+    line(ImageDraw.Draw(image), [(CX, CY + 320), (CX, CY + 410)], 5, LINEN_SHADE)
+
+
+def _glasses(image, ex, ey, spread):
+    """Round wire spectacles for the men who wear them."""
+    draw = ImageDraw.Draw(image)
+    for x in (ex - spread, ex + spread):
+        draw.ellipse(box(x - 62, ey - 58, x + 62, ey + 58), outline=INK, width=7 * SS)
+    line(draw, curve((ex - spread + 60, ey - 10), (ex, ey - 22), (ex + spread - 60, ey - 10)), 7)
+    for side in (-1, 1):
+        line(draw, [(ex + side * (spread + 62), ey - 8), (ex + side * (spread + 112), ey - 16)], 6)
 
 
 @functools.lru_cache(maxsize=None)
@@ -153,6 +212,7 @@ def _bare_head(costume, facing):
     image = canvas(800, 900)
     if "wig" in k:
         _wig_back(image, k, turn)
+    _neck(image, k)
     shape(image, _face(k), k["skin"], 17, shade=k["shade"], light=(255, 222, 168, 255))
     ex = CX + turn
     face = _face(k)
@@ -170,11 +230,12 @@ def _bare_head(costume, facing):
         _wig_front(image, k, turn)
     else:
         _hat(image, k, turn)
+    _cloth(image)
     return image
 
 
-EYES = {"neutral": ("open", 0, 3, 0.15), "listening": ("open", 12, 0, 0.0), "intent": ("open", 0, 5, 0.35),
-        "surprised": ("open", 0, 0, 0.0), "reading": ("open", 0, 11, 0.5), "smile": ("happy", 0, 0, 0),
+EYES = {"neutral": ("open", 0, 2, 0.0), "listening": ("open", 12, 0, 0.0), "intent": ("open", 0, 4, 0.22),
+        "surprised": ("open", 0, 0, 0.0), "reading": ("open", 0, 11, 0.3), "smile": ("happy", 0, 0, 0),
         "blink": ("shut", 0, 0, 0)}
 # Height of each brow end above the eye line: left outer, left inner, right inner, right outer.
 BROWS = {"neutral": (-88, -92, -92, -88), "listening": (-98, -108, -108, -98), "intent": (-84, -66, -66, -84),
@@ -214,6 +275,8 @@ def head(costume, expression, facing):
     spread = 0.40 * k["rx"]
     for x, w in ((ex - spread * sx * 1.1, left_w), (ex + spread * sx * 1.1, right_w)):
         _eye(image, x, ey, kind, dx, dy, lid, w, k["skin"])
+    if k.get("glasses"):
+        _glasses(image, ex, ey, spread * sx * 1.1)
     draw = ImageDraw.Draw(image)
     lo, li, ri, ro = BROWS[expression]
     hair = k.get("brow")

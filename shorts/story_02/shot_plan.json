@@ -1,319 +1,571 @@
 {
  "shots": [
   {
-   "id": "s01",
+   "id": "s34",
    "from": [
     "n1",
     0
    ],
    "start": 0.0,
-   "end": 2.45,
-   "words": "In 1772, Benjamin Franklin",
+   "end": 1.18,
+   "words": "Benjamin Franklin kept",
    "set": "derwent_water",
-   "on_screen": "Franklin in a brown 18th-century coat and grey wig stands on the shore of Derwent Water, wooded fells and a grey-blue lake behind him, the bamboo cane in his right hand, tip on the pebbles.",
-   "action": "He turns from the lake to face us, lifts the cane and plants it again as he settles his weight; his brows lift in a small wry smile.",
-   "framing": "Medium shot, slight low angle, front three-quarter. Franklin on the left third, face in the upper third, cane running down the frame, lake filling the right.",
-   "camera": "Slow push in on the cane and face.",
+   "on_screen": "The top of the thin bamboo cane, big: yellow-green bamboo, bold dark rings, cork top, the Derwent Water lake as soft blue behind. One cuff of a brown sleeve enters from the lower edge and grips the cane under the joint.",
+   "action": "The cork pops out and spins away; a small gold glint flashes at the open mouth.",
+   "framing": "Extreme close-up on the top joint, centred, 40 px margins.",
+   "camera": "Fast push-in, then a small shake on the pop.",
    "assets": [
     "derwent_water",
-    "franklin",
-    "bamboo_cane"
-   ],
-   "speaker_face_visible": null
-  },
-  {
-   "id": "s02",
-   "from": [
-    "n1",
-    4
-   ],
-   "start": 2.45,
-   "end": 4.33,
-   "words": "stood at a lake and quieted the waves",
-   "set": "derwent_water",
-   "on_screen": "Choppy Derwent Water seen over Franklin's shoulder: small waves with white tops, wind wisps blowing across it. Franklin stands at the water's edge, cane in hand.",
-   "action": "On 'stood' he plants the cane; on 'quieted' his free hand sweeps flat across the air, and the near waves flatten into a smooth patch beside the shore.",
-   "framing": "Over-the-shoulder wide shot, lake across the whole width, Franklin's back and cane at the left edge, not cropped.",
-   "camera": "Slow drift right along the shoreline, about 0.5 m.",
-   "assets": [
-    "derwent_water",
-    "franklin",
-    "bamboo_cane",
-    "air_marks"
-   ],
-   "speaker_face_visible": null
-  },
-  {
-   "id": "s03",
-   "from": [
-    "n1",
-    12
-   ],
-   "start": 4.33,
-   "end": 5.83,
-   "words": "with oil he kept inside his",
-   "set": "derwent_water",
-   "on_screen": "The top of the bamboo cane drawn big, filling most of the frame: yellow-green bamboo with bold dark rings, the top joint closed by a cork, and a small gold glint of oil at the joint's lip. The lake is a soft blur behind. One brown cuff with a short sleeve enters from the right frame edge and grips the cane just under the joint.",
-   "action": "The cane tilts slightly so the top joint faces the lens; the cuffed hand taps the joint twice with the thumb; the gold glint at the lip brightens once.",
-   "framing": "Tight close-up on the top third of the cane, centred, the joint in the upper half; no legs, shoes or body. Cuff enters from the right edge, 40 px margin kept on the other sides.",
-   "camera": "Fast push in to the joint, then stop.",
-   "assets": [
-    "derwent_water",
-    "bamboo_cane"
-   ],
-   "speaker_face_visible": null
-  },
-  {
-   "id": "s04",
-   "from": [
-    "n1",
-    18
-   ],
-   "start": 5.83,
-   "end": 7.75,
-   "words": "walking cane. The cane was bamboo,",
-   "set": "derwent_water",
-   "on_screen": "The whole bamboo cane held upright in front of the lake, beside Franklin's pleased face: yellow-green bamboo, dark rings at each joint, a worn crook-less top.",
-   "action": "He holds it out toward us, then walks the cane through his fingers joint by joint, ring by ring; on 'bamboo' he knocks it with a knuckle and tilts his head to listen.",
-   "framing": "Vertical hero shot: cane fills the full height of the frame at centre, Franklin's face in the upper right corner.",
-   "camera": "Tilt down the length of the cane, then settle.",
-   "assets": [
-    "derwent_water",
-    "franklin",
-    "bamboo_cane"
-   ],
-   "speaker_face_visible": null
-  },
-  {
-   "id": "s05",
-   "from": [
-    "n2",
-    4
-   ],
-   "start": 7.75,
-   "end": 9.6,
-   "words": "and its hollow top joint held the oil.",
-   "set": "bamboo_cane",
-   "on_screen": "Cut-away of the cane's top joint drawn like a see-through tube: pale bamboo wall, the hollow chamber inside, a cork stopper at the very top, golden oil filling the chamber.",
-   "action": "The cane tips a few degrees: the oil level slopes and sloshes inside the hollow; on 'joint' the cork twists out a little and a gold bead gathers at the rim.",
-   "framing": "Extreme close-up on the top joint, side view, filling the width of the frame.",
-   "camera": "Slow push in, with a small tilt that follows the oil.",
-   "assets": [
     "bamboo_cane",
     "franklin"
    ],
    "speaker_face_visible": null
   },
   {
-   "id": "s06",
+   "id": "s35",
+   "from": [
+    "n1",
+    3
+   ],
+   "start": 1.18,
+   "end": 2.15,
+   "words": "something strange in his",
+   "set": "derwent_water",
+   "on_screen": "Franklin chest-up in front of the lake, grey wig, spectacles, brown coat. The cane's top (cork back in) rises in the lower right, held in his fist.",
+   "action": "His brows lift (raised_brow) and he glances down at the cane top, then back to us with a wry smile.",
+   "framing": "Close-up, face in the upper third, cane top in the lower right.",
+   "camera": "Slow push in on the face.",
+   "assets": [
+    "derwent_water",
+    "franklin",
+    "bamboo_cane"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s36",
+   "from": [
+    "n1",
+    7
+   ],
+   "start": 2.15,
+   "end": 3.07,
+   "words": "walking cane.",
+   "set": "derwent_water",
+   "on_screen": "The whole thin cane filling the frame height, upright, cork in, bold rings, held low by one fist at the bottom edge.",
+   "action": "The cane tilts a few degrees toward us; a gold glint slides up the joint to the cork.",
+   "framing": "Vertical hero shot, cane centred, full height; no body beyond the fist and cuff.",
+   "camera": "Quick tilt up the cane from foot to cork.",
+   "assets": [
+    "bamboo_cane",
+    "derwent_water"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s37",
+   "from": [
+    "n2",
+    0
+   ],
+   "start": 3.07,
+   "end": 4.01,
+   "words": "Oil. A little of it, poured",
+   "set": "derwent_water",
+   "on_screen": "Franklin chest-up over a grey rough lake, spectacles, brown coat, holding the thin cane tipped forward in one hand with the cork out in the other hand. A gold stream runs from the open top.",
+   "action": "He tips the cane out toward the water and a thin gold stream pours; his brow stays raised.",
+   "framing": "Medium close-up, Franklin on the left third, face in the upper third, stream falling to the lower right.",
+   "camera": "Slight tilt down following the stream.",
+   "assets": [
+    "derwent_water",
+    "franklin",
+    "bamboo_cane"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s38",
+   "from": [
+    "n2",
+    6
+   ],
+   "start": 4.01,
+   "end": 4.93,
+   "words": "on a rough lake.",
+   "set": "derwent_water",
+   "on_screen": "Rough Derwent Water seen low and close: white-topped chop. A thin pale-gold sheen blooms on the surface where the stream lands and starts to spread; the chop right at the sheen flattens into a small smooth ring, the rest of the lake stays rough. The cane mouth with its gold drip shows at the top edge.",
+   "action": "Gold drops land, the sheen opens wider; one small smooth ring forms inside it.",
+   "framing": "Low shot just above the water, sheen in the lower half, cane mouth at the top edge.",
+   "camera": "Quick push in over the water.",
+   "assets": [
+    "derwent_water",
+    "bamboo_cane"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s39",
    "from": [
     "n3",
     0
    ],
-   "start": 9.6,
-   "end": 11.24,
-   "words": "Franklin had come to Derwent Water",
-   "set": "derwent_water",
-   "on_screen": "Franklin walks along a narrow path on the shore of Derwent Water, cane in his hand, the lake and fells beyond; reeds and a small wooden jetty.",
-   "action": "He strides with a swing of the cane, stops at the jetty and gestures out across the lake with his free hand, and looks back as if calling to friends.",
-   "framing": "Wide shot from the side, Franklin small at the left third, the lake and fells filling the frame.",
-   "camera": "Track left with him, then stop as he stops.",
+   "start": 4.93,
+   "end": 6.0,
+   "words": "A minister didn't believe",
+   "set": "study_room",
+   "on_screen": "Minister (gentleman costume 'minister': black hat, long pale face, heavy brows) in the study, holding an open letter up in front of his chest.",
+   "action": "His brows drop and his mouth sets; he stares at the letter, frowning.",
+   "framing": "Close-up, front, face in the upper third, letter in the lower half.",
+   "camera": "Slow push in on the frown.",
    "assets": [
-    "derwent_water",
-    "franklin",
-    "bamboo_cane"
+    "study_room",
+    "gentleman",
+    "letter"
    ],
    "speaker_face_visible": null
   },
   {
-   "id": "s07",
+   "id": "s40",
    "from": [
     "n3",
-    6
+    4
    ],
-   "start": 11.24,
-   "end": 13.33,
-   "words": "with John Pringle and William Brownrigg.",
-   "set": "derwent_water",
-   "on_screen": "Two men from the waist up on the pebble shore of Derwent Water, side by side: Pringle in a plain brown coat and powdered wig, Brownrigg in a dark blue coat and round hat. Behind them the lake and fells. At the left edge, only Franklin's green bamboo cane and the shoulder of his brown coat show.",
-   "action": "On 'John Pringle' Pringle turns his head toward the lake and raises one hand to shade his eyes; on 'William Brownrigg' Brownrigg lifts his arm and points out over the water; the cane tip at the left edge shifts as Franklin steps along with them. Nobody tips a hat.",
-   "framing": "Medium two-shot from the waist up, from the front: Pringle and Brownrigg only, both faces in the upper half with sky and lake above and behind, nothing cut at an edge except Franklin's cane and one shoulder at the far left.",
-   "camera": "Slow push in on the two faces with a small sway; no tilt down to the legs.",
+   "start": 6.0,
+   "end": 7.29,
+   "words": "the story, so Franklin",
+   "set": "study_room",
+   "on_screen": "The minister in the study, chest-up, holding the letter out to one side at the end of his arm, as if pushing it away.",
+   "action": "He shakes his head slowly and lowers his chin, unconvinced.",
+   "framing": "Medium close-up, minister on the right third, letter on the left, study window behind.",
+   "camera": "Small drift left toward the letter.",
    "assets": [
-    "derwent_water",
+    "study_room",
     "gentleman",
-    "franklin",
-    "bamboo_cane"
+    "letter"
    ],
    "speaker_face_visible": null
   },
   {
-   "id": "s08",
+   "id": "s41",
+   "from": [
+    "n3",
+    8
+   ],
+   "start": 7.29,
+   "end": 8.43,
+   "words": "wrote back to prove it.",
+   "set": "study_room",
+   "on_screen": "Franklin chest-up at the study desk seen side-on from the desk's edge; ink pot with a quill in front of him; he holds a goose quill.",
+   "action": "He dips the quill in the ink pot and lifts it with a wry smile, then bends his head to write.",
+   "framing": "Medium close-up, front, Franklin right of centre, ink pot and quill in the lower left; keep the desk edge low.",
+   "camera": "Slow push in on face and quill.",
+   "assets": [
+    "study_room",
+    "franklin",
+    "letter"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s42",
    "from": [
     "n4",
     0
    ],
-   "start": 13.33,
-   "end": 14.63,
-   "words": "They watched the waves go quiet.",
+   "start": 8.43,
+   "end": 9.64,
+   "words": "The minister had written to a",
+   "set": "study_room",
+   "on_screen": "Folded letter with a red wax seal held up big between the minister's two hands (whole minister chest-up behind it).",
+   "action": "He presses the seal down with his thumb and holds the letter out to us.",
+   "framing": "Close-up on the sealed letter, minister's face in the top third.",
+   "camera": "Quick push in on the seal.",
+   "assets": [
+    "study_room",
+    "gentleman",
+    "letter"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s43",
+   "from": [
+    "n4",
+    6
+   ],
+   "start": 9.64,
+   "end": 10.85,
+   "words": "friend who had been there,",
    "set": "derwent_water",
-   "on_screen": "The three men stand at the shore, backs mostly to us, looking at the lake. A patch of the water in front of them goes from rippled to glassy smooth, the wind wisps parting over it.",
-   "action": "Their heads turn together to follow the smooth patch as it widens; one man leans forward, hand shading his eyes; Franklin lowers the cane.",
-   "framing": "Wide, from behind and above, men at the lower left, lake filling the rest.",
-   "camera": "Slow push over their shoulders toward the glassy patch.",
+   "on_screen": "Brownrigg (gentleman costume, dark blue coat, round black hat), chest-up on the Derwent Water shore, a letter in one hand, with the lake and fells behind him.",
+   "action": "He looks out over the lake, nods and lifts the letter slightly.",
+   "framing": "Medium close-up, front, face in the upper third, lake behind.",
+   "camera": "Slow drift right.",
    "assets": [
     "derwent_water",
     "gentleman",
+    "letter"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s44",
+   "from": [
+    "n4",
+    11
+   ],
+   "start": 10.85,
+   "end": 12.12,
+   "words": "and the friend passed the letter",
+   "set": "study_room",
+   "on_screen": "Brownrigg (left) and Franklin (right), both chest-up, facing us, the sealed letter held between them by both men's hands.",
+   "action": "Brownrigg pushes the letter across; Franklin's hand takes the other edge.",
+   "framing": "Medium two-shot, hands meeting at the centre, faces above mid.",
+   "camera": "Slow push in on the hands.",
+   "assets": [
+    "study_room",
+    "gentleman",
+    "franklin",
+    "letter"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s45",
+   "from": [
+    "n4",
+    17
+   ],
+   "start": 12.12,
+   "end": 13.17,
+   "words": "on to Franklin.",
+   "set": "study_room",
+   "on_screen": "Franklin chest-up, the letter open in both hands in front of him, quill pot behind.",
+   "action": "His eyes move across the page (reading) and the corner of his mouth lifts.",
+   "framing": "Close-up, face in the upper third, letter below.",
+   "camera": "Slow push in.",
+   "assets": [
+    "study_room",
+    "franklin",
+    "letter"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s46",
+   "from": [
+    "n5",
+    0
+   ],
+   "start": 13.17,
+   "end": 14.52,
+   "words": "The lake was Derwent Water,",
+   "set": "derwent_water",
+   "on_screen": "Derwent Water wide: grey-blue lake with white-topped chop, three ridges of wooded fells, reeds, the pebble shore in the lower left. The thin cane leans against a rock at the lower left. No people.",
+   "action": "Chop rolls across the lake; reeds sway.",
+   "framing": "Wide shot, lake across the frame, cane at the left in the lower third.",
+   "camera": "Slow drift right along the shore.",
+   "assets": [
+    "derwent_water",
+    "bamboo_cane"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s47",
+   "from": [
+    "n5",
+    5
+   ],
+   "start": 14.52,
+   "end": 16.72,
+   "words": "in the summer of 1772.",
+   "set": "derwent_water",
+   "on_screen": "Franklin chest-up on the pebble shore in summer light, spectacles, brown coat, planting the thin cane on the pebbles beside him; lake behind.",
+   "action": "He plants the cane, breathes in the air and smiles; his weight settles on it.",
+   "framing": "Medium close-up, Franklin on the left third, cane in his fist at the lower left.",
+   "camera": "Slow push in.",
+   "assets": [
+    "derwent_water",
     "franklin",
     "bamboo_cane"
    ],
    "speaker_face_visible": null
   },
   {
-   "id": "s09",
+   "id": "s48",
    "from": [
     "n5",
-    0
+    10
    ],
-   "start": 14.63,
-   "end": 16.28,
-   "words": "A minister named James Farish heard",
-   "set": "study_room",
-   "on_screen": "A study with a heavy desk, a window, shelves of old books and a candle. James Farish, a minister in a plain black gown, white bands and a skull cap, sits at the desk and listens.",
-   "action": "On 'minister' he turns his head with his eyes wide; on 'heard' he cups a hand at his ear and his brows go up in surprise; he leans back.",
-   "framing": "Medium shot, front three-quarter, Farish in the right half, desk edge at the bottom.",
-   "camera": "Slow push in on his face.",
+   "start": 16.72,
+   "end": 18.28,
+   "words": "The oil sat in the hollow top",
+   "set": "derwent_water",
+   "on_screen": "Cut-away of the cane's top joint, drawn big like a see-through tube: pale bamboo wall, cork at the top, the hollow full of gold oil. Derwent Water behind it.",
+   "action": "The oil sloshes as the cane tilts a few degrees; a bead of gold gathers under the cork.",
+   "framing": "Extreme close-up, joint filling the frame width.",
+   "camera": "Slow push in with a small tilt following the oil.",
    "assets": [
-    "study_room",
-    "scholar",
-    "letter"
+    "bamboo_cane",
+    "derwent_water"
    ],
    "speaker_face_visible": null
   },
   {
-   "id": "s10",
+   "id": "s49",
    "from": [
     "n5",
-    6
+    17
    ],
-   "start": 16.28,
-   "end": 18.3,
-   "words": "the story and refused to believe it.",
-   "set": "study_room",
-   "on_screen": "Farish at his desk. A folded news-sheet and a quill stand lie on the desk in front of him.",
-   "action": "On 'story' he waves the idea off; on 'refused' he pushes the paper away with a flat hand and shakes his head; on 'believe it' he folds his arms and frowns.",
-   "framing": "Medium close-up, slightly from the left, face in the upper third.",
-   "camera": "Slow push in, with a small drift.",
+   "start": 18.28,
+   "end": 19.78,
+   "words": "joint of Franklin's bamboo",
+   "set": "derwent_water",
+   "on_screen": "Franklin chest-up with the thin cane held upright beside his face, cork at the top, the lake blurred behind.",
+   "action": "He turns the cane in his fingers so the dark rings roll past, then lifts it to eye level.",
+   "framing": "Close-up, face in the upper right, cane vertical on the left.",
+   "camera": "Slow push in on the cane top.",
    "assets": [
-    "study_room",
-    "scholar",
-    "letter"
+    "derwent_water",
+    "franklin",
+    "bamboo_cane"
    ],
    "speaker_face_visible": null
   },
   {
-   "id": "s11",
+   "id": "s50",
+   "from": [
+    "n5",
+    21
+   ],
+   "start": 19.78,
+   "end": 21.2,
+   "words": "cane, and when he used it,",
+   "set": "derwent_water",
+   "on_screen": "The open top of the cane at the upper edge of the frame; a gold drop forms at the mouth and falls toward rough Derwent Water below.",
+   "action": "The drop swells, lets go and falls; rings open on the water where it lands.",
+   "framing": "Close-up, cane mouth at the top, water in the lower two thirds.",
+   "camera": "Tilt down following the drop.",
+   "assets": [
+    "bamboo_cane",
+    "derwent_water"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s51",
+   "from": [
+    "n5",
+    27
+   ],
+   "start": 21.2,
+   "end": 22.5,
+   "words": "the waves went quiet.",
+   "set": "derwent_water",
+   "on_screen": "Derwent Water wide, from low: a glassy calm patch with the sky in it and a thin gold edge, spreading outward through the white-topped chop. This is the first time the outcome appears.",
+   "action": "The chop around the patch flattens as the gold edge spreads; the patch widens until it fills the foreground.",
+   "framing": "Wide low shot, calm patch in the lower half, chop above.",
+   "camera": "Slow push in toward the calm patch.",
+   "assets": [
+    "derwent_water"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s52",
    "from": [
     "n6",
     0
    ],
-   "start": 18.3,
-   "end": 20.67,
-   "words": "So he wrote to Brownrigg and asked for a true account.",
+   "start": 22.5,
+   "end": 23.91,
+   "words": "But a doubter needs a reason, so",
    "set": "study_room",
-   "on_screen": "The letter story on the desk, drawn big: a fresh sheet lying nearly flat, a goose quill and ink pot beside it, then the same sheet folded with a red wax seal. Warm candle and window light across the wood. One black sleeve with a short cuff enters from the left frame edge, holding the quill; no shoulders, no long arms, no face.",
-   "action": "The cuffed hand dips the quill in the ink pot and squiggles lines across the sheet; then the sheet cuts to its folded state and the red wax seal sits on it, a small glint on the wax.",
-   "framing": "Close side-on, low-angle view across the desk top, near flat; sheet, quill and ink pot fill the frame, the seal at centre at the end. Cuff enters from the left edge; 40 px margin on the other sides.",
-   "camera": "Slow push in with a small drift right, about 20 degrees of parallax.",
-   "assets": [
-    "study_room",
-    "scholar",
-    "letter"
-   ],
-   "speaker_face_visible": null
-  },
-  {
-   "id": "s12",
-   "from": [
-    "n7",
-    0
-   ],
-   "start": 20.67,
-   "end": 22.54,
-   "words": "Brownrigg passed the letter to Franklin,",
-   "set": "study_room",
-   "on_screen": "A hall corridor lit by a window: Brownrigg in his dark blue coat holds the sealed letter out to Franklin in a brown coat; Franklin's bamboo cane hangs on his arm.",
-   "action": "On 'passed' Brownrigg's arm extends; on 'Franklin' Franklin takes the letter and tips his head to read the seal.",
-   "framing": "Medium two-shot in profile, hands meeting at the centre of the frame, both faces above mid-frame.",
-   "camera": "Slow track along the line of the arm.",
+   "on_screen": "The minister chest-up in the study, arms folded, one eyebrow high, the letter on the desk in front of him.",
+   "action": "He tilts his head and raises one eyebrow: not convinced.",
+   "framing": "Medium close-up, front, face in the upper third.",
+   "camera": "Slow push in on the face.",
    "assets": [
     "study_room",
     "gentleman",
-    "franklin",
-    "bamboo_cane",
     "letter"
    ],
    "speaker_face_visible": null
   },
   {
-   "id": "s13",
+   "id": "s53",
    "from": [
-    "n7",
-    6
+    "n6",
+    7
    ],
-   "start": 22.54,
-   "end": 24.9,
-   "words": "and Franklin answered with a letter of his own.",
+   "start": 23.91,
+   "end": 25.1,
+   "words": "Franklin explained.",
    "set": "study_room",
-   "on_screen": "Franklin sits at a desk by a window with a fresh sheet in front of him; the bamboo cane leans against the desk at the left.",
-   "action": "He lays Farish's letter aside, dips a quill and begins to write; on 'a letter of his own' he holds up his own written sheet to the light.",
-   "framing": "Medium shot, front three-quarter, Franklin right of centre, cane in the left third.",
-   "camera": "Slow push in with a gentle rise.",
+   "on_screen": "Franklin chest-up in the study, window light on the side, one raised finger.",
+   "action": "He raises one finger, his brows lift and his mouth gives a small wry smile, ready to explain.",
+   "framing": "Medium close-up, front, face in the upper third, finger at the right.",
+   "camera": "Slow push in.",
    "assets": [
     "study_room",
-    "franklin",
-    "bamboo_cane",
-    "letter"
+    "franklin"
    ],
    "speaker_face_visible": null
   },
   {
-   "id": "s14",
+   "id": "s54",
+   "from": [
+    "n7",
+    0
+   ],
+   "start": 25.1,
+   "end": 26.35,
+   "words": "Wind catches on water and",
+   "set": "water_surface_cutaway",
+   "on_screen": "Side view of calm water (see-through glass slice) with pale wind wisps curling in from the left over the flat surface line.",
+   "action": "The wisps sweep across and brush the surface; the surface stays almost flat as the first wisp touches it.",
+   "framing": "Medium shot, surface line at 45% height, wisps arriving from the left.",
+   "camera": "Static, tiny drift right.",
+   "assets": [
+    "water_surface_cutaway",
+    "air_marks"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s55",
+   "from": [
+    "n7",
+    5
+   ],
+   "start": 26.35,
+   "end": 27.6,
+   "words": "raises tiny wrinkles,",
+   "set": "water_surface_cutaway",
+   "on_screen": "Close on the water surface line: tiny wrinkles appear under the wisps, small bumps in a row.",
+   "action": "The wrinkles pop up one after another along the surface in the wind.",
+   "framing": "Close-up on the surface line, wrinkles filling the width.",
+   "camera": "Slow push in.",
+   "assets": [
+    "water_surface_cutaway",
+    "air_marks"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s56",
+   "from": [
+    "n7",
+    8
+   ],
+   "start": 27.6,
+   "end": 29.03,
+   "words": "the seeds of big waves.",
+   "set": "water_surface_cutaway",
+   "on_screen": "Medium-wide side view: the tiny wrinkles grow into rounded waves rolling right under the wisps, a floating leaf riding them.",
+   "action": "The wrinkles swell into big waves; the leaf bobs up and down.",
+   "framing": "Medium-wide, the whole surface line visible, waves at 40-60% height.",
+   "camera": "Pull back slowly to show the waves.",
+   "assets": [
+    "water_surface_cutaway",
+    "air_marks"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s57",
    "from": [
     "n8",
     0
    ],
-   "start": 24.9,
-   "end": 26.99,
-   "words": "His answer was simple. Wind catches",
+   "start": 29.03,
+   "end": 30.38,
+   "words": "Franklin thought oil spreads",
    "set": "study_room",
-   "on_screen": "Franklin at the desk, writing with a quill, cane leaning by his chair. A window is open.",
-   "action": "He writes, then stops, pen in the air, smiles with one raised eyebrow; at 'Wind' a breeze lifts the sheet's corner and wind wisps blow across the desk.",
-   "framing": "Close-up on the sheet and the quill hand, Franklin's face in the top third.",
-   "camera": "Slow push in, then a quick small shake as the paper flutters.",
+   "on_screen": "Franklin chest-up in the study, eyes up and to the side, thoughtful, chin lifted.",
+   "action": "He looks up, thinking (thoughtful expression), then blinks.",
+   "framing": "Close-up, front, face in the upper third.",
+   "camera": "Slow push in.",
    "assets": [
     "study_room",
-    "franklin",
-    "bamboo_cane",
-    "air_marks",
-    "letter"
+    "franklin"
    ],
    "speaker_face_visible": null
   },
   {
-   "id": "s15",
+   "id": "s58",
    "from": [
     "n8",
+    4
+   ],
+   "start": 30.38,
+   "end": 31.76,
+   "words": "wide across water because",
+   "set": "water_surface_cutaway",
+   "on_screen": "Top-down view of dark blue water; a gold drop lands in the middle and a thin pale-gold film spreads fast in a widening circle.",
+   "action": "The film spreads wide until it fills most of the frame.",
+   "framing": "Top-down view, drop at the centre.",
+   "camera": "Static, slow push in.",
+   "assets": [
+    "water_surface_cutaway"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s59",
+   "from": [
+    "n8",
+    8
+   ],
+   "start": 31.76,
+   "end": 33.6,
+   "words": "its particles push each other apart.",
+   "set": "water_surface_cutaway",
+   "on_screen": "Side view of the film: a row of gold dots inside the thin gold layer, each dot with a small push arrow; the dots move away from each other.",
+   "action": "The dots drift apart, the arrows flare outward, the film widens left and right.",
+   "framing": "Medium close-up, the film boundary at the centre.",
+   "camera": "Slow push in.",
+   "assets": [
+    "water_surface_cutaway",
+    "air_marks"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s60",
+   "from": [
+    "d1",
+    0
+   ],
+   "start": 33.6,
+   "end": 35.18,
+   "words": "The wind cannot easily catch upon",
+   "set": "water_surface_cutaway",
+   "on_screen": "Side view of the oil film on the water: the film as a smooth gold line with flat water under it; wind wisps arrive from the left and reach the film's edge.",
+   "action": "The wisps reach the film and find nothing to catch.",
+   "framing": "Medium shot, film boundary at the centre.",
+   "camera": "Static.",
+   "assets": [
+    "water_surface_cutaway",
+    "air_marks"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s61",
+   "from": [
+    "d1",
     6
    ],
-   "start": 26.99,
-   "end": 28.99,
-   "words": "on water and raises tiny wrinkles,",
+   "start": 35.18,
+   "end": 36.38,
+   "words": "it, but slides over it,",
    "set": "water_surface_cutaway",
-   "on_screen": "A see-through slice of calm water seen from the side: blue water below, pale sky above, a long flat surface line. Pale wind wisps blow in from the left.",
-   "action": "On 'wind' wisps skim the surface; on 'wrinkles' tiny bumps appear along the surface and tick up one after another, each a small ripple, moving right.",
-   "framing": "Side view, the water surface line across the frame at 45% height, water body below.",
-   "camera": "Slow push in toward the surface, then track right with the ripples.",
+   "on_screen": "The same side view: the wind wisps slide across the top of the gold film in a smooth flow and carry on to the right.",
+   "action": "The wisps glide along the film without touching the water.",
+   "framing": "Medium shot, film across the frame at 45% height.",
+   "camera": "Slow drift right following the wisps.",
    "assets": [
     "water_surface_cutaway",
     "air_marks"
@@ -321,19 +573,19 @@
    "speaker_face_visible": null
   },
   {
-   "id": "s16",
+   "id": "s62",
    "from": [
-    "n8",
-    12
+    "d1",
+    11
    ],
-   "start": 28.99,
-   "end": 30.43,
-   "words": "the seeds of big waves.",
+   "start": 36.38,
+   "end": 38.1,
+   "words": "and leaves it smooth as it finds it.",
    "set": "water_surface_cutaway",
-   "on_screen": "The same slice of water, widened: the ripples that began tiny have grown into taller, rounder waves with crests, wind wisps pressing on their backs; a small leaf bobs on top.",
-   "action": "The little wrinkles at the left rise and lengthen into big waves as they travel right, each bigger than the last; the leaf is thrown up and down.",
-   "framing": "Medium-wide side view, the whole surface line visible, waves at 40-60% height.",
-   "camera": "Pull back about 1 m while following the growing waves.",
+   "on_screen": "Wider view of the water: waves on the left, then the gold film where the water is flat and smooth, the wisps gone.",
+   "action": "The waves drop away at the film; the water under it stays flat.",
+   "framing": "Wide side view, film boundary at the centre.",
+   "camera": "Slow pull back.",
    "assets": [
     "water_surface_cutaway",
     "air_marks"
@@ -341,210 +593,201 @@
    "speaker_face_visible": null
   },
   {
-   "id": "s17",
+   "id": "s63",
    "from": [
     "n9",
     0
    ],
-   "start": 30.43,
-   "end": 32.08,
-   "words": "Oil changes that. Oil spreads",
-   "set": "derwent_water",
-   "on_screen": "The open top joint of the bamboo cane drawn big, like Shot s05: a pale green-brown bamboo wall with dark rings and nodes along the whole visible length, a hollow dark mouth at the lower end, tipped down over choppy lake water. Franklin's gripping hand is just under the joint, and his other hand holds the cork up beside it. A thin gold stream falls from the mouth to the lake, ending in a bright drop and a white ripple ring where it lands. Above, smaller, Franklin's face with his round spectacles and an intent look, watching the stream, clear of his arm.",
-   "action": "He tips the cane further; oil runs from the open joint in a steady gold stream, a drop hits the lake and a ripple ring spreads; his eyes follow the stream down; the cork stays held out in his other hand.",
-   "framing": "Vertical medium close-up led by the cane: Franklin's face, small, in the upper part with both spectacles visible and the arm below the face line; the bamboo joint large across the middle, drawn with rings and nodes and not filled with gold, mouth tipped down; the gripping hand just under the joint, the cork hand beside it; the gold stream, drop and ripple ring on the water in the lower third. Nothing cut at an edge except the cane's far end.",
-   "camera": "Slow push-in along the cane from the rings to the open mouth, then down the gold stream to the ripple ring.",
-   "assets": [
-    "derwent_water",
-    "franklin",
-    "bamboo_cane"
-   ],
-   "speaker_face_visible": null
-  },
-  {
-   "id": "s18",
-   "from": [
-    "n10",
-    2
-   ],
-   "start": 32.08,
-   "end": 34.7,
-   "words": "wide on water, because its own particles push apart.",
-   "set": "water_surface_cutaway",
-   "on_screen": "Looking straight down on rough water, dark blue with small crests. A golden drop lands in the centre and a thin gold film begins to spread out from it, shiny and flat.",
-   "action": "The gold film grows outward as a widening circle, wiping the wrinkles smooth as it goes; little gold dots inside it push away from each other along drawn arrows, spreading further.",
-   "framing": "Top-down view, the drop at the centre, film spreading to fill the frame.",
-   "camera": "Slow push in at first, then ease out as the film widens.",
-   "assets": [
-    "water_surface_cutaway",
-    "air_marks"
-   ],
-   "speaker_face_visible": null
-  },
-  {
-   "id": "s19",
-   "from": [
-    "n11",
-    0
-   ],
-   "start": 34.7,
-   "end": 36.86,
-   "words": "Franklin wrote that the wind cannot easily",
+   "start": 38.1,
+   "end": 39.48,
+   "words": "Then he told of a second test,",
    "set": "study_room",
-   "on_screen": "Franklin at his desk, writing; the cane leans on the desk. The sheet is covered with lines of squiggled handwriting.",
-   "action": "He writes quickly, pauses, looks up and out of the window as he thinks, then dips the quill and carries on, nodding to himself.",
-   "framing": "Medium close-up from the front, quill hand at the bottom, face in the upper third.",
-   "camera": "Slow push in on his face and the quill.",
+   "on_screen": "Franklin chest-up in the study, one open hand raised with two fingers up, a wry smile.",
+   "action": "He holds up two fingers (a second test), brows lifted.",
+   "framing": "Medium close-up, front, hand at the lower right, face in the upper third.",
+   "camera": "Quick push in.",
    "assets": [
     "study_room",
-    "franklin",
-    "bamboo_cane",
-    "letter"
+    "franklin"
    ],
    "speaker_face_visible": null
   },
   {
-   "id": "s20",
+   "id": "s64",
    "from": [
-    "n11",
+    "n9",
     7
    ],
-   "start": 36.86,
-   "end": 39.1,
-   "words": "catch on that film. It slides over,",
-   "set": "water_surface_cutaway",
-   "on_screen": "Side view of the water slice. On the left, wrinkled water; on the right, a thin gold film lies flat on top of it. Pale wind wisps blow in from the left.",
-   "action": "The wind wisps hit the gold film and slide on over it in long straight streaks; the water under the film stays flat while ripples keep tumbling on the left, uncovered stretch.",
-   "framing": "Medium shot, side, the film boundary at the centre of the frame.",
-   "camera": "Slow track right with the wisps as they glide past the boundary.",
+   "start": 39.48,
+   "end": 41.07,
+   "words": "on a pond on Clapham Common.",
+   "set": "clapham_pond",
+   "on_screen": "Clapham Common pond wide: small round pond with a muddy bank, bare oaks, gorse, a bending dirt path, terraces of red-brick houses, pale overcast sky; chop on the water. No people.",
+   "action": "Chop rolls across the pond; branches sway.",
+   "framing": "Wide shot, pond across the frame, houses at the horizon.",
+   "camera": "Slow push in.",
    "assets": [
-    "water_surface_cutaway",
+    "clapham_pond"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s65",
+   "from": [
+    "n10",
+    0
+   ],
+   "start": 41.07,
+   "end": 42.58,
+   "words": "He first tried the leeward side,",
+   "set": "clapham_pond",
+   "on_screen": "Clapham pond with Franklin chest-up at the left edge on the grass bank. Wind wisps blow across the pond toward him, the water heaving in tall chop.",
+   "action": "Wisps blow in; the waves roll toward his bank.",
+   "framing": "Medium shot, Franklin on the left third, pond filling the right.",
+   "camera": "Slow drift right.",
+   "assets": [
+    "clapham_pond",
+    "franklin",
     "air_marks"
    ],
    "speaker_face_visible": null
   },
   {
-   "id": "s21",
+   "id": "s66",
    "from": [
-    "n11",
-    14
+    "n10",
+    6
    ],
-   "start": 39.1,
-   "end": 41.47,
-   "words": "and leaves the water as smooth as it found it.",
-   "set": "derwent_water",
-   "on_screen": "Derwent Water seen low and close over the water, no wind drawn. In the near foreground is a glassy calm patch with the sky reflected in it, its edge marked by a thin gold line. Beyond the gold edge the lake is choppy, with inked wave crests. Franklin stands small at the left edge in the same low view, bamboo cane in hand.",
-   "action": "Nothing moves on the calm patch, while the choppy water beyond it keeps rocking. Franklin lowers the bamboo cane to his side and breathes out with a satisfied smile.",
-   "framing": "Low, close shot just above the water. The calm gold-edged patch fills the lower half, the choppy water sits above it, and Franklin's small figure stands at the left edge.",
-   "camera": "Slow push-in toward the calm patch.",
+   "start": 42.58,
+   "end": 44.26,
+   "words": "where the waves were largest.",
+   "set": "clapham_pond",
+   "on_screen": "Close and low over the pond's chop: the largest waves, rounded crests rocking.",
+   "action": "The big crests heave up and down.",
+   "framing": "Low close shot just above the water.",
+   "camera": "Slow push in, slight roll.",
    "assets": [
-    "derwent_water",
-    "franklin",
-    "bamboo_cane"
+    "clapham_pond"
    ],
    "speaker_face_visible": null
   },
   {
-   "id": "s22",
+   "id": "s67",
    "from": [
-    "n12",
-    0
+    "n10",
+    11
    ],
-   "start": 41.47,
-   "end": 43.73,
-   "words": "His other test was at a pond on Clapham Common.",
+   "start": 44.26,
+   "end": 45.97,
+   "words": "Then he moved to the windward side,",
    "set": "clapham_pond",
-   "on_screen": "A small round pond on Clapham Common: green grass, a few bare oak trees, gorse, a path, and some old brick houses of London at the edge of the common. Franklin walks along the path toward the pond, cane in hand.",
-   "action": "He strides in from the left with the cane swinging, stops at the pond's edge and looks around, then points the cane's tip at the water.",
-   "framing": "Wide shot, from the front, Franklin small in the lower left third, the pond filling the right.",
-   "camera": "Slow track right with him, ending on the pond.",
+   "on_screen": "The pond seen from the opposite bank, wisps blowing from behind the camera; the near water is much calmer with small ripples. Franklin stands small on this bank at the lower left, spoon in hand.",
+   "action": "Wind wisps stream past the camera; Franklin settles on the bank.",
+   "framing": "Wide shot, slightly high, Franklin small at the lower left, 40 px from the edge.",
+   "camera": "Camera swings from the far bank round to this one.",
    "assets": [
     "clapham_pond",
     "franklin",
-    "bamboo_cane"
-   ],
-   "speaker_face_visible": null
-  },
-  {
-   "id": "s23",
-   "from": [
-    "n13",
-    0
-   ],
-   "start": 43.73,
-   "end": 45.09,
-   "words": "There, one teaspoon of oil",
-   "set": "clapham_pond",
-   "on_screen": "Close view of Franklin's hand holding a small silver teaspoon over the Clapham pond; there is a little gold oil in the spoon. The cane hangs from his other arm.",
-   "action": "The spoon dips and tips; a small golden pool slides to its lip and a bead of oil leans over the edge.",
-   "framing": "Close-up on the spoon and the hand, the pond surface rippled below.",
-   "camera": "Slow push in to the spoon's lip.",
-   "assets": [
-    "clapham_pond",
-    "franklin",
-    "bamboo_cane",
+    "air_marks",
     "teaspoon"
    ],
    "speaker_face_visible": null
   },
   {
-   "id": "s24",
+   "id": "s68",
    "from": [
-    "n13",
-    5
+    "n10",
+    18
    ],
-   "start": 45.09,
-   "end": 46.98,
-   "words": "produced an instant calm over a space",
+   "start": 45.97,
+   "end": 47.24,
+   "words": "and one teaspoon of oil",
    "set": "clapham_pond",
-   "on_screen": "Looking down at the pond, rippled and dark. A single tiny gold drop from the spoon hits the surface, and a round calm patch opens and runs outward around it, ripples melting away at its edges.",
-   "action": "On 'produced' the drop falls; on 'instant' the calm patch jumps open fast; on 'calm' it keeps growing wider and the surface inside is glassy.",
-   "framing": "Top-down view, the drop at the centre, the patch growing.",
-   "camera": "Pull back as the patch widens.",
-   "assets": [
-    "clapham_pond",
-    "teaspoon",
-    "water_surface_cutaway",
-    "air_marks"
-   ],
-   "speaker_face_visible": null
-  },
-  {
-   "id": "s25",
-   "from": [
-    "n13",
-    12
-   ],
-   "start": 46.98,
-   "end": 48.37,
-   "words": "of several yards square.",
-   "set": "clapham_pond",
-   "on_screen": "The whole pond, now with a large smooth patch in its middle; Franklin and the edge of the common at the left, wind wisps crossing over the smooth patch.",
-   "action": "Franklin spreads his arms to show the size of the calm; wind wisps pass over without a ripple; he steps back, cane planted.",
-   "framing": "Wide, slightly high angle, the smooth patch in the middle with the dark rippled water around it.",
-   "camera": "Slow rise and pull back.",
+   "on_screen": "Franklin chest-up holding a big silver teaspoon with a little gold oil in front of his chest, pond blurred behind.",
+   "action": "He lifts the spoon slightly; the gold oil sloshes in the dish.",
+   "framing": "Medium close-up, front, face in the upper third, spoon at mid-frame.",
+   "camera": "Slow push in on the spoon.",
    "assets": [
     "clapham_pond",
     "franklin",
-    "bamboo_cane",
-    "air_marks"
+    "teaspoon"
    ],
    "speaker_face_visible": null
   },
   {
-   "id": "s26",
+   "id": "s69",
    "from": [
-    "n14",
+    "n10",
+    23
+   ],
+   "start": 47.24,
+   "end": 48.39,
+   "words": "made an instant calm",
+   "set": "clapham_pond",
+   "on_screen": "Close on the teaspoon over the pond water: the oil slides to the lip and a gold bead swells.",
+   "action": "The bead drips and falls; rings open on the water where it lands.",
+   "framing": "Close-up, spoon at the top, water below.",
+   "camera": "Tilt down following the drop.",
+   "assets": [
+    "clapham_pond",
+    "teaspoon"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s70",
+   "from": [
+    "n10",
+    27
+   ],
+   "start": 48.39,
+   "end": 50.43,
+   "words": "over a space several yards square.",
+   "set": "clapham_pond",
+   "on_screen": "Clapham pond from above and wide: dark chop around, and in the middle a smooth glassy patch with a thin gold edge, growing. Franklin stands small at the pond edge for scale.",
+   "action": "The glassy patch spreads wide as the gold edge grows, the chop shrinks back.",
+   "framing": "Wide, high angle, patch in the middle, Franklin small at the lower left.",
+   "camera": "Slow pull back to show the size.",
+   "assets": [
+    "clapham_pond",
+    "franklin",
+    "water_surface_cutaway"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s71",
+   "from": [
+    "n11",
     0
    ],
-   "start": 48.37,
-   "end": 49.98,
-   "words": "Brownrigg read Franklin's letter",
+   "start": 50.43,
+   "end": 51.4,
+   "words": "In June 1774,",
    "set": "study_room",
-   "on_screen": "The hall of the Royal Society: rows of benches with seated men in wigs, a lectern at the front, tall windows. Brownrigg stands at the lectern with a letter in his hands.",
-   "action": "He lifts the sheet into the light, unfolds it, and starts to read; his eyes move along the lines; his other hand rises to mark a point.",
-   "framing": "Medium shot from the front, Brownrigg in the centre third, the benches blurred behind.",
+   "on_screen": "Royal Society hall dressing: red curtain, tall arched windows, benches in tiers, wall lamps, light shafts; empty and big.",
+   "action": "Dust motes drift in the light.",
+   "framing": "Wide low-angle, windows filling the frame.",
    "camera": "Slow push in toward the lectern.",
+   "assets": [
+    "study_room"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s72",
+   "from": [
+    "n11",
+    3
+   ],
+   "start": 51.4,
+   "end": 53.07,
+   "words": "the friend read his",
+   "set": "study_room",
+   "on_screen": "Brownrigg (gentleman costume) chest-up at the carved lectern, the open letter held up in both hands.",
+   "action": "He lifts his chin and begins to read to the room.",
+   "framing": "Medium close-up, front, face in the upper third, lectern edge at the bottom.",
+   "camera": "Slow push in.",
    "assets": [
     "study_room",
     "gentleman",
@@ -553,19 +796,19 @@
    "speaker_face_visible": null
   },
   {
-   "id": "s27",
+   "id": "s73",
    "from": [
-    "n14",
-    4
+    "n11",
+    7
    ],
-   "start": 49.98,
-   "end": 51.77,
-   "words": "to the Royal Society in June",
+   "start": 53.07,
+   "end": 54.86,
+   "words": "letter to the Royal Society,",
    "set": "study_room",
-   "on_screen": "The Royal Society seen from behind the audience: rows of seated men in grey wigs and dark coats facing the lectern, where Brownrigg stands, small in the distance.",
-   "action": "On 'Royal Society' the audience leans together and heads turn; a man in the front row nods; Brownrigg lifts the page while he reads.",
-   "framing": "Wide shot from behind the benches, lectern at the top centre, wigged heads along the bottom edge.",
-   "camera": "Slow push in over the heads toward the lectern.",
+   "on_screen": "Society hall benches in tiers with grey-wigged gentlemen (grey costumes) seen from the front, faces turned to us.",
+   "action": "They lean in, listen; one nods.",
+   "framing": "Medium shot, two tiers of faces, red curtain behind.",
+   "camera": "Slow drift right across the faces.",
    "assets": [
     "study_room",
     "gentleman"
@@ -573,289 +816,128 @@
    "speaker_face_visible": null
   },
   {
-   "id": "s28",
+   "id": "s74",
    "from": [
-    "n14",
-    10
-   ],
-   "start": 51.77,
-   "end": 53.62,
-   "words": "1774, and it was",
-   "set": "study_room",
-   "on_screen": "Brownrigg's hands holding the sheet at the lectern, filled with lines of handwriting, a dark curtain behind him.",
-   "action": "The sheet is turned over and flipped to its second page; a man in the audience writes in a notebook on his knee.",
-   "framing": "Close-up on the hands and sheet from the side, Brownrigg's chin at the top edge.",
-   "camera": "Fast push in, then a small tilt to the writing man.",
-   "assets": [
-    "study_room",
-    "gentleman",
-    "letter"
-   ],
-   "speaker_face_visible": null
-  },
-  {
-   "id": "s29",
-   "from": [
-    "n14",
-    14
-   ],
-   "start": 53.62,
-   "end": 56.03,
-   "words": "printed in the Philosophical Transactions.",
-   "set": "study_room",
-   "on_screen": "Side view of a wooden printing press in tight close-up: the black screw bar across the frame with a hand gripping its end, the platen below it, and a freshly printed page with dark ink lines being lifted off the type bed and held up, still wet. The printer's face is small at the top edge or cropped by the frame. No full figure and no floor.",
-   "action": "The hand pulls the press bar through; the platen rises; the other hand lifts the printed page up off the type, wet ink gleaming, and holds it to the light.",
-   "framing": "Medium close-up from the left side, filling the frame with the press bar, the gripping hand and the lifted page; the printer's face small or cropped by the top edge; wig and shoes out of frame, no floor.",
-   "camera": "Slow push in on the lifted page with a small tilt up following it.",
-   "assets": [
-    "study_room",
-    "letter"
-   ],
-   "speaker_face_visible": null
-  },
-  {
-   "id": "s30",
-   "from": [
-    "n15",
-    0
-   ],
-   "start": 56.03,
-   "end": 57.8,
-   "words": "Franklin's idea behind it all:",
-   "set": "derwent_water",
-   "on_screen": "Franklin stands on the Derwent Water shore, looking at the calm patch, the cane in his hand and the lake in the afternoon light behind.",
-   "action": "He turns his head from the lake toward us, thoughtful; on 'idea' he lifts a finger to his temple; he rests his hands on the cane's top.",
-   "framing": "Medium close-up, front three-quarter, face in the upper third, cane in the lower half.",
-   "camera": "Slow push in on his face.",
-   "assets": [
-    "derwent_water",
-    "franklin",
-    "bamboo_cane"
-   ],
-   "speaker_face_visible": null
-  },
-  {
-   "id": "s31",
-   "from": [
-    "n15",
-    5
-   ],
-   "start": 57.8,
-   "end": 59.93,
-   "words": "a small power, working again and again,",
-   "set": "water_surface_cutaway",
-   "on_screen": "A small gold bead falls into a still, dark pool and a thin gold ring opens around it, again and again, each ring wider than the last, the water inside smoothing.",
-   "action": "A drop falls, a ring spreads; another drop falls, a wider ring; a third; the smooth patch keeps widening as the drops repeat.",
-   "framing": "Close-up, slightly from the side and above, drops falling in from the top edge.",
-   "camera": "Slow orbit about 15 degrees.",
-   "assets": [
-    "water_surface_cutaway",
-    "air_marks",
-    "bamboo_cane"
-   ],
-   "speaker_face_visible": null
-  },
-  {
-   "id": "s32",
-   "from": [
-    "n15",
+    "n11",
     12
    ],
-   "start": 59.93,
-   "end": 61.3,
-   "words": "can produce a great action.",
+   "start": 54.86,
+   "end": 56.12,
+   "words": "and it was later printed in",
+   "set": "study_room",
+   "on_screen": "Printing-shop dressing: wooden screw press, side-on, with a sheet in the press and printed sheets hung to dry behind.",
+   "action": "The press bar swings round and the platen presses down.",
+   "framing": "Medium close-up side-on, press filling the frame.",
+   "camera": "Quick push in.",
+   "assets": [
+    "study_room",
+    "letter"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s75",
+   "from": [
+    "n11",
+    18
+   ],
+   "start": 56.12,
+   "end": 58.0,
+   "words": "the Philosophical Transactions.",
+   "set": "study_room",
+   "on_screen": "Printing-shop table: a thick bound volume lying open beside a stack of printed pages; dark type lines on the page.",
+   "action": "A page lifts and turns, showing more lines of type.",
+   "framing": "Close-up, side-on and slightly low, volume filling the frame.",
+   "camera": "Slow push in with a tilt.",
+   "assets": [
+    "study_room",
+    "letter"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s76",
+   "from": [
+    "d2",
+    0
+   ],
+   "start": 58.0,
+   "end": 59.32,
+   "words": "A small power continually",
+   "set": "water_surface_cutaway",
+   "on_screen": "Dark water seen from the side; one small gold drop falls into it and a thin gold ring opens.",
+   "action": "The single drop falls and its ring widens slowly.",
+   "framing": "Close-up, slightly from the side, drop falling from the top edge.",
+   "camera": "Slow orbit of about 15 degrees.",
+   "assets": [
+    "water_surface_cutaway",
+    "air_marks"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s77",
+   "from": [
+    "d2",
+    4
+   ],
+   "start": 59.32,
+   "end": 61.4,
+   "words": "operating will produce a great action.",
+   "set": "water_surface_cutaway",
+   "on_screen": "The same water: drops fall again and again, each ring wider than the last, the smooth gold patch widening to fill the frame.",
+   "action": "Drop after drop falls; the patch grows until it spans the frame.",
+   "framing": "Medium shot, side and above, drops falling from the top edge.",
+   "camera": "Slow pull back to show the patch widening.",
+   "assets": [
+    "water_surface_cutaway",
+    "air_marks"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s78",
+   "from": [
+    "n12",
+    0
+   ],
+   "start": 61.4,
+   "end": 62.83,
+   "words": "One spoonful, spread thin,",
    "set": "derwent_water",
-   "on_screen": "A wide calm patch fills Derwent Water in front of Franklin; he stands small at the shore with the cane, the chop beyond the patch.",
-   "action": "He plants the cane and spreads his free hand across the calm water, then lets it fall and nods; the wind wisps pass over.",
-   "framing": "Wide shot, from behind and slightly above, Franklin at the lower left third.",
-   "camera": "Slow pull back over his shoulder.",
+   "on_screen": "Franklin chest-up on the shore, the thin cane tucked under one arm, holding a big silver teaspoon of gold oil tipped over the lake.",
+   "action": "He tips the spoon; a drop falls and a thin gold film spreads across the water.",
+   "framing": "Medium close-up, Franklin on the left third, spoon at mid-frame, lake on the right.",
+   "camera": "Slow push in.",
    "assets": [
     "derwent_water",
     "franklin",
+    "teaspoon",
     "bamboo_cane"
    ],
    "speaker_face_visible": null
   },
   {
-   "id": "s33",
+   "id": "s79",
    "from": [
-    "n16",
-    0
+    "n12",
+    4
    ],
-   "start": 61.3,
-   "end": 63.7,
-   "words": "One small pour, spread wide, and the wind slides by.",
+   "start": 62.83,
+   "end": 64.38,
+   "words": "and the wind has nothing to grab.",
    "set": "derwent_water",
-   "on_screen": "Franklin at the water's edge, the cane tilted over the water, a thin gold thread of oil falling from its joint into the lake; a spreading gold film below with wind wisps sliding over it to the right.",
-   "action": "On 'pour' the cane tips and a thin stream falls; on 'wide' the gold film widens and wind wisps skim over it; on 'by' the cane lifts back to upright, he smiles and the water stays smooth.",
-   "framing": "Medium shot from the side: cane in the upper left running down, film in the lower half; Franklin's smile at the upper right.",
-   "camera": "Slow pull back to a wide shot, ending on the upright cane against the smooth lake.",
+   "on_screen": "Derwent Water glassy to the far shore; wind wisps slide over it with nothing to catch; the thin bamboo cane stands upright on the pebbles in the left foreground, big, cork in.",
+   "action": "The wisps slide across the smooth water and away; a gold glint runs up the cane.",
+   "framing": "Low wide shot, cane at the left third, running down to the pebbles, lake filling the rest.",
+   "camera": "Very slow pull back.",
    "assets": [
     "derwent_water",
-    "franklin",
     "bamboo_cane",
-    "water_surface_cutaway",
     "air_marks"
    ],
    "speaker_face_visible": null
   }
  ],
- "missing_assets": [
-  {
-   "id": "franklin",
-   "kind": "character",
-   "description": "Benjamin Franklin, about 66: drawn puppet in a brown 18th-century coat, waistcoat, white neckcloth, grey unpowdered long hair, round face, small round spectacles pushed up; same puppet style as Otto; front, side and three-quarter faces; expressions neutral, wry smile, raised eyebrow, thoughtful, pleased, writing look; posable arms; hands that hold a cane, a quill, a letter, a teaspoon.",
-   "used_in": [
-    "s01",
-    "s02",
-    "s03",
-    "s04",
-    "s05",
-    "s06",
-    "s07",
-    "s08",
-    "s12",
-    "s13",
-    "s14",
-    "s17",
-    "s19",
-    "s21",
-    "s22",
-    "s23",
-    "s25",
-    "s30",
-    "s32",
-    "s33"
-   ]
-  },
-  {
-   "id": "gentleman",
-   "kind": "character",
-   "description": "Generic 18th-century gentleman puppet in the same style, with two costume variants: Pringle (plain brown coat, powdered wig, long face) and Brownrigg (dark blue coat, round hat or short wig, broad face); also usable as seated audience men in grey wigs; expressions neutral, listening, pointing, reading; posable arms; holds a letter.",
-   "used_in": [
-    "s07",
-    "s08",
-    "s12",
-    "s26",
-    "s27",
-    "s28"
-   ]
-  },
-  {
-   "id": "bamboo_cane",
-   "kind": "prop",
-   "description": "Hero Object: a yellow-green bamboo walking cane with dark rings at each joint and a hollow top joint closed by a cork stopper; upright, tilted, held, leaning, pouring (gold oil stream and drop), and a cut-away of the top joint showing the hollow chamber full of gold oil.",
-   "used_in": [
-    "s01",
-    "s02",
-    "s03",
-    "s04",
-    "s05",
-    "s06",
-    "s07",
-    "s08",
-    "s12",
-    "s13",
-    "s14",
-    "s17",
-    "s19",
-    "s21",
-    "s22",
-    "s23",
-    "s25",
-    "s30",
-    "s31",
-    "s32",
-    "s33"
-   ]
-  },
-  {
-   "id": "derwent_water",
-   "kind": "set",
-   "description": "Derwent Water in the English Lake District: grey-blue lake, wooded fells, reeds, a narrow pebble shore path, a small wooden jetty, cloudy sky; the water surface can show chop, a calm glassy patch, and a gold film spreading.",
-   "used_in": [
-    "s01",
-    "s02",
-    "s03",
-    "s04",
-    "s06",
-    "s07",
-    "s08",
-    "s17",
-    "s21",
-    "s30",
-    "s32",
-    "s33"
-   ]
-  },
-  {
-   "id": "clapham_pond",
-   "kind": "set",
-   "description": "A small round pond on Clapham Common, London, 1770s: green grass, bare oak trees, gorse, a dirt path, brick houses at the edge; clearly a different place from Derwent Water; the pond surface can ripple and show a round calm patch.",
-   "used_in": [
-    "s22",
-    "s23",
-    "s24",
-    "s25"
-   ]
-  },
-  {
-   "id": "water_surface_cutaway",
-   "kind": "prop",
-   "description": "A see-through slice of water seen from the side or looking straight down: blue water, surface line, pale sky; animates tiny ripples growing into big waves under wind, and a thin gold oil film that spreads out (gold dots pushing apart) and lets wind wisps slide over while the water under it stays flat.",
-   "used_in": [
-    "s15",
-    "s16",
-    "s18",
-    "s20",
-    "s24",
-    "s31",
-    "s33"
-   ]
-  },
-  {
-   "id": "study_room",
-   "kind": "set",
-   "description": "A small 18th-century study: heavy desk, window with light, shelves of books, candle; with a second dressing as the Royal Society hall (benches, lectern, tall windows) and a third as a printing shop corner (wooden press, bound volume).",
-   "used_in": [
-    "s09",
-    "s10",
-    "s11",
-    "s12",
-    "s13",
-    "s14",
-    "s19",
-    "s26",
-    "s27",
-    "s28",
-    "s29"
-   ]
-  },
-  {
-   "id": "letter",
-   "kind": "prop",
-   "description": "A folded sheet with a red wax seal, and the same sheet unfolded with lines of unreadable squiggled handwriting, plus a quill and ink pot; a printed page with dark dot lines.",
-   "used_in": [
-    "s09",
-    "s10",
-    "s11",
-    "s12",
-    "s13",
-    "s14",
-    "s19",
-    "s26",
-    "s28",
-    "s29"
-   ]
-  },
-  {
-   "id": "teaspoon",
-   "kind": "prop",
-   "description": "A small silver teaspoon holding a little gold oil that tips and drips.",
-   "used_in": [
-    "s23",
-    "s24"
-   ]
-  }
- ]
+ "missing_assets": []
 }

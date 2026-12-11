@@ -27,7 +27,9 @@ BRASS = (222, 176, 66, 255)
 MOUTH = (110, 40, 44, 255)
 
 # Faces turned three-quarters (right, left) or nearly to profile; the number is the sideways shift in pixels.
-FACINGS = {"front": 0, "right": 58, "left": -58, "profile_right": 150, "profile_left": -150}
+# Turns are kept small on purpose: the glasses, nose and eyes of a drawn round head slide off it when it is turned far,
+# so a "profile" is a face that looks a little to the side, with the body doing the turning.
+FACINGS = {"front": 0, "right": 26, "left": -26, "profile_right": 40, "profile_left": -40}
 EXPRESSIONS = ["neutral", "wry_smile", "raised_brow", "thoughtful", "satisfied_smile", "reading", "watching",
                "blink"]
 
@@ -85,11 +87,26 @@ def _hairline(image, turn):
                          (CX + s - 30, CY - 232 + dy * 0.2)), 5, GREY_DARK)
 
 
+def _neck(image):
+    """A short thick neck from under the chin down to the bottom of the card, so the head sits on the shoulders."""
+    neck = [(CX - 98, CY + 150), (CX + 98, CY + 150), (CX + 112, CY + 420), (CX - 112, CY + 420)]
+    shape(image, neck, SKIN, 15, round_=False, shade=SKIN_SHADE)
+
+
+def _cloth(image):
+    """The white neck-cloth wrapped round the neck at the bottom of the card, over the neck and under the chin."""
+    band = [(CX - 150, CY + 318), (CX - 70, CY + 300), (CX, CY + 312), (CX + 70, CY + 300), (CX + 150, CY + 318),
+            (CX + 160, CY + 420), (CX - 160, CY + 420)]
+    shape(image, band, LINEN, 13, shade=LINEN_SHADE, round_=False)
+    line(ImageDraw.Draw(image), [(CX, CY + 316), (CX, CY + 410)], 5, LINEN_SHADE)
+
+
 @functools.lru_cache(maxsize=None)
 def _bare_head(facing):
     turn = FACINGS[facing]
     image = canvas(800, 900)
     _back_hair(image, turn)
+    _neck(image)
     shape(image, _face(), SKIN, 17, shade=SKIN_SHADE, light=(255, 218, 160, 255))
     ex = CX + turn
     for x in (ex - 120, ex + 120):  # round cheeks
@@ -107,13 +124,14 @@ def _bare_head(facing):
         line(draw, curve((ex - 70 + k * 10, CY + y), (ex, CY + y - 8), (ex + 70 - k * 10, CY + y)), 4, WRINKLE)
     _locks(image, turn)
     _hairline(image, turn)
+    _cloth(image)
     return image
 
 
 # Eyes: (look dx, look dy, lid) where lid is how much of the top of the eye is covered; "arc" are closed eyes.
-EYES = {"neutral": ("open", 0, 3, 0.15), "wry_smile": ("open", 4, 4, 0.4), "raised_brow": ("open", 0, 0, 0.0),
-        "thoughtful": ("open", -9, -10, 0.2), "satisfied_smile": ("happy", 0, 0, 0), "reading": ("open", 0, 11, 0.5),
-        "watching": ("open", 5, 13, 0.1), "blink": ("shut", 0, 0, 0)}
+EYES = {"neutral": ("open", 0, 2, 0.0), "wry_smile": ("open", 4, 3, 0.08), "raised_brow": ("open", 0, 0, 0.0),
+        "thoughtful": ("open", -9, -8, 0.0), "satisfied_smile": ("happy", 0, 0, 0), "reading": ("open", 0, 11, 0.3),
+        "watching": ("open", 5, 12, 0.0), "blink": ("shut", 0, 0, 0)}
 # Height of each brow end above the eye line: left outer, left inner, right inner, right outer.
 BROWS = {"neutral": (-84, -88, -88, -84), "wry_smile": (-80, -84, -112, -100), "raised_brow": (-110, -122, -122, -110),
          "thoughtful": (-82, -108, -104, -78), "satisfied_smile": (-92, -96, -96, -92),
@@ -123,7 +141,7 @@ BROWS = {"neutral": (-84, -88, -88, -84), "wry_smile": (-80, -84, -112, -100), "
 def _eye(image, x, y, kind, dx, dy, lid, w):
     """One eye inside its spectacle lens. w is how wide it looks (1 facing us, less turned away)."""
     draw = ImageDraw.Draw(image)
-    rx, ry = 34 * w, 28
+    rx, ry = 36 * w, 31
     if kind == "shut":
         line(draw, curve((x - 30 * w, y - 2), (x, y + 11), (x + 30 * w, y - 2)), 8)
         return
@@ -135,11 +153,16 @@ def _eye(image, x, y, kind, dx, dy, lid, w):
     r = 13
     draw.ellipse(box(px - r * w, py - r, px + r * w, py + r), fill=INK)
     draw.ellipse(box(px + 1, py - r + 2, px + 6, py - r + 7), fill=WHITE)
-    if lid:
-        top = y - ry - 2
-        draw.chord(box(x - rx - 3, y - ry - 3, x + rx + 3, y + ry + 3), 180, 360, fill=SKIN)
-        draw.rectangle(box(x - rx - 3, top, x + rx + 3, top + (2 * ry + 4) * lid), fill=SKIN)
-        line(draw, [(x - rx - 3, top + (2 * ry + 4) * lid), (x + rx + 3, top + (2 * ry + 4) * lid)], 7)
+    if lid:  # an eyelid: skin over the top `lid` of the eye only, never the whole upper half
+        cover = Image.new("L", image.size, 0)
+        cd = ImageDraw.Draw(cover)
+        cd.ellipse(box(x - rx, y - ry, x + rx, y + ry), fill=255)
+        cd.rectangle(box(0, y - ry + 2 * ry * lid, 800, 900), fill=0)
+        image.paste(SKIN, mask=cover)
+        draw = ImageDraw.Draw(image)
+        edge = y - ry + 2 * ry * lid
+        line(draw, [(x - rx * 0.95, edge), (x + rx * 0.95, edge)], 6)
+        draw.ellipse(box(x - rx, y - ry, x + rx, y + ry), outline=INK, width=6 * SS)
 
 
 def _glasses(image, ex, y, sx, left_w, right_w):

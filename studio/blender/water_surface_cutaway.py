@@ -255,15 +255,16 @@ def _side(place):
     ink_line = Ribbons(f"{name}_ink", 1, COLUMNS, mats["ink"])
     foam_line = Ribbons(f"{name}_foam", 1, COLUMNS, mats["foam"])
     film_points = 90
-    film_ink = Ribbons(f"{name}_film_ink", 1, film_points, mats["ink"])
-    film_gold = Ribbons(f"{name}_film", 1, film_points, mats["gold"])
-    film_shine = Ribbons(f"{name}_film_shine", 1, film_points, mats["gold_light"])
+    # The oil is a thin glossy sheen: see-through pale gold with a thin gold edge, never a solid slab or an ink outline.
+    film_ink = Ribbons(f"{name}_film_ink", 1, film_points, mats["gold_dark"])
+    film_gold = Ribbons(f"{name}_film", 1, film_points, glass_material(f"{name}_film_glass", 0.62, "f6d870"))
+    film_shine = Ribbons(f"{name}_film_shine", 1, film_points, glass_material(f"{name}_film_gloss", 0.8, "fff6cc"))
     dot_count = int(place.get("dots", 0))
     dot_rng = random.Random(5)
     dot_u = np.array(sorted(dot_rng.uniform(0.04, 0.96) for _ in range(dot_count))) if dot_count else np.zeros(0)
-    dot_ink = Instances(f"{name}_dot_ink", DISC, [tuple(range(16))], max(dot_count, 1), mats["ink"], "xz")
+    dot_ink = Instances(f"{name}_dot_ink", DISC, [tuple(range(16))], max(dot_count, 1), mats["gold_dark"], "xz")
     dot_gold = Instances(f"{name}_dot", DISC, [tuple(range(16))], max(dot_count, 1), mats["gold"], "xz")
-    arrow_ink = Instances(f"{name}_arrow_ink", ARROW, ARROW_FACES, 2, mats["ink"], "xz")
+    arrow_ink = Instances(f"{name}_arrow_ink", ARROW, ARROW_FACES, 2, mats["gold_dark"], "xz")
     arrow_gold = Instances(f"{name}_arrow", ARROW, ARROW_FACES, 2, mats["gold_light"], "xz")
     leaf_ink = Instances(f"{name}_leaf_ink", LEAF, [tuple(range(8))], 1, mats["ink"], "xz")
     leaf_body = Instances(f"{name}_leaf", LEAF, [tuple(range(8))], 1, mats["leaf"], "xz")
@@ -344,8 +345,8 @@ def _side(place):
             bulge = 1 - (2 * np.linspace(0, 1, film_points) - 1) ** 8
             v = np.empty((1, film_points, 2, 3))
             thick = 0.25 + 0.75 * bulge
-            for strip, top, bot, y in ((film_ink, 0.040, -0.016, -0.009), (film_gold, 0.030, -0.006, -0.011),
-                                       (film_shine, 0.025, 0.017, -0.013)):
+            for strip, top, bot, y in ((film_ink, 0.016, -0.004, -0.009), (film_gold, 0.012, 0.0, -0.011),
+                                       (film_shine, 0.010, 0.006, -0.013)):
                 v[0, :, :, 0] = (fx + at[0])[:, None]
                 v[0, :, :, 1] = at[1] + y
                 v[0, :, 0, 2] = at[2] + fh + top * thick
@@ -449,18 +450,19 @@ def _top(place):
 
     film_rim = 72
     angles = np.linspace(0, math.tau, film_rim, endpoint=False)
-    film_ink = Fans(f"{name}_film_ink", 1, film_rim, mats["ink"])
-    film_gold = Fans(f"{name}_film", 1, film_rim, mats["gold"])
-    film_shine = Fans(f"{name}_film_shine", 1, film_rim, mats["gold_light"])
+    # The oil is a thin glossy sheen: see-through pale gold with a thin gold edge, never a solid slab or an ink outline.
+    film_ink = Ribbons(f"{name}_film_edge", 1, film_rim + 1, mats["gold"])  # a thin gold edge, not a solid disc
+    film_gold = Fans(f"{name}_film", 1, film_rim, glass_material(f"{name}_film_glass", 0.72, "ffe27a"))
+    film_shine = Fans(f"{name}_film_shine", 1, film_rim, glass_material(f"{name}_film_gloss", 0.55, "ffffff"))
     ring_rng = random.Random(9)
     dot_count = int(place.get("dots", 0))
     dots_rho = np.array([math.sqrt(ring_rng.uniform(0.04, 0.8)) for _ in range(dot_count)]) if dot_count else np.zeros(1)
     dots_theta = np.array([ring_rng.uniform(0, math.tau) for _ in range(dot_count)]) if dot_count else np.zeros(1)
-    dot_ink = Instances(f"{name}_dot_ink", DISC, [tuple(range(16))], max(dot_count, 1), mats["ink"], "xy")
-    dot_gold = Instances(f"{name}_dot", DISC, [tuple(range(16))], max(dot_count, 1), mats["gold_dark"], "xy")
+    dot_ink = Instances(f"{name}_dot_ink", DISC, [tuple(range(16))], max(dot_count, 1), mats["gold_dark"], "xy")
+    dot_gold = Instances(f"{name}_dot", DISC, [tuple(range(16))], max(dot_count, 1), mats["gold_light"], "xy")
     arrows = 8
-    arrow_ink = Instances(f"{name}_arrow_ink", ARROW, ARROW_FACES, arrows, mats["ink"], "xy")
-    arrow_fill = Instances(f"{name}_arrow", ARROW, ARROW_FACES, arrows, mats["gold_dark"], "xy")
+    arrow_ink = Instances(f"{name}_arrow_ink", ARROW, ARROW_FACES, arrows, mats["gold_dark"], "xy")
+    arrow_fill = Instances(f"{name}_arrow", ARROW, ARROW_FACES, arrows, mats["gold_light"], "xy")
     drop_ink = Instances(f"{name}_drop_ink", DISC, [tuple(range(16))], 1, mats["ink"], "xy")
     drop_gold = Instances(f"{name}_drop", DISC, [tuple(range(16))], 1, mats["gold"], "xy")
     drop_shine = Instances(f"{name}_drop_shine", DISC, [tuple(range(16))], 1, mats["gold_light"], "xy")
@@ -509,10 +511,16 @@ def _top(place):
         for part in (film_ink, film_gold, film_shine):
             part.hide(not have_film)
         if have_film:
-            for fan, grow, z, shift in ((film_ink, 1.0, 0.004, 0.0), (film_gold, 1.0, 0.005, 0.0), (film_shine, 0.0, 0.006, 0.0)):
-                if fan is film_ink:
-                    r = rim_of(radius + 0.018, t)
-                elif fan is film_gold:
+            edge_r = np.append(rim_of(radius, t), rim_of(radius, t)[0])
+            closed = np.append(angles, angles[0])
+            ev = np.zeros((1, film_rim + 1, 2, 3))
+            for k, scale_r in enumerate((1.0, 0.975)):
+                ev[0, :, k, 0] = at[0] + edge_r * scale_r * np.cos(closed)
+                ev[0, :, k, 1] = at[1] + edge_r * scale_r * np.sin(closed)
+                ev[0, :, k, 2] = at[2] + 0.0065
+            film_ink.set(ev)
+            for fan, grow, z, shift in ((film_gold, 1.0, 0.005, 0.0), (film_shine, 0.0, 0.006, 0.0)):
+                if fan is film_gold:
                     r = rim_of(radius, t)
                 else:
                     r = rim_of(radius * 0.5, t, 1.0)

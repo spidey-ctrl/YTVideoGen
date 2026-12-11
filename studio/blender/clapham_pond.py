@@ -161,7 +161,7 @@ def build(textures, place):
     rim_n = 72
     pangles = np.linspace(0, math.tau, rim_n, endpoint=False)
     pclosed = np.append(pangles, pangles[0])
-    glass = ws.Fans(f"{name}_patch", 1, rim_n, c.flat_material(f"{name}_patch_glass", "b9d6df"))
+    glass = ws.Fans(f"{name}_patch", 1, rim_n, ws.glass_material(f"{name}_patch_glass", 0.38, "f0e2a8"))
     ring_ink = ws.Ribbons(f"{name}_ring_ink", 1, rim_n + 1, c.flat_material(f"{name}_ring_ink", ws.INK))
     ring = ws.Ribbons(f"{name}_ring", 1, rim_n + 1, c.flat_material(f"{name}_ring", ws.GOLD))
     ring_shine = ws.Ribbons(f"{name}_ring_shine", 1, rim_n + 1, c.flat_material(f"{name}_ring_shine", ws.GOLD_LIGHT))
@@ -202,8 +202,9 @@ def build(textures, place):
             ribbon.set(vv)
 
         have = radius > 0.05
-        for part in (glass, ring_ink, ring, ring_shine, streaks):
+        for part in (glass, ring, ring_shine, streaks):
             part.hide(not have)
+        ring_ink.hide(True)  # the oil sheen has no ink outline
         marker.location = (centre_p[0], centre_p[1], 0.03)
         if have:
             r = radius * (1 + 0.05 * np.sin(2 * pangles + 0.4 * t) + 0.03 * np.sin(5 * pangles - 0.9 * t + 1.0))
@@ -213,7 +214,7 @@ def build(textures, place):
             px = centre_p[0] + wide * rr * np.cos(pclosed)
             py = centre_p[1] + rr * np.sin(pclosed)
             bumpy = 1 + 0.3 * np.sin(7 * pclosed + 0.8 * t) + 0.2 * np.sin(13 * pclosed - 1.3 * t + 2.0)
-            lip = (0.04 * bumpy) * (0.6 + 0.4 * radius / 1.5)
+            lip = (0.018 * bumpy) * (0.6 + 0.4 * radius / 1.5)
             for ribbon, low_, high_, y_shift in ((ring_ink, -0.2, 1.5, 0.0), (ring, 0.0, 1.1, 0.0), (ring_shine, 0.72, 1.0, -0.012)):
                 vr = np.empty((1, rim_n + 1, 2, 3))
                 vr[0, :, :, 0] = px[:, None]

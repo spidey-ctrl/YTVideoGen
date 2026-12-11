@@ -1,13 +1,13 @@
 {
   "short": "story_02",
-  "inputs": "ac5e1721b3b5a7046fd7d476e1d4e87824fc501e1f11cc1505a24964e5d52b8e",
-  "out": "/Users/bm/work/YTVideoGen/out/story_02",
+  "inputs": "0d683eec50877e056812ef061367c16a3c47601aa31701bc1088e53c8b6ce78e",
+  "out": "/Users/bm/work/YTVideoGen/out/story_02/preview",
   "speed_scale": 1.0,
   "stages": {
     "voiceover": {
       "verdict": "PASS",
-      "words_per_second": 3.39,
-      "seconds": 63.74
+      "words_per_second": 3.51,
+      "seconds": 64.38
     }
   },
   "outputs": [
@@ -27,22 +27,18 @@
     "lines/n7.json",
     "lines/n8.wav",
     "lines/n8.json",
+    "lines/d1.wav",
+    "lines/d1.json",
     "lines/n9.wav",
     "lines/n9.json",
     "lines/n10.wav",
     "lines/n10.json",
     "lines/n11.wav",
     "lines/n11.json",
+    "lines/d2.wav",
+    "lines/d2.json",
     "lines/n12.wav",
     "lines/n12.json",
-    "lines/n13.wav",
-    "lines/n13.json",
-    "lines/n14.wav",
-    "lines/n14.json",
-    "lines/n15.wav",
-    "lines/n15.json",
-    "lines/n16.wav",
-    "lines/n16.json",
     "voiceover.wav",
     "words.json"
   ],
