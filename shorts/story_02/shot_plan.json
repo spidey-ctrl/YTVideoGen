@@ -53,13 +53,12 @@
    "end": 5.83,
    "words": "with oil he kept inside his",
    "set": "derwent_water",
-   "on_screen": "Franklin's hands only, in a cuff, holding the bamboo cane across his body: the greenish bamboo with its dark rings and the top joint, the lake blurred behind.",
-   "action": "His left hand turns the cane so the top joint faces the lens; the right thumb taps the top joint twice; a tiny glint of gold shows at the joint's lip.",
-   "framing": "Close-up on the hands and the top third of the cane, from slightly below.",
+   "on_screen": "The top of the bamboo cane drawn big, filling most of the frame: yellow-green bamboo with bold dark rings, the top joint closed by a cork, and a small gold glint of oil at the joint's lip. The lake is a soft blur behind. One brown cuff with a short sleeve enters from the right frame edge and grips the cane just under the joint.",
+   "action": "The cane tilts slightly so the top joint faces the lens; the cuffed hand taps the joint twice with the thumb; the gold glint at the lip brightens once.",
+   "framing": "Tight close-up on the top third of the cane, centred, the joint in the upper half; no legs, shoes or body. Cuff enters from the right edge, 40 px margin kept on the other sides.",
    "camera": "Fast push in to the joint, then stop.",
    "assets": [
     "derwent_water",
-    "franklin",
     "bamboo_cane"
    ],
    "speaker_face_visible": null
@@ -222,10 +221,10 @@
    "end": 20.67,
    "words": "So he wrote to Brownrigg and asked for a true account.",
    "set": "study_room",
-   "on_screen": "Farish at the desk with a quill and a fresh sheet, candle and window light.",
-   "action": "He dips the quill in an ink pot and writes across the sheet, then lifts it, blows on it, folds the sheet in thirds and presses a red wax seal onto it.",
-   "framing": "Close-up on his hands and the sheet from above at a slant, his face at the top edge.",
-   "camera": "Slow arc about 20 degrees round the desk.",
+   "on_screen": "The letter story on the desk, drawn big: a fresh sheet lying nearly flat, a goose quill and ink pot beside it, then the same sheet folded with a red wax seal. Warm candle and window light across the wood. One black sleeve with a short cuff enters from the left frame edge, holding the quill; no shoulders, no long arms, no face.",
+   "action": "The cuffed hand dips the quill in the ink pot and squiggles lines across the sheet; then the sheet cuts to its folded state and the red wax seal sits on it, a small glint on the wax.",
+   "framing": "Close side-on, low-angle view across the desk top, near flat; sheet, quill and ink pot fill the frame, the seal at centre at the end. Cuff enters from the left edge; 40 px margin on the other sides.",
+   "camera": "Slow push in with a small drift right, about 20 degrees of parallax.",
    "assets": [
     "study_room",
     "scholar",

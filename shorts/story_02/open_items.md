@@ -38,3 +38,21 @@ gentleman, clapham_pond, study_room (study, society and print dressings), letter
 The Director revised s07, s17 and s29 (shot_plan.json) so that a 9:16 frame can hold them, and the Builder redrew them. A fresh Critic passed all 7 checks on each: s17 in out/story_02/stills_review/revised1, s07 and s29 in revised2 (not in git). s07, s17 and s29 are no longer known fails. Minor notes the Critic left in the evidence: s07 men look slightly sunk in the pebbles and Pringle's wig is about 42 px from the left edge in the last frame; s29 page bottom is about 30 px from the bottom edge; s17 ripple ring runs off the right edge; the pond, study and lectern Shots have flat backgrounds.
 
 Still open: s02, s03, s06, s08, s10, s24, s27 and s30 in shots.json are placeholders and must be replaced by the Director's real Shots in the full Shot list.
+
+## All 33 Shots built; two contact fails remain (2026-12-10)
+
+shots.json now holds all 33 Shots of the plan, in plan order, with no placeholders. Every Shot but two passes all 7 Critic checks on its latest judgement (out/story_02/stills_review/full1A-C, full2A-B, full3; not in git).
+
+### s03 (hands on the cane top, 0.9 gold glint): contact FAIL
+Failed after the first build and two retries. Latest verdict (full3): in frames 0005 and 0023 the upper hand's cuff sits on the coat front with no sleeve leading to it, so the hand looks floating. All other checks pass.
+
+### s11 (Franklin writes): contact FAIL
+Failed after the first build and two retries. Latest verdict (full3): in all three frames both sleeves are long, ribbon-like tubes with no elbow bend; in 0064 the quill shaft passes behind the right hand while the nib sticks out below, so the hand is not holding it. All other checks pass.
+
+### Changes from the plan the human should know about
+- s31: drawn as Franklin holding the teaspoon over the Clapham pond, three drops falling one after another (the plan has a gold bead falling into a dark pool). It passes the Critic but repeats the s24 picture; the human may prefer the plan's picture.
+- Several Shots were reframed because the Look cannot draw backs of heads or three full-height people in a 9:16 frame: s02, s03, s06, s08, s12, s24, s25, s27, s28, s33.
+- Minor margins noted by Critics: a few hair, hat or hand edges are 28-45 px from the frame edge in the last frame (s08, s12, s24, s30, s31).
+
+## s03 fixed; s11 known fail (2026-12-11)
+After the human chose a Director reframe, s03 became a big cane-top close-up and now passes all 7 checks (out/story_02/stills_review/full6). s11 was reframed (letter, quill, pot, seal, one cuff) and passes contact, motion, no_cropping, props and shows_the_words, but fails framing and look after two retries (full6, full7): the view is high and near top-down with empty desk below, and the desk is a flat green slab with no depth and a filler page that reads as a placeholder. Stopped under rule 4; waiting for the human's decision.

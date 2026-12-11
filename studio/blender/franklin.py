@@ -21,6 +21,9 @@ value or [[seconds, value], ...]):
                 degrees to screen right, give the hand "angle": -tilt.
                 Presets: @rest, @hip, @point, @chop_up, @chop_down, @wide, @folded, @shrug, @chest, @chin, @brow
 
+    seated      true: he sits (hips 0.13 m lower), his legs and shoes are left out, so a desk in front of him has to
+                hide his lap. "at" is the floor under the seat
+
 Expressions: neutral, wry_smile, raised_brow, thoughtful, satisfied_smile, reading (eyes down, lids low,
 for a letter or a page), watching (eyes wide, looking down at something falling).
 """
@@ -47,5 +50,19 @@ FRANKLIN = {
 }
 
 
+SIT_DROP = 0.13
+
+
 def build(textures, place):
-    return scholar.rig(textures, {**place}, FRANKLIN, None)
+    if not place.get("seated"):
+        return scholar.rig(textures, {**place}, FRANKLIN, None)
+    spec = {**FRANKLIN, "hips": FRANKLIN["hips"] - SIT_DROP, "legs": None,
+            "presets": {k: (x, z - SIT_DROP) for k, (x, z) in FRANKLIN["presets"].items()}}
+    name = place["name"]
+
+    def extras(ctx):
+        for i in range(2):  # shoes belong to a standing man
+            bpy.data.objects[f"{name}_shoe{i}"].hide_render = True
+        return None, None
+
+    return scholar.rig(textures, {**place}, spec, extras)

@@ -67,6 +67,9 @@ def _mirror(name, x_centre, y, width, lower, height, mat):
     return obj, x_centre
 
 
+BANK_MARGIN = 0.12  # the calm patch and its gold edge stay on the water, this far off the bank
+
+
 def shore_x(y):
     return -7.5 + 2.4 * np.sin(0.13 * y + 0.5) + 0.03 * y
 
@@ -98,7 +101,8 @@ def build(textures, place):
     def water_rings(centre, wide, r):
         """(rings, rim + 1, 2): from the patch's edge out to a huge ellipse."""
         rr = np.append(r, r[0])
-        inner = np.stack([centre[0] + wide * rr * np.cos(closed), centre[1] + rr * np.sin(closed)], axis=1)
+        iy = centre[1] + rr * np.sin(closed)
+        inner = np.stack([np.maximum(centre[0] + wide * rr * np.cos(closed), shore_x(iy) + BANK_MARGIN), iy], axis=1)
         outer = np.stack([centre[0] + 900 * np.cos(closed), centre[1] + 330 * np.sin(closed)], axis=1)
         return inner[None] + (outer - inner)[None] * fractions[:, None, None]
 
@@ -238,6 +242,8 @@ def build(textures, place):
         else:
             mask = np.ones(count)
         size = life * mask * min(1.0, chop)
+        if place.get("clip_chop"):
+            size = size * (xc - length / 2 > shore_x(yc) + BANK_MARGIN)  # crests only on the water, never on the bank
         run = length * size
         high = scale * 0.22 * size
         deep = scale * 0.6 * size
@@ -278,7 +284,7 @@ def build(textures, place):
                 v[:, :, 1, 2] = s_lift - s_width
                 ribbon.set(v)
 
-        have = radius > 0.05
+        have = radius > 0.3
         glass.hide(not have)
         for part in (ring_ink, ring, ring_shine, shimmer):
             part.hide(not have)
@@ -295,6 +301,7 @@ def build(textures, place):
             obj.location.x = 1.6 * math.sin(t * 1.9 + k * 1.3)
         if have:
             px, py = centre[0] + wide * r * np.cos(angles), centre[1] + r * np.sin(angles)
+            px = np.maximum(px, shore_x(py) + BANK_MARGIN)
             glass.set(np.stack([px, py, np.full(rim, 0.003)], axis=1)[None], np.array([[centre[0], centre[1], 0.003]]))
             # Shimmer: thin pale lines that grow and fade where the water is gently stirred, kept inside the patch.
             life = np.sin(math.pi * ((t * 0.5 + shimmer_off) % 1.0)) ** 1.2
@@ -315,9 +322,11 @@ def build(textures, place):
             rr = np.append(r, r[0])
             away = np.abs(centre[1] + rr * np.sin(closed) - view_y)
             bumpy = 1 + 0.38 * np.sin(7 * closed + 0.8 * t) + 0.22 * np.sin(13 * closed - 1.3 * t + 2.0)
-            lip = (0.012 + 0.010 * away) * bumpy
+            lip = np.minimum((0.012 + 0.010 * away) * bumpy, 0.046)
             px = centre[0] + wide * rr * np.cos(closed)
             py = centre[1] + rr * np.sin(closed)
+            lip = np.where(px < shore_x(py) + BANK_MARGIN, 0.0, lip)  # no gold edge on the bank
+            px = np.maximum(px, shore_x(py) + BANK_MARGIN)
             for ribbon, low, high, y_shift, sway in ((ring_ink, 0.0, 1.45, 0.012, 1.0), (ring, 0.1, 1.05, 0.0, 1.0),
                                                       (ring_shine, 0.72, 1.0, -0.006, 1.0)):
                 vr = np.empty((1, rim + 1, 2, 3))
