@@ -6,5 +6,9 @@
  "failed": [],
  "human": [
   "Option 1, merge n8 and n9"
- ]
+ ],
+ "approval": {
+  "version": "90b74bf973bfdec1f48cf9e5a9011d314c348d0a2112eb2ae548b8083b97d1e2",
+  "words": "approve the script"
+ }
 }
