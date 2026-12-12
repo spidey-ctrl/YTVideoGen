@@ -266,7 +266,22 @@ def treeline():
     return Image.alpha_composite(image, mist)
 
 
+def leaf():
+    """128x128: one dry brown oak leaf with a stalk and two veins, inked, on transparent (for leaves in the wind)."""
+    image = Image.new("RGBA", (128 * 4, 128 * 4), (0, 0, 0, 0))
+    d = ImageDraw.Draw(image)
+    outline = [(64, 14), (88, 36), (100, 40), (92, 62), (104, 76), (86, 90), (74, 114), (64, 120), (54, 114), (42, 90),
+               (24, 76), (36, 62), (28, 40), (40, 36)]
+    p = [(x * 4, y * 4) for x, y in outline]
+    d.polygon(p, fill=(176, 108, 44, 255), outline=INK, width=16)
+    d.line([(64 * 4, 20 * 4), (64 * 4, 124 * 4)], fill=INK, width=14)
+    for x0, y0, x1, y1 in ((64, 56, 90, 44), (64, 56, 38, 44), (64, 84, 84, 74), (64, 84, 44, 74)):
+        d.line([(x0 * 4, y0 * 4), (x1 * 4, y1 * 4)], fill=(118, 66, 26, 255), width=9)
+    return image.resize((128, 128), Image.Resampling.LANCZOS)
+
+
 def draw(folder):
+    leaf().save(folder / "clapham_pond_leaf.png")
     sky().save(folder / "clapham_pond_sky.png")
     grass().save(folder / "clapham_pond_grass.png")
     path().save(folder / "clapham_pond_path.png")

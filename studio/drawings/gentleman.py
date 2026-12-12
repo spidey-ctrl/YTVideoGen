@@ -4,6 +4,10 @@
     brownrigg   dark blue coat and a round black hat over short brown hair, broad ruddy face
     grey        grey wig and a dark slate coat, for the seated men of the Royal Society
 
+Two more silent costumes for the oil-at-sea Shots: bishop (plain long plum robe, cream stole, small chest cross,
+plain round cap over white side hair, no mitre) and dutch_captain (dark navy coat, red neckerchief, broad flat black
+hat, weathered ruddy face).
+
 Every file starts with gentleman_<costume>_ (the rig takes a costume's pictures by that prefix): heads by facing
 and expression (nobody speaks, so open and closed mouths are the same drawing, except that a surprised
 face is drawn with its mouth open), the coat, hands in the coat's sleeves, a shoe and a shadow.
@@ -66,6 +70,23 @@ COSTUMES["minister"] = {
     "band": (52, 50, 60, 255), "no_buckle": True,
     "coat": (36, 34, 44, 255), "light": (82, 80, 96, 255), "deep": (14, 12, 22, 255),
     "vest": (200, 196, 186, 255), "vest_shade": (156, 152, 142, 255), "buttons": "wood",
+}
+# The bishop of the 7th century: a plain cap, white hair at the sides, heavy white brows, a long plum robe.
+COSTUMES["bishop"] = {
+    "rx": 214, "ry": 270, "skin": (246, 230, 212, 255), "shade": SKIN_SHADE,
+    "cap": (236, 228, 206, 255), "cap_shade": (186, 176, 150, 255), "hair": (238, 238, 244, 255),
+    "hair_dark": (160, 160, 178, 255), "brow": (240, 240, 246, 255), "nose": 1.2,
+    "robe": True, "coat": (92, 58, 104, 255), "light": (140, 98, 152, 255), "deep": (44, 26, 56, 255),
+    "vest": (236, 226, 200, 255), "vest_shade": (190, 178, 148, 255), "buttons": "brass",
+}
+# The Dutch captain: broad weathered face, flat black hat, dark navy coat, thick dark brows.
+COSTUMES["dutch_captain"] = {
+    "rx": 262, "ry": 236, "skin": (238, 192, 164, 255), "shade": (190, 128, 120, 255),
+    "hat": (30, 30, 40, 255), "hat_light": (80, 82, 98, 255), "hair": (128, 118, 108, 255),
+    "hair_dark": (84, 76, 70, 255), "brow": (88, 66, 52, 255), "nose": 1.15, "flat": True, "no_buckle": True,
+    "band": (60, 52, 44, 255),
+    "coat": (30, 40, 64, 255), "light": (66, 82, 116, 255), "deep": (12, 16, 30, 255),
+    "vest": (160, 52, 46, 255), "vest_shade": (110, 32, 30, 255), "buttons": "brass",
 }
 # Four judges of the Royal Society, each with his own face, wig and coat.
 _judge("judge_a", rx=256, ry=230, skin=(250, 218, 200, 255), wig=(248, 246, 242, 255), wig_shade=(196, 196, 214, 255),
@@ -171,6 +192,11 @@ def _hat(image, k, turn):
              [(-190, -258), (-206, -340), (-160, -410), (-70, -448), (0, -454), (70, -448), (160, -410), (206, -340),
               (190, -258)]]
     brim = _ellipse(CX + s, CY - 262, 318, 58, 48)
+    if k.get("flat"):  # a broad flat hat: a wide brim and a low crown
+        crown = [(CX + s + x, CY + y) for x, y in
+                 [(-214, -262), (-226, -318), (-170, -352), (-70, -366), (70, -366), (170, -352), (226, -318),
+                  (214, -262)]]
+        brim = _ellipse(CX + s, CY - 262, 372, 52, 48)
     shape(image, brim, k["hat"], 15, shade=(18, 16, 28, 255), light=k["hat_light"])
     d = shape(image, crown, k["hat"], 15, shade=(18, 16, 28, 255), light=k["hat_light"])
     band = [(CX + s - 198, CY - 290), (CX + s, CY - 272), (CX + s + 198, CY - 290), (CX + s + 204, CY - 328),
@@ -181,6 +207,21 @@ def _hat(image, k, turn):
         d.rounded_rectangle(box(CX + s - 30, CY - 330, CX + s + 30, CY - 272), radius=6 * SS, fill=BRASS, outline=INK,
                             width=8 * SS)
         d.rounded_rectangle(box(CX + s - 14, CY - 314, CX + s + 14, CY - 288), radius=4 * SS, fill=(60, 46, 30, 255))
+
+
+def _cap(image, k, turn):
+    """A plain round cap on the crown, over white hair that hangs at the sides."""
+    s = turn * 0.2
+    for side in (-1, 1):
+        x = CX + side * (k["rx"] - 10) + s * 0.3
+        tuft = [(x - side * 50, CY - 230), (x + side * 40, CY - 150), (x + side * 66, CY - 10), (x + side * 50, CY + 70),
+                (x + side * 6, CY + 40), (x - side * 34, CY - 20)]
+        d = shape(image, tuft, k["hair"], 13, shade=k["hair_dark"])
+        line(d, curve((x + side * 8, CY - 100), (x + side * 26, CY), (x + side * 18, CY + 50)), 6, k["hair_dark"])
+    dome = _ellipse(CX + s, CY - k["ry"] + 44, 196, 116, 40)
+    d = shape(image, dome, k["cap"], 15, shade=k["cap_shade"])
+    line(d, curve((CX + s - 150, CY - k["ry"] + 82), (CX + s, CY - k["ry"] + 122), (CX + s + 150, CY - k["ry"] + 82)), 8,
+         k["cap_shade"])
 
 
 def _neck(image, k):
@@ -228,6 +269,8 @@ def _bare_head(costume, facing):
     line(draw, curve((ex - 80, CY + k["ry"] - 36), (ex, CY + k["ry"] - 14), (ex + 80, CY + k["ry"] - 36)), 6, WRINKLE)
     if "wig" in k:
         _wig_front(image, k, turn)
+    elif "cap" in k:
+        _cap(image, k, turn)
     else:
         _hat(image, k, turn)
     _cloth(image)
@@ -288,9 +331,41 @@ def head(costume, expression, facing):
     return image
 
 
+def robe(costume):
+    """520x740: a plain long straight robe with a white collar, a cream stole hanging down the front and a small cross."""
+    k = COSTUMES[costume]
+    image = canvas(520, 740)
+    body = [(150, 44), (260, 30), (370, 44), (430, 100), (448, 240), (456, 420), (470, 580), (480, 700), (370, 722),
+            (260, 716), (150, 722), (40, 700), (50, 580), (64, 420), (72, 240), (90, 100)]
+    shape(image, body, k["coat"], 0, shade=k["deep"], light=k["light"])
+    draw = ImageDraw.Draw(image)
+    line(draw, curve((120, 330), (112, 520), (96, 700)), 7, k["deep"])
+    line(draw, curve((400, 330), (408, 520), (424, 700)), 7, k["deep"])
+    collar = [(180, 40), (260, 70), (340, 40), (356, 96), (260, 150), (164, 96)]
+    shape(image, collar, LINEN, 11, shade=LINEN_SHADE, round_=False)
+    for side in (-1, 1):  # the stole: a cream band from the neck down the front, with a gold border and fringe
+        x = 260 + side * 34
+        band = [(x - 30, 84), (x + 30, 84), (x + 36 + side * 6, 700), (x - 36 + side * 6, 700)]
+        shape(image, band, k["vest"], 10, shade=k["vest_shade"], round_=False)
+        d = ImageDraw.Draw(image)
+        line(d, [(x - 22 + side * 3, 120), (x - 28 + side * 6, 690)], 6, BRASS)
+        line(d, [(x + 22 + side * 3, 120), (x + 28 + side * 6, 690)], 6, BRASS)
+        for y in (330, 520, 660):
+            line(d, [(x - 20 + side * 4, y), (x + 20 + side * 4, y)], 8, BRASS)
+            line(d, [(x + side * 4, y - 20), (x + side * 4, y + 20)], 8, BRASS)
+    d = ImageDraw.Draw(image)
+    line(d, curve((200, 80), (260, 190), (320, 80)), 6, INK)  # the cord of the cross
+    d.rounded_rectangle(box(250, 196, 270, 276), radius=4 * SS, fill=BRASS, outline=INK, width=6 * SS)
+    d.rounded_rectangle(box(226, 220, 294, 240), radius=4 * SS, fill=BRASS, outline=INK, width=6 * SS)
+    d.line(pts(smooth(body) + smooth(body)[:2]), fill=INK, width=17 * SS, joint="curve")
+    return image
+
+
 def coat(costume):
     """520x740: a knee-length coat open over a waistcoat, with a white neck-cloth."""
     k = COSTUMES[costume]
+    if k.get("robe"):
+        return robe(costume)
     image = canvas(520, 740)
     body = [(150, 44), (260, 30), (370, 44), (432, 96), (452, 220), (446, 380), (486, 540), (512, 700), (400, 724),
             (260, 712), (120, 724), (8, 700), (34, 540), (74, 380), (68, 220), (88, 96)]

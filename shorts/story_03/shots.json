@@ -1,0 +1,4217 @@
+{
+ "characters": {
+  "franklin": "franklin"
+ },
+ "shots": [
+  {
+   "id": "s1",
+   "from": [
+    "h1",
+    0
+   ],
+   "assets": [
+    "clapham_pond",
+    "franklin",
+    "bamboo_cane"
+   ],
+   "focal_mm": 35,
+   "f_stop": 5.6,
+   "cam": [
+    [
+     1.75,
+     3.2,
+     1.3
+    ],
+    [
+     1.75,
+     3.5,
+     1.3
+    ]
+   ],
+   "look": [
+    [
+     1.75,
+     6.0,
+     1.0
+    ],
+    [
+     1.75,
+     6.0,
+     1.0
+    ]
+   ],
+   "place": [
+    {
+     "asset": "clapham_pond",
+     "name": "pond",
+     "span": 2.1,
+     "banks": true,
+     "trees": "all",
+     "wind": [
+      1,
+      0
+     ]
+    },
+    {
+     "asset": "bamboo_cane",
+     "name": "cane",
+     "girth": 1.4,
+     "tip": [
+      2.1,
+      5.1,
+      0.0
+     ],
+     "hold": 0.8,
+     "tilt": 0
+    },
+    {
+     "asset": "franklin",
+     "name": "franklin",
+     "at": [
+      1.6,
+      5.2,
+      0.02
+     ],
+     "facing": [
+      [
+       0.0,
+       "wind_a"
+      ],
+      [
+       0.15,
+       "wind_b"
+      ],
+      [
+       0.3,
+       "wind_a"
+      ],
+      [
+       0.45,
+       "wind_b"
+      ],
+      [
+       0.6,
+       "wind_a"
+      ],
+      [
+       0.75,
+       "wind_b"
+      ],
+      [
+       0.9,
+       "wind_a"
+      ],
+      [
+       1.05,
+       "wind_b"
+      ],
+      [
+       1.2,
+       "wind_a"
+      ],
+      [
+       1.35,
+       "wind_b"
+      ],
+      [
+       1.5,
+       "wind_a"
+      ],
+      [
+       1.65,
+       "wind_b"
+      ],
+      [
+       1.8,
+       "wind_a"
+      ],
+      [
+       1.95,
+       "wind_b"
+      ],
+      [
+       2.1,
+       "wind_a"
+      ],
+      [
+       2.25,
+       "wind_b"
+      ]
+     ],
+     "cues": [
+      [
+       0,
+       "raised_brow"
+      ],
+      [
+       0.7,
+       "wry_smile"
+      ]
+     ],
+     "hands": {
+      "right": {
+       "to": "cane.grip",
+       "pose": "grip",
+       "angle": 0,
+       "elbow": [
+        0.1,
+        -0.1
+       ]
+      },
+      "left": {
+       "to": "@rest"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "from": [
+    "h1",
+    9
+   ],
+   "assets": [
+    "clapham_pond",
+    "bamboo_cane",
+    "water_surface_cutaway"
+   ],
+   "focal_mm": 35,
+   "f_stop": 4.0,
+   "cam": [
+    [
+     0.4,
+     4.6,
+     0.5
+    ],
+    [
+     1.0,
+     4.9,
+     0.42
+    ]
+   ],
+   "look": [
+    [
+     3.2,
+     9.0,
+     0.2
+    ],
+    [
+     4.0,
+     9.0,
+     0.12
+    ]
+   ],
+   "place": [
+    {
+     "asset": "clapham_pond",
+     "name": "pond",
+     "span": 2.63,
+     "banks": true,
+     "trees": "none",
+     "wind": [
+      1,
+      0
+     ],
+     "soft_chop": true,
+     "film": {
+      "left": [
+       [
+        0,
+        2.7
+       ],
+       [
+        0.5,
+        2.4
+       ],
+       [
+        1.4,
+        3.6
+       ],
+       [
+        2.63,
+        4.8
+       ]
+      ],
+      "right": [
+       [
+        0,
+        3.0
+       ],
+       [
+        0.5,
+        3.5
+       ],
+       [
+        1.4,
+        4.7
+       ],
+       [
+        2.63,
+        5.2
+       ]
+      ],
+      "y": [
+       -0.8,
+       0.5
+      ],
+      "lanes": 8,
+      "fill": [
+       [
+        0,
+        1.0
+       ],
+       [
+        0.6,
+        1.0
+       ],
+       [
+        2.63,
+        0.5
+       ]
+      ]
+     }
+    },
+    {
+     "asset": "bamboo_cane",
+     "name": "cane",
+     "girth": 1.4,
+     "hold": 0.5,
+     "tilt": 160,
+     "cork": "out",
+     "stream": [
+      [
+       0,
+       1.0
+      ],
+      [
+       1.2,
+       1.0
+      ],
+      [
+       1.6,
+       0.0
+      ]
+     ],
+     "drop": {
+      "at": 0.05,
+      "to_z": 0.02,
+      "width": 0.012,
+      "drop_size": 1.6,
+      "ring_size": 1.2,
+      "sideways": 0.0
+     },
+     "cork_at": [
+      3.5,
+      8.0,
+      1.8
+     ],
+     "at": [
+      2.95,
+      8.3,
+      1.45
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "from": [
+    "h2",
+    0
+   ],
+   "assets": [
+    "clapham_pond",
+    "bamboo_cane",
+    "franklin"
+   ],
+   "focal_mm": 35,
+   "f_stop": 5.6,
+   "cam": [
+    [
+     1.6,
+     4.0,
+     0.52
+    ],
+    [
+     1.6,
+     4.0,
+     0.52
+    ]
+   ],
+   "look": [
+    [
+     1.6,
+     5.5,
+     0.42
+    ],
+    [
+     1.6,
+     5.5,
+     0.62
+    ]
+   ],
+   "place": [
+    {
+     "asset": "clapham_pond",
+     "name": "pond",
+     "span": 1.5,
+     "trees": "none"
+    },
+    {
+     "asset": "bamboo_cane",
+     "name": "cane",
+     "girth": 1.4,
+     "tip": [
+      [
+       0,
+       [
+        1.6,
+        5.0,
+        0.0
+       ]
+      ],
+      [
+       0.2,
+       [
+        1.6,
+        5.0,
+        0.05
+       ]
+      ],
+      [
+       0.32,
+       [
+        1.6,
+        5.0,
+        0.0
+       ]
+      ],
+      [
+       0.62,
+       [
+        1.6,
+        5.0,
+        0.05
+       ]
+      ],
+      [
+       0.74,
+       [
+        1.6,
+        5.0,
+        0.0
+       ]
+      ],
+      [
+       1.0,
+       [
+        1.6,
+        5.0,
+        0.05
+       ]
+      ],
+      [
+       1.12,
+       [
+        1.6,
+        5.0,
+        0.0
+       ]
+      ],
+      [
+       1.5,
+       [
+        1.6,
+        5.0,
+        0.0
+       ]
+      ]
+     ],
+     "hold": 0.3,
+     "tilt": 0,
+     "bead": [
+      [
+       0,
+       0.0
+      ],
+      [
+       0.3,
+       0.9
+      ],
+      [
+       0.6,
+       0.0
+      ],
+      [
+       0.75,
+       0.9
+      ],
+      [
+       1.1,
+       0.0
+      ]
+     ]
+    },
+    {
+     "asset": "franklin",
+     "name": "franklin",
+     "at": [
+      1.6,
+      5.4,
+      0.02
+     ],
+     "facing": "front",
+     "cues": [
+      [
+       0,
+       "neutral"
+      ]
+     ],
+     "hands": {
+      "left": {
+       "to": "cane.grip",
+       "pose": "grip",
+       "angle": 0,
+       "elbow": [
+        -0.15,
+        -0.1
+       ]
+      },
+      "right": {
+       "to": "@rest"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "from": [
+    "n1",
+    0
+   ],
+   "assets": [
+    "study_room",
+    "franklin",
+    "bamboo_cane"
+   ],
+   "focal_mm": 35,
+   "f_stop": 5.6,
+   "cam": [
+    [
+     0.85,
+     0.3,
+     1.28
+    ],
+    [
+     0.85,
+     0.55,
+     1.28
+    ]
+   ],
+   "look": [
+    [
+     0.85,
+     2.1,
+     1.12
+    ],
+    [
+     0.85,
+     2.1,
+     1.12
+    ]
+   ],
+   "place": [
+    {
+     "asset": "study_room",
+     "name": "room",
+     "dressing": "study",
+     "desk": [
+      0.75,
+      1.5
+     ],
+     "candle": [
+      -0.9,
+      1.35,
+      0.77
+     ]
+    },
+    {
+     "asset": "bamboo_cane",
+     "name": "cane",
+     "girth": 1.4,
+     "tip": [
+      1.05,
+      1.0,
+      0.0
+     ],
+     "hold": 0.8,
+     "tilt": -8
+    },
+    {
+     "asset": "franklin",
+     "name": "franklin",
+     "at": [
+      0.85,
+      2.12,
+      0.0
+     ],
+     "facing": "front",
+     "cues": [
+      [
+       0,
+       "wry_smile"
+      ],
+      [
+       0.7,
+       "raised_brow"
+      ]
+     ],
+     "hands": {
+      "left": {
+       "to": "@folded"
+      },
+      "right": {
+       "to": "@folded"
+      }
+     },
+     "seated": true,
+     "tilt": [
+      [
+       0,
+       0
+      ],
+      [
+       0.4,
+       0.07
+      ],
+      [
+       0.9,
+       -0.07
+      ],
+      [
+       1.4,
+       0.0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "from": [
+    "n1",
+    5
+   ],
+   "assets": [
+    "ship_at_sea",
+    "oil_vessel",
+    "water_surface_cutaway"
+   ],
+   "focal_mm": 35,
+   "f_stop": 5.6,
+   "cam": [
+    [
+     0.4,
+     -12,
+     1.6
+    ],
+    [
+     -0.2,
+     -12.5,
+     1.6
+    ]
+   ],
+   "look": [
+    [
+     0.4,
+     0,
+     1.9
+    ],
+    [
+     -0.2,
+     0,
+     1.9
+    ]
+   ],
+   "place": [
+    {
+     "asset": "ship_at_sea",
+     "name": "sea",
+     "weather": "day",
+     "span": 2.37,
+     "swell": 0.8,
+     "ship": {
+      "at": [
+       1.6,
+       0
+      ],
+      "size": 0.38
+     },
+     "film": {
+      "at": [
+       -1.5,
+       -0.6
+      ],
+      "radius": [
+       [
+        0,
+        0
+       ],
+       [
+        0.7,
+        0
+       ],
+       [
+        2.37,
+        2.4
+       ]
+      ],
+      "wide": 1.4
+     }
+    },
+    {
+     "asset": "oil_vessel",
+     "name": "jar",
+     "item": "jar",
+     "at": "sea.hand",
+     "size": 1.0,
+     "tilt": [
+      [
+       0,
+       20
+      ],
+      [
+       0.7,
+       25
+      ],
+      [
+       1.2,
+       145
+      ]
+     ],
+     "cork": [
+      [
+       0,
+       "in"
+      ],
+      [
+       0.7,
+       "out"
+      ]
+     ],
+     "stream": [
+      [
+       0,
+       0
+      ],
+      [
+       1.1,
+       0
+      ],
+      [
+       1.3,
+       1.0
+      ]
+     ],
+     "drop": {
+      "at": 1.15,
+      "to_z": 0.0,
+      "width": 0.012,
+      "drop_size": 1.4,
+      "ring_size": 1.2,
+      "sideways": 0.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "from": [
+    "n2",
+    0
+   ],
+   "assets": [
+    "ship_at_sea",
+    "gentleman",
+    "oil_vessel"
+   ],
+   "focal_mm": 35,
+   "f_stop": 3.2,
+   "cam": [
+    [
+     0.15,
+     1.1,
+     2.95
+    ],
+    [
+     0.2,
+     1.7,
+     2.8
+    ]
+   ],
+   "look": [
+    [
+     0.15,
+     3.2,
+     2.75
+    ],
+    [
+     0.2,
+     3.2,
+     2.5
+    ]
+   ],
+   "place": [
+    {
+     "asset": "ship_at_sea",
+     "name": "sea",
+     "scene": "quay",
+     "weather": "day",
+     "span": 3.08,
+     "swell": 0.5
+    },
+    {
+     "asset": "oil_vessel",
+     "name": "flask",
+     "item": "flask",
+     "fill": 0.6,
+     "at": [
+      [
+       0,
+       [
+        0.42,
+        2.75,
+        2.1
+       ]
+      ],
+      [
+       1.2,
+       [
+        0.42,
+        2.75,
+        2.1
+       ]
+      ],
+      [
+       2.2,
+       [
+        0.36,
+        2.6,
+        2.3
+       ]
+      ],
+      [
+       3.08,
+       [
+        0.36,
+        2.6,
+        2.3
+       ]
+      ]
+     ],
+     "slosh": {
+      "t": 1.4,
+      "amp": 0.5,
+      "freq": 8.0,
+      "decay": 0.8
+     }
+    },
+    {
+     "asset": "gentleman",
+     "name": "bishop",
+     "costume": "bishop",
+     "at": [
+      0.1,
+      3.0,
+      1.4
+     ],
+     "facing": "front",
+     "cues": [
+      [
+       0,
+       "neutral"
+      ],
+      [
+       1.3,
+       "smile"
+      ]
+     ],
+     "hands": {
+      "right": {
+       "to": "flask.grip",
+       "pose": "grip",
+       "angle": 0,
+       "elbow": [
+        0.1,
+        -0.12
+       ]
+      },
+      "left": [
+       [
+        0,
+        {
+         "to": [
+          0.3,
+          2.7,
+          1.78
+         ],
+         "pose": "cup",
+         "angle": 0,
+         "elbow": [
+          -0.05,
+          -0.1
+         ]
+        }
+       ],
+       [
+        1.2,
+        {
+         "to": [
+          0.3,
+          2.7,
+          1.78
+         ],
+         "pose": "cup",
+         "angle": 0,
+         "elbow": [
+          -0.05,
+          -0.1
+         ]
+        }
+       ],
+       [
+        2.2,
+        {
+         "to": [
+          0.26,
+          2.55,
+          1.98
+         ],
+         "pose": "cup",
+         "angle": 0,
+         "elbow": [
+          -0.05,
+          -0.1
+         ]
+        }
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "from": [
+    "n2",
+    10
+   ],
+   "assets": [
+    "ship_at_sea",
+    "water_surface_cutaway"
+   ],
+   "focal_mm": 35,
+   "f_stop": 4.0,
+   "cam": [
+    [
+     0.0,
+     -1.5,
+     0.55
+    ],
+    [
+     0.0,
+     -1.1,
+     0.5
+    ]
+   ],
+   "look": [
+    [
+     0.0,
+     3.0,
+     0.3
+    ],
+    [
+     0.0,
+     3.0,
+     0.2
+    ]
+   ],
+   "place": [
+    {
+     "asset": "ship_at_sea",
+     "name": "sea",
+     "weather": "storm",
+     "scale": 0.12,
+     "span": 1.38,
+     "swell": 0.55,
+     "ship": {
+      "at": [
+       -2.6,
+       11.0
+      ],
+      "size": 0.1,
+      "storm": true
+     },
+     "film": {
+      "at": [
+       0.0,
+       2.2
+      ],
+      "radius": [
+       [
+        0,
+        0
+       ],
+       [
+        0.45,
+        0
+       ],
+       [
+        1.38,
+        0.8
+       ]
+      ],
+      "wide": 1.3
+     },
+     "drop": {
+      "at": 0.05,
+      "from_z": 1.1,
+      "x": 0.0,
+      "y": 2.2,
+      "size": 2.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "from": [
+    "n3",
+    0
+   ],
+   "assets": [
+    "ship_at_sea",
+    "gentleman",
+    "oil_vessel"
+   ],
+   "focal_mm": 35,
+   "f_stop": 4.0,
+   "cam": [
+    [
+     0.0,
+     -1.3,
+     3.75
+    ],
+    [
+     0.0,
+     -0.75,
+     3.7
+    ]
+   ],
+   "look": [
+    [
+     0.0,
+     1.2,
+     3.55
+    ],
+    [
+     0.0,
+     1.2,
+     3.35
+    ]
+   ],
+   "place": [
+    {
+     "asset": "ship_at_sea",
+     "name": "sea",
+     "scene": "deck",
+     "weather": "storm",
+     "scale": 1.0,
+     "span": 2.23,
+     "swell": 0.35,
+     "rigging": {
+      "at": [
+       1.3,
+       4.5,
+       6.6
+      ],
+      "size": 8.0
+     }
+    },
+    {
+     "asset": "oil_vessel",
+     "name": "jar",
+     "item": "jar",
+     "at": [
+      0.0,
+      0.2,
+      3.1
+     ],
+     "size": 0.9
+    },
+    {
+     "asset": "gentleman",
+     "name": "captain",
+     "costume": "dutch_captain",
+     "at": [
+      0.0,
+      0.7,
+      2.2
+     ],
+     "facing": "front",
+     "cues": [
+      [
+       0,
+       "neutral"
+      ],
+      [
+       0.5,
+       "intent"
+      ],
+      [
+       1.6,
+       "intent"
+      ]
+     ],
+     "hands": {
+      "left": {
+       "to": "jar.left",
+       "pose": "cup",
+       "angle": 0,
+       "elbow": [
+        -0.12,
+        -0.12
+       ]
+      },
+      "right": {
+       "to": "jar.right",
+       "pose": "cup",
+       "angle": 180,
+       "elbow": [
+        0.12,
+        -0.12
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "from": [
+    "n3",
+    7
+   ],
+   "assets": [
+    "ship_at_sea",
+    "oil_vessel",
+    "gentleman",
+    "water_surface_cutaway"
+   ],
+   "focal_mm": 35,
+   "f_stop": 5.6,
+   "cam": [
+    [
+     0.2,
+     -3.6,
+     3.7
+    ],
+    [
+     0.2,
+     -3.0,
+     2.4
+    ]
+   ],
+   "look": [
+    [
+     0.7,
+     1.4,
+     3.1
+    ],
+    [
+     0.4,
+     1.4,
+     1.0
+    ]
+   ],
+   "place": [
+    {
+     "asset": "ship_at_sea",
+     "name": "sea",
+     "scene": "hull",
+     "weather": "storm",
+     "span": 2.1,
+     "swell": 0.25,
+     "rigging": {
+      "at": [
+       2.6,
+       5.0,
+       6.6
+      ],
+      "size": 8.0
+     },
+     "film": {
+      "at": [
+       1.0,
+       0.9
+      ],
+      "radius": [
+       [
+        0,
+        0
+       ],
+       [
+        0.9,
+        0
+       ],
+       [
+        2.1,
+        0.95
+       ]
+      ],
+      "wide": 1.2
+     }
+    },
+    {
+     "asset": "oil_vessel",
+     "name": "jar",
+     "item": "jar",
+     "at": [
+      1.0,
+      1.2,
+      3.55
+     ],
+     "size": 0.9,
+     "tilt": [
+      [
+       0,
+       100
+      ],
+      [
+       0.5,
+       140
+      ]
+     ],
+     "cork": "out",
+     "stream": [
+      [
+       0,
+       0
+      ],
+      [
+       0.4,
+       1.0
+      ]
+     ],
+     "drop": {
+      "at": 0.45,
+      "to_z": 0.0,
+      "width": 0.02,
+      "drop_size": 2.0,
+      "ring_size": 2.4,
+      "sideways": 0.1
+     }
+    },
+    {
+     "asset": "gentleman",
+     "name": "captain",
+     "costume": "dutch_captain",
+     "at": [
+      1.6,
+      2.5,
+      2.2
+     ],
+     "facing": "front",
+     "cues": [
+      [
+       0,
+       "intent"
+      ]
+     ],
+     "hands": {
+      "left": {
+       "to": "jar.grip",
+       "pose": "grip",
+       "angle": -140,
+       "elbow": [
+        -0.1,
+        -0.1
+       ]
+      },
+      "right": {
+       "to": "@rest"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "from": [
+    "n3",
+    14
+   ],
+   "assets": [
+    "ship_at_sea",
+    "water_surface_cutaway"
+   ],
+   "focal_mm": 35,
+   "f_stop": 8.0,
+   "cam": [
+    [
+     0.0,
+     -34.0,
+     14.0
+    ],
+    [
+     0.0,
+     -40.0,
+     17.0
+    ]
+   ],
+   "look": [
+    [
+     0.0,
+     1.0,
+     0.5
+    ],
+    [
+     0.0,
+     1.0,
+     0.3
+    ]
+   ],
+   "place": [
+    {
+     "asset": "ship_at_sea",
+     "name": "sea",
+     "weather": "storm",
+     "span": 1.64,
+     "swell": 1.0,
+     "ship": {
+      "at": [
+       0.0,
+       0.0
+      ],
+      "size": 0.8,
+      "storm": true
+     },
+     "film": {
+      "at": [
+       0,
+       0
+      ],
+      "follow_ship": true,
+      "radius": [
+       [
+        0,
+        2.0
+       ],
+       [
+        1.64,
+        8.0
+       ]
+      ],
+      "wide": 1.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "from": [
+    "n4",
+    0
+   ],
+   "assets": [
+    "clapham_pond",
+    "franklin",
+    "bamboo_cane"
+   ],
+   "focal_mm": 35,
+   "f_stop": 5.6,
+   "cam": [
+    [
+     4.3,
+     4.7,
+     1.15
+    ],
+    [
+     4.4,
+     5.0,
+     1.15
+    ]
+   ],
+   "look": [
+    [
+     4.8,
+     7.0,
+     1.0
+    ],
+    [
+     4.9,
+     7.0,
+     1.0
+    ]
+   ],
+   "place": [
+    {
+     "asset": "clapham_pond",
+     "name": "pond",
+     "span": 2.43,
+     "banks": true,
+     "trees": "all",
+     "wind": [
+      1,
+      0
+     ]
+    },
+    {
+     "asset": "bamboo_cane",
+     "name": "cane",
+     "girth": 1.4,
+     "tip": [
+      5.45,
+      6.8,
+      0.0
+     ],
+     "hold": 0.8,
+     "tilt": 0
+    },
+    {
+     "asset": "franklin",
+     "name": "franklin",
+     "at": [
+      5.0,
+      6.9,
+      0.02
+     ],
+     "facing": [
+      [
+       0.0,
+       "wind_a"
+      ],
+      [
+       0.15,
+       "wind_b"
+      ],
+      [
+       0.3,
+       "wind_a"
+      ],
+      [
+       0.45,
+       "wind_b"
+      ],
+      [
+       0.6,
+       "wind_a"
+      ],
+      [
+       0.75,
+       "wind_b"
+      ],
+      [
+       0.9,
+       "wind_a"
+      ],
+      [
+       1.05,
+       "wind_b"
+      ],
+      [
+       1.2,
+       "wind_a"
+      ],
+      [
+       1.35,
+       "wind_b"
+      ],
+      [
+       1.5,
+       "wind_a"
+      ],
+      [
+       1.65,
+       "wind_b"
+      ],
+      [
+       1.8,
+       "wind_a"
+      ],
+      [
+       1.95,
+       "wind_b"
+      ],
+      [
+       2.1,
+       "wind_a"
+      ],
+      [
+       2.25,
+       "wind_b"
+      ],
+      [
+       2.4,
+       "wind_a"
+      ],
+      [
+       2.55,
+       "wind_b"
+      ]
+     ],
+     "cues": [
+      [
+       0,
+       "thoughtful"
+      ],
+      [
+       1.0,
+       "wry_smile"
+      ]
+     ],
+     "hands": {
+      "right": {
+       "to": "cane.grip",
+       "pose": "grip",
+       "angle": 0,
+       "elbow": [
+        0.1,
+        -0.1
+       ]
+      },
+      "left": {
+       "to": "@rest"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "from": [
+    "n4",
+    7
+   ],
+   "assets": [
+    "clapham_pond",
+    "franklin",
+    "bamboo_cane"
+   ],
+   "focal_mm": 24,
+   "f_stop": 11,
+   "cam": [
+    [
+     1.6,
+     -3.0,
+     7.0
+    ],
+    [
+     2.2,
+     -3.0,
+     7.0
+    ]
+   ],
+   "look": [
+    [
+     2.4,
+     8.5,
+     0.0
+    ],
+    [
+     2.8,
+     8.5,
+     0.0
+    ]
+   ],
+   "place": [
+    {
+     "asset": "clapham_pond",
+     "name": "pond",
+     "span": 1.49,
+     "wide_sky": true,
+     "banks": true,
+     "trees": "all",
+     "wind": [
+      1,
+      0
+     ],
+     "leaves": {
+      "count": 7,
+      "speed": 2.2,
+      "x": [
+       -4.5,
+       7.5
+      ],
+      "y": [
+       3.0,
+       5.5
+      ],
+      "size": 0.5,
+      "seed": 3
+     }
+    },
+    {
+     "asset": "bamboo_cane",
+     "name": "cane",
+     "girth": 1.4,
+     "tip": [
+      5.5,
+      6.8,
+      0.0
+     ],
+     "hold": 0.8,
+     "tilt": 0
+    },
+    {
+     "asset": "franklin",
+     "name": "franklin",
+     "at": [
+      5.1,
+      6.9,
+      0.02
+     ],
+     "facing": [
+      [
+       0.0,
+       "wind_a"
+      ],
+      [
+       0.15,
+       "wind_b"
+      ],
+      [
+       0.3,
+       "wind_a"
+      ],
+      [
+       0.45,
+       "wind_b"
+      ],
+      [
+       0.6,
+       "wind_a"
+      ],
+      [
+       0.75,
+       "wind_b"
+      ],
+      [
+       0.9,
+       "wind_a"
+      ],
+      [
+       1.05,
+       "wind_b"
+      ],
+      [
+       1.2,
+       "wind_a"
+      ],
+      [
+       1.35,
+       "wind_b"
+      ],
+      [
+       1.5,
+       "wind_a"
+      ]
+     ],
+     "cues": [
+      [
+       0,
+       "neutral"
+      ]
+     ],
+     "hands": {
+      "right": {
+       "to": "cane.grip",
+       "pose": "grip",
+       "angle": 0,
+       "elbow": [
+        0.1,
+        -0.1
+       ]
+      },
+      "left": {
+       "to": "@rest"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "from": [
+    "n4",
+    14
+   ],
+   "assets": [
+    "clapham_pond",
+    "franklin",
+    "bamboo_cane"
+   ],
+   "focal_mm": 35,
+   "f_stop": 4.0,
+   "cam": [
+    [
+     3.2,
+     5.3,
+     1.5
+    ],
+    [
+     3.4,
+     5.4,
+     1.5
+    ]
+   ],
+   "look": [
+    [
+     5.0,
+     6.9,
+     1.3
+    ],
+    [
+     5.1,
+     6.9,
+     1.3
+    ]
+   ],
+   "place": [
+    {
+     "asset": "clapham_pond",
+     "name": "pond",
+     "span": 1.91,
+     "wide_sky": true,
+     "banks": true,
+     "trees": "none",
+     "wind": [
+      1,
+      0
+     ],
+     "leaves": {
+      "count": 3,
+      "speed": 2.4,
+      "x": [
+       2.5,
+       7.0
+      ],
+      "y": [
+       5.6,
+       6.4
+      ],
+      "size": 0.18,
+      "seed": 5
+     }
+    },
+    {
+     "asset": "franklin",
+     "name": "franklin",
+     "at": [
+      5.0,
+      6.9,
+      0.02
+     ],
+     "facing": [
+      [
+       0.0,
+       "wind_a"
+      ],
+      [
+       0.12,
+       "wind_b"
+      ],
+      [
+       0.24,
+       "wind_a"
+      ],
+      [
+       0.36,
+       "wind_b"
+      ],
+      [
+       0.48,
+       "wind_a"
+      ],
+      [
+       0.6,
+       "wind_b"
+      ],
+      [
+       0.72,
+       "wind_a"
+      ],
+      [
+       0.84,
+       "wind_b"
+      ],
+      [
+       0.96,
+       "wind_a"
+      ],
+      [
+       1.08,
+       "wind_b"
+      ],
+      [
+       1.2,
+       "wind_a"
+      ],
+      [
+       1.32,
+       "wind_b"
+      ],
+      [
+       1.44,
+       "wind_a"
+      ],
+      [
+       1.56,
+       "wind_b"
+      ],
+      [
+       1.68,
+       "wind_a"
+      ],
+      [
+       1.8,
+       "wind_b"
+      ],
+      [
+       1.92,
+       "wind_a"
+      ]
+     ],
+     "cues": [
+      [
+       0,
+       "thoughtful"
+      ]
+     ],
+     "hands": {
+      "right": {
+       "to": "@rest"
+      },
+      "left": {
+       "to": "@rest"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "from": [
+    "n4",
+    20
+   ],
+   "assets": [
+    "clapham_pond",
+    "water_surface_cutaway"
+   ],
+   "focal_mm": 35,
+   "f_stop": 4.0,
+   "cam": [
+    [
+     0.6,
+     7.0,
+     0.32
+    ],
+    [
+     1.4,
+     7.2,
+     0.28
+    ]
+   ],
+   "look": [
+    [
+     5.1,
+     8.2,
+     0.1
+    ],
+    [
+     5.2,
+     8.2,
+     0.1
+    ]
+   ],
+   "place": [
+    {
+     "asset": "clapham_pond",
+     "name": "pond",
+     "span": 2.1,
+     "wide_sky": true,
+     "banks": true,
+     "trees": "none",
+     "wind": [
+      1,
+      0
+     ],
+     "soft_chop": true,
+     "film": {
+      "left": [
+       [
+        0,
+        1.8
+       ],
+       [
+        1.26,
+        3.6
+       ],
+       [
+        2.1,
+        4.7
+       ]
+      ],
+      "right": [
+       [
+        0,
+        3.6
+       ],
+       [
+        1.26,
+        5.2
+       ],
+       [
+        2.1,
+        5.2
+       ]
+      ],
+      "y": [
+       -1.4,
+       1.4
+      ],
+      "lanes": 11,
+      "fill": [
+       [
+        0,
+        1.0
+       ],
+       [
+        1.05,
+        0.75
+       ],
+       [
+        2.1,
+        0.4
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "from": [
+    "n5",
+    0
+   ],
+   "assets": [
+    "clapham_pond",
+    "franklin",
+    "bamboo_cane"
+   ],
+   "focal_mm": 35,
+   "f_stop": 5.6,
+   "cam": [
+    [
+     -2.2,
+     6.4,
+     1.3
+    ],
+    [
+     -2.1,
+     6.7,
+     1.3
+    ]
+   ],
+   "look": [
+    [
+     -2.1,
+     8.5,
+     1.0
+    ],
+    [
+     -2.0,
+     8.5,
+     1.0
+    ]
+   ],
+   "place": [
+    {
+     "asset": "clapham_pond",
+     "name": "pond",
+     "span": 2.79,
+     "banks": true,
+     "trees": "none",
+     "wind": [
+      1,
+      0
+     ]
+    },
+    {
+     "asset": "bamboo_cane",
+     "name": "cane",
+     "girth": 1.4,
+     "hold": 0.9,
+     "tilt": [
+      [
+       0,
+       4
+      ],
+      [
+       0.6,
+       4
+      ],
+      [
+       1.3,
+       112
+      ]
+     ],
+     "cork": [
+      [
+       0,
+       "in"
+      ],
+      [
+       0.6,
+       "out"
+      ]
+     ],
+     "stream": [
+      [
+       0,
+       0
+      ],
+      [
+       1.4,
+       0
+      ],
+      [
+       1.6,
+       1.0
+      ]
+     ],
+     "drop": {
+      "at": 1.5,
+      "to_z": 0.02,
+      "width": 0.011,
+      "drop_size": 1.4,
+      "ring_size": 1.2,
+      "sideways": 0.1
+     },
+     "cork_at": [
+      [
+       0,
+       [
+        -5,
+        8,
+        -3
+       ]
+      ],
+      [
+       0.6,
+       [
+        -5,
+        8,
+        -3
+       ]
+      ],
+      [
+       0.62,
+       [
+        -2.4,
+        8.3,
+        1.0
+       ]
+      ]
+     ],
+     "at": [
+      -2.05,
+      8.4,
+      1.0
+     ]
+    },
+    {
+     "asset": "franklin",
+     "name": "franklin",
+     "at": [
+      -2.6,
+      8.5,
+      0.02
+     ],
+     "facing": [
+      [
+       0.0,
+       "wind_a"
+      ],
+      [
+       0.15,
+       "wind_b"
+      ],
+      [
+       0.3,
+       "wind_a"
+      ],
+      [
+       0.45,
+       "wind_b"
+      ],
+      [
+       0.6,
+       "wind_a"
+      ],
+      [
+       0.75,
+       "wind_b"
+      ],
+      [
+       0.9,
+       "wind_a"
+      ],
+      [
+       1.05,
+       "wind_b"
+      ],
+      [
+       1.2,
+       "wind_a"
+      ],
+      [
+       1.35,
+       "wind_b"
+      ],
+      [
+       1.5,
+       "wind_a"
+      ],
+      [
+       1.65,
+       "wind_b"
+      ],
+      [
+       1.8,
+       "wind_a"
+      ],
+      [
+       1.95,
+       "wind_b"
+      ],
+      [
+       2.1,
+       "wind_a"
+      ],
+      [
+       2.25,
+       "wind_b"
+      ],
+      [
+       2.4,
+       "wind_a"
+      ],
+      [
+       2.55,
+       "wind_b"
+      ],
+      [
+       2.7,
+       "wind_a"
+      ],
+      [
+       2.85,
+       "wind_b"
+      ]
+     ],
+     "cues": [
+      [
+       0,
+       "neutral"
+      ],
+      [
+       1.4,
+       "watching"
+      ]
+     ],
+     "hands": {
+      "right": [
+       [
+        0,
+        {
+         "to": "cane.grip",
+         "pose": "grip",
+         "angle": -4,
+         "elbow": [
+          0.1,
+          -0.1
+         ]
+        }
+       ],
+       [
+        0.6,
+        {
+         "to": "cane.grip",
+         "pose": "grip",
+         "angle": -4,
+         "elbow": [
+          0.1,
+          -0.1
+         ]
+        }
+       ],
+       [
+        1.3,
+        {
+         "to": "cane.grip",
+         "pose": "grip",
+         "angle": -112,
+         "elbow": [
+          0.1,
+          -0.1
+         ]
+        }
+       ]
+      ],
+      "left": {
+       "to": "@rest"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "s16",
+   "from": [
+    "n5",
+    11
+   ],
+   "assets": [
+    "clapham_pond",
+    "water_surface_cutaway",
+    "bamboo_cane"
+   ],
+   "focal_mm": 28,
+   "f_stop": 11,
+   "cam": [
+    [
+     -4.5,
+     3.0,
+     4.5
+    ],
+    [
+     0.5,
+     2.0,
+     7.5
+    ]
+   ],
+   "look": [
+    [
+     1.6,
+     9.0,
+     0.0
+    ],
+    [
+     2.2,
+     8.8,
+     0.0
+    ]
+   ],
+   "place": [
+    {
+     "asset": "clapham_pond",
+     "name": "pond",
+     "span": 3.25,
+     "banks": true,
+     "trees": "all",
+     "wind": [
+      1,
+      0
+     ],
+     "film": {
+      "left": -2.4,
+      "right": [
+       [
+        0,
+        -2.0
+       ],
+       [
+        0.4875,
+        -1.7
+       ],
+       [
+        3.0875,
+        5.3
+       ],
+       [
+        3.25,
+        5.3
+       ]
+      ],
+      "y": [
+       -2.5,
+       2.5
+      ],
+      "lanes": 26,
+      "fill": 1.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "s17",
+   "from": [
+    "n5",
+    22
+   ],
+   "assets": [
+    "clapham_pond",
+    "teaspoon",
+    "franklin"
+   ],
+   "focal_mm": 38,
+   "f_stop": 4,
+   "cam": [
+    [
+     1.45,
+     3.5,
+     1.25
+    ],
+    [
+     1.45,
+     3.6,
+     1.18
+    ]
+   ],
+   "look": [
+    [
+     1.6,
+     6.0,
+     1.0
+    ],
+    [
+     1.6,
+     6.0,
+     0.95
+    ]
+   ],
+   "place": [
+    {
+     "asset": "clapham_pond",
+     "name": "pond",
+     "span": 1.43,
+     "trees": "none",
+     "patch": {
+      "at": [
+       1.6,
+       8.5
+      ],
+      "wide": 1.0,
+      "radius": 2.3
+     },
+     "chop": 0.9
+    },
+    {
+     "asset": "teaspoon",
+     "name": "spoon",
+     "at": [
+      1.35,
+      4.5,
+      1.1
+     ],
+     "tilt": [
+      [
+       0,
+       2
+      ],
+      [
+       1.43,
+       28
+      ]
+     ],
+     "fill": 0.6,
+     "size": 2.6,
+     "bead": [
+      [
+       0,
+       0
+      ],
+      [
+       0.7,
+       1.0
+      ],
+      [
+       1.43,
+       0.8
+      ]
+     ],
+     "drip": {
+      "at": 0.9,
+      "every": 0.5,
+      "count": 2,
+      "to_z": 0.02,
+      "size": 3.0
+     }
+    },
+    {
+     "asset": "franklin",
+     "name": "franklin",
+     "at": [
+      0.9,
+      5.0,
+      0.02
+     ],
+     "facing": "front",
+     "cues": [
+      [
+       0,
+       "watching"
+      ]
+     ],
+     "hands": {
+      "right": [
+       [
+        0,
+        {
+         "to": "spoon.grip",
+         "pose": "grip",
+         "angle": -88,
+         "elbow": [
+          0.1,
+          0.1
+         ]
+        }
+       ],
+       [
+        1.43,
+        {
+         "to": "spoon.grip",
+         "pose": "grip",
+         "angle": -62,
+         "elbow": [
+          0.1,
+          0.1
+         ]
+        }
+       ]
+      ],
+      "left": {
+       "to": "@rest"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "s18",
+   "from": [
+    "d1",
+    0
+   ],
+   "assets": [
+    "clapham_pond",
+    "franklin",
+    "bamboo_cane",
+    "water_surface_cutaway"
+   ],
+   "focal_mm": 35,
+   "f_stop": 5.6,
+   "cam": [
+    [
+     1.55,
+     2.3,
+     2.1
+    ],
+    [
+     1.55,
+     2.9,
+     1.95
+    ]
+   ],
+   "look": [
+    [
+     1.55,
+     5.3,
+     1.35
+    ],
+    [
+     1.55,
+     5.3,
+     1.3
+    ]
+   ],
+   "place": [
+    {
+     "asset": "clapham_pond",
+     "name": "pond",
+     "span": 2.68,
+     "banks": true,
+     "trees": "all",
+     "patch": {
+      "at": [
+       1.6,
+       8.5
+      ],
+      "wide": 1.0,
+      "radius": 2.5
+     },
+     "chop": 0.7
+    },
+    {
+     "asset": "bamboo_cane",
+     "name": "cane",
+     "girth": 1.4,
+     "tip": [
+      2.05,
+      4.7,
+      0.0
+     ],
+     "hold": 0.8,
+     "tilt": 0
+    },
+    {
+     "asset": "franklin",
+     "name": "franklin",
+     "at": [
+      1.55,
+      4.7,
+      0.02
+     ],
+     "facing": "front",
+     "cues": [
+      [
+       0,
+       "neutral"
+      ],
+      [
+       1.7,
+       "satisfied_smile"
+      ]
+     ],
+     "hands": {
+      "right": {
+       "to": "cane.grip",
+       "pose": "grip",
+       "angle": 0,
+       "elbow": [
+        0.1,
+        -0.1
+       ]
+      },
+      "left": {
+       "to": "@rest"
+      }
+     },
+     "expressions": [
+      "neutral",
+      "satisfied_smile"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s19",
+   "from": [
+    "n6",
+    0
+   ],
+   "assets": [
+    "derwent_water",
+    "franklin",
+    "bamboo_cane"
+   ],
+   "focal_mm": 35,
+   "f_stop": 5.6,
+   "cam": [
+    [
+     -6.1,
+     0.05,
+     1.3
+    ],
+    [
+     -6.1,
+     0.35,
+     1.3
+    ]
+   ],
+   "look": [
+    [
+     -6.1,
+     2.0,
+     1.35
+    ],
+    [
+     -6.1,
+     2.0,
+     1.35
+    ]
+   ],
+   "place": [
+    {
+     "asset": "derwent_water",
+     "name": "lake",
+     "span": 1.93,
+     "viewer": [
+      -6.1,
+      0.2
+     ],
+     "reeds": "far"
+    },
+    {
+     "asset": "bamboo_cane",
+     "name": "cane",
+     "girth": 1.4,
+     "hold": 0.5,
+     "tilt": [
+      [
+       0,
+       3
+      ],
+      [
+       0.9,
+       -4
+      ],
+      [
+       1.93,
+       3
+      ]
+     ],
+     "at": [
+      -5.7,
+      1.8,
+      0.95
+     ]
+    },
+    {
+     "asset": "franklin",
+     "name": "franklin",
+     "at": [
+      -6.2,
+      1.95,
+      0.02
+     ],
+     "facing": "front",
+     "cues": [
+      [
+       0,
+       "wry_smile"
+      ],
+      [
+       0.9,
+       "neutral"
+      ],
+      [
+       1.4,
+       "satisfied_smile"
+      ]
+     ],
+     "hands": {
+      "right": {
+       "to": "cane.grip",
+       "pose": "grip",
+       "angle": 0,
+       "elbow": [
+        0.12,
+        -0.1
+       ]
+      },
+      "left": {
+       "to": "@rest"
+      }
+     },
+     "tilt": [
+      [
+       0,
+       0
+      ],
+      [
+       0.9,
+       0.09
+      ],
+      [
+       1.4,
+       -0.09
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s20",
+   "from": [
+    "n6",
+    6
+   ],
+   "assets": [
+    "bamboo_cane",
+    "derwent_water"
+   ],
+   "focal_mm": 35,
+   "f_stop": 1.2,
+   "cam": [
+    [
+     0.0,
+     -0.66,
+     1.0
+    ],
+    [
+     0.0,
+     -0.6,
+     0.99
+    ]
+   ],
+   "look": [
+    [
+     0.0,
+     0,
+     1.0
+    ],
+    [
+     0.0,
+     0,
+     0.99
+    ]
+   ],
+   "place": [
+    {
+     "asset": "derwent_water",
+     "name": "lake",
+     "span": 2.35,
+     "viewer": [
+      0.0,
+      -0.66
+     ],
+     "reeds": "none"
+    },
+    {
+     "asset": "bamboo_cane",
+     "name": "joint",
+     "view": "cutaway",
+     "at": [
+      0,
+      0,
+      1.0
+     ],
+     "tilt": [
+      [
+       0,
+       0
+      ],
+      [
+       0.7,
+       9
+      ],
+      [
+       2.35,
+       9
+      ]
+     ],
+     "fat": 1.8,
+     "fill": 0.92,
+     "slosh": {
+      "t": 0.15,
+      "amp": 0.3,
+      "freq": 7.0
+     },
+     "cork": [
+      [
+       0,
+       0
+      ],
+      [
+       0.8,
+       0
+      ],
+      [
+       2.35,
+       1
+      ]
+     ],
+     "bead": [
+      [
+       0,
+       0
+      ],
+      [
+       1.2,
+       0
+      ],
+      [
+       2.35,
+       1
+      ]
+     ],
+     "backdrop": "none",
+     "size": 0.7
+    }
+   ]
+  },
+  {
+   "id": "s21",
+   "from": [
+    "n6",
+    16
+   ],
+   "assets": [
+    "derwent_water",
+    "franklin",
+    "bamboo_cane",
+    "gentleman",
+    "water_surface_cutaway"
+   ],
+   "focal_mm": 35,
+   "f_stop": 5.6,
+   "cam": [
+    [
+     -6.4,
+     -0.6,
+     1.3
+    ],
+    [
+     -6.4,
+     -0.2,
+     1.3
+    ]
+   ],
+   "look": [
+    [
+     -6.4,
+     2.0,
+     1.05
+    ],
+    [
+     -6.4,
+     2.0,
+     1.05
+    ]
+   ],
+   "place": [
+    {
+     "asset": "derwent_water",
+     "name": "lake",
+     "span": 2.3,
+     "viewer": [
+      -6.5,
+      0.2
+     ],
+     "reeds": "far",
+     "patch": {
+      "at": [
+       -5.4,
+       1.9
+      ],
+      "radius": [
+       [
+        0,
+        0
+       ],
+       [
+        0.9,
+        0
+       ],
+       [
+        2.3,
+        0.5
+       ]
+      ],
+      "wide": 1.0
+     }
+    },
+    {
+     "asset": "bamboo_cane",
+     "name": "cane",
+     "girth": 1.4,
+     "hold": 0.9,
+     "tilt": [
+      [
+       0,
+       20
+      ],
+      [
+       0.5,
+       112
+      ]
+     ],
+     "cork": "out",
+     "stream": [
+      [
+       0,
+       0
+      ],
+      [
+       0.5,
+       1.0
+      ]
+     ],
+     "drop": {
+      "at": 0.5,
+      "to_z": 0.0,
+      "width": 0.011,
+      "drop_size": 1.4,
+      "ring_size": 1.0,
+      "sideways": 0.1
+     },
+     "cork_at": [
+      -6.8,
+      1.7,
+      0.9
+     ],
+     "at": [
+      -6.0,
+      1.75,
+      0.8
+     ]
+    },
+    {
+     "asset": "franklin",
+     "name": "franklin",
+     "at": [
+      -6.5,
+      1.95,
+      0.02
+     ],
+     "facing": "front",
+     "cues": [
+      [
+       0,
+       "neutral"
+      ],
+      [
+       1.3,
+       "watching"
+      ]
+     ],
+     "hands": {
+      "right": [
+       [
+        0,
+        {
+         "to": "cane.grip",
+         "pose": "grip",
+         "angle": -20,
+         "elbow": [
+          0.1,
+          -0.1
+         ]
+        }
+       ],
+       [
+        0.5,
+        {
+         "to": "cane.grip",
+         "pose": "grip",
+         "angle": -112,
+         "elbow": [
+          0.1,
+          -0.1
+         ]
+        }
+       ]
+      ],
+      "left": {
+       "to": "@rest"
+      }
+     }
+    },
+    {
+     "asset": "gentleman",
+     "name": "f1",
+     "costume": "pringle",
+     "at": [
+      -7.1,
+      7.0,
+      0.0
+     ],
+     "facing": "front",
+     "cues": [
+      [
+       0,
+       "neutral"
+      ]
+     ],
+     "hands": {}
+    },
+    {
+     "asset": "gentleman",
+     "name": "f2",
+     "costume": "brownrigg",
+     "at": [
+      -7.6,
+      7.2,
+      0.0
+     ],
+     "facing": "front",
+     "cues": [
+      [
+       0,
+       "listening"
+      ]
+     ],
+     "hands": {}
+    },
+    {
+     "asset": "gentleman",
+     "name": "f3",
+     "costume": "grey",
+     "at": [
+      -8.1,
+      7.0,
+      0.0
+     ],
+     "facing": "front",
+     "cues": [
+      [
+       0,
+       "neutral"
+      ],
+      [
+       1.4,
+       "surprised"
+      ]
+     ],
+     "hands": {}
+    }
+   ]
+  },
+  {
+   "id": "s22",
+   "from": [
+    "n6",
+    24
+   ],
+   "assets": [
+    "derwent_water",
+    "gentleman"
+   ],
+   "focal_mm": 35,
+   "f_stop": 8,
+   "cam": [
+    [
+     -4.6,
+     -1.0,
+     1.5
+    ],
+    [
+     -4.9,
+     0.2,
+     1.5
+    ]
+   ],
+   "look": [
+    [
+     -5.6,
+     6.0,
+     1.8
+    ],
+    [
+     -5.6,
+     6.0,
+     1.8
+    ]
+   ],
+   "place": [
+    {
+     "asset": "derwent_water",
+     "name": "lake",
+     "span": 1.47,
+     "viewer": [
+      -4.6,
+      -1.0
+     ],
+     "reeds": "all"
+    },
+    {
+     "asset": "gentleman",
+     "name": "farish",
+     "costume": "minister",
+     "at": [
+      -5.6,
+      6.0,
+      0.0
+     ],
+     "facing": "front",
+     "cues": [
+      [
+       0,
+       "neutral"
+      ],
+      [
+       0.8,
+       "intent"
+      ]
+     ],
+     "hands": {},
+     "tilt": [
+      [
+       0,
+       0
+      ],
+      [
+       0.7,
+       0.1
+      ],
+      [
+       1.47,
+       0.1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s23",
+   "from": [
+    "n6",
+    28
+   ],
+   "assets": [
+    "study_room",
+    "letter",
+    "gentleman"
+   ],
+   "focal_mm": 35,
+   "f_stop": 4,
+   "cam": [
+    [
+     0.8,
+     -0.2,
+     1.45
+    ],
+    [
+     0.8,
+     0.2,
+     1.4
+    ]
+   ],
+   "look": [
+    [
+     0.8,
+     1.6,
+     0.85
+    ],
+    [
+     0.8,
+     1.6,
+     0.85
+    ]
+   ],
+   "place": [
+    {
+     "asset": "study_room",
+     "name": "room",
+     "dressing": "study",
+     "desk": [
+      0.75,
+      1.5
+     ],
+     "candle": [
+      -0.9,
+      1.35,
+      0.77
+     ]
+    },
+    {
+     "asset": "letter",
+     "name": "letter",
+     "item": "open",
+     "hold": "centre",
+     "size": 1.4,
+     "lean": [
+      [
+       0,
+       82
+      ],
+      [
+       1.74,
+       78
+      ]
+     ],
+     "at": [
+      0.7,
+      1.1,
+      0.77
+     ]
+    },
+    {
+     "asset": "letter",
+     "name": "quill",
+     "item": "quill",
+     "size": 1.0,
+     "roll": 70,
+     "lean": 85,
+     "at": [
+      1.15,
+      1.05,
+      0.78
+     ]
+    },
+    {
+     "asset": "gentleman",
+     "name": "minister",
+     "costume": "minister",
+     "at": [
+      1.15,
+      2.45,
+      0.0
+     ],
+     "facing": "front",
+     "cues": [
+      [
+       0,
+       "neutral"
+      ],
+      [
+       0.5,
+       "intent"
+      ]
+     ],
+     "hands": {
+      "left": {
+       "to": "@rest"
+      },
+      "right": {
+       "to": "@rest"
+      }
+     },
+     "tilt": [
+      [
+       0,
+       0
+      ],
+      [
+       0.6,
+       0.1
+      ],
+      [
+       1.74,
+       0.1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s24",
+   "from": [
+    "n7",
+    0
+   ],
+   "assets": [
+    "water_surface_cutaway"
+   ],
+   "focal_mm": 35,
+   "f_stop": 2.0,
+   "cam": [
+    [
+     0.4,
+     -1.5,
+     0.08
+    ],
+    [
+     0.6,
+     -1.3,
+     0.06
+    ]
+   ],
+   "look": [
+    [
+     0.6,
+     0,
+     0.0
+    ],
+    [
+     0.6,
+     0,
+     0.0
+    ]
+   ],
+   "place": [
+    {
+     "asset": "water_surface_cutaway",
+     "name": "water",
+     "view": "side",
+     "span": 1.98,
+     "ripple": 0.01,
+     "wave": 0.03,
+     "film": [
+      -0.6,
+      0.7
+     ],
+     "dots": 7
+    }
+   ]
+  },
+  {
+   "id": "s25",
+   "from": [
+    "n7",
+    6
+   ],
+   "assets": [
+    "clapham_pond",
+    "franklin",
+    "teaspoon",
+    "bamboo_cane"
+   ],
+   "focal_mm": 35,
+   "f_stop": 4,
+   "cam": [
+    [
+     0.9,
+     3.4,
+     1.4
+    ],
+    [
+     0.9,
+     1.8,
+     1.7
+    ]
+   ],
+   "look": [
+    [
+     0.9,
+     5.2,
+     1.2
+    ],
+    [
+     1.1,
+     5.2,
+     1.1
+    ]
+   ],
+   "place": [
+    {
+     "asset": "clapham_pond",
+     "name": "pond",
+     "span": 2.27,
+     "banks": true,
+     "trees": "all",
+     "patch": {
+      "at": [
+       1.6,
+       8.5
+      ],
+      "wide": 1.0,
+      "radius": 2.3
+     },
+     "chop": 0.8
+    },
+    {
+     "asset": "teaspoon",
+     "name": "spoon",
+     "at": [
+      1.05,
+      4.7,
+      1.45
+     ],
+     "tilt": 8,
+     "fill": 0.45,
+     "size": 1.8,
+     "bead": 0.9
+    },
+    {
+     "asset": "franklin",
+     "name": "franklin",
+     "at": [
+      0.55,
+      5.0,
+      0.02
+     ],
+     "facing": "front",
+     "cues": [
+      [
+       0,
+       "neutral"
+      ],
+      [
+       1.0,
+       "satisfied_smile"
+      ]
+     ],
+     "hands": {
+      "right": {
+       "to": "spoon.grip",
+       "pose": "grip",
+       "angle": -82,
+       "elbow": [
+        0.1,
+        0.1
+       ]
+      },
+      "left": {
+       "to": "@rest"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "s26",
+   "from": [
+    "n7",
+    15
+   ],
+   "assets": [
+    "derwent_water",
+    "franklin",
+    "bamboo_cane"
+   ],
+   "focal_mm": 35,
+   "f_stop": 5.6,
+   "cam": [
+    [
+     -6.3,
+     0.05,
+     1.3
+    ],
+    [
+     -6.3,
+     0.4,
+     1.3
+    ]
+   ],
+   "look": [
+    [
+     -6.3,
+     2.0,
+     1.35
+    ],
+    [
+     -6.3,
+     2.0,
+     1.35
+    ]
+   ],
+   "place": [
+    {
+     "asset": "derwent_water",
+     "name": "lake",
+     "span": 1.1,
+     "viewer": [
+      -6.3,
+      0.2
+     ],
+     "reeds": "far"
+    },
+    {
+     "asset": "bamboo_cane",
+     "name": "cane",
+     "girth": 1.4,
+     "hold": 0.9,
+     "tilt": 0,
+     "at": [
+      -6.3,
+      1.7,
+      1.12
+     ]
+    },
+    {
+     "asset": "franklin",
+     "name": "franklin",
+     "at": [
+      -6.3,
+      1.95,
+      0.02
+     ],
+     "facing": "front",
+     "cues": [
+      [
+       0,
+       "thoughtful"
+      ]
+     ],
+     "hands": {
+      "right": {
+       "to": "cane.grip",
+       "pose": "grip",
+       "angle": 0,
+       "elbow": [
+        0.05,
+        -0.1
+       ]
+      },
+      "left": {
+       "to": "@rest"
+      }
+     },
+     "tilt": [
+      [
+       0,
+       0.0
+      ],
+      [
+       0.5,
+       0.1
+      ],
+      [
+       1.1,
+       0.1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s27",
+   "from": [
+    "n7",
+    20
+   ],
+   "assets": [
+    "water_surface_cutaway"
+   ],
+   "focal_mm": 35,
+   "f_stop": 2.0,
+   "cam": [
+    [
+     0,
+     -0.02,
+     0.55
+    ],
+    [
+     0,
+     -0.02,
+     0.72
+    ]
+   ],
+   "look": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "place": [
+    {
+     "asset": "water_surface_cutaway",
+     "name": "water",
+     "view": "top",
+     "span": 1.28,
+     "drop": 0.0,
+     "film": [
+      [
+       0,
+       0.06
+      ],
+      [
+       1.28,
+       0.14
+      ]
+     ],
+     "dots": 0,
+     "rough": 1
+    }
+   ]
+  },
+  {
+   "id": "s28",
+   "from": [
+    "n8",
+    0
+   ],
+   "assets": [
+    "study_room",
+    "gentleman"
+   ],
+   "focal_mm": 28,
+   "f_stop": 5.6,
+   "cam": [
+    [
+     0.75,
+     -1.2,
+     1.5
+    ],
+    [
+     0.75,
+     -0.7,
+     1.5
+    ]
+   ],
+   "look": [
+    [
+     0.75,
+     2.1,
+     1.0
+    ],
+    [
+     0.75,
+     2.1,
+     1.0
+    ]
+   ],
+   "place": [
+    {
+     "asset": "study_room",
+     "name": "room",
+     "dressing": "study",
+     "desk": [
+      0.75,
+      1.5
+     ],
+     "candle": [
+      -0.9,
+      1.35,
+      0.77
+     ]
+    },
+    {
+     "asset": "gentleman",
+     "name": "rayleigh",
+     "costume": "grey",
+     "at": [
+      0.75,
+      2.12,
+      0.0
+     ],
+     "facing": "front",
+     "seated": true,
+     "cues": [
+      [
+       0,
+       "neutral"
+      ]
+     ],
+     "hands": {
+      "left": {
+       "body": [
+        0.1,
+        0.4
+       ]
+      },
+      "right": {
+       "body": [
+        0.1,
+        0.4
+       ]
+      }
+     },
+     "tilt": [
+      [
+       0,
+       0
+      ],
+      [
+       1.1,
+       0.07
+      ]
+     ],
+     "lean": [
+      [
+       0,
+       0
+      ],
+      [
+       1.1,
+       0.05
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s29",
+   "from": [
+    "n8",
+    5
+   ],
+   "assets": [
+    "clapham_pond",
+    "bamboo_cane"
+   ],
+   "focal_mm": 28,
+   "f_stop": 8,
+   "cam": [
+    [
+     0.7,
+     2.0,
+     1.5
+    ],
+    [
+     1.2,
+     0.3,
+     1.6
+    ]
+   ],
+   "look": [
+    [
+     -0.4,
+     8.0,
+     1.5
+    ],
+    [
+     0.2,
+     8.0,
+     1.5
+    ]
+   ],
+   "place": [
+    {
+     "asset": "clapham_pond",
+     "name": "pond",
+     "span": 2.47,
+     "trees": "all",
+     "chop": 0.0,
+     "patch": {
+      "at": [
+       1.6,
+       8.5
+      ],
+      "wide": 1.0,
+      "radius": 2.6
+     },
+     "oak": {
+      "at": [
+       -1.0,
+       6.0
+      ],
+      "size": 6.5
+     },
+     "dusk": [
+      [
+       0,
+       0
+      ],
+      [
+       2.47,
+       1.0
+      ]
+     ],
+     "leaves": {
+      "count": 1,
+      "speed": 0.7,
+      "x": [
+       -1.0,
+       4.0
+      ],
+      "y": [
+       8.5,
+       8.6
+      ],
+      "size": 0.18,
+      "seed": 2
+     }
+    },
+    {
+     "asset": "bamboo_cane",
+     "name": "cane",
+     "girth": 1.4,
+     "tip": [
+      -0.45,
+      5.8,
+      0.0
+     ],
+     "tilt": -22
+    }
+   ]
+  },
+  {
+   "id": "s30",
+   "from": [
+    "n9",
+    0
+   ],
+   "assets": [
+    "derwent_water",
+    "franklin",
+    "bamboo_cane"
+   ],
+   "focal_mm": 35,
+   "f_stop": 5.6,
+   "cam": [
+    [
+     -6.2,
+     0.05,
+     1.3
+    ],
+    [
+     -6.2,
+     0.35,
+     1.3
+    ]
+   ],
+   "look": [
+    [
+     -6.2,
+     2.0,
+     1.3
+    ],
+    [
+     -6.2,
+     2.0,
+     1.3
+    ]
+   ],
+   "place": [
+    {
+     "asset": "derwent_water",
+     "name": "lake",
+     "span": 1.66,
+     "viewer": [
+      -6.2,
+      0.2
+     ],
+     "reeds": "far"
+    },
+    {
+     "asset": "bamboo_cane",
+     "name": "cane",
+     "girth": 1.4,
+     "tip": [
+      -5.75,
+      1.9,
+      0.0
+     ],
+     "hold": 0.8,
+     "tilt": 0
+    },
+    {
+     "asset": "franklin",
+     "name": "franklin",
+     "at": [
+      -6.3,
+      1.95,
+      0.02
+     ],
+     "facing": "front",
+     "cues": [
+      [
+       0,
+       "wry_smile"
+      ],
+      [
+       0.9,
+       "raised_brow"
+      ]
+     ],
+     "hands": {
+      "right": {
+       "to": "cane.grip",
+       "pose": "grip",
+       "angle": 0,
+       "elbow": [
+        0.1,
+        -0.1
+       ]
+      },
+      "left": {
+       "to": "@rest"
+      }
+     },
+     "tilt": [
+      [
+       0,
+       0
+      ],
+      [
+       0.25,
+       0.09
+      ],
+      [
+       0.55,
+       -0.09
+      ],
+      [
+       0.85,
+       0.05
+      ],
+      [
+       1.2,
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s31",
+   "from": [
+    "n9",
+    5
+   ],
+   "assets": [
+    "clapham_pond",
+    "franklin",
+    "bamboo_cane",
+    "water_surface_cutaway"
+   ],
+   "focal_mm": 35,
+   "f_stop": 5.6,
+   "cam": [
+    [
+     4.0,
+     4.7,
+     1.3
+    ],
+    [
+     4.2,
+     5.0,
+     1.3
+    ]
+   ],
+   "look": [
+    [
+     4.7,
+     7.0,
+     1.0
+    ],
+    [
+     4.8,
+     7.0,
+     1.0
+    ]
+   ],
+   "place": [
+    {
+     "asset": "clapham_pond",
+     "name": "pond",
+     "span": 1.97,
+     "banks": true,
+     "trees": "none",
+     "wind": [
+      1,
+      0
+     ],
+     "patch": {
+      "at": [
+       3.7,
+       6.7
+      ],
+      "wide": 1.0,
+      "radius": [
+       [
+        0,
+        0
+       ],
+       [
+        0.5,
+        0
+       ],
+       [
+        1.97,
+        0.5
+       ]
+      ]
+     }
+    },
+    {
+     "asset": "bamboo_cane",
+     "name": "cane",
+     "girth": 1.4,
+     "hold": 0.9,
+     "tilt": [
+      [
+       0,
+       112
+      ],
+      [
+       1.97,
+       112
+      ]
+     ],
+     "cork": "out",
+     "stream": 1.0,
+     "drop": {
+      "at": 0.1,
+      "to_z": 0.02,
+      "width": 0.009,
+      "drop_size": 1.4,
+      "ring_size": 1.0,
+      "sideways": 0.1
+     },
+     "cork_at": [
+      5.4,
+      6.7,
+      0.9
+     ],
+     "at": [
+      4.7,
+      6.85,
+      1.0
+     ]
+    },
+    {
+     "asset": "franklin",
+     "name": "franklin",
+     "at": [
+      5.0,
+      6.9,
+      0.02
+     ],
+     "facing": [
+      [
+       0.0,
+       "wind_a"
+      ],
+      [
+       0.15,
+       "wind_b"
+      ],
+      [
+       0.3,
+       "wind_a"
+      ],
+      [
+       0.45,
+       "wind_b"
+      ],
+      [
+       0.6,
+       "wind_a"
+      ],
+      [
+       0.75,
+       "wind_b"
+      ],
+      [
+       0.9,
+       "wind_a"
+      ],
+      [
+       1.05,
+       "wind_b"
+      ],
+      [
+       1.2,
+       "wind_a"
+      ],
+      [
+       1.35,
+       "wind_b"
+      ],
+      [
+       1.5,
+       "wind_a"
+      ],
+      [
+       1.65,
+       "wind_b"
+      ],
+      [
+       1.8,
+       "wind_a"
+      ],
+      [
+       1.95,
+       "wind_b"
+      ],
+      [
+       2.1,
+       "wind_a"
+      ]
+     ],
+     "cues": [
+      [
+       0,
+       "watching"
+      ],
+      [
+       1.0,
+       "satisfied_smile"
+      ]
+     ],
+     "hands": {
+      "right": {
+       "to": "cane.grip",
+       "pose": "grip",
+       "angle": -112,
+       "elbow": [
+        0.1,
+        -0.1
+       ]
+      },
+      "left": {
+       "to": "@rest"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "s32",
+   "from": [
+    "n9",
+    11
+   ],
+   "assets": [
+    "study_room",
+    "franklin",
+    "bamboo_cane",
+    "letter"
+   ],
+   "focal_mm": 35,
+   "f_stop": 5.6,
+   "cam": [
+    [
+     0.85,
+     0.3,
+     1.28
+    ],
+    [
+     0.85,
+     0.55,
+     1.28
+    ]
+   ],
+   "look": [
+    [
+     0.85,
+     2.1,
+     1.1
+    ],
+    [
+     0.85,
+     2.1,
+     1.1
+    ]
+   ],
+   "place": [
+    {
+     "asset": "study_room",
+     "name": "room",
+     "dressing": "study",
+     "desk": [
+      0.75,
+      1.5
+     ],
+     "candle": [
+      -0.9,
+      1.35,
+      0.77
+     ]
+    },
+    {
+     "asset": "letter",
+     "name": "inkpot",
+     "item": "inkpot",
+     "at": [
+      0.45,
+      1.5,
+      0.775
+     ],
+     "size": 1.6
+    },
+    {
+     "asset": "letter",
+     "name": "sheet",
+     "item": "open",
+     "hold": "centre",
+     "size": 0.9,
+     "lean": 72,
+     "at": [
+      0.82,
+      1.62,
+      0.8
+     ]
+    },
+    {
+     "asset": "letter",
+     "name": "quill",
+     "item": "quill",
+     "size": 0.9,
+     "roll": 30,
+     "lean": 62,
+     "at": [
+      [
+       0,
+       [
+        0.64,
+        1.55,
+        0.98
+       ]
+      ],
+      [
+       0.35,
+       [
+        0.5,
+        1.5,
+        0.87
+       ]
+      ],
+      [
+       0.6,
+       [
+        0.55,
+        1.52,
+        0.98
+       ]
+      ],
+      [
+       0.9,
+       [
+        0.74,
+        1.6,
+        0.86
+       ]
+      ],
+      [
+       1.31,
+       [
+        0.78,
+        1.6,
+        0.85
+       ]
+      ]
+     ]
+    },
+    {
+     "asset": "bamboo_cane",
+     "name": "cane",
+     "girth": 1.4,
+     "tip": [
+      0.62,
+      1.0,
+      0.0
+     ],
+     "hold": 0.8,
+     "tilt": 8
+    },
+    {
+     "asset": "franklin",
+     "name": "franklin",
+     "at": [
+      0.85,
+      2.12,
+      0.0
+     ],
+     "facing": "front",
+     "cues": [
+      [
+       0,
+       "reading"
+      ],
+      [
+       0.9,
+       "satisfied_smile"
+      ]
+     ],
+     "hands": {
+      "left": {
+       "to": "quill.grip",
+       "pose": "grip",
+       "angle": -30,
+       "elbow": [
+        -0.1,
+        -0.1
+       ]
+      },
+      "right": {
+       "to": "sheet.edge_right",
+       "pose": "grip",
+       "angle": 0,
+       "elbow": [
+        0.1,
+        -0.15
+       ]
+      }
+     },
+     "seated": true
+    }
+   ]
+  }
+ ]
+}

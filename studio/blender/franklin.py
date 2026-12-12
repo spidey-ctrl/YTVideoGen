@@ -1,7 +1,9 @@
 """Asset: franklin, Benjamin Franklin in a brown 18th-century coat over a cream waistcoat, with a white
 neck-cloth, grey shoulder-length hair, small round spectacles and no hat. A drawn puppet like otto (it uses
 the scholar's rig), with posable arms and hands that hold a cane, quill, letter or spoon, and stockinged legs.
-Nobody speaks in his Shots, so his mouth never moves.
+His mouth moves only during his own Dialogue Line: studio.short sends the face as `<expression>_open` while he
+speaks (a dark open mouth with tongue, front-on) and `<expression>_closed` otherwise. Give the entry
+`expressions` and name it in the Shots file's `characters` (`{"franklin": "franklin"}`) to make him speak.
 
 Place settings (all optional but name; times are seconds from the start of the Shot; "keys" means one
 value or [[seconds, value], ...]):
@@ -10,7 +12,9 @@ value or [[seconds, value], ...]):
     march       keys: 0 stands, 1 walks: a bounce, a sway and feet that step
     cues        [[seconds, expression]] replaces the expression from then on; blinks are kept
     facing      keys: front, right or left (three-quarter turns, the way the face looks on screen), or
-                profile_right / profile_left (nearly side on)
+                profile_right / profile_left (nearly side on), or wind_a / wind_b (front-on in a wind from screen
+                left: hair and neck-cloth ends stream to screen right; wind_b streams less, so keys that swap them
+                every 0.15 s or so make them flutter)
     lean, bob, tilt   keys: body lean to screen right, body lift, head tilt
     hands       {"left": keys, "right": keys}, screen left and right. Each value is a hand:
                 {"to": point | object name (e.g. "cane.grip") | "@preset", "pose": grip|cup|point|open|fist,
@@ -33,7 +37,7 @@ import bpy  # noqa: F401  (the rig runs inside Blender)
 import scholar
 
 # The face boxes of the sideways faces, for the rig's caption-clearing corners.
-scholar.FACINGS.update({"profile_right": 150, "profile_left": -150})
+scholar.FACINGS.update({"profile_right": 150, "profile_left": -150, "wind_a": 0, "wind_b": 0})
 scholar.PRESET_POSE.update({"@chest": "fist", "@chin": "fist", "@brow": "open"})
 
 FRANKLIN = {

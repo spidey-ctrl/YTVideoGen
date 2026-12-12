@@ -201,7 +201,7 @@
       "textures": [
         "franklin_*.png"
       ],
-      "description": "Benjamin Franklin: drawn puppet in a brown 18th-century coat over a cream waistcoat, white neck-cloth, grey shoulder-length hair, small round spectacles, no hat; eight expressions (neutral, wry_smile, raised_brow, thoughtful, satisfied_smile, reading, watching, blink), front, three-quarter and profile faces, stockinged legs that walk, posable arms and grip, cup, point, open and fist hands that hold a cane, quill, letter or spoon. Uses the scholar's puppet rig. No talking mouth."
+      "description": "Benjamin Franklin: drawn puppet in a brown 18th-century coat over a cream waistcoat, white neck-cloth, grey shoulder-length hair, small round spectacles, no hat; eight expressions (neutral, wry_smile, raised_brow, thoughtful, satisfied_smile, reading, watching, blink), front, three-quarter and profile faces, stockinged legs that walk, posable arms and grip, cup, point, open and fist hands that hold a cane, quill, letter or spoon. Uses the scholar's puppet rig. No talking mouth. His mouth moves during his own Dialogue Line (open-mouth faces for every expression, shown when studio.short sends <expression>_open)."
     },
     {
       "id": "bamboo_cane",
@@ -228,7 +228,7 @@
       "textures": [
         "gentleman_*.png"
       ],
-      "description": "Generic 18th-century gentleman in franklin's ink-outlined style on the scholar's puppet rig, three costumes chosen per Shot: pringle (brown coat, powdered white wig with side rolls, long face), brownrigg (dark blue coat, round black hat, broad face) and grey (slate coat, grey wig, for seated Royal Society men); can stand, walk or sit (hips lowered, lap hidden by furniture); seven expressions (neutral, listening, intent, surprised, reading, smile, blink), front, three-quarter and profile faces, posable arms and grip, cup, point, open and fist hands that hold a letter, cane or quill. No talking mouth."
+      "description": "Generic 18th-century gentleman in franklin's ink-outlined style on the scholar's puppet rig, three costumes chosen per Shot: pringle (brown coat, powdered white wig with side rolls, long face), brownrigg (dark blue coat, round black hat, broad face) and grey (slate coat, grey wig, for seated Royal Society men); can stand, walk or sit (hips lowered, lap hidden by furniture); seven expressions (neutral, listening, intent, surprised, reading, smile, blink), front, three-quarter and profile faces, posable arms and grip, cup, point, open and fist hands that hold a letter, cane or quill. No talking mouth; also silent costumes bishop (plain plum robe, cream stole, small chest cross, plain cap over white side hair, no mitre) and dutch_captain (dark navy coat, red waistcoat, broad flat black hat, weathered ruddy face)"
     },
     {
       "id": "clapham_pond",
@@ -275,6 +275,35 @@
         "teaspoon_*.png"
       ],
       "description": "Small silver spoon drawn big, held by its handle: gold oil in the dish slides to the lip as it tips, bulges into a bead and drips; drops fall with rings spreading where they land. Publishes grip, lip and bowl."
+    },
+    {
+      "id": "oil_vessel",
+      "kind": "prop",
+      "source": "studio/blender/oil_vessel.py",
+      "draw": "studio/drawings/oil_vessel.py",
+      "uses": [
+        "bamboo_cane",
+        "teaspoon",
+        "scholar"
+      ],
+      "textures": [
+        "oil_vessel_*.png"
+      ],
+      "description": "Two vessels of the oil-at-sea Shots, drawn big as cards: a small round glass flask of gold oil with a cork (the oil is a see-through gold mesh that pools at the low side and sloshes after a shake) and a stout terracotta olive-oil jar with two ear handles and a rag stopper. Held at the neck by a fist (publishes grip, mouth, base, left, right), tips over a rail, cork or stopper out, and pours a thin pale-gold stream that falls with a drop and rings; a bead gathers at the rim; can ride on another asset's empty such as ship_at_sea's sailor's fist."
+    },
+    {
+      "id": "ship_at_sea",
+      "kind": "set",
+      "source": "studio/blender/ship_at_sea.py",
+      "draw": "studio/drawings/ship_at_sea.py",
+      "uses": [
+        "water_surface_cutaway",
+        "bamboo_cane"
+      ],
+      "textures": [
+        "ship_at_sea_*.png"
+      ],
+      "description": "Sea set for the sailors' oil Shots: an old wooden three-masted sailing ship in side view under sail (full or reefed) with small drawn sailors on deck, one leaning at the rail; open sea in daylight or a stormy sea with heavy swell, dark sky and white caps, drawn as one shaded mesh with travelling swells (no wave strokes) and a hazed far horizon; a stone quay with piles and a small boat; a planked deck with a wooden rail and a mast with ropes. A thin pale-gold film opens a smooth glossy patch where the swell flattens (same film as clapham_pond), with a falling gold drop. Publishes ship, hand, film, rail and deck."
     }
   ]
 }

@@ -14,6 +14,22 @@ start of the Shot):
             default at the pond's middle). The chop is wiped out inside it and a gold film edge rings it
     wind    keys: [x, y] unit direction the chop drifts (default [1, 0])
     trees   "all" (default) or "none": leave the oaks out, for a close view
+    banks   true: wide flats of wet and drying mud at the pond's two ends, the right (leeward) and left (windward) rim,
+            where the film can pile up or leave. Left out by default
+    film    {"left": keys, "right": keys, "y": [low, high], "lanes": 9, "fill": keys}: a thin glossy pale-gold film that
+            the wind can drive across the pond, drawn as `lanes` side-by-side strips between two world x positions
+            (left, right: edges of the film; they stop at the bank, so a film pushed right bunches against it), each
+            kept inside the pond. `y` is the span across the pond as offsets from its middle (default [-2.0, 2.0]);
+            `fill` 0..1 how much of each lane is covered (1 is one smooth patch, 0.4 thin streaks). The chop is
+            wiped out where the film lies and its front edge has a faint gold lip. Publishes <name>.film_edge
+    oak     {"at": [x, y], "size": 6.0}: one more bare oak, drawn big and near; the right face of its trunk at about
+            1 m up is at x + 0.05 m, where a cane can lean (it publishes <name>.trunk, on that face at 0.9 m)
+    leaves  {"count": 6, "speed": 1.4, "x": [-4, 6], "y": [4, 7], "size": 0.16, "seed": 1}: dry leaves that tumble
+            along the ground in the wind (left to right) with a hop and a spin
+    dusk    keys 0..1: a warm amber late-afternoon light over everything (default 0)
+    wide_sky   true: more sky cards in a ring, so that a camera looking far to the side does not see black
+    soft_chop  true: the chop crests are thin pale lines with no dark ink (for low close views, where inked crests
+            would read as black wave strokes)
 
 It publishes <name>.patch (the middle of the calm patch, on the water) and <name>.pond (the middle of the pond).
 """
@@ -23,6 +39,7 @@ import random
 
 import bpy
 import numpy as np
+from mathutils import Matrix
 
 import common as c
 import water_surface_cutaway as ws
@@ -68,6 +85,12 @@ def build(textures, place):
     # Sky and the hazy far treeline.
     sky = c.card(f"{name}_sky", 400, 200, _cutout(textures, "sky"), location=(0, 140, 100))
     sky.visible_shadow = False
+    if place.get("wide_sky"):  # a ring of skies and far trees, for views that look far to the side
+        for k, a in enumerate((-80, -55, -30, 30, 55, 80)):
+            r = math.radians(a)
+            ring_sky = c.card(f"{name}_sky_ring{k}", 220, 110, _cutout(textures, "sky"), location=(140 * math.sin(r), 140 * math.cos(r), 55))
+            ring_sky.rotation_euler = (0, 0, -r)
+            ring_sky.visible_shadow = False
     tree_mat = _cutout(textures, "treeline")
     for k, x in enumerate((-60, 0, 60)):
         far = c.card(f"{name}_treeline{k}", 60, 9.4, tree_mat, location=(x, 41, 4.7))
@@ -170,6 +193,65 @@ def build(textures, place):
     marker = c.empty(f"{name}.patch")
     pond_mark = c.empty(f"{name}.pond", (POND[0], POND[1], 0.02))
 
+    # ---- opt-in additions for the Franklin oil Story ----
+    if place.get("banks"):
+        def sector(centre_index, half, scale_a, scale_b, wobble, seed):
+            idx = np.arange(centre_index - half, centre_index + half + 1) % n
+            a = _ring_ellipse(n, scale_a, scale_a)[idx]
+            ang = angles[idx]
+            wob = 1 + wobble * np.sin(ang * 7 + seed) + wobble * 0.6 * np.sin(ang * 13 + 2 * seed)
+            outer = np.stack([POND[0] + POND[2] * scale_b * wob * np.cos(ang), POND[1] + POND[3] * scale_b * wob * np.sin(ang)], axis=1)
+            return a, outer
+
+        for k, (colour, scale_b, z) in enumerate((("4e3c22", 1.46, 0.0105), ("6c5530", 1.36, 0.0115), ("8e7646", 1.2, 0.0125),
+                                                  ("b09a62", 1.1, 0.0135))):
+            for si, centre in enumerate((0, n // 2)):
+                inner, outer = sector(centre, 14, 1.07, scale_b, 0.025, 1 + si)
+                rib = ws.Ribbons(f"{name}_mud{k}{si}", 1, len(inner), c.flat_material(f"{name}_mud{k}{si}", colour))
+                vv = np.empty((1, len(inner), 2, 3))
+                vv[0, :, 0, :2], vv[0, :, 1, :2], vv[0, :, :, 2] = inner, outer, z
+                rib.set(vv)
+        # stones and tufts on the mud, as small flat inked cards
+        stone_mat = c.flat_material(f"{name}_mud_stone", "5a4a38")
+        for si, centre in enumerate((0, n // 2)):
+            for kk in range(7):
+                ang = angles[(centre + kk * 3 - 9) % n]
+                rr = 1.18 + 0.12 * ((kk * 37) % 5) / 4
+                px, py = POND[0] + POND[2] * rr * math.cos(ang), POND[1] + POND[3] * rr * math.sin(ang)
+                blob = c.cylinder(f"{name}_pebble{si}{kk}", 0.09 + 0.02 * (kk % 3), 0.02, (px, py, 0.02), stone_mat, segments=9)
+                blob.visible_shadow = False
+
+    film_spec = place.get("film")
+    lanes_n, lane_pts = (int(film_spec.get("lanes", 9)), 26) if film_spec else (0, 0)
+    if film_spec:
+        film_glass = ws.Ribbons(f"{name}_film", lanes_n, lane_pts, ws.glass_material(f"{name}_film_glass", 0.42, "f4dc88"))
+        film_lip = ws.Ribbons(f"{name}_film_lip", lanes_n, 6, ws.glass_material(f"{name}_film_lip", 0.6, "f4d870"))
+        film_mark = c.empty(f"{name}.film_edge")
+
+    oak_spec = place.get("oak")
+    if oak_spec:
+        size = float(oak_spec.get("size", 6.0))
+        ox, oy = oak_spec["at"]
+        big = c.card(f"{name}_oak_near", size, size, _cutout(textures, "oak_0"), location=(ox, oy, size / 2))
+        big.visible_shadow = False
+        c.empty(f"{name}.trunk", (ox + 0.05, oy, 0.9))
+
+    leaf_spec = place.get("leaves")
+    leaf_cards = []
+    if leaf_spec:
+        lrng = random.Random(int(leaf_spec.get("seed", 1)))
+        leaf_mat = c.image_material(f"{name}_leaf", textures / "clapham_pond_leaf.png", flat=True)
+        for k in range(int(leaf_spec.get("count", 6))):
+            card = c.card(f"{name}_leaf{k}", 1.0, 1.0, leaf_mat)
+            card.visible_shadow = False
+            leaf_cards.append((card, lrng.random(), lrng.uniform(0.7, 1.3), lrng.random(), lrng.uniform(-1, 1)))
+
+    dusk_mat = dusk_card = None
+    if place.get("dusk") is not None:
+        dusk_mat = ws.glass_material(f"{name}_dusk", 0.0, "ff9a3c")
+        dusk_card = c.card(f"{name}_dusk", 3.0, 5.5, dusk_mat)
+        dusk_card.visible_shadow = False
+
     def animate(view):
         t = ws.clock(place, view)
         spec = place.get("patch", {})
@@ -188,18 +270,87 @@ def build(textures, place):
             mask = ws.smooth(np.hypot(dx, dy), radius * 0.98, radius * 1.25 + 0.2)
         else:
             mask = np.ones(crest_n)
+        if film_spec:
+            fl = float(c.track(film_spec.get("left", -9.0), t))
+            fr = float(c.track(film_spec.get("right", -9.0), t))
+            fill = float(c.track(film_spec.get("fill", 1.0), t))
+            ya, yb = film_spec.get("y", (-2.0, 2.0))
+            pitch = (yb - ya) / max(1, lanes_n - 1)
+            lane = np.clip(np.round((yc - POND[1] - ya) / pitch), 0, lanes_n - 1)
+            ly = POND[1] + ya + lane * pitch
+            hw = POND[2] * np.sqrt(np.clip(1 - ((ly - POND[1]) / POND[3]) ** 2, 0.02, 1)) * 0.97
+            x_left = np.maximum(fl + (0.05 + 0.3 * (1 - fill)) * np.sin(lane * 2.3 + 0.5), POND[0] - hw)
+            x_right = np.minimum(fr + (0.05 + 0.3 * (1 - fill)) * np.sin(lane * 1.7 + 1), POND[0] + hw)
+            in_x = ws.smooth(xc, x_left - 0.05, x_left + 0.2) * (1 - ws.smooth(xc, x_right - 0.2, x_right + 0.05))
+            half_w = pitch * 0.5 * max(fill, 0.05) * 1.1
+            in_y = 1 - ws.smooth(np.abs(yc - ly), half_w * 0.8, half_w * 0.8 + 0.1)
+            mask = mask * (1 - in_x * in_y * (fill > 0.05))
         size = life * mask * min(1.0, chop)
         run = length * size
         high = 0.05 * size
         deep = 0.07 * size
         xk = xc[:, None] + s[None, :] * run[:, None]
-        for ribbon, grow, lift in ((crest_ink, 1.5, 0.0), (crest, 0.7, 0.003)):
+        soft = bool(place.get("soft_chop"))
+        crest_ink.hide(soft)
+        for ribbon, grow, lift in ((crest_ink, 1.5, 0.0), (crest, 0.4 if soft else 0.7, 0.003)):
             vv = np.empty((crest_n, points, 2, 3))
             vv[:, :, :, 0] = xk[:, :, None]
             vv[:, :, 0, 1] = yc[:, None] - deep[:, None] * grow * taper[None, :] * 0.5
             vv[:, :, 1, 1] = yc[:, None] + deep[:, None] * grow * taper[None, :] * 0.5
             vv[:, :, :, 2] = 0.03 + lift + high[:, None, None] * 0.0
             ribbon.set(vv)
+
+        if film_spec:
+            fl = float(c.track(film_spec.get("left", -9.0), t))
+            fr = float(c.track(film_spec.get("right", -9.0), t))
+            fill = float(c.track(film_spec.get("fill", 1.0), t))
+            ya, yb = film_spec.get("y", (-2.0, 2.0))
+            pitch = (yb - ya) / max(1, lanes_n - 1)
+            vg = np.zeros((lanes_n, lane_pts, 2, 3))
+            vl = np.zeros((lanes_n, 6, 2, 3))
+            for i in range(lanes_n):
+                ly = POND[1] + ya + i * pitch
+                hw = POND[2] * math.sqrt(max(0.02, 1 - ((ly - POND[1]) / POND[3]) ** 2)) * 0.97
+                jit = 0.05 + 0.3 * (1 - fill)
+                x_left = max(fl + jit * math.sin(i * 2.3 + 0.5), POND[0] - hw)
+                x_right = min(fr + jit * math.sin(i * 1.7 + 1), POND[0] + hw)
+                visible = fill > 0.05 and x_right - x_left > 0.05
+                if not visible:
+                    x_left = x_right = POND[0]
+                xs_ = np.linspace(x_left, x_right, lane_pts)
+                half_w = pitch * 0.5 * max(fill, 0.05) * (1.0 if fill >= 0.95 else 1.1 * (1 + 0.25 * math.sin(i * 3.1 + t * 0.7))) * (1 if visible else 0)
+                wob = 0.02 * np.sin(xs_ * 3.1 + i + t * 0.8) * (fill < 0.9)
+                vg[i, :, 0, 0] = vg[i, :, 1, 0] = xs_
+                vg[i, :, 0, 1], vg[i, :, 1, 1] = ly - half_w + wob, ly + half_w + wob
+                vg[i, :, :, 2] = 0.034
+                ex = np.linspace(max(x_left, x_right - 0.16), x_right, 6)
+                vl[i, :, 0, 0] = vl[i, :, 1, 0] = ex
+                vl[i, :, 0, 1], vl[i, :, 1, 1] = ly - half_w, ly + half_w
+                vl[i, :, :, 2] = 0.036
+            film_glass.set(vg)
+            film_lip.set(vl)
+            film_mark.location = (min(fr, POND[0] + POND[2]), POND[1], 0.03)
+        for k, (card, phase, spd, hop, spin) in enumerate(leaf_cards):
+            x0, x1 = leaf_spec.get("x", (-4.0, 6.0))
+            y0, y1 = leaf_spec.get("y", (4.0, 7.0))
+            u = (phase + t * leaf_spec.get("speed", 1.4) * spd / (x1 - x0)) % 1.0
+            lx = x0 + (x1 - x0) * u
+            ly = y0 + (y1 - y0) * ((k * 0.37 + 0.1) % 1.0)
+            lz = 0.04 + 0.16 * abs(math.sin(t * 3.0 * spd + hop * 6))
+            size_l = leaf_spec.get("size", 0.16)
+            cam = view["camera"]
+            yawl = math.atan2(cam.x - lx, -(cam.y - ly))
+            card.matrix_world = (Matrix.Translation((lx, ly, lz)) @ Matrix.Rotation(yawl, 4, "Z")
+                                 @ Matrix.Rotation(t * 5.0 * spin + hop * 6, 4, "Y") @ Matrix.Scale(size_l, 4))
+        if dusk_card is not None:
+            amount = float(c.track(place.get("dusk", 0.0), t))
+            next(n_ for n_ in dusk_mat.node_tree.nodes if n_.type == "MIX_SHADER").inputs["Fac"].default_value = 0.34 * amount
+            cam_obj = bpy.context.scene.camera
+            rot = cam_obj.matrix_world.to_3x3()
+            columns = (rot.col[0], -rot.col[2], rot.col[1])
+            frame = Matrix([[columns[0][i], columns[1][i], columns[2][i]] for i in range(3)]).to_4x4()
+            frame.translation = cam_obj.matrix_world.translation + (-rot.col[2]) * 0.5
+            dusk_card.matrix_world = frame
 
         have = radius > 0.05
         for part in (glass, ring, ring_shine, streaks):

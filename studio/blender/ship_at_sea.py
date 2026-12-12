@@ -1,0 +1,301 @@
+"""Asset: ship_at_sea, the sea set for the sailors' oil Shots: an old wooden sailing ship under sail with small drawn
+sailors on deck, open sea in daylight or a stormy sea with heavy swell, a stone quay with a small boat, and the deck
+and rail of a ship in a storm. The sea is one mesh whose points are recomputed every frame from a few travelling
+swells (shaded in soft bands, white-capped in a storm, hazed toward a far horizon), with no wave strokes. A thin
+pale-gold film can open on it: a smooth glossy patch where the swell is flattened, edged with a faint gold lip
+(the same film as water_surface_cutaway and clapham_pond).
+
+The sea level is z = 0 and the camera looks toward +y. Place settings (times in seconds from the start of the Shot;
+"keys" is one value or [[seconds, value], ...]; a point is [x, y, z]):
+
+    scene     "sea" (default: sea, sky and optionally the ship), "quay" (a stone quay at the camera's side of the
+              sea, a small boat beyond it), "deck" (a planked deck, a wooden rail and a mast with ropes behind it,
+              the sea 2.2 m below the rail) or "hull" (the same ship seen from outboard: a planked side wall at
+              y = 1.4 rising from the sea to the rail, the deck behind it; men stand on the deck behind the rail)
+    weather   "day" (default) or "storm" (dark sky, heavy swell, white caps)
+    span      seconds: if given, the set's own clock is span x the share of the Shot gone by
+    scale     (default 1) shrinks the sea and its swell (a low close view of a drop falling on a big swell)
+    swell     keys: how tall the swell is, 1 = the weather's own (default 1)
+    ship      {"at": [x, y], "size": 1.0, "storm": false (reefed sails)}: the ship, bow to the right, 14 m long at
+              size 1, rolling over the swell; it stands in the sea at <name>.ship. Leave out for no ship
+    film      {"at": [x, y], "radius": keys, "wide": 1.0}: the smooth gold-edged patch (radius in metres, 0 leaves it
+              out). The swell inside it is flattened. If "follow_ship" is true the patch is centred on the ship
+    drop      {"at": second, "from_z": height, "x", "y"}: a gold drop that falls and lands at x, y (where a film opens)
+    deck_z    (deck) height of the deck above the sea (default 2.2); rail_height (default 0.85) of the rail above it
+    rigging   (deck) {"at": [x, y, z], "size": 8.0}: the mast and ropes behind the captain
+
+It publishes empties updated every frame: <name>.ship (the ship's waterline middle), <name>.hand (the fist of the
+leaning sailor at the rail, for a jar), <name>.film (the middle of the patch), <name>.rail (the middle of the top
+of the rail: deck scene) and <name>.deck (the deck floor, where a man stands).
+"""
+
+import math
+
+import bpy  # noqa: F401  (the rig runs inside Blender)
+import numpy as np
+from mathutils import Matrix, Vector
+
+import common as c
+import water_surface_cutaway as ws
+
+SHIP_PX, SHIP_W, SHIP_H, SHIP_WATER = 100.0, 1400, 1100, 800
+SHIP_HAND = (1005, 560)
+FAR = 320.0
+# Travelling swells: (wavelength, height, direction in degrees, speed in rad/s), for the day and the storm.
+SWELLS = {
+    "day": ((14.0, 0.5, 0, 0.8), (8.0, 0.24, 25, 1.0), (4.5, 0.10, -30, 1.3), (2.2, 0.04, 60, 1.7)),
+    "storm": ((26.0, 1.25, 0, 0.9), (15.0, 0.7, 20, 1.15), (8.0, 0.34, -35, 1.5), (4.0, 0.14, 60, 1.9)),
+}
+SEA = {  # trough, crest, foam, horizon colour
+    "day": ("1c5a84", "7cc4d8", "f2fafc", "e2eef4"),
+    "storm": ("22465a", "6c94a8", "d6dee2", "aab2bc"),
+}
+
+
+def _lin(hex_color):
+    return np.array(c.rgb(hex_color)[:3])
+
+
+def _grid(scale):
+    """Points of the sea in 'unit' coordinates (dense near the middle, coarse far away); returns x, y arrays."""
+    nx, ny = 150, 170
+    ux = np.linspace(-1, 1, nx)
+    uy = np.linspace(-1, 1, ny)
+    xs = 5.0 * np.sinh(ux * math.asinh(260 / 5.0))
+    ys = 12.0 + 14.0 * np.sinh(uy * math.asinh(FAR / 14.0 * 1.15))
+    return xs, ys
+
+
+def _height(x, y, t, weather, swell):
+    """The swell's height at world points (x, y); x, y in unit coordinates of the sea already divided by scale."""
+    h = np.zeros_like(x)
+    for wavelength, height, direction, speed in SWELLS[weather]:
+        a = math.radians(direction)
+        k = math.tau / wavelength
+        phase = k * (x * math.cos(a) + y * math.sin(a)) - speed * t
+        h += height * (np.sin(phase) + 0.18 * np.sin(2 * phase + 0.7))
+    return h * swell
+
+
+def build(textures, place):
+    name = place.get("name", "sea")
+    camera_data = bpy.context.scene.camera.data
+    camera_data.clip_start, camera_data.clip_end = 0.05, 1500.0
+    scene = place.get("scene", "sea")
+    weather = place.get("weather", "day")
+    scale = float(place.get("scale", 1.0))
+    materials = {}
+
+    def drawn(file, repeat=False):
+        if (file, repeat) not in materials:
+            mat = c.image_material(f"{name}_{file}", textures / f"ship_at_sea_{file}.png", flat=True)
+            if repeat:
+                next(n for n in mat.node_tree.nodes if n.type == "TEX_IMAGE").extension = "REPEAT"
+            materials[(file, repeat)] = mat
+        return materials[(file, repeat)]
+
+    # Sky: a big card at the far end of the sea, its low band the horizon colour.
+    far = FAR * 1.1 * scale
+    sky = c.card(f"{name}_sky", far * 9, far * 4.5, drawn(f"sky_{weather}"), location=(0, far + 12 * scale, far * 2.0))
+    sky.visible_shadow = False
+
+    xs, ys = _grid(scale)
+    nx, ny = len(xs), len(ys)
+    gx, gy = np.meshgrid(xs, ys)  # (ny, nx), unit coordinates
+    verts = np.stack([gx * scale, gy * scale, np.zeros_like(gx)], axis=-1).reshape(-1, 3)
+    faces = [(j * nx + i, j * nx + i + 1, (j + 1) * nx + i + 1, (j + 1) * nx + i) for j in range(ny - 1) for i in range(nx - 1)]
+    colours = np.ones((len(verts), 4), dtype=np.float32)
+    sea_mat = ws.flat_vertex_material(f"{name}_water")
+    sea = ws._make(f"{name}_sea", verts, faces, sea_mat, colours)
+    trough, crest, foam, haze = (_lin(h) for h in SEA[weather])
+    fog = ws.smooth(gy, 18.0, FAR * 0.95)
+
+    # The film: a glossy pale-gold patch riding on the water, edged with a faint gold lip.
+    rim_n = 64
+    angles = np.linspace(0, math.tau, rim_n, endpoint=False)
+    closed = np.append(angles, angles[0])
+    rings_n = 7
+    glass = ws.Ribbons(f"{name}_patch", rings_n, rim_n + 1, ws.glass_material(f"{name}_patch_glass", 0.3, "f6e4a0"))
+    ring = ws.Ribbons(f"{name}_ring", 1, rim_n + 1, ws.glass_material(f"{name}_ring", 0.55, "f4dc8a"))
+    shine = ws.Ribbons(f"{name}_ring_shine", 1, rim_n + 1, ws.glass_material(f"{name}_ring_shine", 0.5, "fff6d0"))
+    marks = {label: c.empty(f"{name}.{label}") for label in ("ship", "hand", "film", "rail", "deck")}
+
+    # The drop.
+    drop = c.card(f"{name}_drop", 0.05, 0.075, c.image_material(f"{name}_drop", textures / "bamboo_cane_drop.png", flat=True))
+    drop.visible_shadow = False
+    drop.hide_render = True
+
+    # The ship.
+    ship_spec = place.get("ship")
+    ship_card = None
+    if ship_spec:
+        file = "ship_storm" if (ship_spec.get("storm", weather == "storm")) else "ship"
+        w, h = SHIP_W / SHIP_PX, SHIP_H / SHIP_PX
+        z0, z1 = -(SHIP_H - SHIP_WATER) / SHIP_PX, SHIP_WATER / SHIP_PX
+        ship_root = c.empty(f"{name}_ship_root")
+        ship_card = c.mesh_object(f"{name}_ship", [(-w / 2, 0, z0), (w / 2, 0, z0), (w / 2, 0, z1), (-w / 2, 0, z1)],
+                                  [(0, 1, 2, 3)], drawn(file), ship_root, uvs=[(0, 0), (1, 0), (1, 1), (0, 1)])
+        ship_card.visible_shadow = False
+
+    # The quay.
+    if scene == "quay":
+        stone = drawn("stone", True)
+        top_z = 1.4
+        c.mesh_object(f"{name}_quay_top", [(-9, -4, top_z), (9, -4, top_z), (9, 6, top_z), (-9, 6, top_z)], [(0, 1, 2, 3)], stone,
+                      uvs=[(-9 / 1.6, -4 / 1.6), (9 / 1.6, -4 / 1.6), (9 / 1.6, 6 / 1.6), (-9 / 1.6, 6 / 1.6)]).visible_shadow = False
+        c.mesh_object(f"{name}_quay_face", [(-9, 6, -2.0), (9, 6, -2.0), (9, 6, top_z), (-9, 6, top_z)], [(0, 1, 2, 3)], stone,
+                      uvs=[(-9 / 1.6, -2.0 / 1.6), (9 / 1.6, -2.0 / 1.6), (9 / 1.6, top_z / 1.6), (-9 / 1.6, top_z / 1.6)]).visible_shadow = False
+        wood = c.flat_material(f"{name}_pile", "6a4a2e")
+        for x in (-3.2, 2.6):
+            pile = c.cylinder(f"{name}_pile{x}", 0.16, 1.2, (x, 5.5, top_z + 0.6), wood, segments=14)
+            pile.visible_shadow = False
+            c.hull(pile, 0.03)
+        boat = c.card(f"{name}_boat", 5.0, 2.4, drawn("boat"), location=(3.0, 15.0, 0.9))
+        boat.visible_shadow = False
+        marks["deck"].location = (0, 2.0, top_z)
+
+    # The deck, its rail and the rigging behind.
+    rigging = None
+    deck_z = float(place.get("deck_z", 2.2))
+    if scene in ("deck", "hull"):
+        planks = drawn("planks", True)
+        rail_y = 1.4
+        # In "deck" the deck lies on the camera's side of the rail (y < rail); in "hull" it lies beyond it (y > rail).
+        y0, y1 = (-6.0, rail_y) if scene == "deck" else (rail_y, rail_y + 7.0)
+        c.mesh_object(f"{name}_deck", [(-7, y0, deck_z), (7, y0, deck_z), (7, y1, deck_z), (-7, y1, deck_z)], [(0, 1, 2, 3)],
+                      planks, uvs=[(-7 / 1.6, y0 / 1.6), (7 / 1.6, y0 / 1.6), (7 / 1.6, y1 / 1.6), (-7 / 1.6, y1 / 1.6)]
+                      ).visible_shadow = False
+        wood = c.flat_material(f"{name}_rail_wood", "8e6038")
+        rail_h = float(place.get("rail_height", 0.85))
+        for part in ([c.box(f"{name}_rail_top", (14, 0.22, 0.16), (0, rail_y, deck_z + rail_h), wood, bevel=0.03),
+                      c.box(f"{name}_rail_low", (14, 0.16, 0.12), (0, rail_y, deck_z + rail_h * 0.4), wood, bevel=0.03)]
+                     + [c.box(f"{name}_post{k}", (0.16, 0.16, rail_h), (-6.6 + 0.9 * k, rail_y, deck_z + rail_h / 2), wood, bevel=0.03)
+                        for k in range(15)]):
+            part.visible_shadow = False
+            c.hull(part, 0.025)
+        if scene == "hull":  # the side wall, seen from the sea, with a dark wale and a row of gun ports
+            top = deck_z + rail_h - 0.0
+            c.mesh_object(f"{name}_wall", [(-9, rail_y, -1.5), (9, rail_y, -1.5), (9, rail_y, deck_z), (-9, rail_y, deck_z)], [(0, 1, 2, 3)],
+                          drawn("hull", True), uvs=[(-9 / 1.6, -1.5 / 1.6), (9 / 1.6, -1.5 / 1.6), (9 / 1.6, deck_z / 1.6), (-9 / 1.6, deck_z / 1.6)]
+                          ).visible_shadow = False
+            port = c.flat_material(f"{name}_port", "1c1612")
+            for k in range(-3, 4):
+                hole = c.box(f"{name}_port{k}", (0.5, 0.02, 0.42), (k * 1.9, rail_y - 0.03, 1.2), port, bevel=0.02)
+                hole.visible_shadow = False
+        marks["rail"].location = (0, rail_y, deck_z + rail_h)
+        marks["deck"].location = (0, 0.0 if scene == "deck" else rail_y + 1.0, deck_z)
+        spec = place.get("rigging", {})
+        size = spec.get("size", 8.0)
+        at = spec.get("at", (1.0, 5.0, deck_z + size * 0.5))
+        rigging = c.card(f"{name}_rigging", size, size, drawn("rigging"), location=tuple(at))
+        rigging.visible_shadow = False
+
+    def animate(view):
+        t = ws.clock(place, view)
+        swell = float(c.track(place.get("swell", 1.0), t))
+        # Everything is evaluated in unit coordinates, so that `scale` shrinks the whole sea and its swell together.
+        film = place.get("film")
+        patch_c, radius, wide = np.array([0.0, 0.0]), 0.0, 1.0
+        if film:
+            radius = float(c.track(film.get("radius", 0.0), t))
+            wide = float(film.get("wide", 1.0))
+        ship_at = None
+        if ship_spec:
+            ship_at = np.array(c.track(ship_spec.get("at", (0, 20)), t), dtype=float)
+        if film:
+            patch_c = np.array(c.track(film["at"], t), dtype=float) if not film.get("follow_ship") else ship_at.copy()
+
+        def sea_at(px, py):
+            """Height of the sea at world points, with the film flattening it."""
+            x, y = np.asarray(px) / scale, np.asarray(py) / scale
+            h = _height(x, y, t, weather, swell) * scale
+            if radius > 0.02:
+                d = np.hypot((np.asarray(px) - patch_c[0]) / wide, np.asarray(py) - patch_c[1])
+                m = ws.smooth(d, radius * 0.72, radius * 1.18)  # 0 inside, 1 outside
+                h = h * (0.06 + 0.94 * m)
+            return h
+
+        h = sea_at(gx * scale, gy * scale)
+        # Light from the left and above: a slope toward the light is bright.
+        dhdx = np.gradient(h, xs * scale, axis=1)
+        unit = np.clip((h / (max(swell, 0.2) * scale * (1.7 if weather == "storm" else 0.75) + 1e-6) + 1) / 2, 0, 1)
+        lit = np.clip(0.5 - dhdx / (scale * 0.5) * 0.45, 0, 1)
+        banded = np.floor((0.55 * unit + 0.45 * lit) * 5) / 5 + 0.1
+        banded = np.clip(banded, 0, 1)[..., None]
+        col = trough[None, None, :] * (1 - banded) + crest[None, None, :] * banded
+        if weather == "storm":
+            cap = ws.smooth(unit + 0.12 * np.sin(gx * 0.9 + gy * 1.3 + 3 * t) , 0.74, 0.92)[..., None]
+            col = col * (1 - cap) + foam[None, None, :] * cap
+        elif swell > 0.5:
+            cap = ws.smooth(unit + 0.08 * np.sin(gx * 1.2 + gy * 1.5 + 2 * t), 0.84, 0.97)[..., None] * 0.7
+            col = col * (1 - cap) + foam[None, None, :] * cap
+        haze_amount = fog[..., None]
+        col = col * (1 - haze_amount) + haze[None, None, :] * haze_amount
+        arr = np.ones((ny, nx, 4), dtype=np.float32)
+        arr[..., :3] = col
+        out = np.stack([gx * scale, gy * scale, h], axis=-1).reshape(-1, 3)
+        ws._push(sea, out)
+        sea.data.color_attributes["Col"].data.foreach_set("color", arr.reshape(-1))
+        sea.data.update()
+
+        # The film's glass, riding on the water.
+        have = radius > 0.02
+        for part in (glass, ring, shine):
+            part.hide(not have)
+        marks["film"].location = (patch_c[0], patch_c[1], 0.0)
+        if have:
+            r = radius * (1 + 0.04 * np.sin(2 * angles + 0.4 * t) + 0.03 * np.sin(5 * angles - 0.9 * t + 1.0))
+            lift = 0.012 + 0.06 * scale
+            rr = np.append(r, r[0])
+            vg = np.empty((rings_n, rim_n + 1, 2, 3))
+            for k in range(rings_n):
+                for side in (0, 1):
+                    f = (k + side) / rings_n
+                    gxk = patch_c[0] + wide * rr * f * np.cos(closed)
+                    gyk = patch_c[1] + rr * f * np.sin(closed)
+                    vg[k, :, side, 0], vg[k, :, side, 1], vg[k, :, side, 2] = gxk, gyk, sea_at(gxk, gyk) + lift
+            glass.set(vg)
+            rr = np.append(r, r[0])
+            cpx, cpy = patch_c[0] + wide * rr * np.cos(closed), patch_c[1] + rr * np.sin(closed)
+            czl = sea_at(cpx, cpy) + lift
+            lip = (0.016 + 0.01 * scale) * (1 + 0.3 * np.sin(7 * closed + 0.8 * t))
+            for ribbon, a, b, shift in ((ring, 0.0, 1.0, 0.0), (shine, 0.7, 1.0, -0.01)):
+                vr = np.empty((1, rim_n + 1, 2, 3))
+                vr[0, :, :, 0] = cpx[:, None]
+                vr[0, :, :, 1] = (cpy + shift)[:, None]
+                vr[0, :, 0, 2] = czl + lip * a
+                vr[0, :, 1, 2] = czl + lip * b + 0.03 * scale
+                ribbon.set(vr)
+
+        # The ship rolling on the swell.
+        if ship_card is not None:
+            size = ship_spec.get("size", 1.0)
+            half = 3.0 * size
+            h0 = float(sea_at(ship_at[0], ship_at[1]))
+            h_front, h_back = float(sea_at(ship_at[0] + half, ship_at[1])), float(sea_at(ship_at[0] - half, ship_at[1]))
+            pitch = math.atan2(h_front - h_back, 2 * half)
+            yaw = math.atan2(view["camera"].x - ship_at[0], -(view["camera"].y - ship_at[1]))
+            ship_root.matrix_world = (Matrix.Translation((ship_at[0], ship_at[1], h0 - 0.1 * size)) @ Matrix.Rotation(yaw, 4, "Z")
+                                      @ Matrix.Rotation(-pitch, 4, "Y") @ Matrix.Scale(size, 4))
+            world = ship_root.matrix_world
+            marks["ship"].location = world @ Vector((0, 0, 0))
+            hx, hz = (SHIP_HAND[0] - SHIP_W / 2) / SHIP_PX, (SHIP_WATER - SHIP_HAND[1]) / SHIP_PX
+            marks["hand"].location = world @ Vector((hx, -0.01, hz))
+
+        # The drop.
+        spec = place.get("drop")
+        drop.hide_render = True
+        if spec:
+            fall = t - spec["at"]
+            top = spec.get("from_z", 1.0)
+            land = float(sea_at(spec.get("x", 0.0), spec.get("y", 0.0))) + 0.02
+            flight = math.sqrt(2 * max(top - land, 0.02) / 9.8)
+            if 0 <= fall < flight:
+                eye = Vector((spec.get("x", 0.0), spec.get("y", 0.0), top - 0.5 * 9.8 * fall * fall))
+                yawd = math.atan2(view["camera"].x - eye.x, -(view["camera"].y - eye.y))
+                drop.hide_render = False
+                drop.matrix_world = Matrix.Translation(eye) @ Matrix.Rotation(yawd, 4, "Z") @ Matrix.Scale(spec.get("size", 1.0), 4)
+        return None
+
+    return animate
+
