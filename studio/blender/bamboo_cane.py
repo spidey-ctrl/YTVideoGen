@@ -60,6 +60,7 @@ from mathutils import Matrix, Vector
 
 import common as c
 import scholar
+import water_surface_cutaway as ws
 
 LENGTH = 1.0
 CARD_W = LENGTH * 180 / 3000
@@ -125,6 +126,16 @@ def _rect(u0, v0, u1, v1, r=0.0, steps=5):
 
 def _circle(cx, cy, rx, ry, count=24):
     return [(cx + rx * math.cos(i * math.tau / count), cy + ry * math.sin(i * math.tau / count)) for i in range(count)]
+
+
+_SOFT = []
+
+
+def soft_ring_material():
+    """The ring where a drop lands, as a thin translucent line (no ink edge): used when a drop says "soft": true."""
+    if not _SOFT:
+        _SOFT.append(ws.glass_material("soft_ripple", 0.5, "f6f8f4"))
+    return _SOFT[0]
 
 
 def turn_toward(camera, point):
@@ -233,7 +244,9 @@ def _cane(textures, place):
                         continue
                     radius = (0.05 + 0.26 * (1 - math.exp(-2.0 * since))) * spec.get("ring_size", 1.0)
                     thick = 0.005 * spec.get("ring_size", 1.0)
-                    for obj, grow in ((edge, thick + 0.002), (fill, thick)):
+                    for obj, grow in (((fill, thick * 0.7),) if spec.get("soft") else ((edge, thick + 0.002), (fill, thick))):
+                        if spec.get("soft"):
+                            fill.data.materials[0] = soft_ring_material()
                         count = 40
                         verts, faces = [], []
                         for i in range(count):
@@ -572,7 +585,9 @@ def _pour(spec, view, mouth_pos, amount, stream, stream_ink, drop, ripples):
                 continue
             radius = (0.05 + 0.26 * (1 - math.exp(-2.0 * since))) * spec.get("ring_size", 1.0)
             thick = 0.005 * spec.get("ring_size", 1.0)
-            for obj, grow in ((edge, thick + 0.002), (fill, thick)):
+            for obj, grow in (((fill, thick * 0.7),) if spec.get("soft") else ((edge, thick + 0.002), (fill, thick))):
+                if spec.get("soft"):
+                    fill.data.materials[0] = soft_ring_material()
                 count = 40
                 verts, faces = [], []
                 for i in range(count):

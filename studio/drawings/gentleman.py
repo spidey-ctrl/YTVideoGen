@@ -76,6 +76,7 @@ COSTUMES["bishop"] = {
     "rx": 214, "ry": 270, "skin": (246, 230, 212, 255), "shade": SKIN_SHADE,
     "cap": (236, 228, 206, 255), "cap_shade": (186, 176, 150, 255), "hair": (238, 238, 244, 255),
     "hair_dark": (160, 160, 178, 255), "brow": (240, 240, 246, 255), "nose": 1.2,
+    "eye_size": 0.84, "pupil": 15, "nose_w": 0.62, "beard": (240, 240, 246, 255), "crow": True,
     "robe": True, "coat": (92, 58, 104, 255), "light": (140, 98, 152, 255), "deep": (44, 26, 56, 255),
     "vest": (236, 226, 200, 255), "vest_shade": (190, 178, 148, 255), "buttons": "brass",
 }
@@ -83,7 +84,9 @@ COSTUMES["bishop"] = {
 COSTUMES["dutch_captain"] = {
     "rx": 262, "ry": 236, "skin": (238, 192, 164, 255), "shade": (190, 128, 120, 255),
     "hat": (30, 30, 40, 255), "hat_light": (80, 82, 98, 255), "hair": (128, 118, 108, 255),
-    "hair_dark": (84, 76, 70, 255), "brow": (88, 66, 52, 255), "nose": 1.15, "flat": True, "no_buckle": True,
+    "hair_dark": (84, 76, 70, 255), "brow": (88, 66, 52, 255), "nose": 0.92, "flat": True,
+    "eye_size": 0.74, "pupil": 16, "nose_w": 1.7, "nose_skin": (226, 140, 120, 255), "moustache": (176, 166, 154, 255),
+    "stubble": True, "no_buckle": True,
     "band": (60, 52, 44, 255),
     "coat": (30, 40, 64, 255), "light": (66, 82, 116, 255), "deep": (12, 16, 30, 255),
     "vest": (160, 52, 46, 255), "vest_shade": (110, 32, 30, 255), "buttons": "brass",
@@ -103,10 +106,10 @@ _judge("judge_d", rx=212, ry=264, skin=(240, 224, 198, 255), wig=(200, 144, 92, 
        light=(178, 148, 80, 255), deep=(72, 52, 20, 255))
 
 
-def _eye(image, x, y, kind, dx, dy, lid, w, skin=SKIN):
+def _eye(image, x, y, kind, dx, dy, lid, w, skin=SKIN, size=1.0, pupil=19):
     """One big eye, w how wide it looks (1 facing us, less turned away)."""
     draw = ImageDraw.Draw(image)
-    rx, ry = 46 * w, 40
+    rx, ry = 46 * w * size, 40 * size
     if kind == "shut":
         line(draw, curve((x - 40 * w, y - 2), (x, y + 14), (x + 40 * w, y - 2)), 9)
         return
@@ -115,7 +118,7 @@ def _eye(image, x, y, kind, dx, dy, lid, w, skin=SKIN):
         return
     draw.ellipse(box(x - rx, y - ry, x + rx, y + ry), fill=WHITE, outline=INK, width=7 * SS)
     px, py = x + dx * w, y + dy
-    r = 19
+    r = pupil
     draw.ellipse(box(px - r * w, py - r, px + r * w, py + r), fill=INK)
     draw.ellipse(box(px + 2, py - r + 3, px + 9, py - r + 10), fill=WHITE)
     if lid:  # an eyelid: skin over the top `lid` of the eye only, never the whole upper half
@@ -311,13 +314,18 @@ def head(costume, expression, facing):
     left_w, right_w = (far, 1.0) if turn > 0 else (1.0, far) if turn < 0 else (1.0, 1.0)
     lean = turn * 0.32
     n = k["nose"]  # the nose, a soft bulb whose tip points the way the face is turned
-    nose = [(ex + lean * 0.4 + x * (1 + 0.2 * (n - 1)), ey + y * n) for x, y in
+    nw = k.get("nose_w", 1.0)
+    nose = [(ex + lean * 0.4 + x * nw * (1 + 0.2 * (n - 1)), ey + y * n) for x, y in
             [(-16, 44), (14, 52), (24 + lean, 96), (6 + lean, 124), (-26 + lean * 0.6, 116), (-34, 80)]]
-    shape(image, nose, k["skin"], 9, shade=k["shade"], light=(255, 220, 168, 255))
+    shape(image, nose, k.get("nose_skin", k["skin"]), 9, shade=k["shade"], light=(255, 220, 168, 255))
     kind, dx, dy, lid = EYES[expression]
     spread = 0.40 * k["rx"]
     for x, w in ((ex - spread * sx * 1.1, left_w), (ex + spread * sx * 1.1, right_w)):
-        _eye(image, x, ey, kind, dx, dy, lid, w, k["skin"])
+        _eye(image, x, ey, kind, dx, dy, lid, w, k["skin"], k.get("eye_size", 1.0), k.get("pupil", 19))
+        if k.get("crow"):  # a few fine lines at the outer corner of an old man's eye
+            side = -1 if x < ex else 1
+            for dy_ in (-10, 8, 26):
+                line(ImageDraw.Draw(image), [(x + side * 54 * w * k.get("eye_size", 1.0), ey + dy_), (x + side * 84 * w, ey + dy_ + 8)], 5, WRINKLE)
     if k.get("glasses"):
         _glasses(image, ex, ey, spread * sx * 1.1)
     draw = ImageDraw.Draw(image)
@@ -327,7 +335,23 @@ def head(costume, expression, facing):
         mid = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2 - 7)
         line(draw, curve(a, mid, b), 32, INK)
         line(draw, curve(a, mid, b), 19, hair)
-    _mouth(image, expression, ex + turn * 0.12, CY + 136, sx)
+    if k.get("stubble"):  # a weathered man's grey stubble along the jaw
+        for i in range(34):
+            a = math.radians(18 + i * 4.2)
+            x = ex + (k["rx"] - 26) * math.cos(a) * sx
+            y = CY + (k["ry"] - 28) * math.sin(a)
+            line(draw, [(x, y), (x + 3, y + 9)], 6, (120, 106, 96, 255))
+    if k.get("beard"):  # a short white beard on the chin, below the mouth
+        chin = CY + k["ry"]
+        beard = [(ex - 150 * sx, CY + 200), (ex - 120 * sx, chin - 24), (ex - 50 * sx, chin + 52), (ex, chin + 78),
+                 (ex + 50 * sx, chin + 52), (ex + 120 * sx, chin - 24), (ex + 150 * sx, CY + 200), (ex + 60 * sx, CY + 176),
+                 (ex, CY + 186), (ex - 60 * sx, CY + 176)]
+        shape(image, beard, k["beard"], 12, shade=(176, 176, 196, 255))
+    if k.get("moustache"):  # a thick grey moustache over the mouth
+        mo = [(ex - 92 * sx, CY + 160), (ex - 52 * sx, CY + 122), (ex, CY + 134), (ex + 52 * sx, CY + 122), (ex + 92 * sx, CY + 160),
+              (ex + 40 * sx, CY + 148), (ex, CY + 154), (ex - 40 * sx, CY + 148)]
+        shape(image, mo, k["moustache"], 11, shade=(130, 122, 112, 255))
+    _mouth(image, expression, ex + turn * 0.12, CY + 136 + (28 if k.get("moustache") else 0), sx)
     return image
 
 

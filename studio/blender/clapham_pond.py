@@ -24,7 +24,7 @@ start of the Shot):
             wiped out where the film lies and its front edge has a faint gold lip. Publishes <name>.film_edge
     oak     {"at": [x, y], "size": 6.0}: one more bare oak, drawn big and near; the right face of its trunk at about
             1 m up is at x + 0.05 m, where a cane can lean (it publishes <name>.trunk, on that face at 0.9 m)
-    leaves  {"count": 6, "speed": 1.4, "x": [-4, 6], "y": [4, 7], "size": 0.16, "seed": 1}: dry leaves that tumble
+    leaves  {"lift": 0 (height above the ground), "count": 6, "speed": 1.4, "x": [-4, 6], "y": [4, 7], "size": 0.16, "seed": 1}: dry leaves that tumble
             along the ground in the wind (left to right) with a hop and a spin
     dusk    keys 0..1: a warm amber late-afternoon light over everything (default 0)
     wide_sky   true: more sky cards in a ring, so that a camera looking far to the side does not see black
@@ -83,18 +83,40 @@ def build(textures, place):
     rng = random.Random(1773)
 
     # Sky and the hazy far treeline.
-    sky = c.card(f"{name}_sky", 400, 200, _cutout(textures, "sky"), location=(0, 140, 100))
-    sky.visible_shadow = False
-    if place.get("wide_sky"):  # a ring of skies and far trees, for views that look far to the side
-        for k, a in enumerate((-80, -55, -30, 30, 55, 80)):
-            r = math.radians(a)
-            ring_sky = c.card(f"{name}_sky_ring{k}", 220, 110, _cutout(textures, "sky"), location=(140 * math.sin(r), 140 * math.cos(r), 55))
-            ring_sky.rotation_euler = (0, 0, -r)
-            ring_sky.visible_shadow = False
+    if place.get("wide_sky"):
+        # One curved sky all the way round the far side, drawn once and repeated, so it has no seam and no cut cloud.
+        segments, a0, a1, radius, top = 72, math.radians(-110), math.radians(110), 150.0, 120.0
+        verts, faces, uvs = [], [], []
+        rows = ((-30.0, 0.0), (0.0, 0.0), (top, 1.0))
+        for k in range(segments + 1):
+            a = a0 + (a1 - a0) * k / segments
+            for z, v in rows:
+                verts.append((radius * math.sin(a), radius * math.cos(a), z))
+                uvs.append((k / segments * 2.0, v))
+        rn = len(rows)
+        faces, uv_loops = [], []
+        for k in range(segments):
+            for j in range(rn - 1):
+                face = (rn * k + j, rn * (k + 1) + j, rn * (k + 1) + j + 1, rn * k + j + 1)
+                faces.append(face)
+                uv_loops += [uvs[i] for i in face]
+        uvs = uv_loops
+        sky_mat = _tiled(textures, "sky_wide")
+        c.mesh_object(f"{name}_sky_ring", verts, faces, sky_mat, uvs=uvs).visible_shadow = False
+    else:
+        sky = c.card(f"{name}_sky", 400, 200, _cutout(textures, "sky"), location=(0, 140, 100))
+        sky.visible_shadow = False
     tree_mat = _cutout(textures, "treeline")
-    for k, x in enumerate((-60, 0, 60)):
-        far = c.card(f"{name}_treeline{k}", 60, 9.4, tree_mat, location=(x, 41, 4.7))
-        far.visible_shadow = False
+    if place.get("wide_sky"):  # hazy far trees all the way round, so that no card ends in the picture
+        for k, a in enumerate(range(-120, 121, 20)):
+            r = math.radians(a)
+            far = c.card(f"{name}_treeline{k}", 60, 9.4, tree_mat, location=(41 * math.sin(r), 41 * math.cos(r), 4.7))
+            far.rotation_euler = (0, 0, -r)
+            far.visible_shadow = False
+    else:
+        for k, x in enumerate((-60, 0, 60)):
+            far = c.card(f"{name}_treeline{k}", 60, 9.4, tree_mat, location=(x, 41, 4.7))
+            far.visible_shadow = False
 
     # Grass, with the path laid over it.
     grass_mat = _tiled(textures, "grass")
@@ -184,12 +206,12 @@ def build(textures, place):
     rim_n = 72
     pangles = np.linspace(0, math.tau, rim_n, endpoint=False)
     pclosed = np.append(pangles, pangles[0])
-    glass = ws.Fans(f"{name}_patch", 1, rim_n, ws.glass_material(f"{name}_patch_glass", 0.38, "f0e2a8"))
-    ring_ink = ws.Ribbons(f"{name}_ring_ink", 1, rim_n + 1, c.flat_material(f"{name}_ring_ink", ws.INK))
-    ring = ws.Ribbons(f"{name}_ring", 1, rim_n + 1, ws.glass_material(f"{name}_ring", 0.55, "f4dc8a"))
-    ring_shine = ws.Ribbons(f"{name}_ring_shine", 1, rim_n + 1, ws.glass_material(f"{name}_ring_shine", 0.5, "fff6d0"))
+    # The oil is a thin glossy pale-gold sheen with a soft edge and the water showing through; no ring, no outline.
+    glass = ws.SoftFilm(f"{name}_patch", 8, rim_n, "f2cf6e", 0.5, core=0.4)
+    gloss = ws.SoftFilm(f"{name}_patch_gloss", 5, rim_n, "fff3c0", 0.42, core=0.2)
+    ring_ink = ring = ring_shine = None
     streak_n = 5
-    streaks = ws.Ribbons(f"{name}_streak", streak_n, 8, c.flat_material(f"{name}_streak", "f4fbff"))
+    streaks = ws.Ribbons(f"{name}_streak", streak_n, 8, ws.glass_material(f"{name}_streak", 0.3, "fff2c0"))
     marker = c.empty(f"{name}.patch")
     pond_mark = c.empty(f"{name}.pond", (POND[0], POND[1], 0.02))
 
@@ -201,7 +223,8 @@ def build(textures, place):
             ang = angles[idx]
             wob = 1 + wobble * np.sin(ang * 7 + seed) + wobble * 0.6 * np.sin(ang * 13 + 2 * seed)
             outer = np.stack([POND[0] + POND[2] * scale_b * wob * np.cos(ang), POND[1] + POND[3] * scale_b * wob * np.sin(ang)], axis=1)
-            return a, outer
+            taper = (np.sin(np.linspace(0.0, math.pi, len(idx))) ** 0.55)[:, None]  # the bank fades into the grass at both ends
+            return a, a + (outer - a) * taper
 
         for k, (colour, scale_b, z) in enumerate((("4e3c22", 1.46, 0.0105), ("6c5530", 1.36, 0.0115), ("8e7646", 1.2, 0.0125),
                                                   ("b09a62", 1.1, 0.0135))):
@@ -221,12 +244,52 @@ def build(textures, place):
                 blob = c.cylinder(f"{name}_pebble{si}{kk}", 0.09 + 0.02 * (kk % 3), 0.02, (px, py, 0.02), stone_mat, segments=9)
                 blob.visible_shadow = False
 
+    rise = place.get("bank_rise")
+    if rise:
+        # A low earth bank round the leeward rim: a sloped wet face, a lit lip and a flat top of mud and tufts, in
+        # bands of mud colour that fade into the grass at both ends, so it reads as land and not as a cut-out.
+        height, half = float(rise.get("height", 0.3)), int(rise.get("half", 20))
+        centre_i = int(rise.get("at", 0))
+        idx = np.arange(centre_i - half, centre_i + half + 1) % n
+        ang = angles[idx]
+        rise_taper = np.sin(np.linspace(0.0, math.pi, len(idx))) ** 0.6
+        rows = ((1.0, 0.0, "2c2216"), (1.03, 0.03, "4e3c22"), (1.08, 0.55, "6c5530"), (1.13, 0.92, "8a7242"), (1.19, 1.0, "b49e5e"),
+                (1.27, 0.97, "9a8450"), (1.45, 0.9, "7a6638"), (1.75, 0.4, "5e7a3a"))
+        verts, faces, cols = [], [], []
+        wob = 1 + 0.03 * np.sin(ang * 9 + 1.0) + 0.02 * np.sin(ang * 17)
+        for r_scale, h_frac, colour in rows:
+            rgb = c.rgb(colour)
+            for a_, tp, wb in zip(ang, rise_taper, wob):
+                r_eff = 1.0 + (r_scale - 1.0) * tp * wb
+                verts.append((POND[0] + POND[2] * r_eff * math.cos(a_), POND[1] + POND[3] * r_eff * math.sin(a_),
+                              0.012 + height * h_frac * tp))
+                cols.append((*rgb[:3], 1.0))
+        m = len(idx)
+        for ri in range(len(rows) - 1):
+            for k in range(m - 1):
+                faces.append((ri * m + k, ri * m + k + 1, (ri + 1) * m + k + 1, (ri + 1) * m + k))
+        ws._make(f"{name}_bank_rise", verts, faces, ws.flat_vertex_material(f"{name}_bank_rise"), cols)
+        crumbs = np.random.default_rng(11)
+        for kk in range(26):  # tufts and stones along the top
+            a_ = ang[int(crumbs.integers(3, m - 3))]
+            r_ = 1.12 + 0.3 * crumbs.random()
+            px, py = POND[0] + POND[2] * r_ * math.cos(a_), POND[1] + POND[3] * r_ * math.sin(a_)
+            c.cylinder(f"{name}_rise_stone{kk}", 0.05 + 0.04 * crumbs.random(), 0.04, (px, py, 0.012 + height * 0.95), c.flat_material(f"{name}_rise_stone{kk}", "5a4a38"), segments=8).visible_shadow = False
+
     film_spec = place.get("film")
-    lanes_n, lane_pts = (int(film_spec.get("lanes", 9)), 26) if film_spec else (0, 0)
     if film_spec:
-        film_glass = ws.Ribbons(f"{name}_film", lanes_n, lane_pts, ws.glass_material(f"{name}_film_glass", 0.42, "f4dc88"))
-        film_lip = ws.Ribbons(f"{name}_film_lip", lanes_n, 6, ws.glass_material(f"{name}_film_lip", 0.6, "f4d870"))
+        gx_n, gy_n = 150, 112
+        film_x = np.linspace(POND[0] - POND[2] * 1.02, POND[0] + POND[2] * 1.02, gx_n)
+        film_y = np.linspace(POND[1] - POND[3] * 1.02, POND[1] + POND[3] * 1.02, gy_n)
+        film_gx, film_gy = np.meshgrid(film_x, film_y)
+        film_faces = [(j * gx_n + i, j * gx_n + i + 1, (j + 1) * gx_n + i + 1, (j + 1) * gx_n + i)
+                      for j in range(gy_n - 1) for i in range(gx_n - 1)]
+        film_cols = np.ones((gx_n * gy_n, 4), dtype=np.float32)
+        film_cols[:, 3] = 0.0
+        film_glass = ws._make(f"{name}_film", np.stack([film_gx, film_gy, np.full_like(film_gx, 0.034)], axis=-1).reshape(-1, 3),
+                              film_faces, ws.soft_glass_material(f"{name}_film_glass", "f2cf6e"), film_cols)
         film_mark = c.empty(f"{name}.film_edge")
+        film_inside = 1 - ws.smooth(np.hypot((film_gx - POND[0]) / POND[2], (film_gy - POND[1]) / POND[3]), 0.9, 0.985)
 
     oak_spec = place.get("oak")
     if oak_spec:
@@ -275,6 +338,7 @@ def build(textures, place):
             fr = float(c.track(film_spec.get("right", -9.0), t))
             fill = float(c.track(film_spec.get("fill", 1.0), t))
             ya, yb = film_spec.get("y", (-2.0, 2.0))
+            lanes_n = int(film_spec.get("lanes", 9))
             pitch = (yb - ya) / max(1, lanes_n - 1)
             lane = np.clip(np.round((yc - POND[1] - ya) / pitch), 0, lanes_n - 1)
             ly = POND[1] + ya + lane * pitch
@@ -305,30 +369,22 @@ def build(textures, place):
             fr = float(c.track(film_spec.get("right", -9.0), t))
             fill = float(c.track(film_spec.get("fill", 1.0), t))
             ya, yb = film_spec.get("y", (-2.0, 2.0))
+            lanes_n = int(film_spec.get("lanes", 9))
             pitch = (yb - ya) / max(1, lanes_n - 1)
-            vg = np.zeros((lanes_n, lane_pts, 2, 3))
-            vl = np.zeros((lanes_n, 6, 2, 3))
-            for i in range(lanes_n):
-                ly = POND[1] + ya + i * pitch
-                hw = POND[2] * math.sqrt(max(0.02, 1 - ((ly - POND[1]) / POND[3]) ** 2)) * 0.97
-                jit = 0.05 + 0.3 * (1 - fill)
-                x_left = max(fl + jit * math.sin(i * 2.3 + 0.5), POND[0] - hw)
-                x_right = min(fr + jit * math.sin(i * 1.7 + 1), POND[0] + hw)
-                visible = fill > 0.05 and x_right - x_left > 0.05
-                if not visible:
-                    x_left = x_right = POND[0]
-                xs_ = np.linspace(x_left, x_right, lane_pts)
-                half_w = pitch * 0.5 * max(fill, 0.05) * (1.0 if fill >= 0.95 else 1.1 * (1 + 0.25 * math.sin(i * 3.1 + t * 0.7))) * (1 if visible else 0)
-                wob = 0.02 * np.sin(xs_ * 3.1 + i + t * 0.8) * (fill < 0.9)
-                vg[i, :, 0, 0] = vg[i, :, 1, 0] = xs_
-                vg[i, :, 0, 1], vg[i, :, 1, 1] = ly - half_w + wob, ly + half_w + wob
-                vg[i, :, :, 2] = 0.034
-                ex = np.linspace(max(x_left, x_right - 0.16), x_right, 6)
-                vl[i, :, 0, 0] = vl[i, :, 1, 0] = ex
-                vl[i, :, 0, 1], vl[i, :, 1, 1] = ly - half_w, ly + half_w
-                vl[i, :, :, 2] = 0.036
-            film_glass.set(vg)
-            film_lip.set(vl)
+            hold = POND[0] + POND[2] * 0.96  # the film stops at the bank and bunches there
+            fr_c = min(fr, hold)
+            wavy = 0.08 * np.sin(film_gy * 3.1 + 0.7 * t) + 0.05 * np.sin(film_gy * 7.3 + 1.0)
+            in_x = ws.smooth(film_gx, fl - 0.35 + wavy, fl + 0.45 + wavy) * (1 - ws.smooth(film_gx, fr_c - 0.1 + wavy, fr_c + 0.25 + wavy))
+            in_y = ws.smooth(film_gy, POND[1] + ya - 0.3, POND[1] + ya + 0.3) * (1 - ws.smooth(film_gy, POND[1] + yb - 0.3, POND[1] + yb + 0.3))
+            lane = 0.5 + 0.5 * np.sin((film_gy - POND[1] - ya) / pitch * math.tau + 1.7 * np.sin(film_gx * 1.3 + 0.4 * t))
+            thin = ws.smooth(lane, 0.15, 0.7)
+            body = fill + (1 - fill) * thin
+            pile = 1 + 0.9 * np.exp(-((film_gx - fr_c) / 0.45) ** 2) * (fr >= hold - 0.6)
+            cover = np.clip(in_x * in_y * film_inside * body, 0, 1)
+            alpha = np.clip(0.36 * cover * pile * (0.75 + 0.25 * lane), 0, 0.82)
+            film_cols[:, 3] = alpha.ravel()
+            film_glass.data.color_attributes["Col"].data.foreach_set("color", film_cols.ravel())
+            film_glass.data.update()
             film_mark.location = (min(fr, POND[0] + POND[2]), POND[1], 0.03)
         for k, (card, phase, spd, hop, spin) in enumerate(leaf_cards):
             x0, x1 = leaf_spec.get("x", (-4.0, 6.0))
@@ -336,7 +392,7 @@ def build(textures, place):
             u = (phase + t * leaf_spec.get("speed", 1.4) * spd / (x1 - x0)) % 1.0
             lx = x0 + (x1 - x0) * u
             ly = y0 + (y1 - y0) * ((k * 0.37 + 0.1) % 1.0)
-            lz = 0.04 + 0.16 * abs(math.sin(t * 3.0 * spd + hop * 6))
+            lz = 0.04 + leaf_spec.get("lift", 0.0) + 0.16 * abs(math.sin(t * 3.0 * spd + hop * 6))
             size_l = leaf_spec.get("size", 0.16)
             cam = view["camera"]
             yawl = math.atan2(cam.x - lx, -(cam.y - ly))
@@ -353,26 +409,13 @@ def build(textures, place):
             dusk_card.matrix_world = frame
 
         have = radius > 0.05
-        for part in (glass, ring, ring_shine, streaks):
+        for part in (glass, gloss, streaks):
             part.hide(not have)
-        ring_ink.hide(True)  # the oil sheen has no ink outline
         marker.location = (centre_p[0], centre_p[1], 0.03)
         if have:
-            r = radius * (1 + 0.05 * np.sin(2 * pangles + 0.4 * t) + 0.03 * np.sin(5 * pangles - 0.9 * t + 1.0))
-            px, py = centre_p[0] + wide * r * np.cos(pangles), centre_p[1] + r * np.sin(pangles)
-            glass.set(np.stack([px, py, np.full(rim_n, 0.032)], axis=1)[None], np.array([[centre_p[0], centre_p[1], 0.032]]))
-            rr = np.append(r, r[0])
-            px = centre_p[0] + wide * rr * np.cos(pclosed)
-            py = centre_p[1] + rr * np.sin(pclosed)
-            bumpy = 1 + 0.3 * np.sin(7 * pclosed + 0.8 * t) + 0.2 * np.sin(13 * pclosed - 1.3 * t + 2.0)
-            lip = (0.010 * bumpy) * (0.6 + 0.4 * radius / 1.5)
-            for ribbon, low_, high_, y_shift in ((ring_ink, -0.2, 1.5, 0.0), (ring, 0.0, 1.1, 0.0), (ring_shine, 0.72, 1.0, -0.012)):
-                vr = np.empty((1, rim_n + 1, 2, 3))
-                vr[0, :, :, 0] = px[:, None]
-                vr[0, :, :, 1] = (py + y_shift)[:, None]
-                vr[0, :, 0, 2] = 0.034 + lip * low_
-                vr[0, :, 1, 2] = 0.034 + lip * high_ + 0.03
-                ribbon.set(vr)
+            wob = lambda a_: 1 + 0.05 * np.sin(2 * a_ + 0.4 * t) + 0.03 * np.sin(5 * a_ - 0.9 * t + 1.0)
+            glass.disc(centre_p, wide * radius * 1.1, radius * 1.1, 0.032, wobble=wob)
+            gloss.disc((centre_p[0] - 0.2 * wide * radius, centre_p[1] + 0.15 * radius), 0.5 * wide * radius, 0.3 * radius, 0.034, wobble=wob)
             # Long thin pale sheen lines across the patch.
             along = np.linspace(-1, 1, 8)
             vs = np.zeros((streak_n, 8, 2, 3))

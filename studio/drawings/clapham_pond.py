@@ -38,6 +38,27 @@ def sky():
     return image
 
 
+def sky_wide():
+    """2048 x 1024, for the wide ring of sky: the same sky, but every cloud stays well inside the picture, so that the
+    picture can be repeated side by side with no seam and no cloud cut by an edge."""
+    rng = random.Random(31)
+    image = Image.new("RGBA", (2048, 1024), (0, 0, 0, 255))
+    draw = ImageDraw.Draw(image)
+    top, bottom = (150, 182, 206), (246, 236, 208)
+    for y in range(1024):
+        u = (y / 1023) ** 1.5
+        draw.line([(0, y), (2048, y)], fill=tuple(round(top[i] + (bottom[i] - top[i]) * u) for i in range(3)) + (255,))
+    for cx, cy, size in ((520, 430, 170), (1010, 640, 200), (1500, 380, 150), (800, 250, 110)):
+        blobs = [(cx + rng.randint(-size, size) * 0.9, cy + rng.randint(-size // 5, size // 6), rng.randint(size // 3, size // 2))
+                 for _ in range(6)]
+        for grow, color in ((10, (132, 146, 168, 255)), (0, (252, 250, 246, 255))):
+            for x, y, r in blobs:
+                draw.ellipse([x - r - grow, y - r // 2 - grow, x + r + grow, y + r // 2 + grow], fill=color)
+        for x, y, r in blobs:
+            draw.ellipse([x - r + 10, y + 4, x + r - 10, y + r // 2 - 4], fill=(218, 224, 234, 255))
+    return image
+
+
 def grass():
     """512 x 512, tiles both ways: mid green with darker and lighter patches and inked blade tufts."""
     rng = random.Random(22)
@@ -283,6 +304,7 @@ def leaf():
 def draw(folder):
     leaf().save(folder / "clapham_pond_leaf.png")
     sky().save(folder / "clapham_pond_sky.png")
+    sky_wide().save(folder / "clapham_pond_sky_wide.png")
     grass().save(folder / "clapham_pond_grass.png")
     path().save(folder / "clapham_pond_path.png")
     for i in range(3):

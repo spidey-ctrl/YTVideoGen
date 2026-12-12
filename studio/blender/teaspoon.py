@@ -30,7 +30,9 @@ W, H = 1100, 400
 CARD = (W / PER_METRE, H / PER_METRE)
 DISH = ((880 - W / 2) / PER_METRE, 0.0, 150 / PER_METRE, 84 / PER_METRE)  # centre x, z and half width, height
 GRIP = ((300 - W / 2) / PER_METRE, 0.0)
-GOLD, GOLD_LIGHT, INK = "f0b42a", "ffe27a", "140f12"
+GOLD, GOLD_LIGHT, INK = "f6d878", "fff4c4", "140f12"
+OIL_EDGE = "c99a3a"  # the oil is pale and glossy, edged with a darker gold line, not black ink
+import water_surface_cutaway as ws
 G = 9.8
 
 
@@ -76,8 +78,8 @@ def build(textures, place):
         obj.visible_shadow = False
         return obj
 
-    oil_ink, oil, shine = layer("oil_ink", INK), layer("oil", GOLD), layer("shine", GOLD_LIGHT)
-    bead_ink, bead = layer("bead_ink", INK), layer("bead", GOLD)
+    oil_ink, oil, shine = layer("oil_ink", OIL_EDGE), layer("oil", GOLD), layer("shine", GOLD_LIGHT)
+    bead_ink, bead = layer("bead_ink", OIL_EDGE), layer("bead", GOLD)
     marks = {label: c.empty(f"{name}.{label}") for label in ("grip", "lip", "bowl")}
     spec = place.get("drip")
     count = int(spec.get("count", 3)) if spec else 0
@@ -86,14 +88,14 @@ def build(textures, place):
                                  for a in np.linspace(math.pi + 0.7, 3 * math.pi - 0.7, 14)]
     for k in range(count):
         pair = []
-        for label, colour, grow in (("ink", INK, 1.3), ("fill", GOLD, 1.0)):
+        for label, colour, grow in (("ink", OIL_EDGE, 1.25), ("fill", GOLD, 1.0)):
             pts = [(x * grow, z * grow - (0.0 if label == "fill" else 0.002)) for x, z in teardrop]
             obj = c.mesh_object(f"{name}_drop_{label}{k}", [(x, 0.0 if label == "fill" else 0.003, z) for x, z in pts], [tuple(range(len(pts)))],
                                 c.flat_material(f"{name}_drop_{label}{k}", colour))
             obj.visible_shadow = False
             pair.append(obj)
         drops.append(pair)
-        rings.append([scholar_ring(f"{name}_ring_{label}{k}", colour) for label, colour in (("ink", "2b4358"), ("fill", "eaf5fa"))])
+        rings.append([scholar_ring(f"{name}_ring_ink{k}", "2b4358"), scholar_ring(f"{name}_ring_fill{k}", "eaf5fa", soft=True)])
 
     ex, ez, rx, rz = DISH
     angles = np.linspace(0, math.tau, 48, endpoint=False)
@@ -179,7 +181,7 @@ def build(textures, place):
                 radius = (0.03 + 0.17 * (1 - math.exp(-2.4 * since))) * spec.get("size", 1.0)
                 fade = max(0.0, 1.0 - since / 1.6)
                 if fade > 0.02:
-                    for obj, grow, drop in ((ring_ink, 0.011, -0.002), (ring_fill, 0.006, 0.0)):
+                    for obj, grow, drop in ((ring_fill, 0.004, 0.0),):
                         verts, faces = [], []
                         n = 40
                         for i in range(n):
@@ -200,7 +202,7 @@ def build(textures, place):
     return animate
 
 
-def scholar_ring(name, colour):
-    obj = c.mesh_object(name, [], [], c.flat_material(name, colour))
+def scholar_ring(name, colour, soft=False):
+    obj = c.mesh_object(name, [], [], ws.glass_material(name, 0.5, colour) if soft else c.flat_material(name, colour))
     obj.visible_shadow = False
     return obj

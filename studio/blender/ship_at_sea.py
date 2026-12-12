@@ -113,11 +113,9 @@ def build(textures, place):
     # The film: a glossy pale-gold patch riding on the water, edged with a faint gold lip.
     rim_n = 64
     angles = np.linspace(0, math.tau, rim_n, endpoint=False)
-    closed = np.append(angles, angles[0])
-    rings_n = 7
-    glass = ws.Ribbons(f"{name}_patch", rings_n, rim_n + 1, ws.glass_material(f"{name}_patch_glass", 0.3, "f6e4a0"))
-    ring = ws.Ribbons(f"{name}_ring", 1, rim_n + 1, ws.glass_material(f"{name}_ring", 0.55, "f4dc8a"))
-    shine = ws.Ribbons(f"{name}_ring_shine", 1, rim_n + 1, ws.glass_material(f"{name}_ring_shine", 0.5, "fff6d0"))
+    # The oil: a thin glossy pale-gold sheen with a soft edge and the sea showing through (no ring, no outline).
+    glass = ws.SoftFilm(f"{name}_patch", 9, rim_n, "f2cf6e", 0.46, core=0.35)
+    gloss = ws.SoftFilm(f"{name}_patch_gloss", 6, rim_n, "fff3c0", 0.4, core=0.2)
     marks = {label: c.empty(f"{name}.{label}") for label in ("ship", "hand", "film", "rail", "deck")}
 
     # The drop.
@@ -178,6 +176,7 @@ def build(textures, place):
             c.mesh_object(f"{name}_wall", [(-9, rail_y, -1.5), (9, rail_y, -1.5), (9, rail_y, deck_z), (-9, rail_y, deck_z)], [(0, 1, 2, 3)],
                           drawn("hull", True), uvs=[(-9 / 1.6, -1.5 / 1.6), (9 / 1.6, -1.5 / 1.6), (9 / 1.6, deck_z / 1.6), (-9 / 1.6, deck_z / 1.6)]
                           ).visible_shadow = False
+            foam_line = ws.Ribbons(f"{name}_wall_foam", 3, 160, ws.glass_material(f"{name}_wall_foam", 0.35, "f4fafc"))
             port = c.flat_material(f"{name}_port", "1c1612")
             for k in range(-3, 4):
                 hole = c.box(f"{name}_port{k}", (0.5, 0.02, 0.42), (k * 1.9, rail_y - 0.03, 1.2), port, bevel=0.02)
@@ -189,6 +188,8 @@ def build(textures, place):
         at = spec.get("at", (1.0, 5.0, deck_z + size * 0.5))
         rigging = c.card(f"{name}_rigging", size, size, drawn("rigging"), location=tuple(at))
         rigging.visible_shadow = False
+
+    foam_line = locals().get("foam_line")
 
     def animate(view):
         t = ws.clock(place, view)
@@ -238,34 +239,28 @@ def build(textures, place):
         sea.data.color_attributes["Col"].data.foreach_set("color", arr.reshape(-1))
         sea.data.update()
 
-        # The film's glass, riding on the water.
+        if foam_line is not None:  # white water where the sea meets the hull
+            fx = np.linspace(-9.0, 9.0, 160)
+            vf = np.empty((3, 160, 2, 3))
+            for k in range(3):
+                wob = 0.05 * np.sin(fx * (2.1 + k) + t * (1.6 + 0.4 * k) + k)
+                y0, y1 = 1.4 - 0.1 - 0.12 * k + wob, 1.4 - 0.02 * k
+                vf[k, :, 0, 0] = vf[k, :, 1, 0] = fx
+                vf[k, :, 0, 1], vf[k, :, 1, 1] = y0, y1
+                vf[k, :, :, 2] = (sea_at(fx, 1.35) + 0.03)[:, None]
+            foam_line.set(vf)
+
+        # The film: a thin sheen riding on the water.
         have = radius > 0.02
-        for part in (glass, ring, shine):
+        for part in (glass, gloss):
             part.hide(not have)
         marks["film"].location = (patch_c[0], patch_c[1], 0.0)
         if have:
-            r = radius * (1 + 0.04 * np.sin(2 * angles + 0.4 * t) + 0.03 * np.sin(5 * angles - 0.9 * t + 1.0))
-            lift = 0.012 + 0.06 * scale
-            rr = np.append(r, r[0])
-            vg = np.empty((rings_n, rim_n + 1, 2, 3))
-            for k in range(rings_n):
-                for side in (0, 1):
-                    f = (k + side) / rings_n
-                    gxk = patch_c[0] + wide * rr * f * np.cos(closed)
-                    gyk = patch_c[1] + rr * f * np.sin(closed)
-                    vg[k, :, side, 0], vg[k, :, side, 1], vg[k, :, side, 2] = gxk, gyk, sea_at(gxk, gyk) + lift
-            glass.set(vg)
-            rr = np.append(r, r[0])
-            cpx, cpy = patch_c[0] + wide * rr * np.cos(closed), patch_c[1] + rr * np.sin(closed)
-            czl = sea_at(cpx, cpy) + lift
-            lip = (0.016 + 0.01 * scale) * (1 + 0.3 * np.sin(7 * closed + 0.8 * t))
-            for ribbon, a, b, shift in ((ring, 0.0, 1.0, 0.0), (shine, 0.7, 1.0, -0.01)):
-                vr = np.empty((1, rim_n + 1, 2, 3))
-                vr[0, :, :, 0] = cpx[:, None]
-                vr[0, :, :, 1] = (cpy + shift)[:, None]
-                vr[0, :, 0, 2] = czl + lip * a
-                vr[0, :, 1, 2] = czl + lip * b + 0.03 * scale
-                ribbon.set(vr)
+            lift = 0.012 + 0.03 * scale
+            wob = lambda a_: 1 + 0.05 * np.sin(2 * a_ + 0.4 * t) + 0.03 * np.sin(5 * a_ - 0.9 * t + 1.0)
+            glass.disc(patch_c, wide * radius * 1.12, radius * 1.12, lambda x, y: sea_at(x, y) + lift, wobble=wob)
+            gloss.disc((patch_c[0] - 0.22 * wide * radius, patch_c[1] + 0.18 * radius), 0.5 * wide * radius, 0.3 * radius,
+                       lambda x, y: sea_at(x, y) + lift + 0.004, wobble=wob)
 
         # The ship rolling on the swell.
         if ship_card is not None:

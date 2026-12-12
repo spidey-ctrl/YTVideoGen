@@ -1,20 +1,27 @@
-# story_03: open items (Builder, not judged by a Critic)
+# story_03: open items (Builder retry 1, not judged by a Critic)
 
-Stills for the Critic: out/story_03/stills/ (newest file per Shot; s1-s32, taken at 0.5-0.8 of each Shot, scale 0.35). Franklin's open mouth: out/story_03/stills/franklin_mouth.png; costumes: costumes.png; ship: ship_draw.png; wind faces: franklin_wind.png.
+Stills for the Critic: out/story_03/stills/ (two per Shot, s<N>_<frame>.png, taken at 0.25 and 0.8, scale 0.35). Reference images in the same folder: franklin_mouth.png, costumes.png, ship_draw.png, franklin_wind.png, oil_vessel_draw.png (some may predate this round's drawing changes).
+
+## Fixed this round (by my own look only)
+- Oil is now a soft pale-gold translucent sheen (ship_at_sea, clapham_pond, teaspoon, bamboo_cane drops; side view of the water cutaway uses a thin gold edge via `soft`).
+- Cuffs and visible fists on all Franklin/gentleman hands; far figures use `scale`; arms-only use `body: false`.
+- Clapham pond wide sky is one curved sky with no seam; bank sectors taper; `bank_rise` earth bank (s14).
+- Study room: light shaft and dust motes, candle on a stand with a teardrop flame (s23, s28).
+- s24: plain wall (no tiles, `plain`), thin gold edge, 5 dots.
+- Bishop and Dutch captain faces differ from Franklin (eye size, nose, beard, moustache).
 
 ## Shots I could not make right
-- s14: the low view does not show the right bank clearly; the film lanes are small at the far left. Needs a reframe (Director) or another round.
-- s13, s14, s12: `wide_sky` ring cards show a seam in the cloud picture at the left of s13/s14.
-- s5: the jar at the sailor's fist is tiny and the sheen patch is thin. The ship is far; may need a closer camera.
-- s24: gold dots are a few clumps, not a clean single row; slice is a flat blue block.
-- s27: the top-view film is a flat tan disc (known from Short 2).
-- s31: the stream falls in front of Franklin's legs and the cane crosses his chest; s21: cane crosses his chest.
-- s25: the spoon arm is long (raised arm from the shoulder).
-- s28: no dust motes (no asset for them); s2/s14: film pile-up against the right bank is only roughly shown.
-- s3: Franklin's long arm to the cane foot; his coat fills the frame behind the cane.
-- Chop crests on the pond in low shots are thin pale lines (soft_chop), not inked.
+- s2: the cane floats in the sky with no hand holding it (plan asks for a forearm and fist from the top right); the muddy right bank strip is not shown. Needs a hands-only Franklin entry.
+- s24: the film is one thin gold line with a few dots; the back wall is a pale block, not a recognisable tank room; dots are not a perfectly even single row.
+- s27: top-view film is still a flat tan disc with a thin outline on a plain blue field, not a recognisable pond (the top-view film code was not converted to the soft film).
+- s32: the left arm is a long ribbon to the frame edge in the early still; the held cane is cut by the right edge.
+- s29: the cane is thin against the oak trunk (readable but under the 14 px target at 0.35 scale).
+- s31: the drop and ring are small; the cane crosses his chest.
+- s5, s9: foam and the jar are small relative to the frame; s9 foam may still read as a band.
+- s7: storm clouds are dark ellipses.
+- s2/s14/s31: the bank wedge was fixed with `bank_rise` only in s14.
+- s25, s26: not re-framed beyond the cuffs/fists work; check the spoon arm length (s25).
 
 ## Notes
-- Franklin now has open-mouth faces for every expression (also used by Short 2; closed faces are unchanged). s18 is the only Shot where d1 is spoken; `characters` maps franklin.
-- Short 2 shots.json untouched. New place options are opt-in (banks, film, oak, leaves, dusk, soft_chop, wide_sky on clapham_pond; wind_a/wind_b faces on franklin).
+- Short 2 shots.json untouched. New place options are opt-in. Docstrings for bank_rise, shaft, stand, scale, body, cuffs, soft are not yet written.
 - Full-size renders not made (Approval Stop 2).

@@ -33,7 +33,10 @@ import random
 import bpy
 from mathutils import Matrix, Vector
 
+import numpy as np
+
 import common as c
+import water_surface_cutaway as ws
 import workshop_parts as w
 
 BOOK_COLOURS = ("7a2a2a", "2f4f7a", "4a6a3a", "8a6a2a", "5a3a2a", "3a3a5a", "9a7a4a")
@@ -80,12 +83,18 @@ def _glow(at, energy=40):
 
 
 def _flame(parent_at, size=1.0):
-    points = [(0.0, 0.0, 0.07), (0.022, 0.0, 0.0), (0.03, 0.0, 0.025), (0.014, 0.0, 0.06), (0.0, 0.0, 0.09),
-              (-0.014, 0.0, 0.06), (-0.03, 0.0, 0.025), (-0.022, 0.0, 0.0)]
-    flame = c.mesh_object("flame", [(x * size, y, z * size) for x, y, z in points], [tuple(range(8))],
-                          c.flat_material("flame", "ffd45a"))
+    """A teardrop flame (a bright core inside an amber body), pointing up, with its foot at parent_at."""
+    outline = [(0.0, 0.0), (0.019, 0.011), (0.028, 0.03), (0.02, 0.056), (0.007, 0.082), (0.0, 0.105), (-0.007, 0.082),
+               (-0.02, 0.056), (-0.028, 0.03), (-0.019, 0.011)]
+    flame = c.mesh_object("flame", [(x * size, 0.0, z * size) for x, z in outline], [tuple(range(len(outline)))],
+                          c.flat_material("flame", "ffa826"))
+    core = [(0.0, 0.004), (0.011, 0.014), (0.015, 0.03), (0.008, 0.05), (0.0, 0.066), (-0.008, 0.05), (-0.015, 0.03), (-0.011, 0.014)]
+    inner = c.mesh_object("flame_core", [(x * size, -0.002, z * size) for x, z in core], [tuple(range(len(core)))],
+                          c.flat_material("flame_core", "fff3b8"))
+    inner.parent = flame
     flame.location = parent_at
     flame.visible_shadow = False
+    inner.visible_shadow = False
     return flame
 
 
@@ -184,6 +193,12 @@ def _study(textures, rng, place, wood, mats):
     patch = _window(textures, 1.9, 1.85, 0.95, 1.42, wall_y, "window", wood)
     marks = _desk_study(textures, rng, dx, dy, wood, mats)
     _chair(wood, dx, dy + 0.78)
+    stand = place.get("stand")
+    if stand:  # a small round table that carries a candle in the foreground, away from the desk
+        sx_, sy_ = stand
+        w.inked_box("stand_top", (0.5, 0.5, 0.05), (sx_, sy_, 0.745), wood, bevel=0.02, ink=0.005)
+        w.inked_box("stand_stem", (0.08, 0.08, 0.72), (sx_, sy_, 0.36), wood, bevel=0.01, ink=0.004)
+        w.inked_box("stand_foot", (0.4, 0.4, 0.04), (sx_, sy_, 0.02), wood, bevel=0.01, ink=0.004)
     candle_at = Vector(place.get("candle", (dx - 0.62, dy - 0.05, 0.77)))
     flames = [(_candle(candle_at))]
     glow = _glow(candle_at)
@@ -294,6 +309,44 @@ def _print(textures, rng, place, wood, mats):
     return marks, flames, glow, patch, (platen, bar_root, (px, py))
 
 
+def _shaft(place):
+    """A soft shaft of window light from the window down to the floor, with dust motes drifting in it (study only).
+    Place setting `shaft`: true, or {"motes": 46, "strength": 1.0}."""
+    spec = place["shaft"] if isinstance(place["shaft"], dict) else {}
+    wall_y = 2.8
+    top = [(1.43, wall_y - 0.05, 1.2), (2.37, wall_y - 0.05, 1.2), (2.37, wall_y - 0.05, 2.56), (1.43, wall_y - 0.05, 2.56)]
+    floor = [(0.15, 1.15, 0.03), (1.35, 1.15, 0.03), (1.35, 2.05, 0.03), (0.15, 2.05, 0.03)]
+    # Beam faces: window rectangle to floor rectangle, each opaque at the window and clear at the floor.
+    strength = float(spec.get("strength", 1.0))
+    verts, faces, cols = [], [], []
+    for i in range(4):
+        j = (i + 1) % 4
+        quad = [top[i], top[j], floor[j], floor[i]]
+        base = len(verts)
+        verts += quad
+        cols += [(1, 1, 1, 0.20 * strength), (1, 1, 1, 0.20 * strength), (1, 1, 1, 0.03 * strength), (1, 1, 1, 0.03 * strength)]
+        faces.append((base, base + 1, base + 2, base + 3))
+    ws._make("shaft", verts, faces, ws.soft_glass_material("shaft", "ffe9a8"), cols)
+    count = int(spec.get("motes", 46))
+    rng2 = np.random.default_rng(4)
+    u = rng2.random(count)  # how far down the beam (0 window, 1 floor)
+    a, b = rng2.random(count), rng2.random(count)
+    top_c, floor_c = np.array(top), np.array(floor)
+    motes = ws.Instances("motes", ws.DISC, [tuple(range(16))], count, c.flat_material("motes", "fff2c0"), "xz")
+    phase = rng2.random(count) * 6.28
+
+    def move(t):
+        r = u[:, None]
+        p0 = top_c[0] + (top_c[1] - top_c[0]) * a[:, None] + (top_c[3] - top_c[0]) * b[:, None]
+        p1 = floor_c[0] + (floor_c[1] - floor_c[0]) * a[:, None] + (floor_c[3] - floor_c[0]) * b[:, None]
+        pos = p0 + (p1 - p0) * r
+        pos[:, 0] += 0.04 * np.sin(t * 0.7 + phase)
+        pos[:, 2] += 0.03 * np.sin(t * 0.9 + phase * 1.7) - 0.02 * t % 0.2
+        motes.set(np.stack([pos[:, 0], pos[:, 2]], axis=1), 0, 0.0075, pos[:, 1][:, None])
+
+    return move
+
+
 def build(textures, place):
     dressing = place.get("dressing", "study")
     rng = random.Random(1774)
@@ -316,9 +369,12 @@ def build(textures, place):
     if dressing == "print":
         empties["press_bar"] = c.empty(f"{place['name']}.press_bar")
     bar_spec = place.get("bar", 0.0)
+    shaft_move = _shaft(place) if place.get("shaft") and dressing == "study" else None
 
     def animate(view):
         t = view["t"]
+        if shaft_move:
+            shaft_move(t)
         for k, (root, flame, at) in enumerate(flames):
             flicker = 1 + 0.12 * math.sin(t * 13 + k) + 0.08 * math.sin(t * 7.3 + 1 + k)
             flame.scale = (1.1 * (1 + 0.1 * math.sin(t * 9 + 2 + k)), 1, flicker)

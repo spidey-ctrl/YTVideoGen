@@ -89,6 +89,57 @@ def glass_material(name, opacity, colour="ffffff"):
     return mat
 
 
+def soft_glass_material(name, colour):
+    """Translucent colour whose opacity is the vertex colour's alpha ('Col'), so an edge can fade to nothing."""
+    mat = bpy.data.materials.new(name)
+    mat.use_nodes = True
+    nodes, links = mat.node_tree.nodes, mat.node_tree.links
+    vertex = nodes.new("ShaderNodeVertexColor")
+    vertex.layer_name = "Col"
+    emission = nodes.new("ShaderNodeEmission")
+    emission.inputs["Color"].default_value = c.rgb(colour)
+    clear = nodes.new("ShaderNodeBsdfTransparent")
+    mix = nodes.new("ShaderNodeMixShader")
+    links.new(vertex.outputs["Alpha"], mix.inputs["Fac"])
+    links.new(clear.outputs[0], mix.inputs[1])
+    links.new(emission.outputs[0], mix.inputs[2])
+    links.new(mix.outputs[0], nodes["Material Output"].inputs["Surface"])
+    mat.surface_render_method = "BLENDED"
+    return mat
+
+
+class SoftFilm:
+    """The oil: a thin glossy pale-gold sheen. A disc of `rings` x `rim` points whose opacity is `opacity` in the
+    middle and fades to nothing at the edge, so it has a soft edge, shows the water through it and no outline.
+    set() takes the points (rings + 1, rim, 3), the first row being the middle."""
+
+    def __init__(self, name, rings, rim, colour, opacity, core=0.45):
+        self.rings, self.rim = rings, rim
+        r = np.linspace(0, 1, rings + 1)
+        alpha = opacity * (1 - smooth(r, core, 1.0))
+        colours = np.ones((rings + 1, rim, 4), dtype=np.float32)
+        colours[..., 3] = alpha[:, None]
+        faces = [(i * rim + k, i * rim + (k + 1) % rim, (i + 1) * rim + (k + 1) % rim, (i + 1) * rim + k)
+                 for i in range(rings) for k in range(rim)]
+        self.obj = _make(name, np.zeros(((rings + 1) * rim, 3)), faces, soft_glass_material(name, colour), colours.reshape(-1, 4))
+
+    def set(self, verts):
+        _push(self.obj, np.asarray(verts).reshape(-1, 3))
+
+    def disc(self, centre, rx, ry, z, angles=None, wobble=None):
+        """Fill the film as an ellipse (radii rx, ry) about centre; z is a number or a function of (x, y)."""
+        a = np.linspace(0, math.tau, self.rim, endpoint=False)
+        k = np.linspace(0, 1, self.rings + 1)[:, None]
+        wob = 1.0 if wobble is None else wobble(a)[None, :]
+        x = centre[0] + rx * k * np.cos(a)[None, :] * wob
+        y = centre[1] + ry * k * np.sin(a)[None, :] * wob
+        h = z(x, y) if callable(z) else np.full_like(x, z)
+        self.set(np.stack([x, y, h], axis=-1))
+
+    def hide(self, hidden=True):
+        self.obj.hide_render = hidden
+
+
 def _make(name, verts, faces, mat, colours=None):
     mesh = bpy.data.meshes.new(name)
     mesh.from_pydata(np.asarray(verts, dtype=float).reshape(-1, 3).tolist(), [], faces)
@@ -183,7 +234,7 @@ def clock(place, view):
     return view["p"] * place["span"] if "span" in place else view["t"]
 
 
-def _room(name, at, mats, wall=0.5):
+def _room(name, at, mats, wall=0.5, plain=False):
     """What the tank stands in: a tiled back wall lit from the upper left, a wooden shelf under the
     tank that sticks out toward the viewer, a soft pool of light, and a glass back to the tank."""
     rng = np.random.default_rng(3)
@@ -193,9 +244,9 @@ def _room(name, at, mats, wall=0.5):
     base = np.array([c.rgb("e8dcc0")[:3], c.rgb("cfe0d8")[:3]])
     for j in range(rows):
         for i in range(cols):
-            x0, z0 = -1.8 + i * tw + gap, -1.2 + j * th + gap
-            x1, z1 = x0 + tw - 2 * gap, z0 + th - 2 * gap
-            tint = base[0] if rng.random() < 0.75 else base[1]
+            x0, z0 = -1.8 + i * tw + (0 if plain else gap), -1.2 + j * th + (0 if plain else gap)
+            x1, z1 = x0 + tw - (0 if plain else 2 * gap), z0 + th - (0 if plain else 2 * gap)
+            tint = base[0] if (plain or rng.random() < 0.75) else base[1]
             tint = tint * rng.uniform(0.93, 1.04)
             for x, z in ((x0, z0), (x1, z0), (x1, z1), (x0, z1)):
                 light = 1.12 - 0.22 * math.hypot((x + 0.9) / 2.2, (z - 0.9) / 2.0)
@@ -205,7 +256,8 @@ def _room(name, at, mats, wall=0.5):
             k = len(verts) - 4
             faces.append((k, k + 1, k + 2, k + 3))
     _make(f"{name}_tiles", verts, faces, flat_vertex_material(f"{name}_tile"), colours)
-    c.box(f"{name}_grout", (3.7, 0.01, 2.7), (at[0], at[1] + wall + 0.02, at[2] + 0.1), c.flat_material(f"{name}_grout", "6d6a5e"), bevel=0)
+    if not plain:
+      c.box(f"{name}_grout", (3.7, 0.01, 2.7), (at[0], at[1] + wall + 0.02, at[2] + 0.1), c.flat_material(f"{name}_grout", "6d6a5e"), bevel=0)
     # A skirting board along the foot of the wall and a window-light wedge across the tiles.
     c.hull(c.box(f"{name}_skirt", (3.7, 0.06, 0.16), (at[0], at[1] + wall - 0.04, at[2] - 0.78), mats["brass"], bevel=0.01), 0.006)
     light = glass_material(f"{name}_wedge", 0.16, "fffbe8")
@@ -247,7 +299,7 @@ def _side(place):
     glass = glass_material(f"{name}_glass", 0.03)
     glare = glass_material(f"{name}_glare", 0.10)
 
-    _room(name, at, mats, place.get("wall", 1.8))  # the wall stands well back, so a wide lens blurs it
+    _room(name, at, mats, place.get("wall", 1.8), place.get("plain", False))  # the wall stands well back, so a wide lens blurs it
 
     body_light = Ribbons(f"{name}_light", 1, COLUMNS, mats["light"])
     body_mid = Ribbons(f"{name}_mid", 1, COLUMNS, mats["mid"])
@@ -256,7 +308,7 @@ def _side(place):
     foam_line = Ribbons(f"{name}_foam", 1, COLUMNS, mats["foam"])
     film_points = 90
     # The oil is a thin glossy sheen: see-through pale gold with a thin gold edge, never a solid slab or an ink outline.
-    film_ink = Ribbons(f"{name}_film_ink", 1, film_points, mats["gold_dark"])
+    film_ink = Ribbons(f"{name}_film_ink", 1, film_points, mats["gold"] if place.get("soft") else mats["gold_dark"])
     film_gold = Ribbons(f"{name}_film", 1, film_points, glass_material(f"{name}_film_glass", 0.62, "f6d870"))
     film_shine = Ribbons(f"{name}_film_shine", 1, film_points, glass_material(f"{name}_film_gloss", 0.8, "fff6cc"))
     dot_count = int(place.get("dots", 0))
