@@ -1,0 +1,76 @@
+{
+ "hero_object": "a bamboo walking cane",
+ "cast": {},
+ "lines": [
+  {
+   "id": "h1",
+   "speaker": "narrator",
+   "text": "Ben Franklin's famous oil trick failed the first time. The wind blew it right back."
+  },
+  {
+   "id": "h2",
+   "speaker": "narrator",
+   "text": "And the story you've heard has three more things wrong."
+  },
+  {
+   "id": "n1",
+   "speaker": "narrator",
+   "text": "Myth one: Franklin discovered it. He didn't."
+  },
+  {
+   "id": "n2",
+   "speaker": "narrator",
+   "text": "Sailors had known for over a thousand years."
+  },
+  {
+   "id": "n3",
+   "speaker": "narrator",
+   "text": "In the year 651, a bishop gave sailors holy oil to calm a storm."
+  },
+  {
+   "id": "n4",
+   "speaker": "narrator",
+   "text": "In Franklin's own day, a Dutch captain poured olive oil into the Indian Ocean to save his ship."
+  },
+  {
+   "id": "n5",
+   "speaker": "narrator",
+   "text": "So what did Franklin actually do? He tested it. Remember that failed pour?"
+  },
+  {
+   "id": "n6",
+   "speaker": "narrator",
+   "text": "That was at a pond, on the leeward side, where the wind drove the oil straight back to shore."
+  },
+  {
+   "id": "n7",
+   "speaker": "narrator",
+   "text": "He moved to the windward side. One teaspoon. Calm spread across maybe half an acre, smooth as a mirror."
+  },
+  {
+   "id": "n8",
+   "speaker": "narrator",
+   "text": "Myth two: he measured a molecule. He never did. He never worked out how thin the oil was. That came later."
+  },
+  {
+   "id": "n9",
+   "speaker": "narrator",
+   "text": "Myth three: the secret cane. He kept oil in its hollow top, and showed it openly to friends at Derwent Water."
+  },
+  {
+   "id": "n10",
+   "speaker": "narrator",
+   "text": "One minister heard the story and could not believe it."
+  },
+  {
+   "id": "n11",
+   "speaker": "narrator",
+   "text": "The real story isn't a wizard. It's a scientist who tested what sailors already knew."
+  },
+  {
+   "id": "n12",
+   "speaker": "narrator",
+   "text": "Which version had you heard?"
+  }
+ ]
+}

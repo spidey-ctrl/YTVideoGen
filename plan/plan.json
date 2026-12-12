@@ -532,6 +532,28 @@
    ],
    "short": "story_01",
    "hero_object": "the two copper hemispheres"
+  },
+  {
+   "id": "franklin_oil_myths",
+   "title": "Franklin's Oil Trick: Three Myths",
+   "niche": "Old trick, hidden science",
+   "status": "chosen",
+   "history": [
+    {
+     "status": "idea",
+     "on": "2026-12-12"
+    },
+    {
+     "status": "shortlisted",
+     "on": "2026-12-12"
+    },
+    {
+     "status": "chosen",
+     "on": "2026-12-12"
+    }
+   ],
+   "hero_object": "a bamboo walking cane",
+   "short": "story_03"
   }
  ],
  "niches": [
