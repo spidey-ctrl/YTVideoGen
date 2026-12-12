@@ -14,3 +14,11 @@ Small additions to existing assets:
 - water_surface_cutaway: show the film with gold dots only; no push arrows (arrows are signs). Wind direction is shown with physical cues: chop driven left to right, tumbling dry leaves, streaming neck-cloth and hair.
 - clapham_pond: a bank of mud at the right (leeward) and left (windward) rim where the film can pile up or leave; one old oak the cane can lean against (s29).
 - air_marks is not used in this Short.
+
+# Revision 2 (hook, human review): new requirements
+
+- `numeral_board` (prop, used s3, s4, s19, s24, s30): an ink-outlined wooden board on a post with big painted numerals (1, 2, 3; a slate variant with chalk "1890"), and a red painted cross, the consistent "didn't" mark, that stamps on with a thump and a dust puff. Stands in the pond bank or Derwent shore sets. If it cannot be drawn as a set piece, the fallback is a flat title card with the same numeral and cross.
+- `lab_bench` (set, used s28, s29): a plain 1890 laboratory: pale wall, plain window, long plain bench, shallow white tray of still water that takes the thin gold film, glass dropper bottle and jar, wall gas lamp, a slate board painted 1890. No candles, no wigs, no bookshelves.
+- `gentleman` costume `rayleigh` (s28): plain dark suit, high stiff white collar and cuffs, full moustache, short dark hair, no wig. Fallback if it cannot be drawn: hands only (dark sleeve, white stiff cuff, fist on a dropper), no head.
+- `ship_at_sea` option `flat` (s5 to s10): the ship is an ink-outlined flat card, level keel, no pitch and no roll beyond 5 degrees; the sea is flat banded water in the same flat style as clapham_pond, no 3D swell; a deck rail and a wooden barrel for the deck Shots (s8, s9). Camera level in every ship Shot so nothing is upside down.
+- `bamboo_cane` / franklin: no new asset. s33, s34, s15, s21, s30 use `side_left` / `side_right` (medium or wide, one near arm only) and the "frustrated" expression; s2, s31 and s26 use fist, cuff and cane only (hands only).

@@ -14,17 +14,92 @@
    "id": "gentleman costumes: bishop, dutch_captain, minister",
    "kind": "character costume",
    "why": "added to the gentleman asset (minister may already exist from Short 2)"
+  },
+  {
+   "id": "numeral_board",
+   "kind": "prop",
+   "why": "s3,s4,s19,s24,s30: ink-outlined wooden board on a post with big painted numerals 1/2/3 and a red painted cross (the didn't mark) that stamps on; also a slate variant reading 1890"
+  },
+  {
+   "id": "lab_bench",
+   "kind": "set",
+   "why": "s28,s29: plain 1890 laboratory, bench, shallow tray of still water that takes the thin gold film, dropper bottle, plain window, wall gas lamp, slate board"
+  },
+  {
+   "id": "gentleman costume: rayleigh",
+   "kind": "character costume",
+   "why": "s28: plain dark suit, high stiff white collar and cuffs, full moustache, short dark hair, no wig; fallback hands-only dark sleeve with white cuff"
+  },
+  {
+   "id": "ship_at_sea option: flat",
+   "kind": "set option",
+   "why": "s5-s10: flat ink-outlined ship card and banded sea, level, no 3D swell, no pitch; deck rail and barrel"
   }
  ],
  "shots": [
+  {
+   "id": "s33",
+   "from": [
+    "h0",
+    0
+   ],
+   "start": 0.0,
+   "end": 1.96,
+   "words": "Same pond. Same oil. One side failed.",
+   "set": "clapham_pond",
+   "on_screen": "HOOK 1, the human's storyboard. A side-profile medium-wide shot from the grassy bank of Clapham pond. Franklin (grey side-parted hair, round spectacles, brown 18th-century coat) is drawn in true side view (facing side_left) and stands on the dry grassy RIGHT (leeward) shore, leaning forward, facing left toward the water. His one visible arm (the near arm, in a brown sleeve with a cuff and a fist that grips the cane) holds the thin cork-topped bamboo cane tipped out over the water in front of him and pours a thin gold thread from its open mouth. The pond is dark, choppy and wind-rippled, chop driving left to right. A strong wind blows the thin gold streak back to the right, onto the grass and mud of the shore at his feet. Expression: frustrated.",
+   "action": "He leans forward and pours; the thread leaves the cane and the wind bends it right and drives it back as thin gold streaks onto the bank at his feet; his brows pull down and his mouth turns down (expression frustrated). Hair and neck-cloth ends stream to the right.",
+   "framing": "Medium-wide, side-on, the whole of Franklin may show from the knees up, he is about 55% of the frame height with the water in the left 60% of the frame and the shore on the right; the spout of the cane is above the frame's 55% line, the pour and the film in the upper 60% of the frame. Water at the left, bank on the right with at least 60 px margin. Eye-level camera on the bank. Not a tight shot (side view is only drawn for medium or wide).",
+   "camera": "Slow push in, under 6%. Hard cut in from nothing at 0.0 s.",
+   "text": {
+    "string": "IT FAILED.",
+    "from": 1.04,
+    "to": 1.96,
+    "where": "upper third, one line, big white with black outline, inside the frame",
+    "note": "appears on the word 'failed' side of the line (voice: 'One side failed'); the human wanted it in the first 1.5 s, it is timed here to the words."
+   },
+   "assets": [
+    "clapham_pond",
+    "franklin",
+    "bamboo_cane"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s34",
+   "from": [
+    "h0",
+    7
+   ],
+   "start": 1.96,
+   "end": 3.07,
+   "words": "One side worked.",
+   "set": "clapham_pond",
+   "on_screen": "HOOK 2, smash cut. Franklin again in true side view (facing side_right) on dry land on the LEFT (windward) bank, pouring from the cane over the pond. This is the human's 'three-quarter-like angle': it is drawn as a side view because three_quarter_* is a weak head; the camera is placed at a slightly different height and angle from s33 (a little lower, a little closer) so that the cut reads as a new angle. A thin shimmering gold film spreads out from the cane's spout across the surface; where the film has passed the choppy water has gone calm, mirror-smooth, a glossy pale surface that reflects the sky.",
+   "action": "He pours steadily; the thin gold film opens at the spout and spreads away to the right with the wind, the chop in front of it shrinking back and the water behind its front edge going glass-smooth. Calm, satisfied face (neutral to a small satisfied_smile).",
+   "framing": "Medium-wide, side-on, Franklin about 55% of the frame height on the left third, facing right; the film and the mirror patch fill the middle and the right of the frame in the upper 60% of the frame. Camera a little lower than s33. If the side view cannot be placed, use the fallback from the plan: a low bank view with only a fist, cuff and the cane over the water and the spreading film (no face), and say so.",
+   "camera": "Slow push in, under 6%.",
+   "text": {
+    "string": "ONE SIDE WORKED.",
+    "from": 1.96,
+    "to": 3.07,
+    "where": "upper third, on two lines (ONE SIDE / WORKED.), big white with black outline, inside the frame"
+   },
+   "assets": [
+    "clapham_pond",
+    "franklin",
+    "bamboo_cane"
+   ],
+   "speaker_face_visible": null
+  },
   {
    "id": "s1",
    "from": [
     "h1",
     0
    ],
-   "start": 0.0,
-   "end": 2.1,
+   "start": 3.07,
+   "end": 5.17,
    "words": "Ben Franklin tried to calm a rough pond with",
    "set": "clapham_pond",
    "on_screen": "Franklin chest-up on the muddy bank of Clapham pond, front-on, spectacles, brown coat. His fist grips the thin cork-topped bamboo cane at the lower right; the cane rises from the fist to inside the frame, its foot below the bottom edge. Behind him the small pond is rough, grey chop driving left to right under a pale overcast sky; his neck-cloth ends and grey hair strands stream to screen right.",
@@ -44,14 +119,36 @@
     "h1",
     9
    ],
-   "start": 2.1,
-   "end": 4.73,
-   "words": "oil, and the wind blew it right back to shore.",
+   "start": 5.17,
+   "end": 6.58,
+   "words": "oil, and the wind blew it",
    "set": "clapham_pond",
-   "on_screen": "Low shot just above rough Clapham pond water, chop running left to right, dark grey-green water so the pale gold reads. A thin, translucent, pale-gold sheen lies on the water and is pressed against the muddy bank that fills the right edge strip. No cane, no hand, no person in this Shot.",
-   "action": "The sheen starts as a patch in the middle of the frame, spreads a little, then slides right along the water in the wind and piles up thin and streaky against the bank; the water at the left is rough again.",
-   "framing": "Low side-on view, camera about 0.2 m above the water, 35 mm. The sheen is at least a third of the frame width, in the lower middle, then at the right; the bank is a strip down the right 25% of the frame. Nothing touches a frame edge except the water and bank running off it; sheen at least 60 px from the top and bottom edges.",
-   "camera": "Slow drift right following the sheen to the bank; no zoom.",
+   "on_screen": "Low bank view of the pour, no face: only a fist, a short cuff and sleeve, and the thin cork-topped cane tipped out over choppy pond water from the grassy bank edge at the left. A thin gold thread falls from the open mouth of the cane to the water, and the gold film begins to open on the water at the foot of the thread. Grass blades in the near foreground. Wind drives the chop left to right.",
+   "action": "The cane tips, the thread falls and the thin film spreads from where it lands; the wind starts to push the film to the right.",
+   "framing": "Camera low (about 0.3 m above the grass) on the bank, 35 mm, looking across the water. The fist and cuff enter from the left edge at about 40% of the frame height; the cane runs to the right and down, its mouth at about 50% of the width; the film patch is at the lower middle, no more than 35% of the width, thin and translucent, no outline. Cuff, sleeve and fist all in frame and attached (no floating glove). The cane is thin, thinner than the fist. Key action stays above the caption band (nothing that must be seen below 62% of the frame height).",
+   "camera": "Static with a slow drift right, under 5%.",
+   "assets": [
+    "clapham_pond",
+    "bamboo_cane",
+    "franklin",
+    "water_surface_cutaway"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s35",
+   "from": [
+    "h1",
+    15
+   ],
+   "start": 6.58,
+   "end": 7.8,
+   "words": "right back to shore.",
+   "set": "clapham_pond",
+   "on_screen": "Low water-level view, rough chop running left to right toward a low muddy bank that is a strip down the right 35% of the frame (bank_rise). A thin, translucent, pale-gold film lies on the water and is pressed against the foot of the bank.",
+   "action": "The gold film slides right in the wind, is shoved against the foot of the bank, folds into thin streaky bands on the wet mud and grass and stays there; the rest of the water stays rough. One dry leaf tumbles right along the bank top.",
+   "framing": "Camera about 0.15 m above the water, 50 mm, looking right. The bank edge at about 65% of the width, the film at most 30% of the width, thin, no outline, not a disc or a slab. No cane, no person. Key action stays above the caption band (nothing that must be seen below 62% of the frame height).",
+   "camera": "Slow drift right, under 5%.",
    "assets": [
     "clapham_pond",
     "water_surface_cutaway"
@@ -64,18 +161,24 @@
     "h2",
     0
    ],
-   "start": 4.73,
-   "end": 6.23,
+   "start": 7.8,
+   "end": 9.3,
    "words": "There are three things he didn't do.",
    "set": "clapham_pond",
-   "on_screen": "Only the thin bamboo cane, upright, cork in, bold dark rings, and ONE fist and short cuff gripping its foot. The cane is thin (14 to 18 px wide at 540 px), thinner than the fist. No Franklin body, no second hand, no left arm: behind it only soft grey pond and sky.",
-   "action": "The fist taps the cane down three times; each tap lifts the cane about 25 px and drops it, and a small gold glint flashes on the cork.",
-   "framing": "Vertical close shot, cane centred. The cuff and sleeve rise straight up from the bottom edge (hand angle 90 degrees, forearm vertical, no sideways cuff), the fist about 120 px above the bottom edge; the cork about 80 px below the top edge. Only the right hand is placed; the Builder gives the left hand no entry and draws nothing at the bottom edge but the one sleeve.",
-   "camera": "Static, with a small tilt up the cane (under 5%).",
+   "on_screen": "A wooden numeral_board on a post stands in the grass of the pond bank: a plain board with three empty painted squares in a row. In the foreground right, one fist with a cuff and short sleeve grips the thin cork-topped bamboo cane upright; its foot is at the bottom edge. Soft pale pond and sky behind. No body, no face.",
+   "action": "The fist taps the cane on the ground three times; on each tap a red painted cross (the didn't mark) is stamped into the next square of the board, one, two, three; each tap lifts the cane about 25 px and drops it, with a gold glint on the cork.",
+   "framing": "Board at the left-centre, about 40% of the frame width and in the upper half; the fist at the right at about 45% of the frame height, 60 px from the right edge; the cane is 14 to 18 px wide at 540 px. Key action stays above the caption band (nothing that must be seen below 62% of the frame height).",
+   "camera": "Static, tiny push under 4%.",
+   "text": {
+    "string": "three red crosses on the board (a graphic that is part of the set, not a caption)",
+    "from": 8.57,
+    "to": 9.16
+   },
    "assets": [
     "clapham_pond",
     "bamboo_cane",
-    "franklin"
+    "franklin",
+    "numeral_board"
    ],
    "speaker_face_visible": null
   },
@@ -85,16 +188,23 @@
     "n1",
     0
    ],
-   "start": 6.23,
-   "end": 7.7,
-   "words": "One: he didn't discover it. Sailors",
-   "set": "study_room",
-   "on_screen": "Franklin head-and-shoulders at the study desk, front-on, window light shaft and shelves behind. No cane, no hands, no arms, no desk edge in frame.",
-   "action": "He shakes his head slowly, wry smile (wry_smile), then brow up (raised_brow).",
-   "framing": "Hard chest-up crop, set as in the passed Shots s1 and s11: focal 35 mm, camera 1.5 m in front of Franklin and level with his chest (about 1.4 m high), looking straight ahead, so the bottom edge cuts at his mid-chest just below the neck-cloth and his head is about 40% of the frame height; the shoulder line sits in the lower third; the Builder moves the camera sideways, not the figure, to place the face. Nothing below mid-chest is drawn in frame: no waist, no thighs, no shoes. Seated, so the camera is about 0.13 m lower. The sleeves are never in frame: arms and hands are out of the picture.",
-   "camera": "Slow push in.",
+   "start": 9.3,
+   "end": 10.76,
+   "words": "One: he didn't discover it.",
+   "set": "clapham_pond",
+   "on_screen": "The numeral_board stands large and square to the camera on the pond bank, a big white painted numeral 1 on a dark board, a post under it, pond and pale sky soft behind. No person. In the lower right one fist and short cuff (no body) holds the cane against the board's edge.",
+   "action": "A red painted cross (the didn't mark) is stamped over the 1 with a small thump and a dust puff; the numeral stays readable under it; the cane bumps the board once.",
+   "framing": "The board fills about 60% of the frame width, centred at 40% of the frame height, 80 px of free space each side; the numeral is 250 px tall or more. Key action stays above the caption band (nothing that must be seen below 62% of the frame height).",
+   "camera": "Slow push in, under 6%.",
+   "text": {
+    "string": "1 (painted numeral on the board) with the red cross",
+    "from": 9.3,
+    "to": 10.76
+   },
    "assets": [
-    "study_room",
+    "clapham_pond",
+    "numeral_board",
+    "bamboo_cane",
     "franklin"
    ],
    "speaker_face_visible": null
@@ -105,9 +215,9 @@
     "n1",
     5
    ],
-   "start": 7.7,
-   "end": 10.07,
-   "words": "had known for over a thousand years. In",
+   "start": 10.76,
+   "end": 13.13,
+   "words": "Sailors had known for over a thousand years.",
    "set": "ship_at_sea",
    "on_screen": "Open sea in daylight, an old wooden sailing ship under sail in side view, small drawn sailors on its deck as part of the set art. Behind the ship the water is a little rough.",
    "action": "The ship rolls over a long swell; one small sailor tips a jar over the rail and a thin pale-gold sheen opens on the water by the hull and smooths a patch of the swell.",
@@ -126,14 +236,35 @@
     "n2",
     0
    ],
-   "start": 10.07,
-   "end": 13.15,
-   "words": "the 7th century, a bishop gave travellers holy oil to",
+   "start": 13.13,
+   "end": 14.76,
+   "words": "In the 7th century, a bishop",
    "set": "ship_at_sea",
-   "on_screen": "A bishop (plain long robe with a stole, plain cap, simple chest cross) head-and-shoulders on a stone quay, front-on, a small boat and the sea soft behind him. He holds a small glass flask of gold oil in his fist at chest height, the other hand under it.",
-   "action": "His expression goes from neutral to a gentle smile; he lifts the flask a little toward us and the gold oil in it sloshes.",
-   "framing": "Head-and-shoulders close-up, bishop centred, cap top at least 50 px below the top edge, hair and cap at least 40 px from the left edge; the flask in his fist at the lower right, the whole flask inside the frame with its base at least 50 px above the bottom edge; his other hand under it also inside the frame. The bottom edge cuts at his mid-chest.",
-   "camera": "Gentle push in (under 8%) so margins hold at the end.",
+   "on_screen": "A bishop (plain long plum robe, cream stole, plain cap, small chest cross, no mitre) on a flat-drawn stone quay, seen side-on from slightly below, medium shot from the knees up so he is not a floating head; a flat-drawn sea and a plain small boat behind him under a grey sky. He holds the small glass flask of gold oil in his fist at chest height with a cuff and sleeve visible, the other hand under it.",
+   "action": "He lifts the flask a little; the gold oil in it sloshes; his face goes from neutral to a gentle smile.",
+   "framing": "Medium shot from a little below eye level, bishop about 60% of the frame height on the left half, the flask at about 40% of the frame height inside the frame with 50 px margin. The sea is a plain flat strip, no 3D swell. Key action stays above the caption band (nothing that must be seen below 62% of the frame height).",
+   "camera": "Slow push in, under 6%.",
+   "assets": [
+    "ship_at_sea",
+    "gentleman",
+    "oil_vessel"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s36",
+   "from": [
+    "n2",
+    6
+   ],
+   "start": 14.76,
+   "end": 16.31,
+   "words": "gave travellers holy oil to",
+   "set": "ship_at_sea",
+   "on_screen": "Over the shoulder of two travellers (new). Two small flat-drawn travellers in dark hooded cloaks (gentleman, costume brownrigg and pringle, hats on) stand at the right on the quay, facing the bishop at the left of the frame; the bishop's sleeve, cuff and fist at the left offer the little flask of gold oil to the nearer traveller, whose cloaked hand is stretched to take it. A grey flat sea behind, the sky beginning to darken.",
+   "action": "The bishop's fist holds out the flask, the traveller's hand closes on it; the travellers glance up at the darkening sky.",
+   "framing": "Medium shot, the flask exactly at the middle of the frame at about 38% of the frame height, both hands touch it; the two travellers from the waist up on the right third, the bishop's arm coming in from the left edge; at least 50 px margins. No whole standing bodies.",
+   "camera": "Slow push in on the flask, under 6%.",
    "assets": [
     "ship_at_sea",
     "gentleman",
@@ -145,16 +276,16 @@
    "id": "s7",
    "from": [
     "n2",
-    10
+    11
    ],
-   "start": 13.15,
-   "end": 14.53,
+   "start": 16.31,
+   "end": 17.6,
    "words": "calm a storm at sea.",
    "set": "ship_at_sea",
-   "on_screen": "Low shot just above a stormy grey sea, big swells, dark clouds. A small gold drop falls from the top edge; far behind, a small ship rolls on the swell.",
-   "action": "The drop lands and a pale-gold sheen opens; the swell inside it flattens into a smooth glossy patch while the swell around it stays rough.",
-   "framing": "Low side-on view, 35 mm. The sea fills the lower two thirds and clouds the top third; the ship is small at the far horizon, 60 px from every edge. The sheen is at most 30% of the frame width, centred in the lower half: only a faint, translucent, thin gold tint with a soft edge and NO outline, NO solid fill, so the swell texture shows through it and goes smooth inside it.",
-   "camera": "Quick push in on the patch.",
+   "on_screen": "A STORM: flat-drawn dark sky, heavy dark clouds, big drawn swells with white caps in the same ink-outlined flat style as the other scenes (no 3D ocean). Far away on the swell, one small flat ship rides level. The traveller's hand-held flask is tipped and a small gold drop falls from the top edge to the sea.",
+   "action": "The drop lands and a thin pale-gold sheen opens; inside it the big swell flattens into a smooth glossy patch while the sea around it stays rough.",
+   "framing": "Eye-level, horizon at 45% of the frame height, the drop falls in the left of the frame to a patch about 30% of the frame width, no outline, the ship small on the right third. Nothing is tilted: horizon level. Key action stays above the caption band (nothing that must be seen below 62% of the frame height).",
+   "camera": "Static.",
    "assets": [
     "ship_at_sea",
     "water_surface_cutaway"
@@ -167,14 +298,14 @@
     "n3",
     0
    ],
-   "start": 14.53,
-   "end": 16.76,
-   "words": "In Franklin's own day, a Dutch captain poured",
+   "start": 17.6,
+   "end": 19.83,
+   "words": "In Franklin's own day, a Dutch captain",
    "set": "ship_at_sea",
-   "on_screen": "A Dutch captain (dark coat, broad flat hat, 18th-century) chest-up at his ship's rail, front-on, rigging and grey sea behind him. He holds a stout jar of olive oil against his chest, both fists wrapped round it.",
-   "action": "His brows draw together (intent); he looks down at the sea and then back to us, gripping the jar.",
-   "framing": "Medium close-up: the captain's hat brim at least 50 px from both side edges (hat no wider than 65% of the frame), face in the upper third; the stout jar held in both fists against his chest, the whole jar and both fists inside the frame, jar base at least 50 px above the bottom edge.",
-   "camera": "Gentle push in (under 8%); margins must hold at the end.",
+   "on_screen": "The Dutch captain (dark navy coat, red waistcoat, broad flat black hat) at a flat-drawn wooden deck rail, side-on medium shot from the waist up, a wooden barrel and a rope coil beside him on the deck, a flat grey sea and a stormy sky behind. He holds the stout olive-oil jar in both fists against his chest.",
+   "action": "He looks out at the rising sea, brows pulled down (intent), then lifts the jar toward the rail.",
+   "framing": "Medium, captain at the right third about 60% of the frame height facing left, the barrel at the lower left, rail horizontal across the frame at 60%; level horizon, nothing upside down or pitched. Key action stays above the caption band (nothing that must be seen below 62% of the frame height).",
+   "camera": "Slow push in, under 6%.",
    "assets": [
     "ship_at_sea",
     "gentleman",
@@ -188,19 +319,18 @@
     "n3",
     7
    ],
-   "start": 16.76,
-   "end": 18.86,
-   "words": "olive oil into the Indian Ocean to",
+   "start": 19.83,
+   "end": 21.5,
+   "words": "poured olive oil into the Indian",
    "set": "ship_at_sea",
-   "on_screen": "Tall view of a ship's rail at the top and, below it, a stormy Indian Ocean. A dark sleeve, cuff and fist (no head, no body, no face) hold the stoppered jar tipped over the rail, and a thin gold stream falls from the jar's mouth to the sea below.",
-   "action": "The stream falls; a faint pale-gold sheen opens on the water under it and the swell near it goes smooth.",
-   "framing": "Camera 1.2 m from the jar at 35 mm, tilted down about 25 degrees. The rail is a thin strip (at most 15% of the frame height) at the top; the sea fills the lower two thirds or more. The fist and jar are in the upper middle, at least 100 px below the top edge and 80 px from the right edge (the sleeve may run off the right edge). The stream falls to the lower left; the sheen is at most 35% of the frame width, a translucent tint with no outline.",
-   "camera": "Slow tilt down following the stream; small (under 6%).",
+   "on_screen": "Close side view at the flat-drawn deck rail, camera level and upright: a dark navy sleeve, cuff and fist (no head, no face) holds the terracotta jar tipped over the wooden rail from the left edge; a thin gold stream pours from the jar's mouth down to the dark stormy flat sea below. A barrel corner at the lower left.",
+   "action": "The jar tips, the stream pours; where it lands a thin gold sheen opens and the swell there goes smooth.",
+   "framing": "Rail a thin strip at 38% of the frame height, the jar at 30%, the sea fills the lower 60% as a flat banded sea with white caps; the fist and jar 100 px from the left and top edges; level, nothing upside down. Key action stays above the caption band (nothing that must be seen below 62% of the frame height).",
+   "camera": "Static, tiny tilt down under 4%.",
    "assets": [
     "ship_at_sea",
     "oil_vessel",
-    "gentleman",
-    "water_surface_cutaway"
+    "gentleman"
    ],
    "speaker_face_visible": null
   },
@@ -208,16 +338,16 @@
    "id": "s10",
    "from": [
     "n3",
-    14
+    13
    ],
-   "start": 18.86,
-   "end": 20.5,
-   "words": "save his ship in a storm.",
+   "start": 21.5,
+   "end": 23.57,
+   "words": "Ocean to save his ship in a storm.",
    "set": "ship_at_sea",
-   "on_screen": "Wide, eye-level view of the old ship rolling in a storm. Around its hull a thin pale-gold translucent sheen has opened a smooth patch; beyond the patch the sea is rough.",
-   "action": "The ship's roll eases inside the smooth patch while waves slam the rough sea beyond.",
-   "framing": "Eye-level, focal 50 mm, so the sea reads as distant swell and no near-water texture is stretched: the horizon at about 40% from the top, the ship at the centre with 60 px of clear space on every side, sea below it in the lower 60%. Sheen at most 40% of the frame width, no outline, no solid fill.",
-   "camera": "Slow pull back and tilt down.",
+   "on_screen": "Wide, eye-level flat-drawn ship with sails, upright and level on a flat-drawn stormy sea under dark clouds: the whole hull is inside the frame. Around the ship a smooth, glossy, calm patch in a thin pale-gold sheen has opened; beyond the patch the sea is rough with white caps and big swell.",
+   "action": "The calm patch widens around the hull; the ship's roll eases inside it, a small gold glint on the water; the waves beyond keep slamming. A tiny sailor on deck lifts an arm.",
+   "framing": "Ship centred at the right half at about 40% of the frame height, 50 px from the right edge; the patch about 55% of the frame width; horizon level at 45%. The ship is not pitched. Key action stays above the caption band (nothing that must be seen below 62% of the frame height).",
+   "camera": "Slow drift right, under 5%.",
    "assets": [
     "ship_at_sea",
     "water_surface_cutaway"
@@ -230,8 +360,8 @@
     "n4",
     0
    ],
-   "start": 20.5,
-   "end": 22.93,
+   "start": 23.57,
+   "end": 26.0,
    "words": "What Franklin actually did was test it.",
    "set": "clapham_pond",
    "on_screen": "Franklin waist-up on the right bank of Clapham pond, front-on, cane in his fist at his side. The small pond lies behind him, chop moving left to right.",
@@ -251,9 +381,9 @@
     "n4",
     7
    ],
-   "start": 22.93,
-   "end": 24.42,
-   "words": "On the leeward side of the pond, the",
+   "start": 26.0,
+   "end": 27.48,
+   "words": "On the leeward side of the pond,",
    "set": "clapham_pond",
    "on_screen": "High wide view across Clapham pond. Chop runs steadily left to right; dry leaves tumble along the dirt path in the same direction. Franklin, small and far, stands on the right bank with the cane. The right bank is the leeward bank.",
    "action": "Chop marches across the pond to the right bank; leaves skip over the grass the same way.",
@@ -272,9 +402,9 @@
     "n4",
     14
    ],
-   "start": 24.42,
-   "end": 26.33,
-   "words": "side the wind blows toward,",
+   "start": 27.48,
+   "end": 29.4,
+   "words": "the side the wind blows toward,",
    "set": "clapham_pond",
    "on_screen": "Close on Franklin's head and shoulders, right (leeward) bank, front-on. The wind hits his left side: neck-cloth ends and grey hair strands stream to the right. Over his left shoulder, in the left half of the frame, the pond's chop runs to the muddy bank and a dead leaf skids along the bank edge in the lower left.",
    "action": "His face changes from calm (neutral, 0 to 0.8 s) to a clear frown (thoughtful, from 0.9 s), a small head tilt; his hair and neck-cloth ends flutter. The dead leaf starts in the lower LEFT of the frame and skids along the bank edge to the lower RIGHT, so it clearly moves right with the wind.",
@@ -293,8 +423,8 @@
     "n4",
     20
    ],
-   "start": 26.33,
-   "end": 28.43,
+   "start": 29.4,
+   "end": 31.5,
    "words": "the wind pushed the oil back to shore.",
    "set": "clapham_pond",
    "on_screen": "Low shot at water level looking right: the muddy bank is a low earth rise that fills the right 35% of the frame as a strip running down the whole frame, rough chop on the water to its left. A thin, translucent pale-gold film lies on the water.",
@@ -313,14 +443,14 @@
     "n5",
     0
    ],
-   "start": 28.43,
-   "end": 31.22,
-   "words": "On the windward side, the side the wind blows from, the",
+   "start": 31.5,
+   "end": 32.93,
+   "words": "On the windward side, the side",
    "set": "clapham_pond",
-   "on_screen": "Franklin chest-up on the left bank of Clapham pond, front-on. His fist, held close to his body at chest height, tips the thin cane toward the right with its cork out; a thin gold thread falls from the cane's mouth to the pond water at the lower right. The wind comes from the left: neck-cloth ends and hair stream right; the chop runs right across the pond behind him.",
-   "action": "He tips the cane and the thread falls onto the water; he watches it with wide eyes (watching).",
-   "framing": "Hard chest-up crop, set as in the passed Shots s1 and s11: focal 35 mm, camera 1.5 m in front of Franklin and level with his chest (about 1.4 m high), looking straight ahead, so the bottom edge cuts at his mid-chest just below the neck-cloth and his head is about 40% of the frame height; the shoulder line sits in the lower third; the Builder moves the camera sideways, not the figure, to place the face. Nothing below mid-chest is drawn in frame: no waist, no thighs, no shoes. Face centre at about 32% of the width, hair at least 60 px from the left edge. The one fist is at about 58% of the width, close to the body (no arm reaching out), the cane tilted about 35 degrees down to the right; the camera tilts down about 10 degrees so the pond surface fills the lower right and the thread lands there at about 75% of the width. Only one hand is in frame.",
-   "camera": "Slow push in, under 5%.",
+   "on_screen": "Franklin in true side view (side_right) on the dry grass of the LEFT (windward) bank, medium-wide, leaning forward a little, one near arm and fist (cuff) holding the thin cork-topped cane out over the pond in front of him, cork out, a thin gold thread falling from the mouth to the water. The wind comes from behind him on the left: neck-cloth ends and hair stream to the right, away from the bank. The pond is at the right of the frame.",
+   "action": "He tips the cane, the thread falls and a thin glossy gold film opens on the water and begins to move away from him; he watches (watching).",
+   "framing": "Medium-wide, side-on, Franklin about 55% of the frame height on the left third facing right; the spout of the cane above the 55% line, the film in the middle right; 60 px margins. Not tight, no front-on face. Key action stays above the caption band (nothing that must be seen below 62% of the frame height).",
+   "camera": "Slow push in, under 6%.",
    "assets": [
     "clapham_pond",
     "franklin",
@@ -329,14 +459,34 @@
    "speaker_face_visible": null
   },
   {
+   "id": "s37",
+   "from": [
+    "n5",
+    6
+   ],
+   "start": 32.93,
+   "end": 34.13,
+   "words": "the wind blows from,",
+   "set": "clapham_pond",
+   "on_screen": "Low bank-level view looking along the windward bank: grass blades and dry leaves in the foreground blowing to the right, the pond at the right with chop; a thin gold thread from the top-left corner falls to the water. Wind cues: leaves tumbling, grass bent right, chop running right. No person.",
+   "action": "Leaves skip and tumble to the right across the grass; the gold thread bends right as it falls and a thin film opens and drifts away from the bank.",
+   "framing": "Camera 0.3 m above the grass, 35 mm; the thread falls at about 35% of the frame width; the leaves along the lower third; film at the middle right; no person, no cane in frame. Key action stays above the caption band (nothing that must be seen below 62% of the frame height).",
+   "camera": "Slow drift right, under 5%.",
+   "assets": [
+    "clapham_pond",
+    "water_surface_cutaway"
+   ],
+   "speaker_face_visible": null
+  },
+  {
    "id": "s16",
    "from": [
     "n5",
-    11
+    10
    ],
-   "start": 31.22,
-   "end": 34.47,
-   "words": "oil spread across the pond until it reached the far side.",
+   "start": 34.13,
+   "end": 36.4,
+   "words": "the oil spread across the pond until it reached",
    "set": "clapham_pond",
    "on_screen": "High wide view over the whole of Clapham pond from above the left bank: the entire pond, rim all round, is in frame with the water. A thin translucent pale-gold film starts at the left rim and a glossy calm patch grows behind its front edge.",
    "action": "The film spreads across the pond from left to right with the wind; the chop in front of it shrinks back until the front edge touches the far right bank and the whole patch lies smooth.",
@@ -349,13 +499,33 @@
    "speaker_face_visible": null
   },
   {
+   "id": "s38",
+   "from": [
+    "n5",
+    19
+   ],
+   "start": 36.4,
+   "end": 37.54,
+   "words": "the far side.",
+   "set": "clapham_pond",
+   "on_screen": "Low view across the water to the FAR (right) bank: the water is mirror-smooth and glossy, reflecting the pale sky, with a thin pale-gold film edge lying at the foot of the far bank. Bare oaks and the far bank are reflected. One small gold glint on the film edge. No person.",
+   "action": "The front edge of the film glides to the far bank and stops; the last ripples die out and the surface goes glass-smooth; the glint blinks.",
+   "framing": "Camera 0.15 m above the water, 50 mm; horizon at 45% of the frame height; the far bank a thin strip at the top-middle; the water fills the lower 55%. Key action stays above the caption band (nothing that must be seen below 62% of the frame height).",
+   "camera": "Static, slow push in under 4%.",
+   "assets": [
+    "clapham_pond",
+    "water_surface_cutaway"
+   ],
+   "speaker_face_visible": null
+  },
+  {
    "id": "s17",
    "from": [
     "n5",
     22
    ],
-   "start": 34.47,
-   "end": 35.9,
+   "start": 37.54,
+   "end": 38.97,
    "words": "One teaspoon calmed it.",
    "set": "clapham_pond",
    "on_screen": "A silver teaspoon, big, held by its handle in a fist, centred; the cuff and a short forearm rise from the bottom edge, no body behind it. The spoon is held at about 45 degrees up to the right with the bowl at the middle of the frame, gold oil in the bowl. Behind it, soft, the pond with a glossy calm patch.",
@@ -375,8 +545,8 @@
     "d1",
     0
    ],
-   "start": 35.9,
-   "end": 38.58,
+   "start": 38.97,
+   "end": 41.65,
    "words": "Perhaps half an acre, as smooth as a looking-glass.",
    "set": "clapham_pond",
    "on_screen": "Franklin chest-up in the lower half on the bank of Clapham pond, facing the lens, spectacles, brown coat, thin cork-topped cane upright in his fist at his side. Behind him the pond: a smooth glossy patch with a thin gold edge, chop only at the far rim.",
@@ -397,18 +567,24 @@
     "n6",
     0
    ],
-   "start": 38.58,
-   "end": 40.51,
-   "words": "Two: he didn't keep it secret. He",
+   "start": 41.65,
+   "end": 43.58,
+   "words": "Two: he didn't keep it secret.",
    "set": "derwent_water",
-   "on_screen": "Franklin head-and-shoulders on the Derwent Water shore, front-on, holding the thin cane up beside his face in ONE fist at the right, cork in. His other hand is out of the frame. Behind him only soft blue lake and fells, no pebble shore edge.",
-   "action": "He lifts the cane toward us with a wry smile, then shakes his head 'no' and smiles.",
-   "framing": "Hard chest-up crop, set as in the passed Shots s1 and s11: focal 35 mm, camera 1.5 m in front of Franklin and level with his chest (about 1.4 m high), looking straight ahead, so the bottom edge cuts at his mid-chest just below the neck-cloth and his head is about 40% of the frame height; the shoulder line sits in the lower third; the Builder moves the camera sideways, not the figure, to place the face. Nothing below mid-chest is drawn in frame: no waist, no thighs, no shoes. Face centre at 52% of the width, the wig flaps at least 70 px from the left edge; fist and cane at 78%, at least 60 px from the right edge. The camera looks level across the lake so no shoreline strip shows in the lower frame; lake and fells fill the background.",
-   "camera": "Static or a push under 3%, so the wig flaps never near the left edge.",
+   "on_screen": "At the Derwent Water shore, soft blue lake and fells behind. The numeral_board at the left stands large with a big white numeral 2 on a dark board. At the right, one fist and cuff (no body, no face) hold up the thin cork-topped cane. A red painted cross (the didn't mark) is stamped over the 2.",
+   "action": "The red cross is stamped over the 2; the cane is lifted from the right toward the board, then waved side to side as a 'no'.",
+   "framing": "Board at the left, about 45% of the frame width, centred at 40% of the frame height, numeral 250 px tall or more; fist and cane at the right third, 60 px from the right edge; one hand only. Key action stays above the caption band (nothing that must be seen below 62% of the frame height).",
+   "camera": "Slow push in, under 5%.",
+   "text": {
+    "string": "2 (painted numeral on the board) with the red cross",
+    "from": 41.65,
+    "to": 43.58
+   },
    "assets": [
     "derwent_water",
-    "franklin",
-    "bamboo_cane"
+    "numeral_board",
+    "bamboo_cane",
+    "franklin"
    ],
    "speaker_face_visible": null
   },
@@ -418,9 +594,9 @@
     "n6",
     6
    ],
-   "start": 40.51,
-   "end": 42.86,
-   "words": "carried oil in the hollow top of his cane, and",
+   "start": 43.58,
+   "end": 45.93,
+   "words": "He carried oil in the hollow top of his cane,",
    "set": "derwent_water",
    "on_screen": "Extreme close-up of the upper end of the cane held upright in a fist: bold dark rings, the cork on top, and the cork twisting out of the hollow top, a bead of gold oil forming on the rim. The cane is the same thin cane as in the other Shots (no wider than the fist). Soft lake behind. No cut-away window.",
    "action": "The cork twists and lifts out a little; a bead of gold wells at the rim and trembles.",
@@ -439,14 +615,14 @@
     "n6",
     16
    ],
-   "start": 42.86,
-   "end": 45.16,
-   "words": "showed it to friends at Derwent Water. The",
+   "start": 45.93,
+   "end": 47.19,
+   "words": "and showed it to friends at",
    "set": "derwent_water",
-   "on_screen": "Derwent Water. Franklin chest-up on the right third, front-on, one fist close to his body holding the cane tipped over the lake toward the left, cork out; a thin gold thread falls from its mouth onto the LAKE water. Far away at the left, three tiny friends in 18th-century coats stand on the shore, each under 10% of the frame height.",
-   "action": "The gold thread falls; a faint ring opens on the water; the friends lean forward a little.",
-   "framing": "Hard chest-up crop, set as in the passed Shots s1 and s11: focal 35 mm, camera 1.5 m in front of Franklin and level with his chest (about 1.4 m high), looking straight ahead, so the bottom edge cuts at his mid-chest just below the neck-cloth and his head is about 40% of the frame height; the shoulder line sits in the lower third; the Builder moves the camera sideways, not the figure, to place the face. Nothing below mid-chest is drawn in frame: no waist, no thighs, no shoes. Face centre at about 70% of the width. The fist at about 55%, the cane tilted about 40 degrees to the left so its mouth is at about 40% of the width; the camera tilts down 10 degrees so the lake fills the lower left and the thread lands at about 38%. The three friends are small and far, in a group at about 18% to 30% of the width and about 45% of the height on the far shore, at least 60 px from the left edge. The other hand is not in frame; nothing touches an edge.",
-   "camera": "Static or a push under 4%.",
+   "on_screen": "Derwent Water. Franklin in true side view (side_right) on the left shore, medium-wide, one near arm and fist holding the cane tipped over the lake toward the right, cork out, a thin gold thread falling from its mouth onto the LAKE water. At the right, on the shore, three small friends (gentleman, costumes pringle, brownrigg, grey) from the waist up, leaning in to watch.",
+   "action": "The gold thread falls; a faint ring opens on the lake; the three friends lean forward.",
+   "framing": "Franklin at the left third about 55% of the frame height; the spout above the 55% line; friends small at the right third (each under 25% of the frame height), inside the frame. No front-on face. Key action stays above the caption band (nothing that must be seen below 62% of the frame height).",
+   "camera": "Slow push in, under 5%.",
    "assets": [
     "derwent_water",
     "franklin",
@@ -457,18 +633,39 @@
    "speaker_face_visible": null
   },
   {
+   "id": "s39",
+   "from": [
+    "n6",
+    22
+   ],
+   "start": 47.19,
+   "end": 48.23,
+   "words": "Derwent Water.",
+   "set": "derwent_water",
+   "on_screen": "Wide establishing view of Derwent Water: the grey-blue lake, wooded fells in layers, reed clumps, the pebble shore in the foreground. Four tiny figures stand together on the shore at the left third (Franklin in brown among three friends), a thin gold glint on the lake in front of them. No close faces.",
+   "action": "Cloud shadows slide over the fells; the reeds sway; the tiny figures lean toward the glint.",
+   "framing": "Wide, camera at eye level, horizon at 45% of the frame height; the figures under 15% of the frame height. Key action stays above the caption band (nothing that must be seen below 62% of the frame height).",
+   "camera": "Slow push in, under 6%.",
+   "assets": [
+    "derwent_water",
+    "franklin",
+    "gentleman"
+   ],
+   "speaker_face_visible": null
+  },
+  {
    "id": "s22",
    "from": [
     "n6",
     24
    ],
-   "start": 45.16,
-   "end": 46.63,
-   "words": "Reverend James Farish",
+   "start": 48.23,
+   "end": 49.7,
+   "words": "The Reverend James Farish",
    "set": "derwent_water",
-   "on_screen": "Wide view of the Derwent Water pebble shore under the fells. One small figure in a black hat and long dark coat (the Reverend James Farish) stands alone at the water's edge, seen from the front, tiny against the lake.",
-   "action": "He stands still and turns his head slowly toward the lake; reeds sway a little.",
-   "framing": "Wide, the figure is under 15% of the frame height, at the lower left third (about 28% of the width, feet at about 72% of the height), his feet at the waterline, not behind the pebbles. Lake and fells fill the frame; 60 px margins.",
+   "on_screen": "The Reverend James Farish (gentleman, costume minister: black hat, long dark coat) at the pebble shore of Derwent Water, medium shot from the waist up, seen from a slightly low angle against the pale bright sky and lake so that his dark shape stands clear of the background (strong light-dark contrast). He holds one hand up to his chin.",
+   "action": "He turns his head slowly toward the lake, brows rising (listening), as if told something.",
+   "framing": "Medium shot, Farish at the middle of the frame about 55% of the frame height; plain pale sky behind his head, no reeds or shapes crossing his face; margins 60 px. Key action stays above the caption band (nothing that must be seen below 62% of the frame height).",
    "camera": "Slow push in, under 5%.",
    "assets": [
     "derwent_water",
@@ -482,14 +679,14 @@
     "n6",
     28
    ],
-   "start": 46.63,
-   "end": 48.37,
+   "start": 49.7,
+   "end": 51.44,
    "words": "heard of it, and could not believe it.",
    "set": "study_room",
-   "on_screen": "Study desk: a big open letter with squiggled, unreadable handwriting lies on the desk in the foreground, wholly inside the frame, and a lit candle in a holder at the desk's right, its flame clear. No quill. Small at the window at the back, to the left of the desk's end so no desk hides him, the black-hatted minister stands, whole figure in frame.",
-   "action": "He lowers his chin and shakes his head slowly; the candle flame flickers; the letter's edge lifts slightly.",
-   "framing": "The letter at the lower centre, at least 60 px from the bottom and left edges; the candle at about 72% of the width, at least 80 px from the right edge; the minister at about 22% of the width, under 20% of the frame height, whole figure in frame with his feet visible above the floor line and 60 px margins.",
-   "camera": "Slow push in on the letter, small (under 8%) so margins hold.",
+   "on_screen": "Study. A big open letter with squiggled unreadable handwriting lies FLAT on the desk top in the foreground, wholly inside the frame (the sheet lies on the desk, not standing up). Behind the desk, Farish (gentleman, costume minister: black hat, long dark coat) stands at the window wall, seen from the waist up and clear against the bright window and its light shaft (the camera faces the window wall so the bright window is his background, not the bookshelf). A lit candle at the right end of the desk, its flame clear.",
+   "action": "He lowers his chin, his brows draw together and rise, and he shakes his head slowly side to side (intent, then surprised); the candle flame flickers; the letter's edge lifts slightly.",
+   "framing": "Medium shot at desk height: the letter lies at the lower third on the desk (lean 90, flat), Farish at the upper middle at about 45% of the frame height (believable scale: he is a full-size man, his hands on the desk edge beside the letter); the bright window behind him is much lighter than his coat; no bookshelf behind his head. Key action stays above the caption band (nothing that must be seen below 62% of the frame height). The letter is at about 60% of the frame height at most.",
+   "camera": "Slow push in, under 5%.",
    "assets": [
     "study_room",
     "letter",
@@ -503,14 +700,40 @@
     "n7",
     0
    ],
-   "start": 48.37,
-   "end": 50.35,
-   "words": "Three: he didn't measure a molecule. He",
+   "start": 51.44,
+   "end": 52.61,
+   "words": "Three: he didn't measure a",
    "set": "clapham_pond",
-   "on_screen": "Very low close view at the surface of a pond, side on: a thin pale-gold film lies on dark water along the middle of the frame, and five small gold dots rest on and in the film in an even row. The background is plain dark water and soft grey sky only: no tank, no wall, no frame, no tiles.",
-   "action": "The film's edge shimmers; the dots hold still while a few ripples fade beyond the film's edge.",
-   "framing": "Camera about 0.05 m above the water at 50 mm. The film crosses the middle of the frame, its end at about 70% of the width; the dots sit on the film line, evenly spaced, the first at least 80 px from the left edge; no black bar at the top or bottom (the dark water and sky fill the frame).",
-   "camera": "Static.",
+   "on_screen": "The numeral_board on the pond bank, big white numeral 3 on the dark board, large, square to the camera; pond and pale sky soft behind. No person. In the lower right a fist and cuff (no body) rests on the board's edge.",
+   "action": "A red painted cross (the didn't mark) is stamped over the 3 with a small thump and dust puff; the numeral stays readable under it.",
+   "framing": "Board about 60% of the frame width, centred at 40% of the frame height, numeral 250 px tall or more, 80 px of free space each side. Key action stays above the caption band (nothing that must be seen below 62% of the frame height).",
+   "camera": "Slow push in, under 6%.",
+   "text": {
+    "string": "3 (painted numeral on the board) with the red cross",
+    "from": 51.44,
+    "to": 52.61
+   },
+   "assets": [
+    "clapham_pond",
+    "numeral_board",
+    "franklin"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s40",
+   "from": [
+    "n7",
+    5
+   ],
+   "start": 52.61,
+   "end": 54.09,
+   "words": "molecule. He gave only",
+   "set": "clapham_pond",
+   "on_screen": "The molecule beat: a zoom into the surface of pond water. A very thin, very faint, translucent pale-gold film covers the water like a skin of light; the camera goes in until the film is a hair-thin layer on dark water seen from the side, with the sky reflected in it. No discs, no dots, no ruler, no numbers, no measuring cue.",
+   "action": "The camera slides in toward the surface; the film shimmers and its edge gets thinner and thinner into a bright line as we zoom, then holds, shimmering.",
+   "framing": "Very low side view at the water surface, the film a thin horizontal band at 45% of the frame height spanning 70% of the width, dark water below it, soft pale sky above; no outline, not a slab. Key action stays above the caption band (nothing that must be seen below 62% of the frame height).",
+   "camera": "A smooth push in of about 30% over the Shot, ending on the thin line.",
    "assets": [
     "clapham_pond",
     "water_surface_cutaway"
@@ -521,11 +744,11 @@
    "id": "s25",
    "from": [
     "n7",
-    6
+    9
    ],
-   "start": 50.35,
-   "end": 52.62,
-   "words": "gave only the teaspoon and the half acre,",
+   "start": 54.09,
+   "end": 55.69,
+   "words": "the teaspoon and the half acre,",
    "set": "clapham_pond",
    "on_screen": "Franklin chest-up at the left of Clapham pond, front-on, holding the silver teaspoon upright beside his face in one fist, bowl up, a gold bead on its lip. The pond with its calm patch lies soft behind him. No cane.",
    "action": "He holds the spoon steady and gives a small satisfied smile; the calm patch behind him is clear.",
@@ -544,14 +767,14 @@
     "n7",
     15
    ],
-   "start": 52.62,
-   "end": 53.72,
+   "start": 55.69,
+   "end": 56.79,
    "words": "but never worked out how",
    "set": "derwent_water",
-   "on_screen": "Franklin head-and-shoulders on the Derwent Water shore, front-on, the cane's cork top held in his fist in front of his chin, lake soft behind.",
-   "action": "He tilts his head and frowns a little in thought (thoughtful), brow up, looking at the cane top.",
-   "framing": "Hard chest-up crop, set as in the passed Shots s1 and s11: focal 35 mm, camera 1.5 m in front of Franklin and level with his chest (about 1.4 m high), looking straight ahead, so the bottom edge cuts at his mid-chest just below the neck-cloth and his head is about 40% of the frame height; the shoulder line sits in the lower third; the Builder moves the camera sideways, not the figure, to place the face. Nothing below mid-chest is drawn in frame: no waist, no thighs, no shoes. Even tighter: the bottom edge at his upper chest, just below the neck-cloth, so only the right fist is in frame (at about 66% of the width and chin level, 80 px from the right edge); the left hand and arm are below the crop. The cane's cork top is in the fist in front of his chin; no other part of the cane shows below the fist.",
-   "camera": "Slow push in.",
+   "on_screen": "Only a fist, a short cuff and sleeve holding the cork top of the thin bamboo cane at chin height, seen from slightly below with the soft lake and a pale sky behind; no face, no body. The cane top's dark rings and cork are clear.",
+   "action": "The fist turns the cane a little, slides up and down once and stops, thinking; a small gold glint on the cork.",
+   "framing": "Fist at the middle of the frame at about 38% of the frame height, the cane's cork 150 px below the top edge, the cane running down off the bottom edge; 100 px clear each side. Key action stays above the caption band (nothing that must be seen below 62% of the frame height).",
+   "camera": "Slow push in, under 5%.",
    "assets": [
     "derwent_water",
     "franklin",
@@ -565,8 +788,8 @@
     "n7",
     20
    ],
-   "start": 53.72,
-   "end": 55.0,
+   "start": 56.79,
+   "end": 58.07,
    "words": "thin the oil was.",
    "set": "clapham_pond",
    "on_screen": "Low side view of the Clapham pond surface at dusk: dark glassy water, a bank with a grass line and bare tree shapes far behind, and a very thin, faint, translucent pale-gold film on the water, its edge nearly invisible.",
@@ -585,16 +808,21 @@
     "n8",
     0
    ],
-   "start": 55.0,
-   "end": 56.1,
+   "start": 58.07,
+   "end": 59.17,
    "words": "Lord Rayleigh did that, in",
-   "set": "study_room",
-   "on_screen": "A wide study tableau: in the foreground left a desk with a lit candle, a window at the back with a clear light shaft falling across the room with a few dust motes, shelves of books. One tiny distant figure (about 12% of the frame height), seated behind a second desk at the back (grey coat; lap hidden), is the only person. No hands visible.",
-   "action": "The candle flame flickers; dust motes drift in the light shaft; the seated figure leans slightly toward the desk.",
-   "framing": "Wide shot, the figure small and far at the back of the room, centred, under 15% of the frame height; the candle in the foreground inside the frame; the light shaft from the upper window to the floor; 40 px margins.",
-   "camera": "Very slow push in; the figure stays small.",
+   "set": "lab_bench",
+   "on_screen": "A different scene that reads as 1890: a plain, bare laboratory (no wigs, no candles, no bookshelves): a pale-grey wall with a tall plain window, a long plain wooden bench with a shallow white tray of still water at its middle, a clear glass dropper bottle and a glass jar, a small gas lamp on the wall. Lord Rayleigh stands at the bench, seen from the knees up and side-on, in a plain dark suit with a high stiff white collar, a full moustache, short dark hair, no wig, no hat, one fist holding the dropper above the tray, the other hand resting on the bench.",
+   "action": "He leans a little over the tray; the dropper rises over the water; he looks down at the tray (reading).",
+   "framing": "Medium-wide, camera at bench height, Rayleigh at the left third about 55% of the frame height, the tray at the middle of the frame at about 50% of the frame height, a slate board painted 1890 hangs on the wall at the right; margins 60 px. Not a tiny head, not a peeking head, no candles. Key action stays above the caption band (nothing that must be seen below 62% of the frame height).",
+   "camera": "Slow push in, under 6%.",
+   "text": {
+    "string": "1890 (painted on the slate board in the set)",
+    "from": 59.02,
+    "to": 60.19
+   },
    "assets": [
-    "study_room",
+    "lab_bench",
     "gentleman"
    ],
    "speaker_face_visible": null
@@ -605,17 +833,37 @@
     "n8",
     5
    ],
-   "start": 56.1,
-   "end": 58.57,
-   "words": "1890, more than a century later. Franklin",
-   "set": "clapham_pond",
-   "on_screen": "Clapham pond empty in late warm amber light: bare oaks, the water glassy. At the left-centre, one oak, its whole trunk inside the frame, and the thin ringed cane with its cork top leaning against that trunk, still-life: the cane is dark brown, with bold dark rings, clearly darker than the bark, taller than half the trunk.",
-   "action": "A dead leaf drifts across the glassy pond; the cane stays still against the trunk. The sky is already warm amber from the first frame.",
-   "framing": "The oak trunk centred at about 36% of the width, trunk and branches at least 80 px from the left edge and the branches cut by no edge; the cane in front of the trunk, drawn with a heavy girth (builder girth about 1.3, at least 14 px wide at 540 px) and its cork visible; the pond fills the right half.",
-   "camera": "Slow push in, under 5%, the trunk and cane always wholly inside the frame.",
+   "start": 59.17,
+   "end": 60.19,
+   "words": "1890,",
+   "set": "lab_bench",
+   "on_screen": "Close on the shallow white tray of still water on the plain bench, seen from a low angle just above the water: a dark sleeve with a white stiff cuff and one fist hold the glass dropper over the tray from the top-right; a drop falls and lands on the water. The slate board with 1890 stays soft in the background.",
+   "action": "The drop lands and a very thin pale-gold film spreads out from it across the surface of the still water, wide and thin and translucent.",
+   "framing": "Camera 0.1 m above the tray rim, 50 mm; the tray fills the lower half of the frame, the film a thin translucent skin across about 60% of the tray; the dropper at 35% of the frame height. No discs, no ruler. Key action stays above the caption band (nothing that must be seen below 62% of the frame height).",
+   "camera": "Slow push in, under 5%.",
    "assets": [
-    "clapham_pond",
-    "bamboo_cane"
+    "lab_bench",
+    "gentleman",
+    "water_surface_cutaway"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s41",
+   "from": [
+    "n8",
+    6
+   ],
+   "start": 60.19,
+   "end": 61.63,
+   "words": "more than a century later.",
+   "set": "clapham_pond",
+   "on_screen": "Time passing: Clapham pond empty in late warm amber dusk, seen wide and low from the bank: bare oaks, glassy still water with the sky reflected, a calm gold film edge far out. No person, no cane. One dry leaf drifts across.",
+   "action": "The amber light deepens slowly (dusk 0 to 1 across the Shot); a leaf drifts over the glassy water; a bird crosses the sky.",
+   "framing": "Wide, camera at 0.4 m above the grass, 28 mm, horizon at 45% of the frame height; oaks at both edges, 60 px margins. Key action stays above the caption band (nothing that must be seen below 62% of the frame height).",
+   "camera": "Slow drift right, under 5%.",
+   "assets": [
+    "clapham_pond"
    ],
    "speaker_face_visible": null
   },
@@ -625,18 +873,19 @@
     "n9",
     0
    ],
-   "start": 58.57,
-   "end": 60.23,
-   "words": "didn't invent the trick. He",
-   "set": "derwent_water",
-   "on_screen": "Franklin head-and-shoulders on the Derwent Water shore, front-on, one cane only upright in his fist at his side, lake soft behind. No other pole, stick or reed in the frame (the Builder removes any bush or pole from the Derwent set in this view).",
-   "action": "He shakes his head slowly with a wry smile, then looks up with a raised brow.",
-   "framing": "Hard chest-up crop, set as in the passed Shots s1 and s11: focal 35 mm, camera 1.5 m in front of Franklin and level with his chest (about 1.4 m high), looking straight ahead, so the bottom edge cuts at his mid-chest just below the neck-cloth and his head is about 40% of the frame height; the shoulder line sits in the lower third; the Builder moves the camera sideways, not the figure, to place the face. Nothing below mid-chest is drawn in frame: no waist, no thighs, no shoes. Face centre at 40% of the width, the wig flaps 60 px from the left edge; the cane fist at about 72% of the width, close to the body, 80 px from the right edge, the cane's rings and cork inside the frame. Only the right fist is in the frame: the left arm is below the crop. Lake and fells behind, no shoreline strip.",
-   "camera": "Slow push in.",
+   "start": 61.63,
+   "end": 63.29,
+   "words": "Franklin didn't invent the trick.",
+   "set": "clapham_pond",
+   "on_screen": "Franklin in true side view (side_left) on the pond bank at amber dusk, medium-wide, facing left toward the water, one near arm and fist (cuff) holding the thin cane upright at his side with its cork, a small red cross (the didn't mark) painted on a post at the left of the frame. The pond is calm behind the post.",
+   "action": "He shakes his head slowly; a wry smile (wry_smile); then his head lifts with a raised brow (raised_brow).",
+   "framing": "Medium-wide, side-on, Franklin about 55% of the frame height at the right third facing left, the cane fist at 45% of the frame height; the post at the left; margins 60 px. Not a tight shot, no front-on face. Key action stays above the caption band (nothing that must be seen below 62% of the frame height).",
+   "camera": "Slow push in, under 5%.",
    "assets": [
-    "derwent_water",
+    "clapham_pond",
     "franklin",
-    "bamboo_cane"
+    "bamboo_cane",
+    "numeral_board"
    ],
    "speaker_face_visible": null
   },
@@ -646,18 +895,18 @@
     "n9",
     5
    ],
-   "start": 60.23,
-   "end": 62.2,
-   "words": "tested what sailors already knew,",
+   "start": 63.29,
+   "end": 65.27,
+   "words": "He tested what sailors already knew,",
    "set": "clapham_pond",
-   "on_screen": "Clapham pond, a mirror of Shot s15: Franklin chest-up on the RIGHT third, front-on, one fist close to his body tipping the thin cane toward the left over the pond, cork out. A small gold drop falls from the cane's open mouth to the pond water at the lower left, where a small thin ring spreads on the rough chop. One cane only; no other stick.",
-   "action": "The drop lands and a small ring spreads on the rough chop; he watches it (watching), then gives a small satisfied smile.",
-   "framing": "Hard chest-up crop, set as in the passed Shots s1 and s11: focal 35 mm, camera 1.5 m in front of Franklin and level with his chest (about 1.4 m high), looking straight ahead, so the bottom edge cuts at his mid-chest just below the neck-cloth and his head is about 40% of the frame height; the shoulder line sits in the lower third; the Builder moves the camera sideways, not the figure, to place the face. Nothing below mid-chest is drawn in frame: no waist, no thighs, no shoes. Face centre at 66% of the width, the fist at about 48% of the width at chest height, the cane tilted about 35 degrees down to the left; the camera tilts down about 10 degrees so the pond fills the lower left and the drop lands at about 30% of the width; the ring is on the water, not on the bank. Wig flap at least 60 px from the right edge. Only one hand is in frame; the cane is the only cane placed in this Shot.",
-   "camera": "Slow push in, small (under 8%), pausing on the ring.",
+   "on_screen": "Low bank view, no face: a fist, cuff and short sleeve at the right edge tip the thin cork-topped cane over the pond water toward the left; a small gold drop falls from the cane's open mouth to the water at the lower left of the middle and a clear thin ring spreads on the choppy water.",
+   "action": "The drop lands, the ring spreads and a thin gold film opens; the fist tilts the cane a little more.",
+   "framing": "Camera 0.3 m above the grass on the bank, 35 mm; the fist at the right at about 35% of the frame height, 60 px from the right edge; the drop and ring in the middle at about 55% of the frame height (above the caption band). Key action stays above the caption band (nothing that must be seen below 62% of the frame height).",
+   "camera": "Static, tiny push under 4%.",
    "assets": [
     "clapham_pond",
-    "franklin",
     "bamboo_cane",
+    "franklin",
     "water_surface_cutaway"
    ],
    "speaker_face_visible": null
@@ -668,19 +917,39 @@
     "n9",
     11
    ],
-   "start": 62.2,
-   "end": 63.51,
-   "words": "and wrote down what happened.",
+   "start": 65.27,
+   "end": 66.07,
+   "words": "and wrote down what",
    "set": "study_room",
-   "on_screen": "Franklin seated at the study desk, front-on, in the upper half. His right hand holds the goose quill just above a sheet that lies on the desk at the lower centre; his left fist holds the thin cork-topped cane upright close beside him on the right. A candle at the left of the desk. Both arms are short and close to his body.",
-   "action": "The quill moves a little over the sheet; he looks up with a satisfied smile, the cane still held in his fist; the candle flickers.",
-   "framing": "Medium close-up from desk height, camera 1.6 m away at 35 mm and tilted down about 20 degrees: the head in the upper third, the sheet in the lower third at least 80 px from the bottom edge, the bottom edge cutting at the desk top. Quill hand at about 38% of the width, cane fist at about 72%, at least 80 px from the right edge, the cane rising beside his shoulder with its cork inside the frame; nothing within 60 px of the left edge; hands are placed with short elbows (preset @chest style) so no arm is a long ribbon.",
-   "camera": "Slow push in, under 5%, the held cane in frame to the last frame.",
+   "on_screen": "Hands only on a study desk, camera low: one fist and cuff with a brown sleeve hold the goose quill over a sheet that lies flat on the desk at the middle, the quill writing a line of squiggles; the thin bamboo cane leans against the desk edge at the right, its cork top inside the frame. A candle flame at the far left.",
+   "action": "The quill moves along the sheet and a line of squiggles grows; the candle flickers.",
+   "framing": "Camera at desk height 50 mm, the sheet at about 45% of the frame height at the middle, the quill hand at the left of the sheet, the cane at the right edge 80 px inside; nothing hides the hand. Key action stays above the caption band (nothing that must be seen below 62% of the frame height).",
+   "camera": "Slow push in, under 5%.",
    "assets": [
     "study_room",
     "franklin",
     "bamboo_cane",
     "letter"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s42",
+   "from": [
+    "n9",
+    15
+   ],
+   "start": 66.07,
+   "end": 67.58,
+   "words": "happened.",
+   "set": "clapham_pond",
+   "on_screen": "Closing callback to the failed first pour. The pond bank at amber dusk, close: the thin cork-topped bamboo cane leans against the old oak trunk at the left-centre, still-life, the pond behind it half smooth, half rippled, the far bank a dark line. One gold glint twinkles on the cane's cork and one on the water. No person.",
+   "action": "The glint blinks on the cork; a dead leaf drifts across the water; the camera pushes slowly in and holds on the cane until the end of the Short.",
+   "framing": "The oak trunk at 30% of the width, wholly inside the frame, the dark thick cane (dim 0.45, 14 px or more wide at 540) against it; the cane's cork at 40% of the frame height; amber light from the first frame; the Shot is held still for the last 1.0 s after the final word 'happened.' ends (66.58 s to 67.58 s).",
+   "camera": "Very slow push in, under 5%, and a hold.",
+   "assets": [
+    "clapham_pond",
+    "bamboo_cane"
    ],
    "speaker_face_visible": null
   }

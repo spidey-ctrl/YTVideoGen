@@ -72,3 +72,37 @@ Rule used for every Franklin close-up: the passed Shots s1 and s11 are the recip
 
 ## Not changed (no fix possible in the plan)
 Builder-only faults: strong bank wedges, the tile look, ribbon arms, glove cuts. If the Builder cannot do s24 or s27, cutting to a plain pond-water close with no film is the fallback.
+
+# Revision 2 (hook, human review) - Director
+
+Script change: new first line h0 ("Same pond. Same oil. One side failed. One side worked."); every later line moved 3.07 s later (voiceover 66.58 s). The plan is re-timed from words.json: 42 Shots (was 32), coverage 0 to 67.58 s with no gaps, every Shot starts on a word start. The last Shot s42 runs 1.0 s past the final word (66.58 to 67.58 s) as the human asked; if the render cannot pad past the audio, end it at 66.58.
+
+## Hook (h0)
+- s33 (0.00 to 1.96): side view (`facing: side_left`, expression `frustrated`), Franklin on the dry right (leeward) bank pouring from the cane; the wind drives the thin gold streak back onto the grass at his feet. Text "IT FAILED." from 1.04 s.
+- s34 (1.96 to 3.07): the smash cut at the start of "One side worked" (the word "failed" ends at 1.91). Side view again (`side_right`), on the left (windward) bank, camera a little lower and closer; the thin film spreads and the water behind it goes mirror-smooth and reflects the sky. Text "ONE SIDE WORKED." I did NOT use the weak `three_quarter_*` head. If the side view cannot be placed, the fallback is the low bank view with only a fist, cuff and cane plus the film (no face).
+- The human wrote cuts at about 1.5 s and 3.0 s; I cut at the word times, 1.96 s and 3.07 s, so "IT FAILED." sits on the word "failed" and the second Shot starts on "One side worked".
+
+## Points 2 to 11, applied
+- 2 Staging: nobody stands in the pond. Franklin and friends are on the bank. Front-on Franklin faces are kept only in s1, s11, s13, s18 (Dialogue Line, face needed) and s25 (5 of 42). Side views: s33, s34, s15, s21, s30. Fist and cane only: s2, s3, s4, s26, s31. There is no back-three-quarter drawing, so over-the-shoulder is done with a low bank view and a fist.
+- 3 Real oil: thin film on pond water in h1 (s2, s35), n4 (s14), n5 (s15, s37, s16, s38), d1 (s18 background), s40, s27. No discs, no stick for a stream, no cork in the air.
+- 4 Ship Shots, all redrawn to the flat style (asset option `flat`, see new_assets.md), level camera, nothing upside down: s6 bishop on a quay with the flask (waist-up, medium), s36 (new) the bishop hands the flask to travellers (recipients), s7 storm with dark sky and big swells and the patch smoothing, s8 captain at a deck rail with a barrel, s9 only sleeve, fist and jar pouring over the rail onto the stormy sea, s10 wide ship with a calm patch around the hull. s5 (passed, text unchanged) is the only Shot that still has to take the `flat` option so that it matches.
+- 5 Farish: s22 medium shot against the pale sky and lake (dark on bright), brows rise and head turns; s23 camera faces the bright window wall (not the bookshelf), letter lies flat on the desk, he is a full-size man at about 45% of the frame height, brows and head shake. Rayleigh: s28 and s29 are a plain 1890 laboratory bench, a tray of water and a dropper, a high collar, no wig, no peeking head, a slate board reading 1890 (new set `lab_bench`, costume `rayleigh`, fallback hands only).
+- 6 Molecule beat: s40 is a zoom into the surface to a very thin faint film seen from the side, no discs, dots, ruler or numbers. The five dots are gone.
+- 7 Counters: new prop `numeral_board`. s3 shows three red crosses stamped on three taps (the "didn't" mark), s4 board "1", s19 board "2", s24 board "3", each with the red cross. s30 repeats the cross on a post for "didn't invent". Text kept short and inside the frame.
+- 8 Variety: average Shot length 1.6 s (range 0.8 to 2.7 s); wide, low, close on a fist, side, hands-only, time-passing wide.
+- 9 Ending: s41 (empty dusk pond, "more than a century later"), s32 (quill and the cane at the desk), s42 closing callback: the cane leaning on the oak at dusk, one gold glint on the cork, the pond half smooth, held for 1.0 s after "happened." I had no way to put a ship and the pond in one set, so the sailors callback is s5 to s10 earlier, and the ending calls back the first pour with the cane and the pond.
+- 10 Hands: every hand is a fist on the cane with a cuff and sleeve, no floating gloves; the cane is thin with a cork.
+- 11 Captions: every new framing line says the key action stays above 62% of the frame height.
+
+## Shot ids
+- Kept text, new times only: s1, s5, s11, s12, s13, s16, s25 (as asked), and also s14, s17, s18, s20, s27 (their picture already matched the human's points).
+- New ids: s33, s34 (hook), s35, s36, s37, s38, s39, s40, s41, s42.
+- Picture changed, same id: s2, s3, s4, s6, s7, s8, s9, s10, s15, s19, s21, s22, s23, s24, s26, s28, s29, s30, s31, s32.
+- s16 now runs 2.27 s (was 3.25 s) and s38 finishes its far-bank ending, so use `span` to keep its motion inside the Shot.
+
+## Not sure the Builder can draw
+- Side views (s33, s34, s15, s21, s30) in the wind with the cane over the water; one arm only.
+- `numeral_board`, `lab_bench`, costume `rayleigh`, and the `flat` option for the ship set: all new.
+- The flat sea and the oil patch smoothing the sea (s7, s9, s10).
+- s23: Farish against the bright window wall; s36: two travellers taking the flask.
+- s34's reflected sky on mirror water.
