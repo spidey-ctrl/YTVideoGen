@@ -22,3 +22,6 @@ Small additions to existing assets:
 - `gentleman` costume `rayleigh` (s28): plain dark suit, high stiff white collar and cuffs, full moustache, short dark hair, no wig. Fallback if it cannot be drawn: hands only (dark sleeve, white stiff cuff, fist on a dropper), no head.
 - `ship_at_sea` option `flat` (s5 to s10): the ship is an ink-outlined flat card, level keel, no pitch and no roll beyond 5 degrees; the sea is flat banded water in the same flat style as clapham_pond, no 3D swell; a deck rail and a wooden barrel for the deck Shots (s8, s9). Camera level in every ship Shot so nothing is upside down.
 - `bamboo_cane` / franklin: no new asset. s33, s34, s15, s21, s30 use `side_left` / `side_right` (medium or wide, one near arm only) and the "frustrated" expression; s2, s31 and s26 use fist, cuff and cane only (hands only).
+
+# Retry 1 (new plan): no new asset
+Used differently: `franklin` side_left / side_right on every Shot that had a bodiless fist (s2, s3, s4, s17, s19, s20, s24, s26, s31, s32). `gentleman` profile heads for bishop, captain, a grey-costume traveller (s7) and Rayleigh (s29), body not front-on. A true side-view gentleman body would be a new Builder drawing (not required, a fallback is named in the Shots).

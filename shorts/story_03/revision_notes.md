@@ -106,3 +106,44 @@ Script change: new first line h0 ("Same pond. Same oil. One side failed. One sid
 - The flat sea and the oil patch smoothing the sea (s7, s9, s10).
 - s23: Farish against the bright window wall; s36: two travellers taking the flask.
 - s34's reflected sky on mirror water.
+
+# Retry 1 (new plan) - Director
+
+Ids, start/end times and coverage unchanged (0 to 67.58 s, 42 Shots, no gaps). script.json, claims.json and the voiceover are not touched. Kept as they were: s12, s16, s25, s39 (passed), and s1, s5 (except the size of the ship), s10, s11, s18 (Franklin front-on, d1), s30 (it already shows a body).
+
+## The human's decision: no bodiless fists
+Every fist-only Shot now shows a person with at least head, shoulder and torso, standing on the bank (never in the water). The picture is a Franklin side view (side_left or side_right, one near arm only, medium or wide). No three_quarter head is used anywhere. There is no back view drawing, so "over the shoulder" is done with side views.
+- s2: wide side view, whole Franklin at the left (windward) bank pours; film opens and drifts right.
+- s3: board at the left, Franklin side_left at the right, cane tapping, three crosses.
+- s4: board 1 (tall, numeral 250 px+) at the right, Franklin side_right at the left. Alternating sides with s3.
+- s9: the Dutch captain side-on at the left third on the deck, pouring the jar over the rail to the sea (sea between jar and rail, no big hull wall).
+- s17: Franklin side view holding the spoon out in front, drop and ring on pond water.
+- s19: board 2 at the left (250 px+ numeral, centre 40%), Franklin side_left at the right.
+- s20: Franklin side view waist-up, cane upright in front of him, cork twisting out with a bead in the upper third.
+- s24: board 3 at the left (250 px+, centre 40% so the numeral stays above y 595), Franklin side_left at the right.
+- s26: Franklin side_left waist-up large at the right, cork 150 px from the top, fist at 28%.
+- s31: Franklin side_right at the left, camera lower, drop and ring on the water.
+- s7: the flask now has an owner: a traveller (grey costume) waist-up at the left of the quay, ship small at the right third as the plan said.
+- s29: Rayleigh waist-up, profile head, at the right third; tray 60 px from the left (was hands only).
+- s32: Franklin side view at the desk writing; the cane stands against the desk end.
+
+## Other layout fixes named by the Critics
+- s33: Franklin body centre at 66% (wig 70 px from the right edge), thread bent right and streaks on the bank, rings on water only.
+- s34: Franklin whole, body centre at 30%, lower closer camera, far shore with oaks as background so it differs from s33.
+- s5: ship about 55% of the frame width (was tiny), sheen on the water not on the horizon.
+- s6: bishop side-on at the right third, about 60% of the height, gentle smile.
+- s8: captain side-on at the right third, barrel at the lower left.
+- s36: hooded travellers could not be drawn, so a new picture: the bishop at the left hands the flask to ONE traveller (brownrigg) at the right, both waist-up, flask at the middle 40 px wide.
+- s13: side view (side_left, leeward bank, waist-up) so it no longer repeats s11. Front-on Franklin Shots are now s1, s11, s18, s25 (four, the limit).
+- s14, s35, s37, s38, s41: no full-width bank band. s35 uses the vertical bank strip down the right 35% (fallback: reed rim); s14 drops the bank (film against a thin reed rim at the right edge); s37 has a grass strip at the left 30% (no foreground slab); s38 is water and far shore line only; s41 is a high wide view of water only, different from s42.
+- s15: Franklin body centre at 33% (wig 70 px from the left edge), wind cues named.
+- s21: Franklin at the LEFT third (55%), three small friends waist-up at the RIGHT third (the render had them at the left).
+- s22: waist-up Farish about 55%, low camera, no cattails. s23: camera faces the window wall so the window is behind him, letter flat in the lower third.
+- s28: tray wholly inside the frame, slate 1890 and gas lamp visible, smaller dropper. s27 and s40: no houses or bushes, one film patch only (not stripes). s42: the cork cap is named.
+
+## Anything the Builder may not be able to draw
+- A true side-view Gentleman body (bishop s6, s36; captain s8, s9; traveller s7; Rayleigh s29). The gentleman rig has only profile heads (40 px turn) on a front body. Fallback: profile head, body placed at the stated third, never front-on and centred. Ask the human before accepting a front-on bishop or captain.
+- Franklin with the cane in one hand and the quill in the other in a side view (only one near arm exists): s32 leans the cane on the desk instead.
+- Franklin side view holding a teaspoon (s17), a cane top with a bold cork (s20, s26) at a larger scale: the cane or spoon may need `scale`.
+- Hooded cloaks (dropped in s36). The vertical bank strip (s35, s37). The smoothing patch around the ship (s7, s10) and the thin pale film that is not an outlined oval or a rigid stick (s33, s34, s15, s37, s38, s40).
+- s9: both fists on the jar plus the rail and the sea inside one frame with no hull wall.
