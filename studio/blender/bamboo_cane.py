@@ -23,6 +23,8 @@ Place settings, "cane" view (times in seconds from the start of the Shot; "keys"
                 (default 0), "width" of the stream (0.011 m), "drop_size" and "ring_size" (1 each)}; the stream's head follows it
                 down, and rings spread over the water where it lands
     bead        keys 0..1: a gold bead at the top rim
+    dim         (default 1) darkens the stick, e.g. 0.45 for a dark brown cane against bark
+    scale       (default 1) a shorter cane, e.g. 0.7, for a close crop; hold is metres of the full cane and scales with it
     girth       how much fatter the cane is drawn than life (default 1), to make the open mouth read
     cork_at     [x, y, z] (and cork_size): where the cork that came out lies or is held, drawn there; keys fly it
     cork_spin   degrees per second the loose cork turns in the picture (default 0)
@@ -156,12 +158,14 @@ def _cane(textures, place):
 
     def drawn(file):
         if file not in materials:
-            materials[file] = c.image_material(file, textures / f"{file}.png", flat=True)
+            materials[file] = c.image_material(file, textures / f"{file}.png", flat=True,
+                                                 strength=float(place.get("dim", 1.0)) if "stick" in file else 1.0)
         return materials[file]
 
     root = c.empty(f"{name}_root")
-    stick = c.card(f"{name}_stick", CARD_W * place.get("girth", 1.0), LENGTH, drawn("bamboo_cane_stick_cork"), root,
-                   (0, 0, LENGTH / 2))
+    scale = float(place.get("scale", 1.0))  # a shorter cane, for a crop where a whole metre of stick would not fit
+    stick = c.card(f"{name}_stick", CARD_W * place.get("girth", 1.0), LENGTH * scale, drawn("bamboo_cane_stick_cork"), root,
+                   (0, 0, LENGTH * scale / 2))
     stick.visible_shadow = False
     grip, tip, mouth, joint, knock, knock2 = (c.empty(f"{name}.{label}") for label in ("grip", "tip", "mouth", "joint", "knock", "knock2"))
     drop = c.card(f"{name}_drop", 0.05, 0.075, drawn("bamboo_cane_drop"))
@@ -179,7 +183,7 @@ def _cane(textures, place):
                for k in range(2)]
     for obj in (drop, bead, stream, stream_ink, *[o for pair in ripples for o in pair]):
         obj.visible_shadow = False
-    hold = place.get("hold", GRIP_AT)
+    hold = place.get("hold", GRIP_AT) * scale
 
     def animate(view):
         t, camera = view["t"], view["camera"]
@@ -195,11 +199,11 @@ def _cane(textures, place):
         stick.data.materials[0] = drawn(f"bamboo_cane_stick_{'open' if c.track(place.get('cork', 'in'), t) == 'out' else 'cork'}")
         tip.location = foot_pos
         grip.location = foot_pos + axis * hold
-        mouth_pos = foot_pos + axis * MOUTH_AT
+        mouth_pos = foot_pos + axis * MOUTH_AT * scale
         mouth.location = mouth_pos
-        joint.location = foot_pos + axis * JOINT_AT
-        knock.location = foot_pos + axis * 0.52
-        knock2.location = foot_pos + axis * 0.62
+        joint.location = foot_pos + axis * JOINT_AT * scale
+        knock.location = foot_pos + axis * 0.52 * scale
+        knock2.location = foot_pos + axis * 0.62 * scale
         right = turn @ Vector((1, 0, 0))
 
         # The oil: a drop that falls from the mouth, with a stream running after it.

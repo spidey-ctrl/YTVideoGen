@@ -25,3 +25,22 @@ Stills for the Critic: out/story_03/stills/ (two per Shot, s<N>_<frame>.png, tak
 ## Notes
 - Short 2 shots.json untouched. New place options are opt-in. Docstrings for bank_rise, shaft, stand, scale, body, cuffs, soft are not yet written.
 - Full-size renders not made (Approval Stop 2).
+
+# Builder retry 2 (last), not judged by a Critic
+
+Stills for the Critic: out/story_03/stills/ (two per changed Shot at 0.25 and 0.8, scale 0.35; older ones in stills_old, stills_old2).
+
+## Done
+- shots.json rewritten for the 25 failing Shots (s1, s5, s6, s8, s11, s12, s28 untouched). Chest-up Franklin Shots copy the s1/s11 camera recipe (35 mm, 1.5 m in front, chest height); s15, s21, s31 sit the whole figure 0.76 m lower so the thread lands on water inside the frame (the coat hem is cut by the waterline).
+- Oil: new opt-in thin pale film (`thin_film` in clapham_pond, `film.thin` in ship_at_sea); water-slice and top views dropped in favour of low views of the pond (s2, s14, s24, s27). s24 has five gold dots (new `dots` option), plain pond water, no tank wall.
+- New opt-in asset options: bamboo_cane `scale` and `dim`; clapham_pond `pond_at`, `thin_film`, `dots`, leaf `phase`. Defaults unchanged, so Short 2 and the frozen Shots look as before.
+- s18 (d1): front-on, mouth open in s18_0021 (speaks), smile in s18_0065.
+
+## Known weak points
+- s9: deck and hull wall still fill about half the frame (sea about a third, not two thirds); two sleeves hold the jar. Both hands are on it, no head.
+- s13: the leaf is behind his body in the middle of the Shot; it starts left and ends right.
+- s15/s21/s31: cane is a shortened cane (scale 0.55); coat hem cut by the water line at the bottom; ring sits near the bottom edge.
+- s17: sleeve is a plain brown forearm from the bottom; spoon about 40% of width, not 60%; near-bank band at the bottom.
+- s29: oak is small (not 36% big); the cane is dark and thick but short against the lawn.
+- s2, s14: bank is a large earth mass; the film is faint (a few streaks).
+- s24/s27: film is faint; s27 shows streak lines. No Shot fell back to the plain-water fallback.

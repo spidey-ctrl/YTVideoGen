@@ -24,10 +24,14 @@ start of the Shot):
             wiped out where the film lies and its front edge has a faint gold lip. Publishes <name>.film_edge
     oak     {"at": [x, y], "size": 6.0}: one more bare oak, drawn big and near; the right face of its trunk at about
             1 m up is at x + 0.05 m, where a cane can lean (it publishes <name>.trunk, on that face at 0.9 m)
-    leaves  {"lift": 0 (height above the ground), "count": 6, "speed": 1.4, "x": [-4, 6], "y": [4, 7], "size": 0.16, "seed": 1}: dry leaves that tumble
+    leaves  {"lift": 0 (height above the ground), "count": 6, "speed": 1.4, "x": [-4, 6], "y": [4, 7], "size": 0.16, "seed": 1, "phase": 0..1 (where along x it starts; default random)}: dry leaves that tumble
             along the ground in the wind (left to right) with a hop and a spin
     dusk    keys 0..1: a warm amber late-afternoon light over everything (default 0)
     wide_sky   true: more sky cards in a ring, so that a camera looking far to the side does not see black
+    pond_at    [x, y]: where the middle of the pond is (default [1.6, 8.5]), to bring the water to the feet of a close
+               view. Bank, film, patch and leaves keep to the pond's own middle, so give them in the moved coordinates
+    thin_film  true: the patch and the film are fainter and paler (a thin sheen the water shows through)
+    dots    {"at": [x, y], "n": 5, "gap": 0.14, "r": 0.03}: small gold beads resting on the water in an even row along x
     soft_chop  true: the chop crests are thin pale lines with no dark ink (for low close views, where inked crests
             would read as black wave strokes)
 
@@ -44,7 +48,7 @@ from mathutils import Matrix
 import common as c
 import water_surface_cutaway as ws
 
-POND = (1.6, 8.5, 3.6, 2.7)  # x, y, half width, half depth
+DEFAULT_POND = POND = (1.6, 8.5, 3.6, 2.7)  # x, y, half width, half depth
 PATH = [(-3.6, -10.0), (-3.3, -3.0), (-3.0, 1.5), (-3.6, 5.5), (-5.0, 9.5), (-4.5, 13.5), (-1.0, 16.5), (4.0, 17.5), (10.0, 20.0)]
 SIZES = {"oak": (1.0, 1.0), "gorse": (1.0, 0.75)}
 
@@ -77,6 +81,10 @@ def _band(name, inner, outer, z, colour):
 
 
 def build(textures, place):
+    global POND
+    POND = DEFAULT_POND  # each Shot builds its own set; pond_at moves the water for this Shot only
+    if place.get("pond_at"):
+        POND = (float(place["pond_at"][0]), float(place["pond_at"][1]), POND[2], POND[3])
     name = place.get("name", "pond")
     camera = bpy.context.scene.camera.data
     camera.clip_start, camera.clip_end = 0.1, 600.0
@@ -207,8 +215,9 @@ def build(textures, place):
     pangles = np.linspace(0, math.tau, rim_n, endpoint=False)
     pclosed = np.append(pangles, pangles[0])
     # The oil is a thin glossy pale-gold sheen with a soft edge and the water showing through; no ring, no outline.
-    glass = ws.SoftFilm(f"{name}_patch", 8, rim_n, "f2cf6e", 0.5, core=0.4)
-    gloss = ws.SoftFilm(f"{name}_patch_gloss", 5, rim_n, "fff3c0", 0.42, core=0.2)
+    faint = bool(place.get("thin_film"))  # a fainter, paler sheen
+    glass = ws.SoftFilm(f"{name}_patch", 8, rim_n, "f6dc86" if faint else "f2cf6e", 0.2 if faint else 0.5, core=0.25 if faint else 0.4)
+    gloss = ws.SoftFilm(f"{name}_patch_gloss", 5, rim_n, "fff6d0" if faint else "fff3c0", 0.14 if faint else 0.42, core=0.15 if faint else 0.2)
     ring_ink = ring = ring_shine = None
     streak_n = 5
     streaks = ws.Ribbons(f"{name}_streak", streak_n, 8, ws.glass_material(f"{name}_streak", 0.3, "fff2c0"))
@@ -287,7 +296,7 @@ def build(textures, place):
         film_cols = np.ones((gx_n * gy_n, 4), dtype=np.float32)
         film_cols[:, 3] = 0.0
         film_glass = ws._make(f"{name}_film", np.stack([film_gx, film_gy, np.full_like(film_gx, 0.034)], axis=-1).reshape(-1, 3),
-                              film_faces, ws.soft_glass_material(f"{name}_film_glass", "f2cf6e"), film_cols)
+                              film_faces, ws.soft_glass_material(f"{name}_film_glass", "f6dc86" if place.get("thin_film") else "f2cf6e"), film_cols)
         film_mark = c.empty(f"{name}.film_edge")
         film_inside = 1 - ws.smooth(np.hypot((film_gx - POND[0]) / POND[2], (film_gy - POND[1]) / POND[3]), 0.9, 0.985)
 
@@ -298,6 +307,16 @@ def build(textures, place):
         big = c.card(f"{name}_oak_near", size, size, _cutout(textures, "oak_0"), location=(ox, oy, size / 2))
         big.visible_shadow = False
         c.empty(f"{name}.trunk", (ox + 0.05, oy, 0.9))
+
+    dot_spec = place.get("dots")
+    if dot_spec:
+        dot_ink = c.flat_material(f"{name}_dot_ink", "7a5a1a")
+        dot_gold = c.flat_material(f"{name}_dot", "e8b84a")
+        for k in range(int(dot_spec.get("n", 5))):
+            dx_ = dot_spec["at"][0] + (k - (int(dot_spec.get("n", 5)) - 1) / 2) * dot_spec.get("gap", 0.14)
+            r_ = float(dot_spec.get("r", 0.03))
+            c.cylinder(f"{name}_dot_ink{k}", r_ * 1.25, r_ * 0.9, (dx_, dot_spec["at"][1], 0.036), dot_ink, segments=14).visible_shadow = False
+            c.cylinder(f"{name}_dot{k}", r_, r_ * 0.9, (dx_, dot_spec["at"][1] - 0.002, 0.039), dot_gold, segments=14).visible_shadow = False
 
     leaf_spec = place.get("leaves")
     leaf_cards = []
@@ -381,7 +400,7 @@ def build(textures, place):
             body = fill + (1 - fill) * thin
             pile = 1 + 0.9 * np.exp(-((film_gx - fr_c) / 0.45) ** 2) * (fr >= hold - 0.6)
             cover = np.clip(in_x * in_y * film_inside * body, 0, 1)
-            alpha = np.clip(0.36 * cover * pile * (0.75 + 0.25 * lane), 0, 0.82)
+            alpha = np.clip((0.2 if faint else 0.36) * cover * pile * (0.75 + 0.25 * lane), 0, 0.45 if faint else 0.82)
             film_cols[:, 3] = alpha.ravel()
             film_glass.data.color_attributes["Col"].data.foreach_set("color", film_cols.ravel())
             film_glass.data.update()
@@ -389,7 +408,7 @@ def build(textures, place):
         for k, (card, phase, spd, hop, spin) in enumerate(leaf_cards):
             x0, x1 = leaf_spec.get("x", (-4.0, 6.0))
             y0, y1 = leaf_spec.get("y", (4.0, 7.0))
-            u = (phase + t * leaf_spec.get("speed", 1.4) * spd / (x1 - x0)) % 1.0
+            u = (leaf_spec.get("phase", phase) + t * leaf_spec.get("speed", 1.4) * spd / (x1 - x0)) % 1.0
             lx = x0 + (x1 - x0) * u
             ly = y0 + (y1 - y0) * ((k * 0.37 + 0.1) % 1.0)
             lz = 0.04 + leaf_spec.get("lift", 0.0) + 0.16 * abs(math.sin(t * 3.0 * spd + hop * 6))

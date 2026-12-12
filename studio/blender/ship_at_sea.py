@@ -18,7 +18,7 @@ The sea level is z = 0 and the camera looks toward +y. Place settings (times in 
     swell     keys: how tall the swell is, 1 = the weather's own (default 1)
     ship      {"at": [x, y], "size": 1.0, "storm": false (reefed sails)}: the ship, bow to the right, 14 m long at
               size 1, rolling over the swell; it stands in the sea at <name>.ship. Leave out for no ship
-    film      {"at": [x, y], "radius": keys, "wide": 1.0}: the smooth gold-edged patch (radius in metres, 0 leaves it
+    film      {"at": [x, y], "radius": keys, "wide": 1.0, "thin": true (fainter, paler)}: the smooth gold-edged patch (radius in metres, 0 leaves it
               out). The swell inside it is flattened. If "follow_ship" is true the patch is centred on the ship
     drop      {"at": second, "from_z": height, "x", "y"}: a gold drop that falls and lands at x, y (where a film opens)
     deck_z    (deck) height of the deck above the sea (default 2.2); rail_height (default 0.85) of the rail above it
@@ -114,8 +114,9 @@ def build(textures, place):
     rim_n = 64
     angles = np.linspace(0, math.tau, rim_n, endpoint=False)
     # The oil: a thin glossy pale-gold sheen with a soft edge and the sea showing through (no ring, no outline).
-    glass = ws.SoftFilm(f"{name}_patch", 9, rim_n, "f2cf6e", 0.46, core=0.35)
-    gloss = ws.SoftFilm(f"{name}_patch_gloss", 6, rim_n, "fff3c0", 0.4, core=0.2)
+    thin = bool((place.get("film") or {}).get("thin"))  # a fainter, paler sheen
+    glass = ws.SoftFilm(f"{name}_patch", 9, rim_n, "f6dc86" if thin else "f2cf6e", 0.2 if thin else 0.46, core=0.25 if thin else 0.35)
+    gloss = ws.SoftFilm(f"{name}_patch_gloss", 6, rim_n, "fff6d0" if thin else "fff3c0", 0.14 if thin else 0.4, core=0.15 if thin else 0.2)
     marks = {label: c.empty(f"{name}.{label}") for label in ("ship", "hand", "film", "rail", "deck")}
 
     # The drop.
