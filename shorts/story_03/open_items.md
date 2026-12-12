@@ -64,3 +64,19 @@ Stills for the Critic: out/story_03/stills/ (two per Shot, s<N>_<frame>.png, ear
 - s39: four figures are tiny; s30, s41, s42: dusk tint is faint.
 - s10: caps are inked white shapes; the oil patch is a glowing oval, not a true film.
 - s27, s22, s23, s32, s17, s25, s12, s13: kept from the previous build with only timing changes.
+
+## Builder retry 1 (revised 42-Shot plan), not judged by a Critic
+
+Shared fixes: soft oil thread (opt-in `drop.soft`, tapering translucent gold, soft rings); tidy Franklin hair (`front_curl`, side view hem, no white wing); side-view placement with margins; reed rims instead of bank slabs (s14, s35, s37); no floating cork (cork_at off-screen or on the cane); dusk card now tints (view_layer.update fix). New options are opt-in; Short 2 defaults unchanged.
+
+Shots I could not make right, and why:
+- s6, s36, s7, s8, s9: the gentleman rig has only profile heads on a front body. Characters sit at the stated third with a profile head, never centred front-on, but bodies are front-on.
+- s10: the calm patch is hidden behind near swell layers, so the whole sea is flattened (swell 1.0 to 0.3) instead. s5: sheen is a small soft patch, visible late.
+- s9: jar over the rail; sleeve/hand reach and thread landing need a Critic check.
+- s3, s4, s24, s19: numerals are 12-26% of frame height, not 250 px at 540 wide (board shape limit).
+- s21: friends overlap the thread and sit at 55-70% of the width, not the right third (shore cannot hold them).
+- s20: cork absent (plan wanted it twisting out). s42: cork cap barely distinguishable.
+- s38, s40, s27, s41, s35, s14, s37: film and thread are faint or thin in low views; water is bland; s27 patch has a hard top edge; s41 leaf hard to see; s37 no rings visible.
+- s13: leaf may be out of frame. s13, s15: wind not shown (side view has no streaming cloth).
+- s31: Franklin tall, dusk strong. s22: hand at chin approximate. s32: cane not visible, candle large at the left edge.
+- s2, s15, s31, s33, s34: thread lands near the pond rim.

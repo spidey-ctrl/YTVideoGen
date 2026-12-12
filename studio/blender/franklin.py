@@ -23,6 +23,8 @@ value or [[seconds, value], ...]):
                       the side he faces (screen right for side_right) is his near arm, its shoulder at the middle
                       of his chest; the other arm is left out unless `hands` names it. Everything else (hands,
                       cane, cuffs) works as in front view.
+                  front_curl   front-on with tidy hair: it hangs close to the head and ends in curls, no flaps
+                      (wind_a / wind_b and the side views use the same tidy hair)
     lean, bob, tilt   keys: body lean to screen right, body lift, head tilt
     hands       {"left": keys, "right": keys}, screen left and right. Each value is a hand:
                 {"to": point | object name (e.g. "cane.grip") | "@preset", "pose": grip|cup|point|open|fist,
@@ -46,7 +48,7 @@ import bpy  # noqa: F401  (the rig runs inside Blender)
 import scholar
 
 # The face boxes of the sideways faces, for the rig's caption-clearing corners.
-scholar.FACINGS.update({"profile_right": 150, "profile_left": -150, "wind_a": 0, "wind_b": 0,
+scholar.FACINGS.update({"front_curl": 0, "profile_right": 150, "profile_left": -150, "wind_a": 0, "wind_b": 0,
                         "three_quarter_right": 40, "three_quarter_left": -40, "side_right": 70, "side_left": -70})
 SIDE = {"side_right": 1, "side_left": -1}
 scholar.PRESET_POSE.update({"@chest": "fist", "@chin": "fist", "@brow": "open"})

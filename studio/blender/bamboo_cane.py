@@ -20,7 +20,8 @@ Place settings, "cane" view (times in seconds from the start of the Shot; "keys"
     cork        keys: "in" (default) or "out"
     stream      keys 0..1: the gold oil stream that runs from the open top and falls (needs cork "out")
     drop        {"at": second the first drop leaves the mouth, "to_z": height of the water it falls to
-                (default 0), "width" of the stream (0.011 m), "drop_size" and "ring_size" (1 each)}; the stream's head follows it
+                (default 0), "width" of the stream (0.011 m), "drop_size" and "ring_size" (1 each; 0 draws no rings), "soft": true for the translucent tapering
+                thread with soft rings, and "bend": metres the lower end of that thread is blown to screen right}; the stream's head follows it
                 down, and rings spread over the water where it lands
     bead        keys 0..1: a gold bead at the top rim
     dim         (default 1) darkens the stick, e.g. 0.45 for a dark brown cane against bark
@@ -136,8 +137,29 @@ _SOFT = []
 def soft_ring_material():
     """The ring where a drop lands, as a thin translucent line (no ink edge): used when a drop says "soft": true."""
     if not _SOFT:
-        _SOFT.append(ws.glass_material("soft_ripple", 0.5, "f6f8f4"))
+        _SOFT.append(ws.glass_material("soft_ripple", 0.32, "f6f8f4"))
     return _SOFT[0]
+
+
+def oil_thread(stream, stream_ink, path, width, t, camera, right, bend=0.0):
+    """The shared look of a pour: a translucent pale-gold thread that is thickest at the mouth, tapers as it falls,
+    wavers sideways a little and ends in a fine point; a fainter wider edge round it, no hard outline and no stick."""
+    n = len(path)
+    radii, wavy = [], []
+    for i, p in enumerate(path):
+        u = i / max(1, n - 1)
+        taper = 0.75 * (1 - u) ** 0.8 + 0.12
+        radii.append(width * taper * (0.6 + 0.4 * math.sin(math.pi * min(1.0, u * 1.2 + 0.1))) if i < n - 1 else width * 0.1)
+        wavy.append(p + right * (width * 1.1 * u * math.sin(8.0 * u - 7.0 * t) + bend * u * u))
+    wnx = right
+    scholar._ribbon(stream, wavy, radii, wnx, Vector((0, 0, 1)))
+    scholar._ribbon(stream_ink, wavy, [r * 1.9 + 0.0012 for r in radii], wnx, Vector((0, 0, 1)))
+    stream.hide_render = stream_ink.hide_render = False
+
+
+def oil_materials(name):
+    """Translucent gold for the thread and its faint halo."""
+    return (ws.glass_material(f"{name}_oil", 0.78, "f6d672"), ws.glass_material(f"{name}_oil_halo", 0.22, "e8b94a"))
 
 
 def turn_toward(camera, point):
@@ -174,8 +196,11 @@ def _cane(textures, place):
     loose = c.card(f"{name}_loose", 0.05, 0.0667, drawn("bamboo_cane_cork"))
     for obj in (loose_ink, loose):
         obj.hide_render = True
-    gold = c.flat_material(f"{name}_oil", "f7d874")  # a thin pale-gold stream with a thin darker edge
-    outline = c.flat_material(f"{name}_oil_ink", "b98a2e")
+    if (place.get("drop") or {}).get("soft"):
+        gold, outline = oil_materials(name)  # a translucent pale-gold thread with a faint halo
+    else:
+        gold = c.flat_material(f"{name}_oil", "f7d874")  # a thin pale-gold stream with a thin darker edge
+        outline = c.flat_material(f"{name}_oil_ink", "b98a2e")
     stream = c.mesh_object(f"{name}_stream", [], [], gold)
     stream_ink = c.mesh_object(f"{name}_stream_ink", [], [], outline)
     ripples = [(c.mesh_object(f"{name}_ripple{k}", [], [], c.flat_material(f"{name}_ripple{k}", "f2f8fb")),
@@ -231,14 +256,17 @@ def _cane(textures, place):
             head = min(max(fall - 0.07, 0.0), flight)
             if head > 0.01:
                 path = [along(head * i / 22) for i in range(23)]
-                nx, nz = right, Vector((0, 0, 1))
-                width = spec.get("width", 0.011) * stream_amount
-                radii = [width * (1 - 0.55 * i / 22) for i in range(23)]
-                scholar._ribbon(stream, path, radii, nx, nz)
-                behind = [p + Vector((camera - p)).normalized() * -0.004 for p in path]
-                scholar._ribbon(stream_ink, behind, [r + 0.0018 for r in radii], nx, nz)
-                stream.hide_render = stream_ink.hide_render = False
-            if fall > flight:
+                if spec.get("soft"):
+                    oil_thread(stream, stream_ink, path, spec.get("width", 0.011) * stream_amount, t, camera, right, spec.get("bend", 0.0))
+                else:
+                    nx, nz = right, Vector((0, 0, 1))
+                    width = spec.get("width", 0.011) * stream_amount
+                    radii = [width * (1 - 0.55 * i / 22) for i in range(23)]
+                    scholar._ribbon(stream, path, radii, nx, nz)
+                    behind = [p + Vector((camera - p)).normalized() * -0.004 for p in path]
+                    scholar._ribbon(stream_ink, behind, [r + 0.0018 for r in radii], nx, nz)
+                    stream.hide_render = stream_ink.hide_render = False
+            if fall > flight and spec.get("ring_size", 1.0) > 0:
                 # Where the stream lands: rings spread out over the water, one after the other.
                 land = along(flight)
                 land.z = water + 0.004
@@ -574,13 +602,16 @@ def _pour(spec, view, mouth_pos, amount, stream, stream_ink, drop, ripples):
     head = min(max(fall - 0.07, 0.0), flight)
     if head > 0.01:
         path = [along(head * i / 22) for i in range(23)]
-        width = spec.get("width", 0.011) * amount
-        radii = [width * (1 - 0.55 * i / 22) for i in range(23)]
-        scholar._ribbon(stream, path, radii, right, Vector((0, 0, 1)))
-        behind = [p + Vector((camera - p)).normalized() * -0.004 for p in path]
-        scholar._ribbon(stream_ink, behind, [r + 0.0018 for r in radii], right, Vector((0, 0, 1)))
-        stream.hide_render = stream_ink.hide_render = False
-    if fall > flight:
+        if spec.get("soft"):
+            oil_thread(stream, stream_ink, path, spec.get("width", 0.011) * amount, t, camera, right, spec.get("bend", 0.0))
+        else:
+            width = spec.get("width", 0.011) * amount
+            radii = [width * (1 - 0.55 * i / 22) for i in range(23)]
+            scholar._ribbon(stream, path, radii, right, Vector((0, 0, 1)))
+            behind = [p + Vector((camera - p)).normalized() * -0.004 for p in path]
+            scholar._ribbon(stream_ink, behind, [r + 0.0018 for r in radii], right, Vector((0, 0, 1)))
+            stream.hide_render = stream_ink.hide_render = False
+    if fall > flight and spec.get("ring_size", 1.0) > 0:
         land = along(flight)
         land.z = water + 0.004
         for k, (fill, edge) in enumerate(ripples):

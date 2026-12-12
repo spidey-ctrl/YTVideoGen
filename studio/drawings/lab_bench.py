@@ -27,43 +27,47 @@ def wall():
     d.rectangle([0, 744, 2048, 772], fill=(60, 76, 70, 255))
     for x in range(0, 2048, 256):  # faint plaster patches
         d.ellipse([x + 40, 160, x + 220, 330], fill=(206, 214, 202, 255))
-    # window: tall plain sash
-    wx0, wy0, wx1, wy1 = 560, 90, 900, 700
+    # window: tall plain sash (a narrow one, so that a man standing in front of it hides little of it)
+    wx0, wy0, wx1, wy1 = 868, 90, 952, 700
     d.rectangle([wx0 - 24, wy0 - 24, wx1 + 24, wy1 + 24], fill=FRAME, outline=INK, width=8)
     d.rectangle([wx0, wy0, wx1, wy1], fill=(206, 226, 240, 255), outline=INK, width=8)
     for y in (wy0 + (wy1 - wy0) // 2,):
         d.rectangle([wx0, y - 10, wx1, y + 10], fill=FRAME, outline=INK, width=6)
     d.rectangle([(wx0 + wx1) // 2 - 8, wy0, (wx0 + wx1) // 2 + 8, wy1], fill=FRAME, outline=INK, width=6)
     d.rectangle([wx0 - 40, wy1 + 24, wx1 + 40, wy1 + 50], fill=FRAME, outline=INK, width=8)  # sill
-    # gas lamp bracket and globe
-    d.line([(1220, 300), (1220, 400)], fill=INK, width=14)
-    d.line([(1220, 300), (1220, 400)], fill=BRASS, width=7)
-    d.line([(1220, 300), (1300, 300)], fill=INK, width=14)
-    d.line([(1220, 300), (1300, 300)], fill=BRASS, width=7)
+    # gas lamp bracket and globe (small: about 0.2 m)
+    lx = 1010
+    d.line([(lx, 400), (lx, 450)], fill=INK, width=12)
+    d.line([(lx, 400), (lx, 450)], fill=BRASS, width=6)
+    d.line([(lx, 400), (lx + 36, 400)], fill=INK, width=12)
+    d.line([(lx, 400), (lx + 36, 400)], fill=BRASS, width=6)
     glow = Image.new("RGBA", image.size, (0, 0, 0, 0))
-    ImageDraw.Draw(glow).ellipse([1230, 150, 1400, 340], fill=(255, 238, 170, 200))
-    image.alpha_composite(glow.filter(ImageFilter.GaussianBlur(26)))
+    ImageDraw.Draw(glow).ellipse([lx + 6, 330, lx + 90, 420], fill=(255, 238, 170, 200))
+    image.alpha_composite(glow.filter(ImageFilter.GaussianBlur(18)))
     d = ImageDraw.Draw(image)
-    d.ellipse([1270, 214, 1346, 304], fill=(255, 246, 200, 255), outline=INK, width=7)
-    d.rectangle([1284, 300, 1332, 326], fill=BRASS, outline=INK, width=6)
-    d.rectangle([1284, 196, 1332, 218], fill=BRASS, outline=INK, width=6)
-    # the slate, 0.8 m wide
-    s = _slate().resize((460, 322), Image.Resampling.LANCZOS)
-    image.alpha_composite(s, (1540, 250))
+    d.ellipse([lx + 24, 348, lx + 62, 396], fill=(255, 246, 200, 255), outline=INK, width=6)
+    d.rectangle([lx + 31, 394, lx + 55, 408], fill=BRASS, outline=INK, width=5)
+    d.rectangle([lx + 31, 338, lx + 55, 350], fill=BRASS, outline=INK, width=5)
+    # the slate painted 1890, about 0.4 m wide
+    s = _slate().resize((112, 78), Image.Resampling.LANCZOS)
+    image.alpha_composite(s, (1150, 350))
     return image
 
 
 def dropper():
+    """A glass pipette: a clear tube that narrows to a short blunt nozzle, pale oil inside, a brass collar and a round dark rubber bulb."""
     image = canvas(200, 520)
-    tube = [(76, 150), (124, 150), (122, 440), (100, 500), (78, 440)]
+    tube = [(70, 150), (130, 150), (128, 380), (112, 430), (108, 486), (92, 486), (88, 430), (72, 380)]
     overlay = Image.new("RGBA", image.size, (0, 0, 0, 0))
-    ImageDraw.Draw(overlay).polygon(pts(tube), fill=GLASS)
+    od = ImageDraw.Draw(overlay)
+    od.polygon(pts(tube), fill=GLASS)
+    od.polygon(pts([(76, 300), (124, 300), (122, 378), (108, 424), (92, 424), (78, 378)]), fill=(244, 214, 120, 150))
     image.alpha_composite(overlay)
     d = ImageDraw.Draw(image)
-    line(d, tube + tube[:1], 8)
-    line(d, [(88, 190), (88, 420)], 6, (255, 255, 255, 200))
-    shape(image, [(70, 138), (130, 138), (134, 160), (66, 160)], BRASS, 8, round_=False)
-    shape(image, [(84, 20), (116, 20), (130, 70), (126, 132), (74, 132), (70, 70)], (34, 30, 36, 255), 9, shade=(14, 12, 16, 255), light=(96, 90, 104, 255))
+    line(d, tube + tube[:1], 7)
+    line(d, [(84, 180), (84, 360)], 5, (255, 255, 255, 200))
+    shape(image, [(64, 138), (136, 138), (140, 162), (60, 162)], BRASS, 8, round_=False)
+    shape(image, [(70, 14), (130, 14), (150, 70), (140, 130), (60, 130), (50, 70)], (34, 30, 36, 255), 9, shade=(14, 12, 16, 255), light=(96, 90, 104, 255))
     return image
 
 

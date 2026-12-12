@@ -341,8 +341,8 @@ def flat_wave(weather, k, n=8):
 
 
 def flat_patch():
-    """1024x256: the oil's calm patch seen low over the water: a glossy pale surface, soft at the edge, a gold-tinted rim,
-    and a few long thin sheen lines. Soft alpha, no outline."""
+    """1024x256: the oil's calm patch seen low over the water: one translucent pale-gold sheen, soft at the edge with no
+    outline or white ring, a little brighter at its heart, and a few faint long sheen lines."""
     w, h = 1024, 256
     image = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     px = image.load()
@@ -352,22 +352,20 @@ def flat_patch():
             r = math.hypot(dx, dy)
             if r >= 1:
                 continue
-            edge = max(0.0, min(1.0, (1 - r) / 0.42))
+            edge = max(0.0, min(1.0, (1 - r) / 0.6))
             alpha = edge * edge * (3 - 2 * edge)
-            rim = max(0.0, 1 - abs(r - 0.78) / 0.2)
-            base = _mix((214, 232, 240), (252, 246, 220), 0.4 * (1 - (y / h)))
-            gold = _mix(base, (244, 206, 104), 0.55 * rim)
-            px[x, y] = gold + (round(255 * alpha * (0.8 + 0.15 * rim)),)
-    d = ImageDraw.Draw(image)
-    rng = random.Random(7)
+            core = max(0.0, 1 - r / 0.7)
+            base = _mix((238, 224, 160), (252, 240, 196), 0.5 * core)
+            px[x, y] = base + (round(255 * alpha * 0.62),)
     layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     ld = ImageDraw.Draw(layer)
-    for k in range(5):
-        y = 70 + k * 30
-        half = math.sqrt(max(0.0, 1 - ((y - h / 2) / (h / 2)) ** 2)) * w * 0.34
-        x0 = w / 2 - half * rng.uniform(0.6, 1.0)
-        ld.line([(x0, y), (x0 + half * rng.uniform(1.0, 1.7), y + rng.randint(-3, 3))], fill=(255, 255, 255, 170), width=4)
-    image.alpha_composite(layer.filter(ImageFilter.GaussianBlur(1.2)))
+    rng = random.Random(7)
+    for k in range(4):
+        y = 90 + k * 28
+        half = math.sqrt(max(0.0, 1 - ((y - h / 2) / (h / 2)) ** 2)) * w * 0.3
+        x0 = w / 2 - half * rng.uniform(0.5, 0.9)
+        ld.line([(x0, y), (x0 + half * rng.uniform(0.9, 1.5), y + rng.randint(-2, 2))], fill=(255, 252, 232, 90), width=4)
+    image.alpha_composite(layer.filter(ImageFilter.GaussianBlur(2.0)))
     return image
 
 

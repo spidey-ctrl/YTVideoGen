@@ -11,6 +11,7 @@ Place settings (times in seconds from the start of the Shot; "keys" is one value
               Leave it out for no dropper in hand (it stands in the jar's place)
     film      {"radius": keys}: the thin gold film on the tray's water, growing from where the drop landed (0 leaves it out)
     jar       false to leave the glass jar off the bench
+    jar_at    [x, y]: where the jar stands (default [-0.1, 1.95])
 
 It publishes empties updated every frame: <name>.grip (the held spot of the dropper), <name>.tip, <name>.tray (the middle of
 the water) and <name>.bench (the middle of the bench's top edge).
@@ -71,7 +72,7 @@ def build(textures, place):
 
     jar = None
     if place.get("jar", True):
-        jar = quiet(c.card(f"{name}_jar", 0.3, 0.34, drawn("jar"), location=(-0.1, 1.95, BENCH_Z + 0.17)))
+        jar = quiet(c.card(f"{name}_jar", 0.3, 0.34, drawn("jar"), location=(*place.get("jar_at", (-0.1, 1.95)), BENCH_Z + 0.17)))
     spec = place.get("dropper")
     dropper = quiet(c.card(f"{name}_dropper", 0.2, 0.52, drawn("dropper")))
     drop = quiet(c.card(f"{name}_drop", 0.03, 0.045, c.image_material(f"{name}_drop", textures / "bamboo_cane_drop.png", flat=True)))

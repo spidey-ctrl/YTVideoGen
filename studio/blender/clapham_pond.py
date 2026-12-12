@@ -27,11 +27,17 @@ start of the Shot):
     leaves  {"lift": 0 (height above the ground), "count": 6, "speed": 1.4, "x": [-4, 6], "y": [4, 7], "size": 0.16, "seed": 1, "phase": 0..1 (where along x it starts; default random)}: dry leaves that tumble
             along the ground in the wind (left to right) with a hop and a spin
     dusk    keys 0..1: a warm amber late-afternoon light over everything (default 0)
+    skip_oaks  [index, ...]: leave out some of the eight background oaks (0 left near, 1 right near, ...), e.g. to keep one from
+               being cut by the frame's edge
+    reeds   {"x": [x0, x1], "y": [y0, y1], "n": 160, "height": 0.35}: a rim of tall grass blades (a soft ragged strip, no bank slab)
+    far        "all" (default), "line" (only the hazy tree line: no houses or gorse) or "none" (sky and ground only)
     wide_sky   true: more sky cards in a ring, so that a camera looking far to the side does not see black
     pond_at    [x, y]: where the middle of the pond is (default [1.6, 8.5]), to bring the water to the feet of a close
                view. Bank, film, patch and leaves keep to the pond's own middle, so give them in the moved coordinates
     thin_film  true: the patch and the film are fainter and paler (a thin sheen the water shows through)
     dots    {"at": [x, y], "n": 5, "gap": 0.14, "r": 0.03}: small gold beads resting on the water in an even row along x
+    film.strength  multiplies the film's opacity (default 1)
+    film.sheen true: the film is one soft pale-gold sheen with a soft edge and a slow shimmer, no lanes or stripes
     mirror  true (with film): where the film lies the water turns glassy and pale, like a mirror of the sky
     soft_chop  true: the chop crests are thin pale lines with no dark ink (for low close views, where inked crests
             would read as black wave strokes)
@@ -116,7 +122,10 @@ def build(textures, place):
         sky = c.card(f"{name}_sky", 400, 200, _cutout(textures, "sky"), location=(0, 140, 100))
         sky.visible_shadow = False
     tree_mat = _cutout(textures, "treeline")
-    if place.get("wide_sky"):  # hazy far trees all the way round, so that no card ends in the picture
+    far_stuff = place.get("far", "all")  # "all" (default), "line" (the hazy tree line only) or "none" (sky and ground only)
+    if far_stuff == "none":
+        pass
+    elif place.get("wide_sky"):  # hazy far trees all the way round, so that no card ends in the picture
         for k, a in enumerate(range(-120, 121, 20)):
             r = math.radians(a)
             far = c.card(f"{name}_treeline{k}", 60, 9.4, tree_mat, location=(41 * math.sin(r), 41 * math.cos(r), 4.7))
@@ -188,12 +197,13 @@ def build(textures, place):
         for k, (x, y, size, file) in enumerate(((-7.5, 7.0, 9.0, "oak_0"), (8.6, 6.0, 8.6, "oak_1"), (-3.0, 15.0, 8.5, "oak_2"),
                                                 (4.5, 13.5, 7.5, "oak_0"), (10.0, 19.0, 9.5, "oak_2"), (-9.0, 19.0, 9.0, "oak_1"),
                                                 (0.5, 24.0, 10.0, "oak_1"), (-14.0, 26.0, 10.0, "oak_0"))):
-            stand(f"oak{k}", file, x, y, size, size)
-    for k, (x, y, size, file) in enumerate(((-2.0, 0.6, 1.5, "gorse_0"), (5.8, 3.4, 1.9, "gorse_1"), (-4.4, 11.0, 1.4, "gorse_1"),
+            if k not in place.get("skip_oaks", ()):
+                stand(f"oak{k}", file, x, y, size, size)
+    for k, (x, y, size, file) in enumerate(() if far_stuff != "all" else ((-2.0, 0.6, 1.5, "gorse_0"), (5.8, 3.4, 1.9, "gorse_1"), (-4.4, 11.0, 1.4, "gorse_1"),
                                             (5.6, 12.2, 1.2, "gorse_0"), (-1.2, 15.0, 1.5, "gorse_1"), (8.2, 7.0, 1.3, "gorse_0"),
                                             (-8.0, 7.0, 1.6, "gorse_0"), (11.0, 14.0, 1.8, "gorse_1"))):
         stand(f"gorse{k}", file, x, y, size, size * 0.75)
-    for k, (x, file) in enumerate(((-30.0, "houses_0"), (4.0, "houses_1"), (38.0, "houses_0"))):
+    for k, (x, file) in enumerate(() if far_stuff != "all" else ((-30.0, "houses_0"), (4.0, "houses_1"), (38.0, "houses_0"))):
         stand(f"houses{k}", file, x, 52.0, 34.0, 34.0 * 700 / 2048)
 
     # Chop: short pale crests on the water that come and go, drifting downwind.
@@ -285,6 +295,37 @@ def build(textures, place):
             r_ = 1.12 + 0.3 * crumbs.random()
             px, py = POND[0] + POND[2] * r_ * math.cos(a_), POND[1] + POND[3] * r_ * math.sin(a_)
             c.cylinder(f"{name}_rise_stone{kk}", 0.05 + 0.04 * crumbs.random(), 0.04, (px, py, 0.012 + height * 0.95), c.flat_material(f"{name}_rise_stone{kk}", "5a4a38"), segments=8).visible_shadow = False
+
+    reed_spec = place.get("reeds")
+    if reed_spec:
+        # A rim of tall grass and reeds: tapering curved blades in two crossing planes, so that they read from any side,
+        # dark behind and green in front. Its edges are ragged: blades vary in height and thin out at both ends.
+        rr = np.random.default_rng(int(reed_spec.get("seed", 3)))
+        count, pts_n = int(reed_spec.get("n", 160)), 7
+        x0, x1 = reed_spec["x"]
+        y0, y1 = reed_spec["y"]
+        hmax = float(reed_spec.get("height", 0.35))
+        bx = rr.uniform(x0, x1, count)
+        by = rr.uniform(y0, y1, count)
+        edge = np.clip(1.0 - np.abs((bx - (x0 + x1) / 2) / max(1e-6, (x1 - x0) / 2)) ** 3, 0.25, 1.0)
+        bh = hmax * rr.uniform(0.35, 1.0, count) * edge
+        lean = rr.uniform(0.04, 0.2, count) * hmax * float(reed_spec.get("lean", 1.0))
+        u = np.linspace(0, 1, pts_n)
+        for plane in (0, 1):
+            for ink, (grow, colour, lift) in enumerate(((1.7, "2c3a1c", 0.0), (1.0, ("5e7a32", "6f8a3c")[plane], 0.001))):
+                rib = ws.Ribbons(f"{name}_reed{plane}{ink}", count, pts_n, c.flat_material(f"{name}_reed{plane}{ink}", colour))
+                v = np.zeros((count, pts_n, 2, 3))
+                width = 0.012 * (1 - u) ** 0.7 * grow
+                along = lean[:, None] * u[None, :] ** 2 * (1 if plane == 0 else 0.3)
+                v[:, :, :, 2] = (bh[:, None] * u[None, :])[:, :, None] + 0.02
+                for side, sgn in ((0, -1), (1, 1)):
+                    if plane == 0:
+                        v[:, :, side, 0] = bx[:, None] + along + sgn * width[None, :]
+                        v[:, :, side, 1] = by[:, None] + lift
+                    else:
+                        v[:, :, side, 0] = bx[:, None] + along * 0.5 + lift
+                        v[:, :, side, 1] = by[:, None] + sgn * width[None, :]
+                rib.set(v)
 
     film_spec = place.get("film")
     if film_spec:
@@ -406,15 +447,19 @@ def build(textures, place):
             lane = 0.5 + 0.5 * np.sin((film_gy - POND[1] - ya) / pitch * math.tau + 1.7 * np.sin(film_gx * 1.3 + 0.4 * t))
             thin = ws.smooth(lane, 0.15, 0.7)
             body = fill + (1 - fill) * thin
+            if film_spec.get("sheen"):  # one soft sheen: no lanes, only a slow shimmer; it spreads as left/right/fill change
+                lane = 0.75 + 0.25 * np.sin(film_gx * 2.1 + film_gy * 3.3 + 0.6 * t)
+                body = np.full_like(film_gx, max(fill, 0.05))
             pile = 1 + 0.9 * np.exp(-((film_gx - fr_c) / 0.45) ** 2) * (fr >= hold - 0.6)
             cover = np.clip(in_x * in_y * film_inside * body, 0, 1)
-            alpha = np.clip((0.2 if faint else 0.36) * cover * pile * (0.75 + 0.25 * lane), 0, 0.45 if faint else 0.82)
+            strength = float(film_spec.get("strength", 1.0))
+            alpha = np.clip((0.2 if faint else 0.36) * strength * cover * pile * (0.75 + 0.25 * lane), 0, (0.45 if faint else 0.82) * max(1.0, strength))
             film_cols[:, 3] = alpha.ravel()
             film_glass.data.color_attributes["Col"].data.foreach_set("color", film_cols.ravel())
             film_glass.data.update()
             if mirror_glass is not None:
                 sky_gradient = np.clip((film_gy - POND[1] + POND[3]) / (2 * POND[3]), 0, 1)
-                mirror_cols[:, 3] = np.clip(0.5 * cover * (0.45 + 0.55 * sky_gradient), 0, 0.7).ravel()
+                mirror_cols[:, 3] = np.clip((0.3 if film_spec.get("sheen") else 0.5) * cover * (0.45 + 0.55 * sky_gradient), 0, 0.7).ravel()
                 mirror_glass.data.color_attributes["Col"].data.foreach_set("color", mirror_cols.ravel())
                 mirror_glass.data.update()
             film_mark.location = (min(fr, POND[0] + POND[2]), POND[1], 0.03)
@@ -433,6 +478,7 @@ def build(textures, place):
         if dusk_card is not None:
             amount = float(c.track(place.get("dusk", 0.0), t))
             next(n_ for n_ in dusk_mat.node_tree.nodes if n_.type == "MIX_SHADER").inputs["Fac"].default_value = 0.34 * amount
+            bpy.context.view_layer.update()  # the camera was just aimed; read its new pose
             cam_obj = bpy.context.scene.camera
             rot = cam_obj.matrix_world.to_3x3()
             columns = (rot.col[0], -rot.col[2], rot.col[1])

@@ -72,8 +72,11 @@ def build(textures, place):
     marks = {label: c.empty(f"{name}.{label}") for label in ("grip", "mouth", "base", "left", "right")}
     oil = c.mesh_object(f"{name}_oil", [], [], c.flat_material(f"{name}_oil", GOLD), root)
     shine = c.mesh_object(f"{name}_oil_shine", [], [], c.flat_material(f"{name}_oil_shine", GOLD_LIGHT), root)
-    gold = c.flat_material(f"{name}_stream", "f7d874")
-    outline = c.flat_material(f"{name}_stream_ink", "b98a2e")
+    if (place.get("drop") or {}).get("soft"):
+        gold, outline = bc.oil_materials(name)
+    else:
+        gold = c.flat_material(f"{name}_stream", "f7d874")
+        outline = c.flat_material(f"{name}_stream_ink", "b98a2e")
     stream = c.mesh_object(f"{name}_stream", [], [], gold)
     stream_ink = c.mesh_object(f"{name}_stream_ink", [], [], outline)
     drop = c.card(f"{name}_drop", 0.05, 0.075, drawn("bamboo_cane_drop"))

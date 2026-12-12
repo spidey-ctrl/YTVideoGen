@@ -30,7 +30,10 @@ MOUTH = (110, 40, 44, 255)
 # Turns are kept small on purpose: the glasses, nose and eyes of a drawn round head slide off it when it is turned far,
 # so a "profile" is a face that looks a little to the side, with the body doing the turning.
 FACINGS = {"front": 0, "right": 26, "left": -26, "profile_right": 40, "profile_left": -40, "wind_a": 0, "wind_b": 0,
-           "three_quarter_right": 64, "three_quarter_left": -64}
+           "three_quarter_right": 64, "three_quarter_left": -64, "front_curl": 0}
+# Opt-in tidy hair (front_curl, wind_a, wind_b): the grey hair hangs close to the head and ends in curls, and in a wind
+# only a small flutter of curls and two short neck-cloth tails show, with no wing-shaped slab beside the head.
+TIDY = ("front_curl", "wind_a", "wind_b")
 # Opt-in drawn turns. three_quarter_*: the face oval is narrower on the far side, the far lens and eye are narrower,
 # the nose breaks the far cheek line and the near ear shows. side_*: a true side view (see _side_head), drawn
 # for a face that looks to screen right and mirrored for screen left, on its own side-on coat.
@@ -59,8 +62,40 @@ def _face(turn=0):
     return out
 
 
-def _back_hair(image, turn, wind=0.0):
+def _curls(side, top, bottom, width, n=3):
+    """One side of hair that ends in n rounded curls, listed from the crown down the outside, along a scalloped hem
+    and up the inside (x counted from the head's centre, mirrored by `side`)."""
+    out = [(side * 150, top), (side * (width - 36), top + 30), (side * width, top + 110), (side * (width + 4), 20),
+           (side * (width + 2), bottom - 90)]
+    span = width - 64
+    r = span / n / 2
+    for k in range(n):
+        cx = width - r - 2 * r * k
+        for a in (20, 70, 110, 160):
+            ang = math.radians(a)
+            out.append((side * (cx + r * 0.92 * math.cos(ang)), bottom - 40 + 56 * math.sin(ang)))
+    out += [(side * 64, bottom - 70), (side * 62, top + 70)]
+    return out
+
+
+def _tidy_hair(image, wind):
+    """Hair that hangs close to the head to the shoulders and ends in curls; in a wind the right side flutters a little."""
+    right_pull = 22 * wind
+    left = _curls(-1, -205, 270, 246)
+    right = [(x + right_pull * (y + 205) / 480, y) for x, y in _curls(1, -205, 270, 246)]
+    mass = [(CX + x, CY + y) for x, y in left + [(-60, 120), (0, 120), (60, 120)] + right[::-1]]
+    draw = shape(image, mass, GREY, 15, shade=GREY_DARK)
+    for side in (-1, 1):
+        for k in range(3):
+            x = CX + side * (212 + k * 14) + (right_pull * 0.5 if side > 0 else 0)
+            strand = [(x + 8 * math.sin(j * 1.7 + k), CY - 40 + 60 * j) for j in range(4)]
+            line(draw, smooth(strand, closed=False), 5, GREY_DARK if k % 2 else GREY_LIGHT)
+
+
+def _back_hair(image, turn, wind=0.0, tidy=False):
     """Long thin grey hair hanging behind the head to the shoulders; the crown is left bare."""
+    if tidy:
+        return _tidy_hair(image, wind)
     s = -turn * 0.4
     base = [(-150, -200), (-246, -150), (-270, -30), (-268, 100), (-286, 220), (-262, 320), (-190, 340),
             (-120, 290), (0, 250), (120, 290), (190, 340), (262, 320), (286, 220), (268, 100), (270, -30),
@@ -86,8 +121,17 @@ def _back_hair(image, turn, wind=0.0):
             line(draw, smooth(strand, closed=False), 6, GREY_DARK if k % 2 else GREY_LIGHT)
 
 
-def _locks(image, turn, wind=0.0):
+def _locks(image, turn, wind=0.0, tidy=False):
     """Side locks over the edge of the face, ending in a soft curl on the shoulder."""
+    if tidy:  # short locks that end in a curl at the jaw, close to the head
+        for side in (-1, 1):
+            x = CX + side * 224
+            sway = 14 * wind if side > 0 else 0
+            shape_ = [(-30, -150), (22, -130), (34, -30), (30, 60), (40, 130), (10, 168), (-26, 140), (-24, 70), (-30, -30)]
+            lock = [(x + side * dx * 0.7 + sway * (dy + 150) / 300, CY + dy) for dx, dy in shape_]
+            draw = shape(image, lock, GREY, 12, shade=GREY_DARK)
+            line(draw, curve((x - side * 4, CY - 110), (x + side * 8, CY - 10), (x + side * 14, CY + 100)), 5, GREY_DARK)
+        return
     for side in (-1, 1):
         x = CX + side * 218 - turn * 0.28
         shape_ = [(-70, -150), (14, -138), (40, -30), (22, 70), (50, 160), (20, 250), (-30, 270), (-48, 220),
@@ -121,9 +165,9 @@ def _neck(image, turn=0):
     shape(image, neck, SKIN, 15, round_=False, shade=SKIN_SHADE)
 
 
-def _cloth(image, wind=0.0):
+def _cloth(image, wind=0.0, tidy=False):
     """The white neck-cloth wrapped round the neck at the bottom of the card, over the neck and under the chin."""
-    if wind:  # its two ends fly out to the right
+    if wind and not tidy:  # its two ends fly out to the right
         for k, (dy, spread) in enumerate(((0, 1.0), (60, 0.8))):
             end = [(CX + 80, CY + 306 + dy * 0.2), (CX + 170 + 80 * wind * spread, CY + 270 + dy * 0.5 - 20 * wind),
                    (CX + 260 + 120 * wind * spread, CY + 262 + dy * 0.5 + 14 * wind),
@@ -133,6 +177,12 @@ def _cloth(image, wind=0.0):
             (CX + 160, CY + 420), (CX - 160, CY + 420)]
     shape(image, band, LINEN, 13, shade=LINEN_SHADE, round_=False)
     line(ImageDraw.Draw(image), [(CX, CY + 316), (CX, CY + 410)], 5, LINEN_SHADE)
+    if wind and tidy:  # two short tails that lift a little to the right, never reaching past the hair
+        for dy, lift in ((6, 1.0), (46, 0.6)):
+            tail = [(CX + 120, CY + 318 + dy * 0.3), (CX + 170, CY + 300 + dy * 0.3 - 16 * wind * lift),
+                    (CX + 226 + 20 * wind * lift, CY + 296 + dy * 0.3 - 30 * wind * lift),
+                    (CX + 222 + 18 * wind * lift, CY + 340 + dy * 0.3 - 10 * wind * lift), (CX + 160, CY + 360 + dy * 0.3)]
+            shape(image, tail, LINEN, 11, shade=LINEN_SHADE)
 
 
 @functools.lru_cache(maxsize=None)
@@ -140,7 +190,8 @@ def _bare_head(facing):
     turn = FACINGS[facing]
     wind = WIND.get(facing, 0.0)
     image = canvas(800, 900)
-    _back_hair(image, turn, wind)
+    tidy = facing in TIDY
+    _back_hair(image, turn, wind, tidy)
     _neck(image, turn)
     shape(image, _face(turn), SKIN, 17, shade=SKIN_SHADE, light=(255, 218, 160, 255))
     ex = CX + turn
@@ -157,9 +208,9 @@ def _bare_head(facing):
     line(draw, curve((ex - 90, CY + 214), (ex, CY + 238), (ex + 90, CY + 214)), 6, WRINKLE)
     for k, y in enumerate((-188, -166)):
         line(draw, curve((ex - 70 + k * 10, CY + y), (ex, CY + y - 8), (ex + 70 - k * 10, CY + y)), 4, WRINKLE)
-    _locks(image, turn, wind)
+    _locks(image, turn, wind, tidy)
     _hairline(image, turn)
-    _cloth(image, wind)
+    _cloth(image, wind, tidy)
     return image
 
 
@@ -414,9 +465,14 @@ def _side_head_base():
     """Back hair behind, then neck, then the face, then the wig over the crown, the ear, the neck-cloth."""
     image = canvas(800, 900)
     # Long hair behind the neck first.
+    hem = []
+    for k in range(3):  # three curls along the hem, from the outside in
+        cx = -216 + 52 * k
+        for a in (160, 110, 70, 20):
+            ang = math.radians(a)
+            hem.append((cx - 24 * math.cos(ang) * -1 * 0 + 22 * math.cos(math.radians(180 - a)) * -1, 252 + 34 * math.sin(ang)))
     back = [(CX + x, CY + y) for x, y in
-            [(-200, -150), (-246, -30), (-252, 110), (-262, 220), (-236, 318), (-170, 352), (-110, 322), (-80, 230),
-             (-60, 100), (-60, -60), (-110, -190)]]
+            [(-190, -150), (-232, -60), (-244, 60), (-240, 150), (-232, 226)] + hem + [(-84, 220), (-76, 100), (-74, -60), (-112, -170)]]
     shape(image, back, GREY, 15, shade=GREY_DARK)
     _side_neck(image)
     face = [(CX + x, CY + y) for x, y in SIDE_FACE]
@@ -451,7 +507,7 @@ def _side_head_base():
     # Hair on the back of the head hangs in front of the neck's back edge: a few long strands to the shoulders.
     for k in range(5):
         x0 = CX - 150 - 12 * k
-        line(draw, curve((x0, CY + 130), (x0 - 18, CY + 230), (x0 + 6, CY + 320)), 5, GREY_DARK if k % 2 else GREY_LIGHT)
+        line(draw, curve((x0 + 20, CY + 130), (x0 + 12, CY + 180), (x0 + 22, CY + 224)), 5, GREY_DARK if k % 2 else GREY_LIGHT)
     _side_cloth(image)
     return image
 
