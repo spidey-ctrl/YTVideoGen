@@ -36,3 +36,39 @@ Shot count, ids and all start/end times are unchanged (coverage 0 to 63.51 s, no
 - s26, s28 (second still), s19, s22, s30: the "one frame supplied" failures are a review-input problem, not a plan problem. The Builder must supply two stills for each. s26's plan is unchanged.
 - Builder-owned faults across shots (ribbon arms, glove on the handle, half-lidded eyes, clone faces, sky seams in s13 and s14, the pasted oil slabs, the bank wedges, the tile-grid look in s24, the motion not visible in s4, s11, s13, s17 and s20): not plan content.
 - The diagonal green pole at the left of s30 is Derwent set or bush art; the plan now says no other stick is in frame.
+
+# Retry 2 (last) - Director
+
+Ids, times and coverage unchanged (0 to 63.51 s, no gaps). Frozen Shots s1, s5, s6, s8, s11, s12, s28 untouched. No new asset is needed.
+
+Rule used for every Franklin close-up: the passed Shots s1 and s11 are the recipe (35 mm, camera 1.5 m in front of him at chest height, level, so the frame cuts at mid-chest, head about 40% of the height). The Builder moves the camera sideways to place the face, not the figure. Arms are short, one fist close to the body, the other hand below the crop. Oil is always a thin translucent pale-gold tint, no outline, no solid fill.
+
+## Changed Shots, with the new picture
+- s2: low water-level view of a thin gold sheen sliding right to pile against the muddy bank strip; no cane, no hand (the hands-only entry could not be drawn).
+- s3: cane and one fist with the cuff rising straight up from the bottom edge; no left hand, nothing else at the bottom.
+- s4: Franklin head-and-shoulders, hard crop above the arms, no sleeves in frame.
+- s7: low stormy sea, tiny faint sheen at most 30% of the width, no outline.
+- s9: fist and cuff only (no head) holding the jar over a thin rail strip; sea fills the lower two thirds; jar 100 px below the top.
+- s10: eye-level, 50 mm view of the ship in swell with a faint sheen around it; horizon at 40%, no near-water tiles.
+- s13: same hard crop; clearer calm-to-frown change; the leaf is told to move left to right.
+- s14: water-level view with the bank as a right-side strip (bank_rise) and the film bunching at its foot; cane removed.
+- s15: chest-up on the left third, fist close to the body tipping the cane right, thread onto pond water at the lower right (no arm out).
+- s16: whole pond pulled back to about 400 px wide with 60 px around the rim, thin film.
+- s17: spoon fully inside (60% of the width, 100 px from the left), short forearm from the bottom, one small drop and a ring on water.
+- s18: hard chest-up, face at 45%, one fist on the cane at 76%, left hand below the crop.
+- s19: chest-up at 52%, wig flaps 70 px from the left, level view of lake and fells with no shoreline strip.
+- s20: extreme close-up of the cane top: cork twisting out and a gold bead on the rim; no cut-away window.
+- s21: chest-up on the right third, cane tipped left over the lake, thread on the water; three tiny friends far at the left.
+- s22: Farish tiny at the waterline in the lower left third.
+- s23: letter and candle only, quill dropped; minister small at the window left of the desk end so the desk does not hide him.
+- s24: slice replaced by a very low side view of a thin film on pond water with five gold dots resting on it; plain dark water, no tank wall.
+- s25: chest-up spoon upright beside the face; cane removed; push in instead of a pull back.
+- s26: even tighter crop, only the cane-top fist in frame.
+- s27: top view replaced by a low side view of a very faint film on dark pond water, far bank behind.
+- s29: oak at 36% of the width, heavy dark cane leaning on the trunk (still-life), amber sky from the start, gentle push in.
+- s30: chest-up, one fist 80 px from the right edge, no shoreline, no other stick.
+- s31: mirror of s15: Franklin on the right third, cane tipped left, drop and ring on the pond water at the lower left.
+- s32: seated at the desk from desk height: quill hand over the sheet, cane upright in the left fist at the right third with short arms; cane in view to the end.
+
+## Not changed (no fix possible in the plan)
+Builder-only faults: strong bank wedges, the tile look, ribbon arms, glove cuts. If the Builder cannot do s24 or s27, cutting to a plain pond-water close with no film is the fallback.
