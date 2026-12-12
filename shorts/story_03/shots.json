@@ -2408,7 +2408,8 @@
       }
      },
      "cuffs": true,
-     "body": false
+     "body": false,
+     "no_face": true
     }
    ]
   },

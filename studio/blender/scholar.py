@@ -321,6 +321,8 @@ def rig(textures, place, spec, extras=None):
         if after:
             after({**state, "targets": targets})
 
+        if place.get("no_face"):  # opt-in: his face is out of the picture, so it is not a face to keep captions off
+            return None
         (x0, x1), (z0, z1) = spec["face_box"]
         look = Matrix.Rotation(tilt, 3, "Y")
         shift = FACINGS[facing]
