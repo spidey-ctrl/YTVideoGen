@@ -24,6 +24,24 @@ The sea level is z = 0 and the camera looks toward +y. Place settings (times in 
     deck_z    (deck) height of the deck above the sea (default 2.2); rail_height (default 0.85) of the rail above it
     rigging   (deck) {"at": [x, y, z], "size": 8.0}: the mast and ropes behind the captain
 
+    flat      true: the FLAT sea, built from drawn cards in the same flat inked style as clapham_pond, with no 3D swell: the
+              sea is six layers of drawn swell (far and pale to near and dark) that scroll sideways at their own pace,
+              a ship in it stays level (it only bobs, and rocks under 4 degrees), and the camera is meant to be level.
+              Nothing below is pitched or upside down. With flat these settings change or are added:
+                scene     "sea", "quay" (a stone quay, its edge, piles and a boat; sea beyond), "deck" (a planked deck, a
+                          wooden rail with a mast and rigging behind it; sea beyond) or "hull" (the outer side of the ship
+                          with its rail along the top, at `hull_y` (default 4.0); put the two nearest swell layers in front
+                          of it with `layers`, and the sea's foam climbs its foot)
+                sea_z     the sea's level (default 0); the quay top is 1.4 above it and the deck `deck_z` above it
+                layers    the eight distances of the swell layers (default 60, 44, 32, 23, 17, 12.5, 9, 6.5); `near_cut`: how many
+                          of the nearest to leave out (default 0)
+                swell     keys: stretches the swell up and down (default 1; the storm's 1.0 is already big)
+                ship      as above (the ship stands in the sea at <name>.ship, bow right); `at` x, y: its y decides which
+                          layers pass in front of its hull
+                film      as above, but the patch is a drawn glossy pale-gold oval card low over the water, soft at its
+                          edge, behind the ship's hull; it hides the swell layers behind it
+                props     a list of {"item": "barrel" | "coil", "at": [x, y, z] (its foot), "size": 1.0}
+                rail_y    (deck) distance of the rail (default 3.4); the rail top is 1.0 above the deck
 It publishes empties updated every frame: <name>.ship (the ship's waterline middle), <name>.hand (the fist of the
 leaning sailor at the rail, for a jar), <name>.film (the middle of the patch), <name>.rail (the middle of the top
 of the rail: deck scene) and <name>.deck (the deck floor, where a man stands).
@@ -78,6 +96,8 @@ def _height(x, y, t, weather, swell):
 
 
 def build(textures, place):
+    if place.get("flat"):
+        return build_flat(textures, place)
     name = place.get("name", "sea")
     camera_data = bpy.context.scene.camera.data
     camera_data.clip_start, camera_data.clip_end = 0.05, 1500.0
@@ -295,3 +315,187 @@ def build(textures, place):
 
     return animate
 
+
+
+# ---------------------------------------------------------------------------------------------- the flat sea
+FLAT_YS = (60.0, 44.0, 32.0, 23.0, 17.0, 12.5, 9.0, 6.5)
+FLAT_FAR = {"day": (170, 208, 226), "storm": (112, 134, 148)}
+FLAT_NEAR = {"day": (30, 98, 146), "storm": (22, 50, 66)}
+FLAT_TILE_FRAMES = {"day": 0.7, "storm": 1.5}  # how many frame widths one 1024 px tile covers
+FLAT_SPEED = {"day": 0.025, "storm": 0.05}      # frame widths a layer scrolls per second, times its nearness
+
+
+def _mixc(a, b, u):
+    return tuple(round(a[i] + (b[i] - a[i]) * u) for i in range(3))
+
+
+def _hexc(rgb):
+    return "%02x%02x%02x" % tuple(rgb)
+
+
+def _quad_uv(mesh_obj, u0, u1):
+    layer = mesh_obj.data.uv_layers[0]
+    layer.data.foreach_set("uv", np.array([u0, 0.0, u1, 0.0, u1, 1.0, u0, 1.0], dtype=np.float32))
+
+
+def build_flat(textures, place):
+    name = place.get("name", "sea")
+    camera_data = bpy.context.scene.camera.data
+    camera_data.clip_start, camera_data.clip_end = 0.05, 1500.0
+    scene = place.get("scene", "sea")
+    weather = place.get("weather", "day")
+    sea_z = float(place.get("sea_z", 0.0))
+    materials = {}
+
+    def drawn(file, repeat=False):
+        if (file, repeat) not in materials:
+            mat = c.image_material(f"{name}_{file}_{int(repeat)}", textures / f"ship_at_sea_{file}.png", flat=True)
+            if repeat:
+                next(n for n in mat.node_tree.nodes if n.type == "TEX_IMAGE").extension = "REPEAT"
+            materials[(file, repeat)] = mat
+        return materials[(file, repeat)]
+
+    def nolight(obj):
+        obj.visible_shadow = False
+        return obj
+
+    nolight(c.card(f"{name}_sky", 150.0, 75.0, drawn(f"sky_{weather}"), location=(0, 70.0, 37.5 + sea_z - 0.6)))
+
+    # The swell: six layers, each a drawn tile strip that repeats sideways, with a plain fill below it.
+    ys = list(place.get("layers", FLAT_YS))
+    ys = ys[:len(ys) - int(place.get("near_cut", 0))]
+    layers = []
+    for k, y in enumerate(ys):
+        frame = 0.58 * y
+        tile_w = frame * FLAT_TILE_FRAMES[weather]
+        total = max(frame * 3.6, 90.0)
+        top_pad, bottom_pad = 150 / 1024, 362 / 1024  # the tile's top edge is 150 of its 512 px down
+        mesh = c.mesh_object(f"{name}_swell{k}", [(-total / 2, 0, 0), (total / 2, 0, 0), (total / 2, 0, 1), (-total / 2, 0, 1)], [(0, 1, 2, 3)],
+                             drawn(f"flat_wave_{weather}_{k}", True), uvs=[(0, 0), (1, 0), (1, 1), (0, 1)])
+        nolight(mesh)
+        body = _mixc(FLAT_FAR[weather], FLAT_NEAR[weather], k / 7.0)
+        fill = nolight(c.mesh_object(f"{name}_swell_fill{k}", [(-total / 2, 0, 0), (total / 2, 0, 0), (total / 2, 0, 1), (-total / 2, 0, 1)],
+                                     [(0, 1, 2, 3)], c.flat_material(f"{name}_fill{k}", _hexc(_mixc(body, (0, 12, 34), 0.4)))))
+        layers.append((mesh, fill, y, tile_w, total, top_pad, bottom_pad))
+    layer_phase = [0.37 * k for k in range(len(ys))]
+
+    # The quay.
+    if scene == "quay":
+        stone = drawn("stone", True)
+        top_z = sea_z + 1.4
+        nolight(c.mesh_object(f"{name}_quay_top", [(-9, -4, top_z), (9, -4, top_z), (9, 6, top_z), (-9, 6, top_z)], [(0, 1, 2, 3)], stone,
+                              uvs=[(-9 / 1.6, -4 / 1.6), (9 / 1.6, -4 / 1.6), (9 / 1.6, 6 / 1.6), (-9 / 1.6, 6 / 1.6)]))
+        nolight(c.mesh_object(f"{name}_quay_face", [(-9, 6, sea_z - 2.0), (9, 6, sea_z - 2.0), (9, 6, top_z), (-9, 6, top_z)], [(0, 1, 2, 3)], stone,
+                              uvs=[(-9 / 1.6, -2.0 / 1.6), (9 / 1.6, -2.0 / 1.6), (9 / 1.6, top_z / 1.6), (-9 / 1.6, top_z / 1.6)]))
+        wood = c.flat_material(f"{name}_pile", "6a4a2e")
+        for x in (-3.2, 2.6):
+            pile = c.cylinder(f"{name}_pile{x}", 0.16, 1.2, (x, 5.5, top_z + 0.6), wood, segments=14)
+            pile.visible_shadow = False
+            c.hull(pile, 0.03)
+        boat = c.card(f"{name}_boat", float(place.get("boat_size", 5.0)), float(place.get("boat_size", 5.0)) * 0.48, drawn("boat"),
+                      location=tuple(place.get("boat_at", (3.0, 15.0, sea_z + 0.9))))
+        nolight(boat)
+
+    # The deck, its rail and the rigging behind.
+    deck_z = sea_z + float(place.get("deck_z", 1.1))
+    rail_y = float(place.get("rail_y", 3.4))
+    if scene == "deck":
+        planks = drawn("planks", True)
+        nolight(c.mesh_object(f"{name}_deck", [(-9, -6, deck_z), (9, -6, deck_z), (9, rail_y, deck_z), (-9, rail_y, deck_z)], [(0, 1, 2, 3)], planks,
+                              uvs=[(-9 / 1.6, -6 / 1.6), (9 / 1.6, -6 / 1.6), (9 / 1.6, rail_y / 1.6), (-9 / 1.6, rail_y / 1.6)]))
+        tile = 3.0
+        rail_mesh = nolight(c.mesh_object(f"{name}_rail", [(-15, rail_y, deck_z), (15, rail_y, deck_z), (15, rail_y, deck_z + tile * 320 / 1024),
+                                                           (-15, rail_y, deck_z + tile * 320 / 1024)], [(0, 1, 2, 3)], drawn("flat_rail", True),
+                                          uvs=[(0, 0), (30 / tile, 0), (30 / tile, 1), (0, 1)]))
+        spec = place.get("rigging", {})
+        size = spec.get("size", 8.0)
+        at = spec.get("at", (-2.2, rail_y + 0.6, deck_z + size * 0.5))
+        nolight(c.card(f"{name}_rigging", size, size, drawn("rigging"), location=tuple(at)))
+
+    if scene == "hull":
+        hull_y = float(place.get("hull_y", 4.0))
+        tile = 3.0
+        hull_h = tile * 640 / 1024
+        nolight(c.mesh_object(f"{name}_hull", [(-20, hull_y, sea_z - 0.3), (20, hull_y, sea_z - 0.3), (20, hull_y, sea_z - 0.3 + hull_h),
+                                              (-20, hull_y, sea_z - 0.3 + hull_h)], [(0, 1, 2, 3)], drawn("flat_hull", True),
+                              uvs=[(0, 0), (40 / tile, 0), (40 / tile, 1), (0, 1)]))
+
+    props = []
+    for k, spec in enumerate(place.get("props") or []):
+        w, h = (0.72, 0.88) if spec.get("item") == "barrel" else (0.6, 0.3)
+        file = "barrel" if spec.get("item") == "barrel" else "coil"
+        size = float(spec.get("size", 1.0))
+        x, y, z = spec["at"]
+        props.append(nolight(c.card(f"{name}_prop{k}", w * size, h * size, drawn(file), location=(x, y, z + h * size / 2))))
+
+    # The ship (flat card, level keel).
+    ship_spec = place.get("ship")
+    ship_card = None
+    if ship_spec:
+        file = "ship_storm" if (ship_spec.get("storm", weather == "storm")) else "ship"
+        w, h = SHIP_W / SHIP_PX, SHIP_H / SHIP_PX
+        z0, z1 = -(SHIP_H - SHIP_WATER) / SHIP_PX, SHIP_WATER / SHIP_PX
+        ship_root = c.empty(f"{name}_ship_root")
+        ship_card = nolight(c.mesh_object(f"{name}_ship", [(-w / 2, 0, z0), (w / 2, 0, z0), (w / 2, 0, z1), (-w / 2, 0, z1)], [(0, 1, 2, 3)],
+                                          drawn(file), ship_root, uvs=[(0, 0), (1, 0), (1, 1), (0, 1)]))
+
+    # The oil: a glossy pale-gold oval low over the water.
+    film = place.get("film")
+    patch = nolight(c.card(f"{name}_patch", 1.0, 0.25, drawn("flat_patch"))) if film else None
+    if patch is not None:
+        drawn("flat_patch").surface_render_method = "BLENDED"  # a soft edge, not dithered grain
+    marks = {label: c.empty(f"{name}.{label}") for label in ("ship", "hand", "film", "rail", "deck")}
+    marks["rail"].location = (0, rail_y, deck_z + 1.0)
+    marks["deck"].location = (0, 0.0, deck_z)
+
+    def animate(view):
+        t = ws.clock(place, view)
+        swell = float(c.track(place.get("swell", 1.0), t))
+        for k, (mesh, fill, y, tile_w, total, top_pad, bottom_pad) in enumerate(layers):
+            sc = tile_w * swell * (1.0 + 0.0 * k)
+            z_top, z_bottom = sea_z + top_pad * sc, sea_z - bottom_pad * sc
+            half = total / 2
+            for vertex, (x, z) in zip(mesh.data.vertices, ((-half, z_bottom), (half, z_bottom), (half, z_top), (-half, z_top))):
+                vertex.co = (x, y, z)
+            mesh.data.update()
+            reps = total / tile_w
+            speed = FLAT_SPEED[weather] * 0.58 * y * (0.5 + 0.5 * (k + 1) / len(layers)) * (-1 if k % 2 else 1)
+            shift = (layer_phase[k] + t * speed / tile_w) % 1.0
+            _quad_uv(mesh, shift, shift + reps)
+            for vertex, (x, z) in zip(fill.data.vertices, ((-half, sea_z - 0.9 * y), (half, sea_z - 0.9 * y), (half, z_bottom + 0.02), (-half, z_bottom + 0.02))):
+                vertex.co = (x, y + 0.001, z)
+            fill.data.update()
+
+        ship_at = None
+        if ship_spec:
+            ship_at = np.array(c.track(ship_spec.get("at", (0, 26)), t), dtype=float)
+            size = float(ship_spec.get("size", 1.0))
+            bob = 0.1 * size * math.sin(1.1 * t + 0.6)
+            roll = math.radians(2.6) * math.sin(0.9 * t + 1.1)
+            yaw = math.atan2(view["camera"].x - ship_at[0], -(view["camera"].y - ship_at[1]))
+            ship_root.matrix_world = (Matrix.Translation((ship_at[0], ship_at[1], sea_z + bob - 0.12 * size)) @ Matrix.Rotation(yaw, 4, "Z")
+                                      @ Matrix.Rotation(roll, 4, "Y") @ Matrix.Scale(size, 4))
+            marks["ship"].location = ship_root.matrix_world @ Vector((0, 0, 0))
+            hx, hz = (SHIP_HAND[0] - SHIP_W / 2) / SHIP_PX, (SHIP_WATER - SHIP_HAND[1]) / SHIP_PX
+            marks["hand"].location = ship_root.matrix_world @ Vector((hx, -0.01, hz))
+
+        if patch is not None:
+            radius = float(c.track(film.get("radius", 0.0), t))
+            centre = ship_at.copy() if film.get("follow_ship") and ship_at is not None else np.array(c.track(film["at"], t), dtype=float)
+            if radius < 0.05:
+                patch.hide_render = True
+            else:
+                patch.hide_render = False
+                wide = float(film.get("wide", 1.0))
+                width, height = 2 * radius * wide, 2 * radius * wide / 4 * float(film.get("flat", 1.0))
+                depth = float(film.get("behind", 0.5))
+                for vertex, (x, z) in zip(patch.data.vertices, ((-width / 2, -height / 2), (width / 2, -height / 2), (width / 2, height / 2),
+                                                                (-width / 2, height / 2))):
+                    vertex.co = (x, 0, z)
+                patch.data.update()
+                yawp = math.atan2(view["camera"].x - centre[0], -(view["camera"].y - centre[1]))
+                patch.matrix_world = Matrix.Translation((centre[0], centre[1] + depth, sea_z + height * 0.28)) @ Matrix.Rotation(yawp, 4, "Z")
+                marks["film"].location = (centre[0], centre[1], sea_z)
+        return None
+
+    return animate

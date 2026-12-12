@@ -44,3 +44,23 @@ Stills for the Critic: out/story_03/stills/ (two per changed Shot at 0.25 and 0.
 - s29: oak is small (not 36% big); the cane is dark and thick but short against the lawn.
 - s2, s14: bank is a large earth mass; the film is faint (a few streaks).
 - s24/s27: film is faint; s27 shows streak lines. No Shot fell back to the plain-water fallback.
+
+# Builder, 42-Shot build (Revision 2, hook), not judged by a Critic
+
+Stills for the Critic: out/story_03/stills/ (two per Shot, s<N>_<frame>.png, early 0.25 and late 0.8, scale 0.35; earlier ones in stills_old, stills_old2, stills_old3). Made with `--out out/story_03/preview` (out/story_03/words.json is the old 63.5 s one).
+
+## New this round
+- Assets: numeral_board (boards 1/2/3, three squares, slate 1890, red cross that stamps with a thump and dust), lab_bench (plain 1890 lab, tray that takes the film, dropper with a falling drop), gentleman costume `rayleigh`, ship_at_sea option `flat` (flat sea of eight scrolling drawn swell cards, level ship, quay, deck with rail/barrel/coil, outer hull, glossy oil patch), clapham_pond option `mirror`. All opt-in; Short 2 defaults unchanged.
+- Nobody stands in the pond: Franklin sides (s33, s34, s15, s21, s30) are on mud, path or pebble shore (Derwent shots moved to the pebble shore at x about -6).
+- d1 (s18): front-on, mouth open and closed during the line.
+
+## Shots I could not make right
+- s37, s38, s40, s41: low pond views are mostly a pale mirror band with a mud edge; no leaves visible in s37, no visible hair-thin film line in s40, a hard vertical edge between film and open water in s38/s41.
+- s35, s14: bank is a large earth mass; the film is faint.
+- s7, s9: the sleeve and fist are small at the top of the frame; arms are plain sleeves; s9 jar is small.
+- s2, s31: the forearm crosses the pond rim at the frame's right edge.
+- s28, s29: the dropper reads like a glass blade; Rayleigh's hair reads like a cap; tray film is faint.
+- s36: travellers use brownrigg and grey costumes (not hooded cloaks); the bishop is partly cut at the left.
+- s39: four figures are tiny; s30, s41, s42: dusk tint is faint.
+- s10: caps are inked white shapes; the oil patch is a glowing oval, not a true film.
+- s27, s22, s23, s32, s17, s25, s12, s13: kept from the previous build with only timing changes.

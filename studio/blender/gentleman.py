@@ -7,6 +7,7 @@
     minister    long pale face under a plain black hat, white side hair, heavy white brows, black coat
     bishop      plain long plum robe, cream stole, small chest cross, plain round cap over white side hair (no mitre)
     dutch_captain  dark navy coat, red waistcoat, broad flat black hat, weathered ruddy face
+    rayleigh    Lord Rayleigh in 1890: plain dark suit, high stiff white collar and cuffs, full moustache, short dark hair, no wig
     judge_a, judge_b, judge_c, judge_d   four different Royal Society men: round/white wig/burgundy, long/brown wig/green,
                 ruddy/grey wig/spectacles/charcoal, ginger wig/mustard
 
@@ -31,7 +32,7 @@ import franklin
 import scholar
 
 SLEEVES = {"pringle": "3e624e", "brownrigg": "283c7e", "grey": "4c4c5c", "minister": "24222c", "judge_a": "742a36",
-           "bishop": "5c3a68", "dutch_captain": "1e2840", "judge_b": "365844", "judge_c": "2c2c36", "judge_d": "806428"}
+           "bishop": "5c3a68", "dutch_captain": "1e2840", "judge_b": "365844", "judge_c": "2c2c36", "judge_d": "806428", "rayleigh": "26262e"}
 SIT_DROP = 0.13
 
 

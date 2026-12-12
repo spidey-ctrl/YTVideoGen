@@ -32,6 +32,7 @@ start of the Shot):
                view. Bank, film, patch and leaves keep to the pond's own middle, so give them in the moved coordinates
     thin_film  true: the patch and the film are fainter and paler (a thin sheen the water shows through)
     dots    {"at": [x, y], "n": 5, "gap": 0.14, "r": 0.03}: small gold beads resting on the water in an even row along x
+    mirror  true (with film): where the film lies the water turns glassy and pale, like a mirror of the sky
     soft_chop  true: the chop crests are thin pale lines with no dark ink (for low close views, where inked crests
             would read as black wave strokes)
 
@@ -298,6 +299,13 @@ def build(textures, place):
         film_glass = ws._make(f"{name}_film", np.stack([film_gx, film_gy, np.full_like(film_gx, 0.034)], axis=-1).reshape(-1, 3),
                               film_faces, ws.soft_glass_material(f"{name}_film_glass", "f6dc86" if place.get("thin_film") else "f2cf6e"), film_cols)
         film_mark = c.empty(f"{name}.film_edge")
+        mirror_cols = np.ones((gx_n * gy_n, 4), dtype=np.float32)
+        mirror_cols[:, 3] = 0.0
+        mirror_glass = None
+        if place.get("mirror"):  # the water the film has calmed turns glassy and shows the pale sky
+            mirror_glass = ws._make(f"{name}_mirror", np.stack([film_gx, film_gy - 40.0, np.full_like(film_gx, 0.033)], axis=-1).reshape(-1, 3),
+                                    film_faces, ws.soft_glass_material(f"{name}_mirror_glass", "e6f0f4"), mirror_cols)
+            mirror_glass.location = (0.0, 40.0, 0.0)  # its middle lies farther away, so that the gold film is drawn over it
         film_inside = 1 - ws.smooth(np.hypot((film_gx - POND[0]) / POND[2], (film_gy - POND[1]) / POND[3]), 0.9, 0.985)
 
     oak_spec = place.get("oak")
@@ -404,6 +412,11 @@ def build(textures, place):
             film_cols[:, 3] = alpha.ravel()
             film_glass.data.color_attributes["Col"].data.foreach_set("color", film_cols.ravel())
             film_glass.data.update()
+            if mirror_glass is not None:
+                sky_gradient = np.clip((film_gy - POND[1] + POND[3]) / (2 * POND[3]), 0, 1)
+                mirror_cols[:, 3] = np.clip(0.5 * cover * (0.45 + 0.55 * sky_gradient), 0, 0.7).ravel()
+                mirror_glass.data.color_attributes["Col"].data.foreach_set("color", mirror_cols.ravel())
+                mirror_glass.data.update()
             film_mark.location = (min(fr, POND[0] + POND[2]), POND[1], 0.03)
         for k, (card, phase, spd, hop, spin) in enumerate(leaf_cards):
             x0, x1 = leaf_spec.get("x", (-4.0, 6.0))

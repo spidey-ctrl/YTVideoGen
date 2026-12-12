@@ -9,6 +9,20 @@ plank tiles and a rigging backdrop. Same flat ink-outlined style as clapham_pond
     ship_at_sea_stone.png / _planks.png / _hull.png   512x512 tiles of paving stones, deck planks and the ship's side
     ship_at_sea_rigging.png                    2048x2048 backdrop for the deck: a mast with a square sail and the
                                                ratlines, ropes and blocks round it, on transparent
+
+The `flat` option (opt-in; see studio/blender/ship_at_sea.py) adds drawings for a sea made of flat inked cards, in the
+same flat banded style as clapham_pond, with nothing pitched or tipped:
+
+    ship_at_sea_flat_wave_<weather>_<k>.png    1024x512 tiles, k = 0 (far, pale) to 7 (near, dark): a wavy ink line on top
+                                               of bands of water that tile sideways; storm tiles have big peaked swells
+                                               with white caps, day tiles gentle swells with small foam curls
+    ship_at_sea_flat_patch.png                 1024x256: the calm, glossy pale-gold patch of oil, soft at the edge
+    ship_at_sea_flat_wall.png                  1024x384: a front face of a stone quay with a lighter cap, tiles sideways
+    ship_at_sea_flat_rail.png                  1024x320: a wooden deck rail with posts and two bars, tiles sideways
+    ship_at_sea_flat_deck.png                  1024x256: deck planks, tiles sideways
+    ship_at_sea_flat_hull.png                  1024x640: the outer side of a ship: a wooden rail along the top, dark planking
+                                               with a pale wale and a dark gun port, tiles sideways
+    ship_at_sea_barrel.png (360x440) / _coil.png (300x150)   a wooden barrel and a coil of rope
 """
 
 import math
@@ -263,6 +277,203 @@ def rigging():
     return image.resize((2048, 2048), Image.Resampling.LANCZOS)
 
 
+# ---------------------------------------------------------------- the flat sea
+FLAT_FAR = {"day": (170, 208, 226), "storm": (112, 134, 148)}
+FLAT_NEAR = {"day": (30, 98, 146), "storm": (22, 50, 66)}
+FLAT_FOAM = (246, 250, 252, 255)
+
+
+def _mix(a, b, u):
+    return tuple(round(a[i] + (b[i] - a[i]) * u) for i in range(3))
+
+
+def _edge(base, amp, cycles, phase, peaked):
+    """A periodic height line (period 1024 px): swells, peaked crests in a storm. y grows downward."""
+    def y(x):
+        a = math.tau * cycles * x / 1024 + phase
+        s = math.sin(a) + (0.34 * math.sin(2 * a + 0.8) if peaked else 0.0)
+        return base - amp * s
+    return y
+
+
+def flat_wave(weather, k, n=8):
+    """One 1024x512 tile of sea: transparent above its wavy top edge, banded water below."""
+    storm = weather == "storm"
+    rng = random.Random(100 * (2 if storm else 1) + k)
+    u = k / (n - 1)
+    body = _mix(FLAT_FAR[weather], FLAT_NEAR[weather], u)
+    cycles = 1 if storm else 2
+    amp = (38 + 10 * u) if storm else (18 + 6 * u)
+    base = 150
+    y_of = _edge(base, amp, cycles, (math.pi / 2 - math.tau * 400 / 1024) if storm else rng.uniform(0, 6.28), storm)
+    xs = list(range(0, 1025, 8))
+    image = Image.new("RGBA", (1024 * SS, 512 * SS), (0, 0, 0, 0))
+    d = ImageDraw.Draw(image)
+    top = [(x, y_of(x)) for x in xs]
+    # bands: successive offsets of the top edge, each a little darker, so the water reads as flat bands of colour
+    offsets = [0, 46, 104, 178, 270] if storm else [0, 36, 82, 140, 220]
+    for j, off in enumerate(offsets):
+        shade = _mix(body, (0, 12, 34), 0.10 * j) if j else _mix(body, (255, 255, 255), 0.06)
+        poly = [(x, y + off * (1.0 + 0.1 * math.sin(x / 90 + j))) for x, y in top] + [(1024, 512), (0, 512)]
+        d.polygon(pts(poly), fill=shade + (255,))
+    # the ink line along the top edge
+    d.line(pts(top), fill=INK, width=int((9 if storm else 7) * SS), joint="curve")
+    # light line along the first band
+    inner = [(x, y + 20) for x, y in top]
+    d.line(pts(inner), fill=_mix(body, (255, 255, 255), 0.45) + (255,), width=int(5 * SS), joint="curve")
+    if storm:  # a white cap on the crest of the swell, with a ragged lower edge
+        for cx, w in ((400, 86 + 10 * u), (548, 44)):
+            y = y_of(cx)
+            cap = smooth([(cx - w, y + 14), (cx - w * 0.45, y - 6), (cx + w * 0.3, y - 8), (cx + w, y + 10), (cx + w * 0.62, y + 28),
+                          (cx + w * 0.2, y + 18), (cx - w * 0.15, y + 34), (cx - w * 0.6, y + 24)], steps=6)
+            d.polygon(pts(cap), fill=FLAT_FOAM)
+            d.line(pts(cap + cap[:1]), fill=INK, width=int(4 * SS), joint="curve")
+        for _ in range(7):  # spray curls
+            x = rng.randint(30, 990)
+            y = y_of(x) + rng.randint(38, 120)
+            line(d, curve((x - 36, y), (x - 8, y - 12), (x + 26, y - 4)), 5, FLAT_FOAM)
+    else:  # small foam curls and flecks
+        for _ in range(8):
+            x = rng.randint(30, 990)
+            y = y_of(x) + rng.randint(24, 150)
+            line(d, curve((x - 28, y + 4), (x, y - 6), (x + 28, y + 4)), 5, FLAT_FOAM)
+    return image.resize((1024, 512), Image.Resampling.LANCZOS)
+
+
+def flat_patch():
+    """1024x256: the oil's calm patch seen low over the water: a glossy pale surface, soft at the edge, a gold-tinted rim,
+    and a few long thin sheen lines. Soft alpha, no outline."""
+    w, h = 1024, 256
+    image = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    px = image.load()
+    for y in range(h):
+        for x in range(w):
+            dx, dy = (x - w / 2) / (w / 2), (y - h / 2) / (h / 2)
+            r = math.hypot(dx, dy)
+            if r >= 1:
+                continue
+            edge = max(0.0, min(1.0, (1 - r) / 0.42))
+            alpha = edge * edge * (3 - 2 * edge)
+            rim = max(0.0, 1 - abs(r - 0.78) / 0.2)
+            base = _mix((214, 232, 240), (252, 246, 220), 0.4 * (1 - (y / h)))
+            gold = _mix(base, (244, 206, 104), 0.55 * rim)
+            px[x, y] = gold + (round(255 * alpha * (0.8 + 0.15 * rim)),)
+    d = ImageDraw.Draw(image)
+    rng = random.Random(7)
+    layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    ld = ImageDraw.Draw(layer)
+    for k in range(5):
+        y = 70 + k * 30
+        half = math.sqrt(max(0.0, 1 - ((y - h / 2) / (h / 2)) ** 2)) * w * 0.34
+        x0 = w / 2 - half * rng.uniform(0.6, 1.0)
+        ld.line([(x0, y), (x0 + half * rng.uniform(1.0, 1.7), y + rng.randint(-3, 3))], fill=(255, 255, 255, 170), width=4)
+    image.alpha_composite(layer.filter(ImageFilter.GaussianBlur(1.2)))
+    return image
+
+
+def flat_wall():
+    """1024x384: the front face of a stone quay: a pale cap with an ink line, blocks below, tiles sideways."""
+    rng = random.Random(61)
+    image = Image.new("RGBA", (1024 * SS, 384 * SS), (0, 0, 0, 0))
+    d = ImageDraw.Draw(image)
+    d.rectangle(box(0, 0, 1024, 384), fill=(112, 112, 118, 255))
+    y = 76
+    while y < 384:
+        h = rng.randint(70, 96)
+        x = rng.randint(-120, 0)
+        while x < 1024:
+            w = rng.randint(130, 230)
+            colour = _jitter(rng.choice([(142, 140, 146), (158, 156, 160), (124, 124, 132)]), 7, rng)
+            x1 = x + w
+            for dx in (0, 1024):
+                d.rectangle(box(x + dx + 4, y + 4, x1 + dx - 4, y + h - 4), fill=colour, outline=INK, width=6 * SS)
+            x += w
+        y += h
+    d.rectangle(box(0, 0, 1024, 76), fill=(192, 190, 194, 255), outline=INK, width=8 * SS)
+    d.line(pts([(0, 22), (1024, 22)]), fill=(226, 226, 228, 255), width=8 * SS)
+    return image.resize((1024, 384), Image.Resampling.LANCZOS)
+
+
+def flat_rail():
+    """1024x320: a wooden deck rail: a heavy top bar, a lower bar and a post every 256 px; transparent between."""
+    image = Image.new("RGBA", (1024 * SS, 320 * SS), (0, 0, 0, 0))
+    d = ImageDraw.Draw(image)
+    for x in (64, 320, 576, 832):
+        d.rectangle(box(x - 28, 40, x + 28, 320), fill=WOOD, outline=INK, width=8 * SS)
+        d.line(pts([(x - 12, 56), (x - 12, 316)]), fill=WOOD_LIGHT, width=6 * SS)
+    for y0, y1 in ((0, 70), (176, 214)):
+        d.rectangle(box(-10, y0, 1034, y1), fill=WOOD, outline=INK, width=8 * SS)
+        d.line(pts([(0, y0 + 14), (1024, y0 + 14)]), fill=WOOD_LIGHT, width=6 * SS)
+        d.line(pts([(0, y1 - 12), (1024, y1 - 12)]), fill=WOOD_DARK, width=5 * SS)
+    return image.resize((1024, 320), Image.Resampling.LANCZOS)
+
+
+def flat_hull():
+    """1024x640: the outside of a ship's side: a rail on top (posts and bars) over dark planking with a wale and a gun port."""
+    rng = random.Random(63)
+    image = Image.new("RGBA", (1024 * SS, 640 * SS), (0, 0, 0, 0))
+    d = ImageDraw.Draw(image)
+    d.rectangle(box(0, 150, 1024, 640), fill=(98, 66, 42, 255))
+    for k in range(7):  # planking
+        y = 150 + k * 74
+        d.rectangle(box(-4, y, 1028, y + 74), fill=_jitter(rng.choice([(98, 66, 42), (112, 76, 48), (86, 58, 38)]), 6, rng),
+                    outline=INK, width=6 * SS)
+        for _ in range(2):
+            x = rng.randint(0, 1024)
+            d.line(pts([(x, y), (x, y + 74)]), fill=INK, width=6 * SS)
+    d.rectangle(box(-4, 330, 1028, 372), fill=(214, 170, 84, 255), outline=INK, width=8 * SS)  # a pale wale
+    d.line(pts([(0, 342), (1024, 342)]), fill=(244, 214, 128, 255), width=6 * SS)
+    d.rectangle(box(392, 424, 632, 524), fill=(24, 20, 20, 255), outline=INK, width=8 * SS)  # a gun port
+    for x in (64, 320, 576, 832):  # rail posts
+        d.rectangle(box(x - 22, 40, x + 22, 150), fill=WOOD, outline=INK, width=7 * SS)
+    d.rectangle(box(-10, 0, 1034, 52), fill=WOOD, outline=INK, width=8 * SS)
+    d.line(pts([(0, 14), (1024, 14)]), fill=WOOD_LIGHT, width=6 * SS)
+    d.rectangle(box(-10, 96, 1034, 130), fill=WOOD, outline=INK, width=7 * SS)
+    return image.resize((1024, 640), Image.Resampling.LANCZOS)
+
+
+def flat_deck():
+    """1024x256: deck planks seen edge-on from a low view, tiles sideways."""
+    rng = random.Random(62)
+    image = Image.new("RGBA", (1024, 256), (150, 106, 66, 255))
+    d = ImageDraw.Draw(image)
+    for k in range(4):
+        y = k * 64
+        d.rectangle([0, y, 1024, y + 64], fill=_jitter(rng.choice([(150, 106, 66), (168, 120, 76), (136, 94, 58)]), 6, rng), outline=INK, width=6)
+        for _ in range(4):
+            x = rng.randint(0, 1000)
+            line(d, [(x, y + 18), (x + rng.randint(40, 120), y + 20)], 3, (110, 74, 44, 255))
+        for _ in range(2):
+            x = rng.randint(0, 1024)
+            d.line([(x, y), (x, y + 64)], fill=INK, width=6)
+    return image
+
+
+def barrel():
+    """360x440: an upright wooden barrel with iron hoops."""
+    image = canvas(360, 440)
+    body = [(70, 30), (290, 30), (338, 150), (344, 230), (338, 320), (290, 410), (70, 410), (22, 320), (16, 230), (22, 150)]
+    d = shape(image, body, (148, 100, 58, 255), 15, shade=WOOD_DARK, light=WOOD_LIGHT)
+    for x in (120, 180, 240):
+        line(d, curve((x, 36), (x + (x - 180) * 0.12, 220), (x, 404)), 5, WOOD_DARK)
+    for y in (96, 340):
+        line(d, curve((34, y), (180, y + 18), (326, y)), 20, INK)
+        line(d, curve((34, y), (180, y + 18), (326, y)), 12, (96, 98, 106, 255))
+    top = [(70, 30), (130, 14), (230, 14), (290, 30), (230, 48), (130, 48)]
+    shape(image, top, (120, 82, 48, 255), 12)
+    return image
+
+
+def coil():
+    """300x150: a flat coil of rope."""
+    image = canvas(300, 150)
+    for k, (w, h, col) in enumerate(((270, 120, ROPE), (210, 90, (122, 92, 60, 255)), (140, 56, ROPE))):
+        cx, cy = 150, 78 - k * 6
+        pointsx = [(cx + w / 2 * math.cos(a * math.tau / 24), cy + h / 2 * math.sin(a * math.tau / 24)) for a in range(24)]
+        shape(image, pointsx, col, 10)
+    return image
+
+
 def draw(folder):
     sky(False).save(folder / "ship_at_sea_sky_day.png")
     sky(True).save(folder / "ship_at_sea_sky_storm.png")
@@ -273,3 +484,13 @@ def draw(folder):
     planks().save(folder / "ship_at_sea_planks.png")
     planks(True).save(folder / "ship_at_sea_hull.png")
     rigging().save(folder / "ship_at_sea_rigging.png")
+    for weather in ("day", "storm"):
+        for k in range(8):
+            flat_wave(weather, k).save(folder / f"ship_at_sea_flat_{'wave'}_{weather}_{k}.png")
+    flat_patch().save(folder / "ship_at_sea_flat_patch.png")
+    flat_wall().save(folder / "ship_at_sea_flat_wall.png")
+    flat_rail().save(folder / "ship_at_sea_flat_rail.png")
+    flat_deck().save(folder / "ship_at_sea_flat_deck.png")
+    flat_hull().save(folder / "ship_at_sea_flat_hull.png")
+    save(barrel(), folder / "ship_at_sea_barrel.png")
+    save(coil(), folder / "ship_at_sea_coil.png")

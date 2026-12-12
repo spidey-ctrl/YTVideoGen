@@ -228,7 +228,7 @@
       "textures": [
         "gentleman_*.png"
       ],
-      "description": "Generic 18th-century gentleman in franklin's ink-outlined style on the scholar's puppet rig, three costumes chosen per Shot: pringle (brown coat, powdered white wig with side rolls, long face), brownrigg (dark blue coat, round black hat, broad face) and grey (slate coat, grey wig, for seated Royal Society men); can stand, walk or sit (hips lowered, lap hidden by furniture); seven expressions (neutral, listening, intent, surprised, reading, smile, blink), front, three-quarter and profile faces, posable arms and grip, cup, point, open and fist hands that hold a letter, cane or quill. No talking mouth; also silent costumes bishop (plain plum robe, cream stole, small chest cross, plain cap over white side hair, no mitre) and dutch_captain (dark navy coat, red waistcoat, broad flat black hat, weathered ruddy face)"
+      "description": "Generic 18th-century gentleman in franklin's ink-outlined style on the scholar's puppet rig, three costumes chosen per Shot: pringle (brown coat, powdered white wig with side rolls, long face), brownrigg (dark blue coat, round black hat, broad face) and grey (slate coat, grey wig, for seated Royal Society men); can stand, walk or sit (hips lowered, lap hidden by furniture); seven expressions (neutral, listening, intent, surprised, reading, smile, blink), front, three-quarter and profile faces, posable arms and grip, cup, point, open and fist hands that hold a letter, cane or quill. No talking mouth; also silent costumes bishop (plain plum robe, cream stole, small chest cross, plain cap over white side hair, no mitre) and dutch_captain (dark navy coat, red waistcoat, broad flat black hat, weathered ruddy face); also costume rayleigh (Lord Rayleigh in 1890: plain dark suit, high stiff white collar and cuffs, full moustache, short dark hair, no wig)"
     },
     {
       "id": "clapham_pond",
@@ -241,7 +241,7 @@
       "textures": [
         "clapham_pond_*.png"
       ],
-      "description": "Clapham Common pond in the 1770s: small round pond with a muddy bank, tiled green grass, a bending dirt path, six bare winter oaks, gorse in flower, a hazy far treeline and terraces of old red-brick houses under a pale overcast sky (no fells, no reeds); the water shows drifting chop, and a calm glassy patch with a gold film edge that can grow. Publishes <name>.patch and <name>.pond."
+      "description": "Clapham Common pond in the 1770s: small round pond with a muddy bank, tiled green grass, a bending dirt path, six bare winter oaks, gorse in flower, a hazy far treeline and terraces of old red-brick houses under a pale overcast sky (no fells, no reeds); the water shows drifting chop, and a calm glassy patch with a gold film edge that can grow. Publishes <name>.patch and <name>.pond. Opt-in mirror: the water under the film turns glassy and pale like a mirror of the sky."
     },
     {
       "id": "study_room",
@@ -303,7 +303,30 @@
       "textures": [
         "ship_at_sea_*.png"
       ],
-      "description": "Sea set for the sailors' oil Shots: an old wooden three-masted sailing ship in side view under sail (full or reefed) with small drawn sailors on deck, one leaning at the rail; open sea in daylight or a stormy sea with heavy swell, dark sky and white caps, drawn as one shaded mesh with travelling swells (no wave strokes) and a hazed far horizon; a stone quay with piles and a small boat; a planked deck with a wooden rail and a mast with ropes. A thin pale-gold film opens a smooth glossy patch where the swell flattens (same film as clapham_pond), with a falling gold drop. Publishes ship, hand, film, rail and deck."
+      "description": "Sea set for the sailors' oil Shots: an old wooden three-masted sailing ship in side view under sail (full or reefed) with small drawn sailors on deck, one leaning at the rail; open sea in daylight or a stormy sea with heavy swell, dark sky and white caps, drawn as one shaded mesh with travelling swells (no wave strokes) and a hazed far horizon; a stone quay with piles and a small boat; a planked deck with a wooden rail and a mast with ropes. A thin pale-gold film opens a smooth glossy patch where the swell flattens (same film as clapham_pond), with a falling gold drop. Publishes ship, hand, film, rail and deck. Opt-in option flat: a flat sea of eight drawn swell cards that scroll (day or storm, white caps), a level flat ship that only bobs, a quay, a deck with rail, barrel and rope, an outer hull side, and a glossy pale-gold oil patch card; nothing pitched or upside down."
+    },
+    {
+      "id": "numeral_board",
+      "kind": "prop",
+      "source": "studio/blender/numeral_board.py",
+      "draw": "studio/drawings/numeral_board.py",
+      "textures": [
+        "numeral_board_*.png"
+      ],
+      "description": "The counter of the three-things Story: an ink-outlined wooden board on a post with a big painted white numeral 1, 2 or 3 on a dark face, or three empty painted squares, or a slate in a frame with a chalked 1890; a red painted cross (the didn't mark) stamps on at given seconds with a thump (the board jolts) and a puff of dust. A card that faces the camera. Publishes board, edge_left, edge_right and foot."
+    },
+    {
+      "id": "lab_bench",
+      "kind": "set",
+      "source": "studio/blender/lab_bench.py",
+      "draw": "studio/drawings/lab_bench.py",
+      "uses": [
+        "numeral_board"
+      ],
+      "textures": [
+        "lab_bench_*.png"
+      ],
+      "description": "A plain 1890 laboratory: pale plaster wall with a tall plain window, a brass gas lamp and a slate painted 1890; a long plain wooden bench with a shallow white tray of still water that takes a thin gold film, a clear glass dropper bottle (held by a hand, a drop falls from its tip) and a glass jar. No candles, no wigs, no bookshelves. Publishes grip, tip, tray and bench. Pair with gentleman costume rayleigh."
     }
   ]
 }

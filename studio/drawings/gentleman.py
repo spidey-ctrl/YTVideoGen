@@ -91,6 +91,14 @@ COSTUMES["dutch_captain"] = {
     "coat": (30, 40, 64, 255), "light": (66, 82, 116, 255), "deep": (12, 16, 30, 255),
     "vest": (160, 52, 46, 255), "vest_shade": (110, 32, 30, 255), "buttons": "brass",
 }
+# Lord Rayleigh in 1890: plain dark suit, high stiff white collar, full moustache, short dark hair, no wig.
+COSTUMES["rayleigh"] = {
+    "rx": 218, "ry": 262, "skin": (246, 228, 212, 255), "shade": SKIN_SHADE,
+    "cap": (56, 44, 40, 255), "cap_shade": (34, 26, 24, 255), "hair": (56, 44, 40, 255), "hair_dark": (34, 26, 24, 255),
+    "brow": (60, 46, 40, 255), "nose": 1.15, "moustache": (62, 48, 42, 255), "modern": True,
+    "coat": (38, 38, 46, 255), "light": (84, 84, 98, 255), "deep": (16, 16, 22, 255),
+    "vest": (74, 74, 86, 255), "vest_shade": (46, 46, 58, 255), "buttons": "wood",
+}
 # Four judges of the Royal Society, each with his own face, wig and coat.
 _judge("judge_a", rx=256, ry=230, skin=(250, 218, 200, 255), wig=(248, 246, 242, 255), wig_shade=(196, 196, 214, 255),
        wig_line=(150, 150, 178, 255), brow=(206, 206, 216, 255), nose=0.9, coat=(116, 42, 54, 255),
@@ -232,6 +240,14 @@ def _neck(image, k):
     shape(image, neck, k["skin"], 15, round_=False, shade=k["shade"])
 
 
+def _collar(image):
+    """A high stiff white collar with two points, for a man of 1890."""
+    band = [(CX - 140, CY + 262), (CX - 70, CY + 244), (CX, CY + 262), (CX + 70, CY + 244), (CX + 140, CY + 262),
+            (CX + 150, CY + 420), (CX - 150, CY + 420)]
+    shape(image, band, LINEN, 13, shade=LINEN_SHADE, round_=False)
+    line(ImageDraw.Draw(image), [(CX, CY + 262), (CX, CY + 410)], 5, LINEN_SHADE)
+
+
 def _cloth(image):
     band = [(CX - 156, CY + 322), (CX - 72, CY + 304), (CX, CY + 316), (CX + 72, CY + 304), (CX + 156, CY + 322),
             (CX + 166, CY + 420), (CX - 166, CY + 420)]
@@ -276,7 +292,7 @@ def _bare_head(costume, facing):
         _cap(image, k, turn)
     else:
         _hat(image, k, turn)
-    _cloth(image)
+    (_collar if k.get("modern") else _cloth)(image)
     return image
 
 
@@ -385,11 +401,37 @@ def robe(costume):
     return image
 
 
+def suit(costume):
+    """520x740: a plain dark frock suit, a pale waistcoat, a white shirt front with a dark tie and a stiff collar."""
+    k = COSTUMES[costume]
+    image = canvas(520, 740)
+    body = [(150, 44), (260, 30), (370, 44), (432, 96), (452, 220), (446, 380), (470, 540), (484, 700), (400, 724),
+            (260, 716), (120, 724), (36, 700), (50, 540), (74, 380), (68, 220), (88, 96)]
+    shape(image, body, k["coat"], 0, shade=k["deep"], light=k["light"])
+    vest = [(196, 90), (260, 140), (324, 90), (342, 300), (350, 520), (260, 548), (170, 520), (178, 300)]
+    shape(image, vest, k["vest"], 11, shade=k["vest_shade"], round_=False)
+    shirt = [(214, 92), (260, 150), (306, 92), (290, 130), (260, 210), (230, 130)]
+    shape(image, shirt, LINEN, 9, shade=LINEN_SHADE, round_=False)
+    tie = [(250, 118), (270, 118), (278, 190), (260, 214), (242, 190)]
+    shape(image, tie, (30, 30, 40, 255), 8, round_=False)
+    draw = ImageDraw.Draw(image)
+    for y in (300, 380, 460):
+        draw.ellipse(box(250, y - 10, 270, y + 10), fill=(110, 100, 90, 255), outline=INK, width=5 * SS)
+    for side in (-1, 1):
+        lapel = [(260 + side * 40, 96), (260 + side * 110, 70), (260 + side * 150, 130), (260 + side * 96, 300), (260 + side * 70, 300)]
+        shape(image, lapel, k["light"], 10, round_=False, shade=k["deep"])
+    draw = ImageDraw.Draw(image)
+    line(draw, smooth(body) + smooth(body)[:2], 17)
+    return image
+
+
 def coat(costume):
     """520x740: a knee-length coat open over a waistcoat, with a white neck-cloth."""
     k = COSTUMES[costume]
     if k.get("robe"):
         return robe(costume)
+    if k.get("modern"):
+        return suit(costume)
     image = canvas(520, 740)
     body = [(150, 44), (260, 30), (370, 44), (432, 96), (452, 220), (446, 380), (486, 540), (512, 700), (400, 724),
             (260, 712), (120, 724), (8, 700), (34, 540), (74, 380), (68, 220), (88, 96)]
