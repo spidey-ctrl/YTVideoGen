@@ -1,0 +1,691 @@
+{
+ "missing_assets": [
+  {
+   "id": "ship_at_sea",
+   "kind": "set",
+   "why": "n1-n3: old wooden sailing ship, calm and stormy open sea, quay, small sailors on deck; gold sheen smoothing a patch"
+  },
+  {
+   "id": "oil_vessel",
+   "kind": "prop",
+   "why": "n1-n3: glass holy-oil flask and stout olive-oil jar, held in a fist, pouring a gold stream"
+  },
+  {
+   "id": "gentleman costumes: bishop, dutch_captain, minister",
+   "kind": "character costume",
+   "why": "added to the gentleman asset (minister may already exist from Short 2)"
+  }
+ ],
+ "shots": [
+  {
+   "id": "s1",
+   "from": [
+    "h1",
+    0
+   ],
+   "start": 0.0,
+   "end": 2.1,
+   "words": "Ben Franklin tried to calm a rough pond with",
+   "set": "clapham_pond",
+   "on_screen": "Franklin chest-up on the muddy bank of Clapham pond, front-on, spectacles, brown coat, the thin cork-topped bamboo cane upright in his fist at the lower right. Behind him the small pond is rough, grey chop driving left to right under a pale overcast sky; his neck-cloth ends and grey hair strands stream to screen right.",
+   "action": "His brows lift (raised_brow); he glances down at the cane top, then back to us with a wry smile.",
+   "framing": "Medium close-up, face in the upper third, cane full height along the right third; 40 px margins.",
+   "camera": "Slow push in on the face.",
+   "assets": [
+    "clapham_pond",
+    "franklin",
+    "bamboo_cane"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s2",
+   "from": [
+    "h1",
+    9
+   ],
+   "start": 2.1,
+   "end": 4.73,
+   "words": "oil, and the wind blew it right back to shore.",
+   "set": "clapham_pond",
+   "on_screen": "Low shot just above rough Clapham pond water, chop running left to right. The cane's open top (cork out) enters from the top right edge over the muddy bank, a thin gold stream falling from it. A thin glossy pale-gold sheen blooms where it lands.",
+   "action": "The sheen starts to spread, then the wind drives it back: it slides right along the water and piles up thin and streaky against the muddy bank at the right edge, leaving the water at the left rough again.",
+   "framing": "Low close shot, sheen in the lower half, cane mouth at the top right edge; 40 px margins.",
+   "camera": "Quick push in, then a slow drift right following the sheen to the bank.",
+   "assets": [
+    "clapham_pond",
+    "bamboo_cane",
+    "water_surface_cutaway"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s3",
+   "from": [
+    "h2",
+    0
+   ],
+   "start": 4.73,
+   "end": 6.23,
+   "words": "There are three things he didn't do.",
+   "set": "clapham_pond",
+   "on_screen": "The whole thin bamboo cane, upright, cork in, bold dark rings, filling the frame height, its foot gripped by one fist and cuff at the bottom edge with Franklin's brown coat just visible behind. Clapham pond soft and grey behind.",
+   "action": "The cane taps down three times in his fist, a small bounce and gold glint on each tap.",
+   "framing": "Vertical hero shot, cane centred, full height; 40 px margins.",
+   "camera": "Slow tilt up the cane from fist to cork.",
+   "assets": [
+    "clapham_pond",
+    "bamboo_cane",
+    "franklin"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s4",
+   "from": [
+    "n1",
+    0
+   ],
+   "start": 6.23,
+   "end": 7.7,
+   "words": "One: he didn't discover it. Sailors",
+   "set": "study_room",
+   "on_screen": "Franklin head-and-shoulders at the study desk, front-on, seated with the desk hiding his lap, window light shaft and shelves behind; the thin cane leans against the desk edge at the lower right.",
+   "action": "He shakes his head slowly, wry smile (wry_smile), then brow up (raised_brow).",
+   "framing": "Close-up, face in the upper-middle, cane at the lower right edge; 40 px margins.",
+   "camera": "Slow push in.",
+   "assets": [
+    "study_room",
+    "franklin",
+    "bamboo_cane"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s5",
+   "from": [
+    "n1",
+    5
+   ],
+   "start": 7.7,
+   "end": 10.07,
+   "words": "had known for over a thousand years. In",
+   "set": "ship_at_sea",
+   "on_screen": "Open sea in daylight, an old wooden sailing ship under sail in side view, small drawn sailors on its deck as part of the set art. Behind the ship the water is a little rough.",
+   "action": "The ship rolls over a long swell; one small sailor tips a jar over the rail and a thin pale-gold sheen opens on the water by the hull and smooths a patch of the swell.",
+   "framing": "Medium-wide, ship on the right third, sheen patch on the left, sea low in frame; 40 px margins.",
+   "camera": "Slow lateral drift along the ship.",
+   "assets": [
+    "ship_at_sea",
+    "oil_vessel",
+    "water_surface_cutaway"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s6",
+   "from": [
+    "n2",
+    0
+   ],
+   "start": 10.07,
+   "end": 13.15,
+   "words": "the 7th century, a bishop gave travellers holy oil to",
+   "set": "ship_at_sea",
+   "on_screen": "A bishop (plain long robe with a stole, plain cap, simple chest cross) head-and-shoulders on a stone quay, front-on, a small boat and the sea soft behind him. He holds a small glass flask of gold oil in his fist at chest height, the other hand under it.",
+   "action": "His expression goes from neutral to a gentle smile; he lifts the flask a little toward us and the gold oil in it sloshes.",
+   "framing": "Close-up, bishop's face in the upper third, flask in the lower right; 40 px margins.",
+   "camera": "Slow push in from the face down to the flask.",
+   "assets": [
+    "ship_at_sea",
+    "gentleman",
+    "oil_vessel"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s7",
+   "from": [
+    "n2",
+    10
+   ],
+   "start": 13.15,
+   "end": 14.53,
+   "words": "calm a storm at sea.",
+   "set": "ship_at_sea",
+   "on_screen": "Low shot just above a stormy grey sea, big swells, dark clouds. A small gold drop falls from the top edge; far behind, a small ship rolls on the swell.",
+   "action": "The drop lands and a pale-gold sheen opens; the swell inside it flattens into a smooth glossy patch while the swell around it stays rough.",
+   "framing": "Low wide shot, patch in the lower middle, ship small in the upper left; 40 px margins.",
+   "camera": "Quick push in on the patch.",
+   "assets": [
+    "ship_at_sea",
+    "water_surface_cutaway"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s8",
+   "from": [
+    "n3",
+    0
+   ],
+   "start": 14.53,
+   "end": 16.76,
+   "words": "In Franklin's own day, a Dutch captain poured",
+   "set": "ship_at_sea",
+   "on_screen": "A Dutch captain (dark coat, broad flat hat, 18th-century) chest-up at his ship's rail, front-on, rigging and grey sea behind him. He holds a stout jar of olive oil against his chest, both fists wrapped round it.",
+   "action": "His brows draw together (intent); he looks down at the sea and then back to us, gripping the jar.",
+   "framing": "Medium close-up, face in the upper third, jar in the lower half; 40 px margins.",
+   "camera": "Slow push in.",
+   "assets": [
+    "ship_at_sea",
+    "gentleman",
+    "oil_vessel"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s9",
+   "from": [
+    "n3",
+    7
+   ],
+   "start": 16.76,
+   "end": 18.86,
+   "words": "olive oil into the Indian Ocean to",
+   "set": "ship_at_sea",
+   "on_screen": "Close on the jar tipped over the ship's rail, held in the captain's fist; a thin gold stream runs from its mouth down to a stormy Indian Ocean, white-topped swell below.",
+   "action": "The stream falls and a pale-gold sheen opens on the water under it; the swell near the sheen goes smooth.",
+   "framing": "Close-up, jar at the upper right, stream falling to the lower left; 40 px margins.",
+   "camera": "Tilt down following the stream.",
+   "assets": [
+    "ship_at_sea",
+    "oil_vessel",
+    "gentleman",
+    "water_surface_cutaway"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s10",
+   "from": [
+    "n3",
+    14
+   ],
+   "start": 18.86,
+   "end": 20.5,
+   "words": "save his ship in a storm.",
+   "set": "ship_at_sea",
+   "on_screen": "High wide view of the old ship in a storm, rolling on heavy swell. Around its hull a thin pale-gold sheen has opened a smooth glossy patch; beyond the patch the sea is rough.",
+   "action": "The ship's roll eases inside the smooth patch while waves slam the rough sea beyond.",
+   "framing": "High wide shot, ship centred, patch spreading around it; 40 px margins.",
+   "camera": "Slow pull back and tilt down.",
+   "assets": [
+    "ship_at_sea",
+    "water_surface_cutaway"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s11",
+   "from": [
+    "n4",
+    0
+   ],
+   "start": 20.5,
+   "end": 22.93,
+   "words": "What Franklin actually did was test it.",
+   "set": "clapham_pond",
+   "on_screen": "Franklin waist-up on the right bank of Clapham pond, front-on, cane in his fist at his side. The small pond lies behind him, chop moving left to right.",
+   "action": "He looks down at the water with thoughtful eyes, then looks up at us with a wry smile; neck-cloth ends stream right.",
+   "framing": "Medium shot, waist up, Franklin right of centre, pond left; 40 px margins.",
+   "camera": "Slow push in.",
+   "assets": [
+    "clapham_pond",
+    "franklin",
+    "bamboo_cane"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s12",
+   "from": [
+    "n4",
+    7
+   ],
+   "start": 22.93,
+   "end": 24.42,
+   "words": "On the leeward side of the pond, the",
+   "set": "clapham_pond",
+   "on_screen": "High wide view across Clapham pond. Chop runs steadily left to right; dry leaves tumble along the dirt path in the same direction. Franklin, small and far, stands on the right bank with the cane. The right bank is the leeward bank.",
+   "action": "Chop marches across the pond to the right bank; leaves skip over the grass the same way.",
+   "framing": "High wide shot, whole pond, Franklin small on the right edge; 40 px margins.",
+   "camera": "Slow lateral track left to right.",
+   "assets": [
+    "clapham_pond",
+    "franklin",
+    "bamboo_cane"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s13",
+   "from": [
+    "n4",
+    14
+   ],
+   "start": 24.42,
+   "end": 26.33,
+   "words": "side the wind blows toward,",
+   "set": "clapham_pond",
+   "on_screen": "Close on Franklin's head and shoulders at the right (leeward) bank, front-on. The wind hits his left side: neck-cloth ends and grey hair strands stream to the right; behind him the chop runs to the bank and a dead leaf skids along.",
+   "action": "He squints a little (thoughtful), the hair and cloth ends flutter; the leaf crosses the frame to the right.",
+   "framing": "Close-up, face in the upper middle, water at the left behind him; 40 px margins.",
+   "camera": "Slow drift right.",
+   "assets": [
+    "clapham_pond",
+    "franklin",
+    "bamboo_cane"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s14",
+   "from": [
+    "n4",
+    20
+   ],
+   "start": 26.33,
+   "end": 28.43,
+   "words": "the wind pushed the oil back to shore.",
+   "set": "clapham_pond",
+   "on_screen": "Low shot at the right bank edge of Clapham pond: the muddy bank at the right, chop running to it. A thin glossy pale-gold film that Franklin's cane poured is on the water.",
+   "action": "The wind pushes the film right; it slides back to the bank, bunches into thin streaks against the mud and stops there. The rest of the water stays rough.",
+   "framing": "Low wide shot, bank at the right, film at the centre; 40 px margins.",
+   "camera": "Slow push in, then a small shake as the film touches the bank.",
+   "assets": [
+    "clapham_pond",
+    "water_surface_cutaway",
+    "bamboo_cane"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s15",
+   "from": [
+    "n5",
+    0
+   ],
+   "start": 28.43,
+   "end": 31.22,
+   "words": "On the windward side, the side the wind blows from, the",
+   "set": "clapham_pond",
+   "on_screen": "Franklin chest-up on the left (windward) bank of Clapham pond, front-on, cane in his fist. The wind comes from the left: his neck-cloth ends and hair stream right; behind him the chop starts at his feet and runs right across the whole pond.",
+   "action": "He lifts the cane, cork out, and pours a thin gold thread that falls onto the water; he watches it with wide eyes (watching).",
+   "framing": "Medium close-up, Franklin on the left third, pond filling the right; 40 px margins.",
+   "camera": "Slow push in.",
+   "assets": [
+    "clapham_pond",
+    "franklin",
+    "bamboo_cane"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s16",
+   "from": [
+    "n5",
+    11
+   ],
+   "start": 31.22,
+   "end": 34.47,
+   "words": "oil spread across the pond until it reached the far side.",
+   "set": "clapham_pond",
+   "on_screen": "High wide view from the left bank over Clapham pond: a thin pale-gold film starts at the left bank and a glossy calm patch grows behind its front edge.",
+   "action": "The film spreads across the pond from left to right with the wind; the chop in front of it shrinks back until the front edge touches the far right bank and the whole patch lies smooth.",
+   "framing": "High wide shot, whole pond, film starting bottom left, far bank at the top right; 40 px margins.",
+   "camera": "Slow rise and drift right following the film.",
+   "assets": [
+    "clapham_pond",
+    "water_surface_cutaway",
+    "bamboo_cane"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s17",
+   "from": [
+    "n5",
+    22
+   ],
+   "start": 34.47,
+   "end": 35.9,
+   "words": "One teaspoon calmed it.",
+   "set": "clapham_pond",
+   "on_screen": "A silver teaspoon, big, held by its handle in Franklin's fist at the left, gold oil in its bowl. Behind it, soft, the pond with a glossy calm patch.",
+   "action": "The spoon tips, the gold oil slides to the lip, bulges into a bead and drips; a ring spreads where the drop lands.",
+   "framing": "Extreme close-up on the spoon, centred; 40 px margins.",
+   "camera": "Fast push in.",
+   "assets": [
+    "clapham_pond",
+    "teaspoon",
+    "franklin"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s18",
+   "from": [
+    "d1",
+    0
+   ],
+   "start": 35.9,
+   "end": 38.58,
+   "words": "Perhaps half an acre, as smooth as a looking-glass.",
+   "set": "clapham_pond",
+   "on_screen": "Franklin chest-up in the lower half on the bank of Clapham pond, facing the lens, spectacles, brown coat, thin cork-topped cane upright in his fist at his side. Behind him the pond: a smooth glossy patch with a thin gold edge, chop only at the far rim.",
+   "action": "He speaks to the lens, mouth moving on the Dialogue Line, brows level, a calm explaining look; on 'looking-glass' he gives a small satisfied smile.",
+   "framing": "Medium close-up, front-on, face at mid-frame, pond in the upper half; 40 px margins.",
+   "camera": "Slow push in on his face.",
+   "assets": [
+    "clapham_pond",
+    "franklin",
+    "bamboo_cane",
+    "water_surface_cutaway"
+   ],
+   "speaker_face_visible": true
+  },
+  {
+   "id": "s19",
+   "from": [
+    "n6",
+    0
+   ],
+   "start": 38.58,
+   "end": 40.51,
+   "words": "Two: he didn't keep it secret. He",
+   "set": "derwent_water",
+   "on_screen": "Franklin head-and-shoulders on the Derwent Water shore, front-on, holding the thin cane up beside his face in his fist, cork in, in the open. Soft blue lake and fells behind.",
+   "action": "He lifts the cane toward us with a wry smile, then shakes his head 'no' and smiles.",
+   "framing": "Close-up, face in the upper third, cane at the right edge; 40 px margins.",
+   "camera": "Slow push in.",
+   "assets": [
+    "derwent_water",
+    "franklin",
+    "bamboo_cane"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s20",
+   "from": [
+    "n6",
+    6
+   ],
+   "start": 40.51,
+   "end": 42.86,
+   "words": "carried oil in the hollow top of his cane, and",
+   "set": "derwent_water",
+   "on_screen": "Cut-away of the top joint of the cane, full of gold oil, the cork at its top, the lake soft behind.",
+   "action": "The oil sloshes in the hollow; the cork twists and lifts out; a bead of gold forms at the rim.",
+   "framing": "Extreme close-up on the joint, centred, 40 px margins.",
+   "camera": "Slow tilt up from the oil to the cork.",
+   "assets": [
+    "derwent_water",
+    "bamboo_cane"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s21",
+   "from": [
+    "n6",
+    16
+   ],
+   "start": 42.86,
+   "end": 45.16,
+   "words": "showed it to friends at Derwent Water. The",
+   "set": "derwent_water",
+   "on_screen": "Derwent Water shore. In front, Franklin waist-up on the right third, front-on, tipping the cane (cork out) so a thin gold thread falls onto the lake. Far on the pebble shore at the left, three small friends in 18th-century coats stand watching the lake.",
+   "action": "The gold thread falls; the friends lean forward a little; a glossy ring opens on the water.",
+   "framing": "Medium shot, waist up, friends tiny at the left, lake behind; 40 px margins.",
+   "camera": "Slow push in.",
+   "assets": [
+    "derwent_water",
+    "franklin",
+    "bamboo_cane",
+    "gentleman",
+    "water_surface_cutaway"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s22",
+   "from": [
+    "n6",
+    24
+   ],
+   "start": 45.16,
+   "end": 46.63,
+   "words": "Reverend James Farish",
+   "set": "derwent_water",
+   "on_screen": "Wide view of the Derwent Water pebble shore under the fells. One small distant figure in a black hat and long dark coat (the Reverend James Farish) stands alone at the water's edge, tiny against the lake.",
+   "action": "He stands still and turns his head slowly toward the lake; reeds sway a little.",
+   "framing": "Wide shot, figure small in the lower left third, ridges above; 40 px margins.",
+   "camera": "Slow push in toward the figure.",
+   "assets": [
+    "derwent_water",
+    "gentleman"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s23",
+   "from": [
+    "n6",
+    28
+   ],
+   "start": 46.63,
+   "end": 48.37,
+   "words": "heard of it, and could not believe it.",
+   "set": "study_room",
+   "on_screen": "Study desk: a big open letter with squiggled, unreadable handwriting lies on the desk in the foreground, a quill beside it, a candle flickering. Small and distant at the window behind stands the black-hatted minister figure.",
+   "action": "He lowers his chin and shakes his head slowly; the candle flame flickers; the letter's edge lifts slightly.",
+   "framing": "Close-up on the letter in the lower half, window figure small in the upper right; 40 px margins.",
+   "camera": "Slow push in on the letter.",
+   "assets": [
+    "study_room",
+    "letter",
+    "gentleman"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s24",
+   "from": [
+    "n7",
+    0
+   ],
+   "start": 48.37,
+   "end": 50.35,
+   "words": "Three: he didn't measure a molecule. He",
+   "set": "derwent_water",
+   "on_screen": "Side view of a see-through slice of water, a thin gold film lying on glassy water, gold dots in a single row inside the film. No people.",
+   "action": "The film edge shimmers; the dots hold still while a few ripples fade beyond the film's edge.",
+   "framing": "Extreme close-up on the film edge, centred; 40 px margins.",
+   "camera": "Slow push in.",
+   "assets": [
+    "water_surface_cutaway"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s25",
+   "from": [
+    "n7",
+    6
+   ],
+   "start": 50.35,
+   "end": 52.62,
+   "words": "gave only the teaspoon and the half acre,",
+   "set": "clapham_pond",
+   "on_screen": "Franklin chest-up at the left on the bank of Clapham pond, front-on, holding the silver teaspoon up beside his face in his fist, a gold bead on its lip. The pond with its calm patch lies soft behind him.",
+   "action": "He holds the spoon steady; the camera pulls back and the calm patch on the pond grows clear behind him.",
+   "framing": "Close-up at first, pulling to a medium shot, Franklin on the left third; 40 px margins.",
+   "camera": "Slow pull back.",
+   "assets": [
+    "clapham_pond",
+    "franklin",
+    "teaspoon",
+    "bamboo_cane"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s26",
+   "from": [
+    "n7",
+    15
+   ],
+   "start": 52.62,
+   "end": 53.72,
+   "words": "but never worked out how",
+   "set": "derwent_water",
+   "on_screen": "Franklin head-and-shoulders on the Derwent Water shore, front-on, the cane's cork top held in his fist in front of his chin, lake soft behind.",
+   "action": "He tilts his head and frowns a little in thought (thoughtful), brow up, looking at the cane top.",
+   "framing": "Close-up, face in the upper third, cane top at the lower edge; 40 px margins.",
+   "camera": "Slow push in.",
+   "assets": [
+    "derwent_water",
+    "franklin",
+    "bamboo_cane"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s27",
+   "from": [
+    "n7",
+    20
+   ],
+   "start": 53.72,
+   "end": 55.0,
+   "words": "thin the oil was.",
+   "set": "clapham_pond",
+   "on_screen": "Clapham pond seen from straight above: a thin pale-gold film, glossy and very faint, spreading on dark water, its edge nearly invisible.",
+   "action": "The film shimmers; its edge creeps outward a little.",
+   "framing": "Top-down shot, film centred, pond rim at the edges; 40 px margins.",
+   "camera": "Slow push in.",
+   "assets": [
+    "clapham_pond",
+    "water_surface_cutaway"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s28",
+   "from": [
+    "n8",
+    0
+   ],
+   "start": 55.0,
+   "end": 56.1,
+   "words": "Lord Rayleigh did that, in",
+   "set": "study_room",
+   "on_screen": "A study tableau: desk with a candle, light shaft from a window, shelves of books. One small distant figure, seated behind the desk (grey coat; lap hidden by the desk), is the only person. No hands visible.",
+   "action": "The candle flame flickers; dust motes drift in the light shaft; the seated figure leans slightly toward the desk.",
+   "framing": "Wide shot, desk centred, figure small at the back; 40 px margins.",
+   "camera": "Slow push in.",
+   "assets": [
+    "study_room",
+    "gentleman"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s29",
+   "from": [
+    "n8",
+    5
+   ],
+   "start": 56.1,
+   "end": 58.57,
+   "words": "1890, more than a century later. Franklin",
+   "set": "clapham_pond",
+   "on_screen": "Clapham pond empty in late light: bare oaks, the water glassy, the thin cane leaning against the trunk of an oak on the bank.",
+   "action": "The pale sky shifts to a warm amber; a dead leaf drifts across the glassy pond; the cane stays still.",
+   "framing": "Wide shot, oak at the left third with the cane against it, pond at the right; 40 px margins.",
+   "camera": "Very slow pull back.",
+   "assets": [
+    "clapham_pond",
+    "bamboo_cane"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s30",
+   "from": [
+    "n9",
+    0
+   ],
+   "start": 58.57,
+   "end": 60.23,
+   "words": "didn't invent the trick. He",
+   "set": "derwent_water",
+   "on_screen": "Franklin head-and-shoulders on the Derwent Water shore, front-on, cane upright in his fist at his side, lake soft behind.",
+   "action": "He shakes his head slowly with a wry smile, then looks up with a raised brow.",
+   "framing": "Close-up, face in the upper third, cane at the right edge; 40 px margins.",
+   "camera": "Slow push in.",
+   "assets": [
+    "derwent_water",
+    "franklin",
+    "bamboo_cane"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s31",
+   "from": [
+    "n9",
+    5
+   ],
+   "start": 60.23,
+   "end": 62.2,
+   "words": "tested what sailors already knew,",
+   "set": "clapham_pond",
+   "on_screen": "Franklin waist-up on the right bank of Clapham pond, front-on, the cane tipped in his fist, cork out. A small gold drop falls from its mouth to the water at the lower left.",
+   "action": "The drop lands and a small smooth ring spreads on the rough chop; he watches it (watching), then gives a small satisfied smile.",
+   "framing": "Medium shot, waist up, Franklin on the right third, ring at the lower left; 40 px margins.",
+   "camera": "Slow push in.",
+   "assets": [
+    "clapham_pond",
+    "franklin",
+    "bamboo_cane",
+    "water_surface_cutaway"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s32",
+   "from": [
+    "n9",
+    11
+   ],
+   "start": 62.2,
+   "end": 63.51,
+   "words": "and wrote down what happened.",
+   "set": "study_room",
+   "on_screen": "Franklin seated at the study desk, front-on, writing with a goose quill on a sheet. In the foreground the thin cane leans on the desk edge, sharp, cork on top.",
+   "action": "He writes, then looks up with a satisfied smile; the candle flickers.",
+   "framing": "Medium close-up, Franklin in the upper middle, cane full height at the lower left; 40 px margins.",
+   "camera": "Slow push in toward the cane until it fills the left third.",
+   "assets": [
+    "study_room",
+    "franklin",
+    "bamboo_cane",
+    "letter"
+   ],
+   "speaker_face_visible": null
+  }
+ ]
+}
