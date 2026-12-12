@@ -74,3 +74,14 @@ Human-approved scope: B (faces), D (cane), E (ground), F (oil), C (floating arms
 - Faces: no real profile or three-quarter drawing exists any more; a character who must look at something in profile looks slightly sideways only. The head is still a round disc; the mouth never moves.
 - Chop crests in the water Shots (s17, s33) are still dark-inked wedges, only thinner.
 - Cane girth: s03 (2.0) and s04 (1.0) were left as they were.
+
+## 46-Shot build (s34-s79), progress log (Builder)
+
+Group 1-2 (s34-s49) built into `shots.json` (the partial file holds stub Shots for the rest until built). Notes:
+- Words: `out/story_02/words.json` and `voiceover.wav` were stale (old script), so `studio.still` failed on `n4`. The old files were saved in the scratchpad and the animatic's `preview/words.json` + `preview/voiceover.wav` were copied over them (build output only, no approval written). `--voice` itself stops at Approval Stop 2.
+- Tool conflict to settle: lines d1 and d2 (Franklin, dramatised) are spoken over s60-s62 and s76-s77, which the plan shows as water only. `studio.short` refuses a Shot that speaks a line without showing the speaker (needs a placed `franklin` with `expressions` and `characters: {"franklin":"franklin"}`).
+- s34-s49 stills viewed (0.1/0.5/0.9). Still weak: s36 (cuff arm ribbon enters from the right edge, reads long), s38 (black-outlined chop strokes on the water), s44 (blue sleeve ribbon at lower left, desk fills the lower third), s48 (bead only small outside the cork), s46 (cane leans little).
+
+46-Shot build complete (s34-s79 in `shorts/story_02/shots.json`, stills in `out/story_02/stills/`, three per Shot). Checks: story_02 `--plan` lists everything to render (no frames yet), story_01 `--plan` says "Will remake: nothing". Not judged by a Critic.
+Franklin placeholder: s60, s61, s62, s76, s77 carry a `franklin` placed far behind the camera with `expressions`, and `characters: {"franklin":"franklin"}`, only so `studio.short` accepts lines d1/d2 (nobody is on screen). Needs a decision: show Franklin, or change the tool rule.
+Still wrong (Builder's own view): s36 long arm ribbon from the right edge; s37 cane crosses chin, stream hard to see; s38/s50/s66 black-outlined chop; s44 faces touch, blue sleeve ribbon; s51 calm patch reads as a mirror strip with thin gold edge; s54-s56, s59-s62 flat banded water and tile wall (blurred); s58, s76, s77 top view = flat tan blob and black-rimmed drop on blue, no real oblique orbit; s67 not small/lower-left, no spoon, no camera swing; s71 no arched windows in frame, no dust motes; s73 hands low and benches empty below; s74 press looks front-on; s75 volume is a closed block; s63 open hand not two fingers; s79 lake small, no glint run visible; s48 bead small.

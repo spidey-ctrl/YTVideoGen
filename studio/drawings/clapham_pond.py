@@ -153,22 +153,23 @@ def gorse(seed):
     for i in range(0, 181, 5):
         a = math.radians(180 + i)
         r = 1 + 0.07 * math.sin(i * 0.7) + rng.uniform(-0.03, 0.03)
-        outline.append((256 + 236 * r * math.cos(a), 360 + 300 * r * math.sin(a) * 0.82))
-    poly = outline + [(500, 366), (12, 366)]
+        outline.append((256 + 208 * r * math.cos(a), 350 + 270 * r * math.sin(a) * 0.82))
+    belly = [(x, 350 + 22 * math.sin(math.pi * (x - 40) / 432)) for x in range(472, 39, -24)]  # a rounded foot, not a flat cut
+    poly = outline + belly
     draw.polygon(poly, fill=INK)
     # Spines poking out of the outline.
     for x, y in outline[::2]:
-        dx, dy = (x - 256) / 236, (y - 360) / 300
+        dx, dy = (x - 256) / 208, (y - 350) / 270
         draw.line([(x, y), (x + dx * 22 + rng.randint(-5, 5), y + dy * 22)], fill=INK, width=8)
-    inner = [(256 + (x - 256) * 0.95, 360 + (y - 360) * 0.95) for x, y in outline] + [(486, 360), (26, 360)]
+    inner = [(256 + (x - 256) * 0.95, 350 + (y - 350) * 0.95) for x, y in outline] + [(x, 350 + 18 * math.sin(math.pi * (x - 50) / 412)) for x in range(458, 49, -24)]
     draw.polygon(inner, fill=(72, 112, 54, 255))
     for _ in range(60):
         x, y = rng.randint(50, 462), rng.randint(110, 350)
-        if ((x - 256) / 230) ** 2 + ((y - 360) / 240) ** 2 < 0.8:
+        if ((x - 256) / 200) ** 2 + ((y - 350) / 230) ** 2 < 0.8:
             draw.line([(x, y), (x + rng.randint(-26, 26), y - rng.randint(16, 40))], fill=(52, 88, 40, 255), width=6)
     for _ in range(54):
         x, y = rng.randint(50, 462), rng.randint(110, 346)
-        if ((x - 256) / 226) ** 2 + ((y - 360) / 236) ** 2 < 0.85:
+        if ((x - 256) / 196) ** 2 + ((y - 350) / 226) ** 2 < 0.85:
             r = rng.randint(10, 15)
             draw.ellipse([x - r - 3, y - r - 3, x + r + 3, y + r + 3], fill=INK)
             draw.ellipse([x - r, y - r, x + r, y + r], fill=_jitter((250, 214, 40), 12, rng))

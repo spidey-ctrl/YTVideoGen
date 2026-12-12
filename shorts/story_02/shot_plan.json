@@ -541,16 +541,19 @@
    "start": 33.6,
    "end": 35.18,
    "words": "The wind cannot easily catch upon",
-   "set": "water_surface_cutaway",
-   "on_screen": "Side view of the oil film on the water: the film as a smooth gold line with flat water under it; wind wisps arrive from the left and reach the film's edge.",
-   "action": "The wisps reach the film and find nothing to catch.",
-   "framing": "Medium shot, film boundary at the centre.",
-   "camera": "Static.",
+   "set": "derwent_water",
+   "on_screen": "Franklin chest-up in the lower half of the frame on the Derwent Water shore, facing the lens, spectacles, brown coat, thin cork-topped cane held upright in his fist at his side. Behind him the lake: a thin gold film on flat water in the middle distance, pale wind wisps coming in from the left toward its edge.",
+   "action": "He speaks to the lens, mouth moving on the Dialogue Line, brows level, a calm explaining look. Behind him the wisps reach the film's edge and find nothing to catch.",
+   "framing": "Medium close-up, front-on, Franklin centred in the lower half with face at mid-frame, lake and film in the upper half; 40 px margins.",
+   "camera": "Slow push in on his face.",
    "assets": [
+    "derwent_water",
+    "franklin",
+    "bamboo_cane",
     "water_surface_cutaway",
     "air_marks"
    ],
-   "speaker_face_visible": null
+   "speaker_face_visible": true
   },
   {
    "id": "s61",
@@ -561,16 +564,19 @@
    "start": 35.18,
    "end": 36.38,
    "words": "it, but slides over it,",
-   "set": "water_surface_cutaway",
-   "on_screen": "The same side view: the wind wisps slide across the top of the gold film in a smooth flow and carry on to the right.",
-   "action": "The wisps glide along the film without touching the water.",
-   "framing": "Medium shot, film across the frame at 45% height.",
-   "camera": "Slow drift right following the wisps.",
+   "set": "derwent_water",
+   "on_screen": "Franklin chest-up, front-on, seen closer and a little to the right of the frame centre on the Derwent Water shore, cane in his fist at his side. Behind and above his shoulder the wisps slide across the top of the gold film on the lake and carry on to the right.",
+   "action": "He keeps speaking to the lens, mouth moving; on 'slides' one hand (whole arm, shoulder to cuff, in frame) opens and sweeps flat to the right, in time with the wisps behind him.",
+   "framing": "Close-up, front-on, Franklin's face in the upper-middle, lake strip with the sliding wisps on the left; 40 px margins.",
+   "camera": "Slow drift left, opposite to the wisps.",
    "assets": [
+    "derwent_water",
+    "franklin",
+    "bamboo_cane",
     "water_surface_cutaway",
     "air_marks"
    ],
-   "speaker_face_visible": null
+   "speaker_face_visible": true
   },
   {
    "id": "s62",
@@ -581,16 +587,18 @@
    "start": 36.38,
    "end": 38.1,
    "words": "and leaves it smooth as it finds it.",
-   "set": "water_surface_cutaway",
-   "on_screen": "Wider view of the water: waves on the left, then the gold film where the water is flat and smooth, the wisps gone.",
-   "action": "The waves drop away at the film; the water under it stays flat.",
-   "framing": "Wide side view, film boundary at the centre.",
+   "set": "derwent_water",
+   "on_screen": "Franklin front-on, pulled back to a medium shot (waist up) on the shore at the left third, cane in his fist at his side. Beyond him Derwent Water is smooth and glassy to the far shore, a thin gold edge on the calm, wisps gone.",
+   "action": "He finishes the line, mouth moving, then closes it and gives a small satisfied smile as the water behind him stays smooth.",
+   "framing": "Medium shot, waist up, front-on, Franklin on the left third, face in the upper third, glassy lake filling the right; 40 px margins.",
    "camera": "Slow pull back.",
    "assets": [
-    "water_surface_cutaway",
-    "air_marks"
+    "derwent_water",
+    "franklin",
+    "bamboo_cane",
+    "water_surface_cutaway"
    ],
-   "speaker_face_visible": null
+   "speaker_face_visible": true
   },
   {
    "id": "s63",
@@ -864,16 +872,18 @@
    "start": 58.0,
    "end": 59.32,
    "words": "A small power continually",
-   "set": "water_surface_cutaway",
-   "on_screen": "Dark water seen from the side; one small gold drop falls into it and a thin gold ring opens.",
-   "action": "The single drop falls and its ring widens slowly.",
-   "framing": "Close-up, slightly from the side, drop falling from the top edge.",
-   "camera": "Slow orbit of about 15 degrees.",
+   "set": "derwent_water",
+   "on_screen": "Franklin chest-up front-on on the Derwent Water shore, spectacles, brown coat, cane in his fist at his side. Behind him one small calm ring with a gold edge opens on the rough water.",
+   "action": "He speaks to the lens, mouth moving on the Dialogue Line, steady and calm; behind him a single gold drop falls and the small ring spreads.",
+   "framing": "Medium close-up, front-on, Franklin centred, face in the upper third, small ring on the lake behind at the lower right; 40 px margins.",
+   "camera": "Slow push in.",
    "assets": [
-    "water_surface_cutaway",
-    "air_marks"
+    "derwent_water",
+    "franklin",
+    "bamboo_cane",
+    "water_surface_cutaway"
    ],
-   "speaker_face_visible": null
+   "speaker_face_visible": true
   },
   {
    "id": "s77",
@@ -884,16 +894,18 @@
    "start": 59.32,
    "end": 61.4,
    "words": "operating will produce a great action.",
-   "set": "water_surface_cutaway",
-   "on_screen": "The same water: drops fall again and again, each ring wider than the last, the smooth gold patch widening to fill the frame.",
-   "action": "Drop after drop falls; the patch grows until it spans the frame.",
-   "framing": "Medium shot, side and above, drops falling from the top edge.",
-   "camera": "Slow pull back to show the patch widening.",
+   "set": "derwent_water",
+   "on_screen": "Franklin front-on, a tighter close-up (head and shoulders) on the shore, cane at his side. Behind him the calm patch with the gold edge keeps widening across the lake, the chop shrinking back.",
+   "action": "He speaks to the lens, mouth moving, then lifts his chin on 'great action' as the glassy patch behind him grows to fill the lake.",
+   "framing": "Close-up, head and shoulders, front-on, face in the upper-middle, the widening patch filling the lower-right behind; 40 px margins.",
+   "camera": "Slow pull back to reveal the patch widening.",
    "assets": [
-    "water_surface_cutaway",
-    "air_marks"
+    "derwent_water",
+    "franklin",
+    "bamboo_cane",
+    "water_surface_cutaway"
    ],
-   "speaker_face_visible": null
+   "speaker_face_visible": true
   },
   {
    "id": "s78",

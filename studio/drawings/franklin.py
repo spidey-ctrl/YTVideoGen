@@ -58,7 +58,7 @@ def _back_hair(image, turn):
     draw = shape(image, mass, GREY, 15, shade=GREY_DARK)
     for side in (-1, 1):
         for k in range(4):
-            x = CX + s + side * (230 + k * 18)
+            x = CX + s + side * (196 + k * 14)  # strands stay inside the hair, never past its outline
             strand = [(x + 10 * math.sin(j * 1.7 + k), CY - 60 + 78 * j) for j in range(5)]
             line(draw, smooth(strand, closed=False), 6, GREY_DARK if k % 2 else GREY_LIGHT)
 

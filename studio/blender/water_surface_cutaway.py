@@ -183,7 +183,7 @@ def clock(place, view):
     return view["p"] * place["span"] if "span" in place else view["t"]
 
 
-def _room(name, at, mats):
+def _room(name, at, mats, wall=0.5):
     """What the tank stands in: a tiled back wall lit from the upper left, a wooden shelf under the
     tank that sticks out toward the viewer, a soft pool of light, and a glass back to the tank."""
     rng = np.random.default_rng(3)
@@ -201,15 +201,15 @@ def _room(name, at, mats):
                 light = 1.12 - 0.22 * math.hypot((x + 0.9) / 2.2, (z - 0.9) / 2.0)
                 shade = np.clip(light, 0.45, 1.15)
                 colours.append(tuple(np.clip(tint * shade, 0, 1)) + (1.0,))
-                verts.append((x + at[0], at[1] + 0.5, z + at[2]))
+                verts.append((x + at[0], at[1] + wall, z + at[2]))
             k = len(verts) - 4
             faces.append((k, k + 1, k + 2, k + 3))
     _make(f"{name}_tiles", verts, faces, flat_vertex_material(f"{name}_tile"), colours)
-    c.box(f"{name}_grout", (3.7, 0.01, 2.7), (at[0], at[1] + 0.52, at[2] + 0.1), c.flat_material(f"{name}_grout", "6d6a5e"), bevel=0)
+    c.box(f"{name}_grout", (3.7, 0.01, 2.7), (at[0], at[1] + wall + 0.02, at[2] + 0.1), c.flat_material(f"{name}_grout", "6d6a5e"), bevel=0)
     # A skirting board along the foot of the wall and a window-light wedge across the tiles.
-    c.hull(c.box(f"{name}_skirt", (3.7, 0.06, 0.16), (at[0], at[1] + 0.46, at[2] - 0.78), mats["brass"], bevel=0.01), 0.006)
+    c.hull(c.box(f"{name}_skirt", (3.7, 0.06, 0.16), (at[0], at[1] + wall - 0.04, at[2] - 0.78), mats["brass"], bevel=0.01), 0.006)
     light = glass_material(f"{name}_wedge", 0.16, "fffbe8")
-    wedge = c.mesh_object(f"{name}_wedge", [(-1.5, 0.45, 1.2), (-0.7, 0.45, 1.2), (0.5, 0.45, -1.1), (-0.3, 0.45, -1.1)],
+    wedge = c.mesh_object(f"{name}_wedge", [(-1.5, wall - 0.05, 1.2), (-0.7, wall - 0.05, 1.2), (0.5, wall - 0.05, -1.1), (-0.3, wall - 0.05, -1.1)],
                           [(0, 1, 2, 3)], light)
     wedge.location = (at[0], at[1], at[2])
     wedge.visible_shadow = False
@@ -247,7 +247,7 @@ def _side(place):
     glass = glass_material(f"{name}_glass", 0.03)
     glare = glass_material(f"{name}_glare", 0.10)
 
-    _room(name, at, mats)
+    _room(name, at, mats, place.get("wall", 1.8))  # the wall stands well back, so a wide lens blurs it
 
     body_light = Ribbons(f"{name}_light", 1, COLUMNS, mats["light"])
     body_mid = Ribbons(f"{name}_mid", 1, COLUMNS, mats["mid"])
@@ -434,6 +434,16 @@ def _top(place):
     half = 4.0
     c.mesh_object(f"{name}_sheet", [(-half, -half, -0.02), (half, -half, -0.02), (half, half, -0.02), (-half, half, -0.02)],
                   [(0, 1, 2, 3)], mats["water"]).location = tuple(at)
+
+    # Depth: soft pools of light and a darker rim over the flat blue, so the water is not one slab.
+    for label, radius, opacity, colour, z in (("pool_a", 3.4, 0.22, "8ec8f4", 0.0004), ("pool_b", 2.0, 0.2, "b4defa", 0.0008),
+                                              ("pool_c", 1.0, 0.18, "dcf0ff", 0.0012)):
+        pool = glass_material(f"{name}_{label}", opacity, colour)
+        angles_p = np.linspace(0, math.tau, 48, endpoint=False)
+        ring_pts = [(radius * math.cos(a), radius * 0.8 * math.sin(a), z) for a in angles_p]
+        disc = c.mesh_object(f"{name}_{label}", [(0, 0, z)] + ring_pts, [(0, i + 1, (i + 1) % 48 + 1) for i in range(48)], pool)
+        disc.location = tuple(at)
+        disc.visible_shadow = False
 
     # Crests: short curved dashes, each living for a cycle: it grows, drifts downwind (+x) and fades.
     rng = np.random.default_rng(11)

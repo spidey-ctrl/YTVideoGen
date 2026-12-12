@@ -163,8 +163,8 @@ def build(textures, place):
     pclosed = np.append(pangles, pangles[0])
     glass = ws.Fans(f"{name}_patch", 1, rim_n, ws.glass_material(f"{name}_patch_glass", 0.38, "f0e2a8"))
     ring_ink = ws.Ribbons(f"{name}_ring_ink", 1, rim_n + 1, c.flat_material(f"{name}_ring_ink", ws.INK))
-    ring = ws.Ribbons(f"{name}_ring", 1, rim_n + 1, c.flat_material(f"{name}_ring", ws.GOLD))
-    ring_shine = ws.Ribbons(f"{name}_ring_shine", 1, rim_n + 1, c.flat_material(f"{name}_ring_shine", ws.GOLD_LIGHT))
+    ring = ws.Ribbons(f"{name}_ring", 1, rim_n + 1, ws.glass_material(f"{name}_ring", 0.55, "f4dc8a"))
+    ring_shine = ws.Ribbons(f"{name}_ring_shine", 1, rim_n + 1, ws.glass_material(f"{name}_ring_shine", 0.5, "fff6d0"))
     streak_n = 5
     streaks = ws.Ribbons(f"{name}_streak", streak_n, 8, c.flat_material(f"{name}_streak", "f4fbff"))
     marker = c.empty(f"{name}.patch")
@@ -214,7 +214,7 @@ def build(textures, place):
             px = centre_p[0] + wide * rr * np.cos(pclosed)
             py = centre_p[1] + rr * np.sin(pclosed)
             bumpy = 1 + 0.3 * np.sin(7 * pclosed + 0.8 * t) + 0.2 * np.sin(13 * pclosed - 1.3 * t + 2.0)
-            lip = (0.018 * bumpy) * (0.6 + 0.4 * radius / 1.5)
+            lip = (0.010 * bumpy) * (0.6 + 0.4 * radius / 1.5)
             for ribbon, low_, high_, y_shift in ((ring_ink, -0.2, 1.5, 0.0), (ring, 0.0, 1.1, 0.0), (ring_shine, 0.72, 1.0, -0.012)):
                 vr = np.empty((1, rim_n + 1, 2, 3))
                 vr[0, :, :, 0] = px[:, None]

@@ -24,7 +24,8 @@ Place settings, "cane" view (times in seconds from the start of the Shot; "keys"
                 down, and rings spread over the water where it lands
     bead        keys 0..1: a gold bead at the top rim
     girth       how much fatter the cane is drawn than life (default 1), to make the open mouth read
-    cork_at     [x, y, z] (and cork_size): where the cork that came out lies or is held, drawn there
+    cork_at     [x, y, z] (and cork_size): where the cork that came out lies or is held, drawn there; keys fly it
+    cork_spin   degrees per second the loose cork turns in the picture (default 0)
 
 It publishes empties other assets can hold on to: <name>.grip (where a hand closes on it, `hold` metres from
 the foot), <name>.tip (the foot), <name>.mouth (the top), <name>.joint (the middle of the top joint), <name>.knock and <name>.knock2 (two spots low on the stick, to tap from). A hand
@@ -69,7 +70,7 @@ G = 9.8
 RAD, WALL, LONG = 0.075, 0.022, 0.34
 BAMBOO, SHADE, LIGHT = "c8ce5a", "94a03a", "eef08e"
 INK, RING = "140f12", "54381a"
-HOLLOW, OIL, OIL_LIGHT = "f6ecc2", "f0b42a", "ffe27a"
+HOLLOW, OIL, OIL_LIGHT = "f6ecc2", "f3c650", "ffec9c"
 CORK, CORK_DARK = "d2a468", "966a3e"
 
 
@@ -153,17 +154,17 @@ def _cane(textures, place):
     stick.visible_shadow = False
     grip, tip, mouth, joint, knock, knock2 = (c.empty(f"{name}.{label}") for label in ("grip", "tip", "mouth", "joint", "knock", "knock2"))
     drop = c.card(f"{name}_drop", 0.05, 0.075, drawn("bamboo_cane_drop"))
-    bead = c.card(f"{name}_bead", 0.05, 0.075, drawn("bamboo_cane_drop"))
+    bead = c.card(f"{name}_bead", 0.09, 0.09, drawn("bamboo_cane_glint"))  # a soft sparkle, not a teardrop
     loose_ink = c.card(f"{name}_loose_ink", 0.001, 0.001, c.flat_material(f"{name}_loose_ink", INK))
     loose = c.card(f"{name}_loose", 0.05, 0.0667, drawn("bamboo_cane_cork"))
     for obj in (loose_ink, loose):
         obj.hide_render = True
-    gold = c.flat_material(f"{name}_oil", OIL)
-    outline = c.flat_material(f"{name}_oil_ink", INK)
+    gold = c.flat_material(f"{name}_oil", "f7d874")  # a thin pale-gold stream with a thin darker edge
+    outline = c.flat_material(f"{name}_oil_ink", "b98a2e")
     stream = c.mesh_object(f"{name}_stream", [], [], gold)
     stream_ink = c.mesh_object(f"{name}_stream_ink", [], [], outline)
-    ripples = [(c.mesh_object(f"{name}_ripple{k}", [], [], c.flat_material(f"{name}_ripple{k}", "eaf5fa")),
-                c.mesh_object(f"{name}_ripple_ink{k}", [], [], c.flat_material(f"{name}_ripple_ink{k}", "2b4358")))
+    ripples = [(c.mesh_object(f"{name}_ripple{k}", [], [], c.flat_material(f"{name}_ripple{k}", "f2f8fb")),
+                c.mesh_object(f"{name}_ripple_ink{k}", [], [], c.flat_material(f"{name}_ripple_ink{k}", "8fb0c4")))
                for k in range(2)]
     for obj in (drop, bead, stream, stream_ink, *[o for pair in ripples for o in pair]):
         obj.visible_shadow = False
@@ -220,7 +221,7 @@ def _cane(textures, place):
                 radii = [width * (1 - 0.55 * i / 22) for i in range(23)]
                 scholar._ribbon(stream, path, radii, nx, nz)
                 behind = [p + Vector((camera - p)).normalized() * -0.004 for p in path]
-                scholar._ribbon(stream_ink, behind, [r + 0.0045 for r in radii], nx, nz)
+                scholar._ribbon(stream_ink, behind, [r + 0.0018 for r in radii], nx, nz)
                 stream.hide_render = stream_ink.hide_render = False
             if fall > flight:
                 # Where the stream lands: rings spread out over the water, one after the other.
@@ -231,8 +232,8 @@ def _cane(textures, place):
                     if since <= 0:
                         continue
                     radius = (0.05 + 0.26 * (1 - math.exp(-2.0 * since))) * spec.get("ring_size", 1.0)
-                    thick = 0.011 * spec.get("ring_size", 1.0)
-                    for obj, grow in ((edge, thick + 0.006), (fill, thick)):
+                    thick = 0.005 * spec.get("ring_size", 1.0)
+                    for obj, grow in ((edge, thick + 0.002), (fill, thick)):
                         count = 40
                         verts, faces = [], []
                         for i in range(count):
@@ -252,7 +253,7 @@ def _cane(textures, place):
             for k, obj in enumerate((loose_ink, loose)):
                 obj.hide_render = False
                 obj.matrix_world = (Matrix.Translation(eye + Vector((0, 0, 0.02)) + turn_toward(camera, eye) * (0.01 * k))
-                                    @ Matrix.Rotation(yawd, 4, "Z") @ Matrix.Rotation(0.4, 4, "Y")
+                                    @ Matrix.Rotation(yawd, 4, "Z") @ Matrix.Rotation(0.4 + math.radians(place.get("cork_spin", 0.0)) * t, 4, "Y")
                                     @ Matrix.Scale(place.get("cork_size", 1.0), 4))
         size = c.track(place.get("bead", 0.0), t)
         bead.hide_render = size <= 0.02
@@ -313,8 +314,8 @@ def _cutaway(textures, place):
         stream = c.mesh_object(f"{name}_stream", [], [], c.flat_material(f"{name}_oil", OIL))
         stream_ink = c.mesh_object(f"{name}_stream_ink", [], [], c.flat_material(f"{name}_oil_ink", INK))
         drop = c.card(f"{name}_drop", 0.05, 0.075, drawn("bamboo_cane_drop"))
-        ripples = [(c.mesh_object(f"{name}_ripple{k}", [], [], c.flat_material(f"{name}_ripple{k}", "eaf5fa")),
-                    c.mesh_object(f"{name}_ripple_ink{k}", [], [], c.flat_material(f"{name}_ripple_ink{k}", "2b4358")))
+        ripples = [(c.mesh_object(f"{name}_ripple{k}", [], [], c.flat_material(f"{name}_ripple{k}", "f2f8fb")),
+                    c.mesh_object(f"{name}_ripple_ink{k}", [], [], c.flat_material(f"{name}_ripple_ink{k}", "8fb0c4")))
                    for k in range(2)]
         for obj in (drop, stream, stream_ink, *[o for pair in ripples for o in pair]):
             obj.visible_shadow = False
@@ -560,7 +561,7 @@ def _pour(spec, view, mouth_pos, amount, stream, stream_ink, drop, ripples):
         radii = [width * (1 - 0.55 * i / 22) for i in range(23)]
         scholar._ribbon(stream, path, radii, right, Vector((0, 0, 1)))
         behind = [p + Vector((camera - p)).normalized() * -0.004 for p in path]
-        scholar._ribbon(stream_ink, behind, [r + 0.0045 for r in radii], right, Vector((0, 0, 1)))
+        scholar._ribbon(stream_ink, behind, [r + 0.0018 for r in radii], right, Vector((0, 0, 1)))
         stream.hide_render = stream_ink.hide_render = False
     if fall > flight:
         land = along(flight)
@@ -570,8 +571,8 @@ def _pour(spec, view, mouth_pos, amount, stream, stream_ink, drop, ripples):
             if since <= 0:
                 continue
             radius = (0.05 + 0.26 * (1 - math.exp(-2.0 * since))) * spec.get("ring_size", 1.0)
-            thick = 0.011 * spec.get("ring_size", 1.0)
-            for obj, grow in ((edge, thick + 0.006), (fill, thick)):
+            thick = 0.005 * spec.get("ring_size", 1.0)
+            for obj, grow in ((edge, thick + 0.002), (fill, thick)):
                 count = 40
                 verts, faces = [], []
                 for i in range(count):

@@ -147,8 +147,7 @@ def build(textures, place):
             mesh_uvs.append((verts[corner][0] / 1.4, verts[corner][1] / 1.4))
     c.mesh_object(f"{name}_pebbles", verts, faces, pebbles, uvs=mesh_uvs).visible_shadow = False
     # The shoreline: a band of wet dark stones that fades toward the water, then a thin pale foam line where the water meets it.
-    for label, colour, lo, hi, z in (("wet", "77838a", -0.32, 0.06, 0.012), ("wetter", "5d6b75", -0.12, 0.06, 0.013),
-                                      ("foam", "cfe2ea", -0.01, 0.07, 0.014)):
+    for label, colour, lo, hi, z in (("wet", "7c8a90", -0.09, 0.04, 0.012), ("foam", "d8e8ee", -0.015, 0.04, 0.014)):
         strip = ws.Ribbons(f"{name}_{label}", 1, len(ys), c.flat_material(f"{name}_{label}", colour))
         wv = np.empty((1, len(ys), 2, 3))
         wv[0, :, 0, 0], wv[0, :, 1, 0] = edge + lo, edge + hi
@@ -220,8 +219,8 @@ def build(textures, place):
     shimmer_off = srng.random(shimmer_n)
     shimmer = ws.Ribbons(f"{name}_shimmer", shimmer_n, shimmer_k, c.flat_material(f"{name}_shimmer", "c9dde8"))
     ring_ink = ws.Ribbons(f"{name}_ring_ink", 1, rim + 1, c.flat_material(f"{name}_ring_ink", ws.INK))
-    ring = ws.Ribbons(f"{name}_ring", 1, rim + 1, c.flat_material(f"{name}_ring", ws.GOLD))
-    ring_shine = ws.Ribbons(f"{name}_ring_shine", 1, rim + 1, c.flat_material(f"{name}_ring_shine", ws.GOLD_LIGHT))
+    ring = ws.Ribbons(f"{name}_ring", 1, rim + 1, ws.glass_material(f"{name}_ring", 0.55, "f4dc8a"))
+    ring_shine = ws.Ribbons(f"{name}_ring_shine", 1, rim + 1, ws.glass_material(f"{name}_ring_shine", 0.5, "fff6d0"))
     marker = c.empty(f"{name}.patch")
     view_y = float(place.get("viewer", [0.0, -3.5])[1])
 
@@ -326,7 +325,7 @@ def build(textures, place):
             rr = np.append(r, r[0])
             away = np.abs(centre[1] + rr * np.sin(closed) - view_y)
             bumpy = 1 + 0.38 * np.sin(7 * closed + 0.8 * t) + 0.22 * np.sin(13 * closed - 1.3 * t + 2.0)
-            lip = np.minimum((0.007 + 0.006 * away) * bumpy, 0.026)
+            lip = np.minimum((0.004 + 0.003 * away) * bumpy, 0.014)
             px = centre[0] + wide * rr * np.cos(closed)
             py = centre[1] + rr * np.sin(closed)
             lip = np.where(px < shore_x(py) + BANK_MARGIN, 0.0, lip)  # no gold edge on the bank

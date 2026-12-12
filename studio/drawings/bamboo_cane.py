@@ -87,17 +87,36 @@ def cork_loose():
 
 
 def drop():
-    """A gold teardrop, 120 x 180, point up."""
+    """A round bead of oil, 120 x 180: pale gold with a thin darker rim and a white highlight (no point, no sticker)."""
     image = canvas(120, 180)
-    body = [(60, 14), (88, 80), (104, 122), (86, 160), (60, 168), (34, 160), (16, 122), (32, 80)]
-    shape(image, body, GOLD, 10, shade=(176, 112, 20, 255), light=GOLD_LIGHT)
     draw = ImageDraw.Draw(image)
-    line(draw, curve((40, 108), (42, 132), (54, 148)), 7, (255, 244, 190, 255))
+    draw.ellipse(box(26, 40, 94, 150), fill=(250, 214, 104, 255), outline=(186, 136, 40, 255), width=4 * SS)
+    draw.ellipse(box(36, 52, 66, 108), fill=(255, 238, 168, 255))
+    draw.ellipse(box(40, 58, 54, 84), fill=(255, 255, 240, 255))
+    return image
+
+
+def glint():
+    """A soft sparkle, 160 x 160: a pale gold glow with a white core and four thin rays, fading to nothing."""
+    image = Image.new("RGBA", (160, 160), (0, 0, 0, 0))
+    glow = Image.new("RGBA", (160, 160), (0, 0, 0, 0))
+    gd = ImageDraw.Draw(glow)
+    for r, a in ((70, 40), (54, 70), (38, 120), (24, 190), (12, 255)):
+        gd.ellipse([80 - r, 80 - r, 80 + r, 80 + r], fill=(255, 232, 140, a))
+    glow = glow.filter(ImageFilter.GaussianBlur(7))
+    image.alpha_composite(glow)
+    rays = Image.new("RGBA", (160, 160), (0, 0, 0, 0))
+    rd = ImageDraw.Draw(rays)
+    rd.polygon([(80, 6), (86, 80), (80, 154), (74, 80)], fill=(255, 250, 220, 230))
+    rd.polygon([(6, 80), (80, 74), (154, 80), (80, 86)], fill=(255, 250, 220, 230))
+    image.alpha_composite(rays.filter(ImageFilter.GaussianBlur(1.5)))
+    ImageDraw.Draw(image).ellipse([70, 70, 90, 90], fill=(255, 255, 250, 255))
     return image
 
 
 def draw(folder):
     save(stick(True), folder / "bamboo_cane_stick_cork.png")
     save(stick(False), folder / "bamboo_cane_stick_open.png")
+    glint().save(folder / "bamboo_cane_glint.png")
     save(drop(), folder / "bamboo_cane_drop.png")
     save(cork_loose(), folder / "bamboo_cane_cork.png")
