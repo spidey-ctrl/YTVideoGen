@@ -201,7 +201,7 @@
       "textures": [
         "franklin_*.png"
       ],
-      "description": "Benjamin Franklin: drawn puppet in a brown 18th-century coat over a cream waistcoat, white neck-cloth, grey shoulder-length hair, small round spectacles, no hat; eight expressions (neutral, wry_smile, raised_brow, thoughtful, satisfied_smile, reading, watching, blink), front, three-quarter and profile faces, stockinged legs that walk, posable arms and grip, cup, point, open and fist hands that hold a cane, quill, letter or spoon. Uses the scholar's puppet rig. No talking mouth. His mouth moves during his own Dialogue Line (open-mouth faces for every expression, shown when studio.short sends <expression>_open)."
+      "description": "Benjamin Franklin: drawn puppet in a brown 18th-century coat over a cream waistcoat, white neck-cloth, grey shoulder-length hair, small round spectacles, no hat; nine expressions (neutral, wry_smile, raised_brow, thoughtful, satisfied_smile, reading, watching, blink, frustrated), front, three-quarter and profile faces, plus opt-in facings three_quarter_right/left (turned head) and side_right/left (true side view on a side-on coat, near arm only), stockinged legs that walk, posable arms and grip, cup, point, open and fist hands that hold a cane, quill, letter or spoon. Uses the scholar's puppet rig. No talking mouth. His mouth moves during his own Dialogue Line (open-mouth faces for every expression, shown when studio.short sends <expression>_open)."
     },
     {
       "id": "bamboo_cane",

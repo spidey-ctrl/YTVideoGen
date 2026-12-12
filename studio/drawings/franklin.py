@@ -9,7 +9,7 @@ and a shadow.
 import functools
 import math
 
-from PIL import Image, ImageChops, ImageDraw, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageOps
 
 from studio.drawings.otto import (INK, LINEN, LINEN_SHADE, SS, WHITE, box, canvas, curve, line, pts, save,
                                   shadow as _shadow, shape, smooth)
@@ -29,24 +29,32 @@ MOUTH = (110, 40, 44, 255)
 # Faces turned three-quarters (right, left) or nearly to profile; the number is the sideways shift in pixels.
 # Turns are kept small on purpose: the glasses, nose and eyes of a drawn round head slide off it when it is turned far,
 # so a "profile" is a face that looks a little to the side, with the body doing the turning.
-FACINGS = {"front": 0, "right": 26, "left": -26, "profile_right": 40, "profile_left": -40, "wind_a": 0, "wind_b": 0}
+FACINGS = {"front": 0, "right": 26, "left": -26, "profile_right": 40, "profile_left": -40, "wind_a": 0, "wind_b": 0,
+           "three_quarter_right": 64, "three_quarter_left": -64}
+# Opt-in drawn turns. three_quarter_*: the face oval is narrower on the far side, the far lens and eye are narrower,
+# the nose breaks the far cheek line and the near ear shows. side_*: a true side view (see _side_head), drawn
+# for a face that looks to screen right and mirrored for screen left, on its own side-on coat.
+SIDE = {"side_right": 1, "side_left": -1}
 # Front faces in a wind from screen left: the hair and the ends of the neck-cloth stream to screen right. Two drawings
 # that differ in how far they stream, swapped every few frames, make them flutter.
 WIND = {"wind_a": 1.0, "wind_b": 0.62}
 EXPRESSIONS = ["neutral", "wry_smile", "raised_brow", "thoughtful", "satisfied_smile", "reading", "watching",
-               "blink"]
+               "blink", "frustrated"]
 
 CX, CY = 400, 500
 RX, RY = 228, 250
 
 
-def _face():
+def _face(turn=0):
     out = []
     for i in range(64):
         a = i * math.tau / 64
         x, y = RX * math.cos(a), RY * math.sin(a)
         if y > 0:
             x *= 1 - 0.16 * (y / RY) ** 2
+        if abs(turn) >= 60:  # turned three-quarters: the far side of the face is foreshortened
+            far = x * turn > 0
+            x = x * (0.84 if far else 1.0) + turn * 0.3
         out.append((CX + x, CY + y))
     return out
 
@@ -106,9 +114,10 @@ def _hairline(image, turn):
                          (CX + s - 30, CY - 232 + dy * 0.2)), 5, GREY_DARK)
 
 
-def _neck(image):
+def _neck(image, turn=0):
     """A short thick neck from under the chin down to the bottom of the card, so the head sits on the shoulders."""
-    neck = [(CX - 98, CY + 150), (CX + 98, CY + 150), (CX + 112, CY + 420), (CX - 112, CY + 420)]
+    s = turn * 0.2 if abs(turn) >= 60 else 0
+    neck = [(CX + s - 98, CY + 150), (CX + s + 98, CY + 150), (CX + s + 112, CY + 420), (CX + s - 112, CY + 420)]
     shape(image, neck, SKIN, 15, round_=False, shade=SKIN_SHADE)
 
 
@@ -132,15 +141,15 @@ def _bare_head(facing):
     wind = WIND.get(facing, 0.0)
     image = canvas(800, 900)
     _back_hair(image, turn, wind)
-    _neck(image)
-    shape(image, _face(), SKIN, 17, shade=SKIN_SHADE, light=(255, 218, 160, 255))
+    _neck(image, turn)
+    shape(image, _face(turn), SKIN, 17, shade=SKIN_SHADE, light=(255, 218, 160, 255))
     ex = CX + turn
     for x in (ex - 120, ex + 120):  # round cheeks
         blush = Image.new("L", image.size, 0)
         ImageDraw.Draw(blush).ellipse(box(x - 44, CY + 70, x + 44, CY + 124), fill=70)
         layer = Image.new("RGBA", image.size, (232, 108, 108, 255))
         inside = Image.new("L", image.size, 0)
-        ImageDraw.Draw(inside).polygon(pts(_face()), fill=255)
+        ImageDraw.Draw(inside).polygon(pts(_face(turn)), fill=255)
         layer.putalpha(ImageChops.multiply(blush.filter(ImageFilter.GaussianBlur(14 * SS)), inside))
         image.alpha_composite(layer)
     draw = ImageDraw.Draw(image)
@@ -157,11 +166,13 @@ def _bare_head(facing):
 # Eyes: (look dx, look dy, lid) where lid is how much of the top of the eye is covered; "arc" are closed eyes.
 EYES = {"neutral": ("open", 0, 2, 0.0), "wry_smile": ("open", 4, 3, 0.08), "raised_brow": ("open", 0, 0, 0.0),
         "thoughtful": ("open", -9, -8, 0.0), "satisfied_smile": ("happy", 0, 0, 0), "reading": ("open", 0, 11, 0.3),
-        "watching": ("open", 5, 12, 0.0), "blink": ("shut", 0, 0, 0)}
+        "watching": ("open", 5, 12, 0.0), "blink": ("shut", 0, 0, 0),
+        "frustrated": ("open", 0, 4, 0.1)}
 # Height of each brow end above the eye line: left outer, left inner, right inner, right outer.
 BROWS = {"neutral": (-84, -88, -88, -84), "wry_smile": (-80, -84, -112, -100), "raised_brow": (-110, -122, -122, -110),
          "thoughtful": (-82, -108, -104, -78), "satisfied_smile": (-92, -96, -96, -92),
-         "reading": (-76, -78, -78, -76), "watching": (-92, -100, -100, -92), "blink": (-84, -88, -88, -84)}
+         "reading": (-76, -78, -78, -76), "watching": (-92, -100, -100, -92), "blink": (-84, -88, -88, -84),
+         "frustrated": (-104, -62, -62, -104)}
 
 
 def _eye(image, x, y, kind, dx, dy, lid, w):
@@ -224,6 +235,11 @@ def _mouth(image, expression, mx, my, w):
         line(draw, curve((mx - 30 * w, my + 16), (mx + 6 * w, my + 12), (mx + 40 * w, my + 20)), 13)
     elif expression in ("reading", "watching"):
         line(draw, curve((mx - 34 * w, my + 14), (mx, my + 18), (mx + 34 * w, my + 14)), 13)
+    elif expression == "frustrated":  # set hard, the corners pulled down
+        line(draw, curve((mx - 46 * w, my + 30), (mx - 26 * w, my + 16), (mx + 26 * w, my + 16), (mx + 46 * w, my + 30)), 13)
+        for side in (-1, 1):
+            line(draw, curve((mx + side * 62 * w, my - 10), (mx + side * 66 * w, my + 14), (mx + side * 54 * w, my + 36)),
+                 6, WRINKLE)
     else:
         line(draw, curve((mx - 40 * w, my + 12), (mx, my + 20), (mx + 40 * w, my + 12)), 13)
 
@@ -231,7 +247,7 @@ def _mouth(image, expression, mx, my, w):
 def _open_mouth(image, expression, mx, my, w):
     """The mouth while he speaks: a dark hollow under the same lip line, with a tongue and a few teeth."""
     draw = ImageDraw.Draw(image)
-    wide = expression in ("wry_smile", "satisfied_smile")
+    wide = expression in ("wry_smile", "satisfied_smile", "frustrated")
     rx = (58 if wide else 40) * w
     top = my + (8 if wide else 12)
     hollow = [(mx - rx, top), (mx - rx * 0.5, top - 6), (mx, top - 8), (mx + rx * 0.5, top - 6), (mx + rx, top),
@@ -250,6 +266,8 @@ def _open_mouth(image, expression, mx, my, w):
 
 
 def head(expression, facing, mouth="closed"):
+    if facing in SIDE:
+        return _side_head(expression, SIDE[facing], mouth)
     turn = FACINGS[facing]
     image = _bare_head(facing).copy()
     sx = 1 - abs(turn) / 400  # features crowd together as the face turns
@@ -260,8 +278,16 @@ def head(expression, facing, mouth="closed"):
     lean = turn * 0.32
     nose = [(ex + lean * 0.4 + x, ey + y) for x, y in
             [(-16, 48), (14, 56), (24 + lean, 100), (6 + lean, 128), (-26 + lean * 0.6, 120), (-34, 84)]]
+    if abs(turn) >= 60:  # three-quarters: a longer nose whose tip points to the far side, past the bridge
+        d = 1 if turn > 0 else -1
+        nose = [(ex + d * x + lean * 0.3, ey + y) for x, y in
+                [(-6, 36), (14, 44), (40, 84), (58, 112), (44, 134), (10, 134), (-18, 124), (-24, 92), (-14, 60)]]
     shape(image, nose, SKIN, 9, shade=SKIN_SHADE, light=(255, 220, 168, 255))
     draw = ImageDraw.Draw(image)
+    if abs(turn) >= 60:  # three-quarters: the bridge runs down the far side of the nose, and a nostril shows
+        d = 1 if turn > 0 else -1
+        line(draw, curve((ex + d * 4, ey + 6), (ex + d * 12 + lean * 0.3, ey + 50), (ex + d * 38 + lean * 0.3, ey + 98)), 6)
+        line(draw, curve((ex - d * 16 + lean * 0.3, ey + 122), (ex + d * 10 + lean * 0.3, ey + 130), (ex + d * 34 + lean * 0.3, ey + 120)), 5)
     kind, dx, dy, lid = EYES[expression]
     _glasses(image, ex, ey, sx, left_w, right_w)
     for x, w in ((ex - 86 * sx, left_w), (ex + 86 * sx, right_w)):
@@ -275,7 +301,217 @@ def head(expression, facing, mouth="closed"):
     if expression in ("raised_brow", "wry_smile", "thoughtful"):
         for k, y in enumerate((-196, -174)):
             line(draw, curve((ex - 56 + k * 8, ey + y), (ex, ey + y - 10), (ex + 56 - k * 8, ey + y)), 5, WRINKLE)
+    if expression == "frustrated":  # the furrow between the brows
+        for dx in (-14, 14):
+            line(draw, curve((ex + dx * sx, ey - 128), (ex + dx * 1.3 * sx, ey - 100), (ex + dx * sx, ey - 76)), 5, WRINKLE)
     (_open_mouth if mouth == "open" else _mouth)(image, expression, ex + turn * 0.12, CY + 146, sx)
+    return image
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# The side view. Drawn for a face that looks to screen right; side_left is the same drawing turned over.
+# Neck, ear, one lens seen edge-on with its arm running back to the ear, nose, lips and chin in profile, grey wig
+# swept back from a side parting and hanging behind the neck to the shoulders, all inside the head card's frame
+# so that the neck lands on the side coat's collar.
+
+SIDE_FACE = [(-120, -235), (-20, -262), (90, -236), (156, -170), (178, -96), (186, -52), (172, -20), (186, 18),
+             (222, 52), (252, 84), (240, 102), (204, 104), (206, 128), (214, 146), (201, 159), (208, 174),
+             (186, 198), (198, 232), (172, 268), (100, 268), (50, 240), (-60, 190), (-150, 120), (-196, 20),
+             (-200, -80), (-178, -180)]
+# (y of the brow at its back end, at its front end, relative to the eye line) for each expression.
+SIDE_BROWS = {"neutral": (-84, -86), "wry_smile": (-80, -106), "raised_brow": (-112, -118), "thoughtful": (-82, -102),
+              "satisfied_smile": (-90, -90), "reading": (-76, -76), "watching": (-96, -100), "blink": (-84, -86),
+              "frustrated": (-104, -62)}
+LENS_X = 126  # the lens centre in front of the head's centre line, and its half width: round, seen edge-on
+LENS_RX, LENS_RY = 30, 54
+
+
+def _side_neck(image):
+    """The neck, thick, rising from the card's bottom to under the ear; the neck-cloth is wound round its foot."""
+    neck = [(CX - 80, CY + 100), (CX + 44, CY + 215), (CX + 74, CY + 250), (CX + 84, CY + 430), (CX - 86, CY + 430)]
+    shape(image, neck, SKIN, 15, round_=False, shade=SKIN_SHADE)
+
+
+def _side_cloth(image):
+    """The white neck-cloth round the neck's foot, with a small frill hanging at the front of the throat."""
+    band = [(CX - 106, CY + 272), (CX - 30, CY + 256), (CX + 50, CY + 262), (CX + 118, CY + 290), (CX + 126, CY + 350),
+            (CX + 100, CY + 392), (CX - 20, CY + 398), (CX - 100, CY + 388), (CX - 120, CY + 330)]
+    shape(image, band, LINEN, 13, shade=LINEN_SHADE)
+    draw = ImageDraw.Draw(image)
+    for k in range(3):
+        y = CY + 306 + k * 26
+        line(draw, curve((CX + 52, y), (CX + 86, y + 14), (CX + 114, y)), 6, LINEN_SHADE)
+    line(draw, curve((CX - 100, CY + 330), (CX - 30, CY + 322), (CX + 30, CY + 326)), 5, LINEN_SHADE)
+
+
+def _side_eye(image, x, y, kind, dx, dy, lid):
+    draw = ImageDraw.Draw(image)
+    rx, ry = 19, 22
+    if kind == "shut":
+        line(draw, curve((x - 17, y - 2), (x + 2, y + 10), (x + 20, y - 2)), 7)
+        return
+    if kind == "happy":
+        line(draw, curve((x - 17, y + 7), (x + 2, y - 12), (x + 20, y + 7)), 8)
+        return
+    draw.ellipse(box(x - rx, y - ry, x + rx, y + ry), fill=WHITE, outline=INK, width=5 * SS)
+    px, py = x + 7 + dx * 0.5, y + dy
+    draw.ellipse(box(px - 10, py - 10, px + 10, py + 10), fill=INK)
+    draw.ellipse(box(px + 1, py - 8, px + 6, py - 3), fill=WHITE)
+    if lid:  # only the top of the eye is covered, and never so much that the pupil is lost
+        cover = Image.new("L", image.size, 0)
+        cd = ImageDraw.Draw(cover)
+        cd.ellipse(box(x - rx, y - ry, x + rx, y + ry), fill=255)
+        cd.rectangle(box(0, y - ry + 2 * ry * lid, 800, 900), fill=0)
+        image.paste(SKIN, mask=cover)
+        draw = ImageDraw.Draw(image)
+        edge = y - ry + 2 * ry * lid
+        line(draw, [(x - rx * 0.95, edge), (x + rx * 0.95, edge)], 5)
+        draw.ellipse(box(x - rx, y - ry, x + rx, y + ry), outline=INK, width=5 * SS)
+
+
+def _side_mouth(image, expression, mouth):
+    """Lips in the face outline (mouth line at y CY+150, front at x CX+206); the line runs back into the cheek."""
+    draw = ImageDraw.Draw(image)
+    fx, fy = CX + 204, CY + 150
+    if mouth == "open":
+        hollow = [(fx - 6, fy - 6), (fx - 60, fy - 3), (fx - 96, fy + 2), (fx - 78, fy + 34), (fx - 30, fy + 42),
+                  (fx - 4, fy + 24)]
+        if expression in ("wry_smile", "satisfied_smile"):
+            hollow = [(fx - 6, fy - 6), (fx - 60, fy - 8), (fx - 104, fy - 14), (fx - 84, fy + 30), (fx - 30, fy + 42),
+                      (fx - 4, fy + 24)]
+        shape(image, hollow, MOUTH, 10)
+        mask = Image.new("L", image.size, 0)
+        ImageDraw.Draw(mask).polygon(pts(smooth(hollow)), fill=255)
+        tongue = Image.new("RGBA", image.size, (0, 0, 0, 0))
+        ImageDraw.Draw(tongue).ellipse(box(fx - 84, fy + 18, fx - 20, fy + 54), fill=(218, 92, 98, 255))
+        tongue.putalpha(ImageChops.multiply(tongue.getchannel("A"), mask))
+        image.alpha_composite(tongue)
+        draw = ImageDraw.Draw(image)
+        draw.rectangle(box(fx - 70, fy - 6, fx - 14, fy + 6), fill=WHITE)
+        line(draw, smooth(hollow) + smooth(hollow)[:2], 8)
+        end = (fx - 98, fy - (10 if expression in ("wry_smile", "satisfied_smile") else -2))
+    elif expression in ("wry_smile", "satisfied_smile"):
+        lift = 30 if expression == "wry_smile" else 26
+        line(draw, curve((fx - 4, fy), (fx - 56, fy + 8), (fx - 96, fy - 6), (fx - 116, fy - lift)), 9)
+        end = (fx - 116, fy - lift)
+    elif expression == "frustrated":
+        line(draw, curve((fx - 4, fy + 2), (fx - 60, fy + 4), (fx - 96, fy + 10), (fx - 108, fy + 28)), 9)
+        end = (fx - 108, fy + 28)
+    else:
+        line(draw, curve((fx - 4, fy), (fx - 56, fy + 6), (fx - 96, fy + 4)), 9)
+        end = (fx - 96, fy + 4)
+    # The cheek line round the corner of the mouth.
+    if expression in ("wry_smile", "satisfied_smile"):
+        line(draw, curve((end[0] + 6, end[1] - 22), (end[0] - 16, end[1] - 2), (end[0] + 2, end[1] + 22)), 5, WRINKLE)
+    elif expression == "frustrated":
+        line(draw, curve((fx - 70, fy - 34), (fx - 108, fy - 8), (end[0] - 4, end[1] + 22)), 5, WRINKLE)
+    else:
+        line(draw, curve((end[0] + 4, end[1] - 16), (end[0] - 8, end[1]), (end[0] + 4, end[1] + 14)), 4, WRINKLE)
+
+
+@functools.lru_cache(maxsize=None)
+def _side_head_base():
+    """Back hair behind, then neck, then the face, then the wig over the crown, the ear, the neck-cloth."""
+    image = canvas(800, 900)
+    # Long hair behind the neck first.
+    back = [(CX + x, CY + y) for x, y in
+            [(-200, -150), (-246, -30), (-252, 110), (-262, 220), (-236, 318), (-170, 352), (-110, 322), (-80, 230),
+             (-60, 100), (-60, -60), (-110, -190)]]
+    shape(image, back, GREY, 15, shade=GREY_DARK)
+    _side_neck(image)
+    face = [(CX + x, CY + y) for x, y in SIDE_FACE]
+    shape(image, face, SKIN, 17, shade=SKIN_SHADE, light=(255, 218, 160, 255))
+    # Cheek blush.
+    blush = Image.new("L", image.size, 0)
+    ImageDraw.Draw(blush).ellipse(box(CX + 60, CY + 70, CX + 150, CY + 130), fill=70)
+    layer = Image.new("RGBA", image.size, (232, 108, 108, 255))
+    inside = Image.new("L", image.size, 0)
+    ImageDraw.Draw(inside).polygon(pts(smooth(face)), fill=255)
+    layer.putalpha(ImageChops.multiply(blush.filter(ImageFilter.GaussianBlur(14 * SS)), inside))
+    image.alpha_composite(layer)
+    draw = ImageDraw.Draw(image)
+    line(draw, curve((CX + 70, CY + 236), (CX + 130, CY + 244), (CX + 176, CY + 232)), 5, WRINKLE)  # double chin
+    # The wig over the crown and behind the ear.
+    wig = [(CX + x, CY + y) for x, y in
+           [(160, -166), (100, -236), (-10, -266), (-130, -246), (-204, -170), (-226, -40), (-216, 70), (-186, 150),
+            (-120, 150), (-72, 96), (-48, 20), (-30, -60), (30, -118), (96, -146)]]
+    draw = shape(image, wig, GREY, 15, shade=GREY_DARK)
+    for k in range(9):  # strands swept back from the parting
+        a = (CX + 100 - k * 3, CY - 190 + k * 3)
+        mid = (CX - 10 - k * 20, CY - 232 + k * 26)
+        end = (CX - 130 - k * 10, CY - 96 + k * 34)
+        line(draw, curve(a, mid, end), 5, GREY_DARK if k % 2 else GREY_LIGHT)
+    line(draw, curve((CX + 154, CY - 166), (CX + 120, CY - 212), (CX + 72, CY - 244)), 6, INK)  # the side parting
+    # The ear, in front of the wig's edge.
+    ear = [(CX + x, CY + y) for x, y in [(-60, -26), (-18, -42), (20, -18), (28, 30), (6, 70), (-34, 62), (-52, 20)]]
+    draw = shape(image, ear, SKIN, 11, shade=SKIN_SHADE)
+    line(draw, curve((CX - 36, CY - 10), (CX - 2, CY - 14), (CX + 6, CY + 20), (CX - 14, CY + 48)), 6, WRINKLE)
+    # Nostril, and the line from the nose wing down to the lip.
+    line(draw, curve((CX + 196, CY + 86), (CX + 214, CY + 82), (CX + 226, CY + 90)), 5)
+    # Hair on the back of the head hangs in front of the neck's back edge: a few long strands to the shoulders.
+    for k in range(5):
+        x0 = CX - 150 - 12 * k
+        line(draw, curve((x0, CY + 130), (x0 - 18, CY + 230), (x0 + 6, CY + 320)), 5, GREY_DARK if k % 2 else GREY_LIGHT)
+    _side_cloth(image)
+    return image
+
+
+def _side_head(expression, direction, mouth="closed"):
+    image = _side_head_base().copy()
+    kind, dx, dy, lid = EYES[expression]
+    ey = CY - 14
+    lx = CX + LENS_X
+    # The spectacles: one lens seen edge-on, its arm running back along the temple to the ear, and the bridge to the nose.
+    tint = Image.new("RGBA", image.size, (0, 0, 0, 0))
+    ImageDraw.Draw(tint).ellipse(box(lx - LENS_RX, ey - LENS_RY, lx + LENS_RX, ey + LENS_RY), fill=GLASS)
+    image.alpha_composite(tint)
+    draw = ImageDraw.Draw(image)
+    line(draw, curve((lx - LENS_RX + 2, ey - 14), (CX + 40, ey - 18), (CX - 8, ey - 30)), 6)
+    _side_eye(image, lx + 4, ey + 2, kind, dx, dy, lid)
+    draw = ImageDraw.Draw(image)
+    draw.ellipse(box(lx - LENS_RX, ey - LENS_RY, lx + LENS_RX, ey + LENS_RY), outline=INK, width=7 * SS)
+    line(draw, curve((lx - 12, ey - 34), (lx - 4, ey - 42), (lx + 8, ey - 44)), 4, WHITE)
+    line(draw, curve((lx + LENS_RX - 2, ey - 6), (CX + 170, ey - 8), (CX + 178, ey + 6)), 6)  # bridge to the nose
+    back, front = SIDE_BROWS[expression]
+    a, b = (CX + 86, ey + back), (CX + 176, ey + front)
+    mid = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2 - 8)
+    line(draw, curve(a, mid, b), 32, INK)
+    line(draw, curve(a, mid, b), 19, GREY)
+    if expression in ("raised_brow", "wry_smile", "thoughtful"):
+        for k, y in enumerate((-190, -168)):
+            line(draw, curve((CX + 84 + k * 10, ey + y), (CX + 132, ey + y - 8), (CX + 168 - k * 8, ey + y + 4)), 5, WRINKLE)
+    if expression == "frustrated":  # the furrow above the nose, and the brow's weight on the lid
+        for dxx in (0, 14):
+            line(draw, curve((CX + 160 + dxx, ey - 128), (CX + 170 + dxx, ey - 100), (CX + 162 + dxx, ey - 74)), 5, WRINKLE)
+    line(draw, curve((CX + 76, ey + 40), (CX + 62, ey + 54), (CX + 70, ey + 72)), 4, WRINKLE)  # crow's foot
+    _side_mouth(image, expression, mouth)
+    return image if direction > 0 else ImageOps.mirror(image)
+
+
+def side_coat():
+    """520x740: the coat seen from the side, facing screen right: chest and waistcoat at the right, the skirts swept
+    back at the left, a shoulder cap where the sleeve joins; the neck-cloth is on the head card."""
+    image = canvas(520, 740)
+    body = [(150, 70), (262, 40), (374, 70), (396, 170), (392, 300), (394, 470), (384, 640), (376, 712), (260, 724),
+            (130, 732), (80, 700), (62, 600), (96, 480), (116, 330), (108, 180)]
+    shape(image, body, COAT, 0, shade=COAT_DEEP, light=COAT_LIGHT)
+    draw = ImageDraw.Draw(image)
+    # The waistcoat down the front edge, the coat front turned back over it.
+    vest = [(330, 80), (362, 160), (378, 300), (386, 470), (370, 560), (332, 548), (338, 380), (326, 200)]
+    shape(image, vest, VEST, 10, shade=VEST_SHADE, round_=False)
+    draw = ImageDraw.Draw(image)
+    for y in range(160, 520, 60):
+        draw.ellipse(box(346, y - 10, 366, y + 10), fill=BRASS, outline=INK, width=5 * SS)
+    # Coat skirt: the back vent and the folds of the skirt, a pocket flap with its button.
+    line(draw, curve((200, 560), (186, 640), (200, 724)), 8)
+    line(draw, curve((230, 440), (238, 560), (250, 700)), 6, COAT_DEEP)
+    line(draw, curve((170, 330), (160, 420), (130, 520)), 6, COAT_DEEP)
+    line(draw, [(262, 456), (344, 468)], 11)
+    draw.ellipse(box(334, 470, 356, 492), fill=COAT_DEEP, outline=INK, width=4 * SS)
+    # The shoulder cap and sleeve seam where the arm joins (the arm is drawn in front of it).
+    cap = [(260 + 66 * math.cos(a * math.tau / 24), 142 + 62 * math.sin(a * math.tau / 24)) for a in range(24)]
+    shape(image, cap, COAT, 12, shade=COAT_DEEP, light=COAT_LIGHT)
+    line(ImageDraw.Draw(image), smooth(body) + smooth(body)[:2], 17)
     return image
 
 
@@ -341,7 +577,12 @@ def draw(folder):
             for mouth in ("closed", "open"):
                 picture = head(expression, facing, mouth)
                 save(picture, folder / f"franklin_head_{facing}_{expression}_{mouth}.png")
+    for facing in SIDE:
+        for expression in EXPRESSIONS:
+            for mouth in ("closed", "open"):
+                save(head(expression, facing, mouth), folder / f"franklin_head_{facing}_{expression}_{mouth}.png")
     save(coat(), folder / "franklin_coat.png")
+    save(side_coat(), folder / "franklin_coat_side.png")
     for pose in ("grip", "cup", "point", "open", "fist"):
         save(hand(pose), folder / f"franklin_hand_{pose}.png")
     save(shoe(), folder / "franklin_shoe.png")

@@ -4,6 +4,7 @@
    "id": "c1",
    "claim": "Franklin's first application of oil at the Clapham pond was on the leeward side, where the waves were largest, and the wind drove the oil back upon the shore. It did not work.",
    "lines": [
+    "h0",
     "h1",
     "n4"
    ],
@@ -16,6 +17,7 @@
    "id": "c2",
    "claim": "Franklin then moved to the windward side of the pond, where a teaspoonful of oil (not more than a teaspoonful) produced an instant calm.",
    "lines": [
+    "h0",
     "n5"
    ],
    "sources": [

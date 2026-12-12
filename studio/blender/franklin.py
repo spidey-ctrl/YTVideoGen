@@ -14,7 +14,15 @@ value or [[seconds, value], ...]):
     facing      keys: front, right or left (three-quarter turns, the way the face looks on screen), or
                 profile_right / profile_left (nearly side on), or wind_a / wind_b (front-on in a wind from screen
                 left: hair and neck-cloth ends stream to screen right; wind_b streams less, so keys that swap them
-                every 0.15 s or so make them flutter)
+                every 0.15 s or so make them flutter). Opt-in drawn turns, the way the face looks on screen:
+                  three_quarter_right / three_quarter_left   a turned head, narrower far lens and cheek, nose in
+                      three-quarter view, on the front coat
+                  side_right / side_left   a true side view: one edge-on lens with its arm to the ear, nose, lips
+                      and chin in profile, ear, wig swept back from a side parting, neck and neck-cloth, on a
+                      side-on coat; the legs stand side by side and both shoes point the way he faces. The arm on
+                      the side he faces (screen right for side_right) is his near arm, its shoulder at the middle
+                      of his chest; the other arm is left out unless `hands` names it. Everything else (hands,
+                      cane, cuffs) works as in front view.
     lean, bob, tilt   keys: body lean to screen right, body lift, head tilt
     hands       {"left": keys, "right": keys}, screen left and right. Each value is a hand:
                 {"to": point | object name (e.g. "cane.grip") | "@preset", "pose": grip|cup|point|open|fist,
@@ -29,7 +37,8 @@ value or [[seconds, value], ...]):
                 hide his lap. "at" is the floor under the seat
 
 Expressions: neutral, wry_smile, raised_brow, thoughtful, satisfied_smile, reading (eyes down, lids low,
-for a letter or a page), watching (eyes wide, looking down at something falling).
+for a letter or a page), watching (eyes wide, looking down at something falling), frustrated (brows pulled down
+toward the nose, mouth set with the corners down). Every one comes in every facing, with _open and _closed mouths.
 """
 
 import bpy  # noqa: F401  (the rig runs inside Blender)
@@ -37,7 +46,9 @@ import bpy  # noqa: F401  (the rig runs inside Blender)
 import scholar
 
 # The face boxes of the sideways faces, for the rig's caption-clearing corners.
-scholar.FACINGS.update({"profile_right": 150, "profile_left": -150, "wind_a": 0, "wind_b": 0})
+scholar.FACINGS.update({"profile_right": 150, "profile_left": -150, "wind_a": 0, "wind_b": 0,
+                        "three_quarter_right": 40, "three_quarter_left": -40, "side_right": 70, "side_left": -70})
+SIDE = {"side_right": 1, "side_left": -1}
 scholar.PRESET_POSE.update({"@chest": "fist", "@chin": "fist", "@brow": "open"})
 
 FRANKLIN = {
@@ -57,16 +68,57 @@ FRANKLIN = {
 SIT_DROP = 0.13
 
 
+def _sideways(ctx, spec, seated):
+    """Per-frame changes for the side_* facings only: the side-on coat, the near shoulder at his chest's middle, the far
+    arm left out, legs side by side. For any other facing it changes nothing (and puts back what a side facing changed)."""
+    name, drawn, place = ctx["name"], ctx["drawn"], ctx["place"]
+    base_out = spec["shoulder_out"]
+    base_legs = dict(spec["legs"]) if spec["legs"] else None
+    kept = {"side": False}
+
+    def arm_parts(side):
+        return [f"{name}_{label}_{side}" for label in ("sleeve", "sleeve_ink", "cuff", "cuff_ink", "hand")]
+
+    def before(state):
+        direction = SIDE.get(state["facing"], 0)
+        if not direction and not kept["side"]:
+            return
+        kept["side"] = bool(direction)
+        ctx["torso"].data.materials[0] = drawn("franklin_coat_side" if direction else "franklin_coat")
+        spec["shoulder_out"] = 0.0 if direction else base_out
+        if base_legs:
+            spec["legs"].update({"top_x": 0.02, "foot_x": 0.045} if direction else
+                                {"top_x": base_legs["top_x"], "foot_x": base_legs["foot_x"]})
+        far = "left" if direction > 0 else "right"
+        for side in ("left", "right"):
+            shown = not direction or side != far or side in place.get("hands", {})
+            for part in arm_parts(side):
+                bpy.data.objects[part].hide_render = not shown
+
+    def after(state):
+        direction = SIDE.get(state["facing"], 0)
+        if not direction or seated:
+            return
+        for i, mirror in enumerate((-1, 1)):
+            shoe = bpy.data.objects[f"{name}_shoe{i}"]
+            shoe.scale = (direction, 1, 1)
+            shoe.location.x = 0.045 * mirror + 0.03 * direction
+
+    return before, after
+
+
 def build(textures, place):
-    if not place.get("seated"):
-        return scholar.rig(textures, {**place}, FRANKLIN, None)
-    spec = {**FRANKLIN, "hips": FRANKLIN["hips"] - SIT_DROP, "legs": None,
-            "presets": {k: (x, z - SIT_DROP) for k, (x, z) in FRANKLIN["presets"].items()}}
+    seated = bool(place.get("seated"))
+    spec = {**FRANKLIN, "legs": dict(FRANKLIN["legs"])}
+    if seated:
+        spec = {**FRANKLIN, "hips": FRANKLIN["hips"] - SIT_DROP, "legs": None,
+                "presets": {k: (x, z - SIT_DROP) for k, (x, z) in FRANKLIN["presets"].items()}}
     name = place["name"]
 
     def extras(ctx):
-        for i in range(2):  # shoes belong to a standing man
-            bpy.data.objects[f"{name}_shoe{i}"].hide_render = True
-        return None, None
+        if seated:
+            for i in range(2):  # shoes belong to a standing man
+                bpy.data.objects[f"{name}_shoe{i}"].hide_render = True
+        return _sideways(ctx, spec, seated)
 
     return scholar.rig(textures, {**place}, spec, extras)

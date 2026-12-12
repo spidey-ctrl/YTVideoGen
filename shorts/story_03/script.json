@@ -5,6 +5,11 @@
  },
  "lines": [
   {
+   "id": "h0",
+   "speaker": "narrator",
+   "text": "Same pond. Same oil. One side failed. One side worked."
+  },
+  {
    "id": "h1",
    "speaker": "narrator",
    "text": "Ben Franklin tried to calm a rough pond with oil, and the wind blew it right back to shore."
