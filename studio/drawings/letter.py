@@ -140,6 +140,17 @@ def page(lines):
     return image
 
 
+def writing(halves):
+    """The page as it is being written: the first `halves` half lines of page(7)'s sheet, the last one growing."""
+    w, h = SIZES["open"]
+    image, draw_, rng = _sheet(w, h, 7)
+    for k in range(halves):
+        line_no, side = divmod(k, 2)
+        x0 = 80 if side == 0 else w // 2 + 10
+        _squiggle_line(draw_, x0, x0 + 250, 130 + line_no * 105, rng, height=40, width=13)
+    return image
+
+
 def printed():
     w, h = SIZES["printed"]
     image, draw, rng = _sheet(w, h, 9)
@@ -208,5 +219,6 @@ def inkpot():
 
 def draw(folder):
     for name, make in (("folded", folded), ("half", half), ("open", opened), ("printed", printed), ("quill", quill),
-                       ("inkpot", inkpot), ("page_a", lambda: page(6)), ("page_b", lambda: page(7))):
+                       ("inkpot", inkpot), ("page_a", lambda: page(6)), ("page_b", lambda: page(7)),
+                       *((f"write_{n}", lambda n=n: writing(n)) for n in range(1, 15))):
         save(make(), folder / f"letter_{name}.png")

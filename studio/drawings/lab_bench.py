@@ -5,6 +5,11 @@
                            in a wooden frame painted with the year 1890
     lab_bench_dropper.png  200x520, 1000 px to the metre: a clear glass dropper bottle with a black rubber teat on top
     lab_bench_jar.png      300x340: a plain glass jar with a screw lid
+    lab_bench_shelf.png    560x900, 1000 px to the metre: three wooden wall shelves with a row of glass bottles and flasks
+    lab_bench_jar_solid.png 300x340: the same jar painted opaque, for the close insert
+    lab_bench_bottle.png   200x400: a brown glass dropper bottle, black screw cap and rubber teat, a paper label
+    lab_bench_still.png    1280x2200: the close insert's wall and bench as one plate, at half size 640x1100 screen pixels
+                           (screen u -50..590, v -70..1030), with contact shadows where the slate, bottle and jar stand
 """
 
 from PIL import Image, ImageDraw, ImageFilter
@@ -144,6 +149,127 @@ def jar():
     return image
 
 
+def _vessel(image, body, liquid, level):
+    """A glass vessel: pale glass, liquid below `level`, an ink outline and a highlight."""
+    over = Image.new("RGBA", image.size, (0, 0, 0, 0))
+    ImageDraw.Draw(over).polygon(pts(body), fill=(206, 232, 242, 235))
+    fill = Image.new("RGBA", image.size, (0, 0, 0, 0))
+    mask = Image.new("L", image.size, 0)
+    ImageDraw.Draw(mask).polygon(pts(body), fill=255)
+    ImageDraw.Draw(fill).rectangle(box(0, level, 4000, 4000), fill=liquid)
+    over.paste(fill, mask=Image.composite(mask, Image.new("L", image.size, 0), fill.split()[3]))
+    image.alpha_composite(over)
+    d = ImageDraw.Draw(image)
+    line(d, body + body[:1], 9)
+    xs = [p[0] for p in body]
+    ys = [p[1] for p in body]
+    line(d, [(min(xs) + 14, ys[0] + (max(ys) - ys[0]) * 0.55), (min(xs) + 14, max(ys) - 18)], 7, (255, 255, 255, 200))
+
+
+def shelf():
+    image = canvas(560, 900)
+    wood, shade = (150, 106, 66, 255), (104, 70, 42, 255)
+    liquids = ((214, 150, 52, 255), (92, 150, 120, 255), (150, 82, 62, 255), (96, 126, 176, 255), (222, 196, 96, 255))
+    k = 0
+    for row, foot in enumerate((270, 560, 850)):
+        x = 34
+        for kind in (("tall", "flask", "squat"), ("flask", "squat", "tall"), ("squat", "tall", "flask"))[row]:
+            liquid = liquids[k % len(liquids)]
+            k += 1
+            if kind == "tall":
+                w, h = 108, 210
+                neck = [(x + 34, foot - h), (x + 74, foot - h)]
+                body = neck + [(x + 74, foot - h + 56), (x + w, foot - h + 90), (x + w, foot), (x, foot), (x, foot - h + 90), (x + 34, foot - h + 56)]
+            elif kind == "flask":
+                w, h = 164, 200
+                body = [(x + 62, foot - h), (x + 102, foot - h), (x + 102, foot - h + 78), (x + w, foot - 22), (x + w - 14, foot),
+                        (x + 14, foot), (x, foot - 22), (x + 62, foot - h + 78)]
+            else:
+                w, h = 140, 150
+                body = [(x + 36, foot - h), (x + 104, foot - h), (x + 104, foot - h + 30), (x + w, foot - h + 58), (x + w, foot - 12),
+                        (x + w - 12, foot), (x + 12, foot), (x, foot - 12), (x, foot - h + 58), (x + 36, foot - h + 30)]
+            _vessel(image, body, liquid, foot - h * 0.45)
+            top = [p for p in body if p[1] == foot - h]
+            cx = (top[0][0] + top[-1][0]) / 2
+            half = (max(p[0] for p in top) - min(p[0] for p in top)) / 2 + 6
+            shape(image, [(cx - half, foot - h - 26), (cx + half, foot - h - 26), (cx + half - 4, foot - h + 4), (cx - half + 4, foot - h + 4)],
+                  (176, 128, 84, 255) if kind != "squat" else (60, 56, 64, 255), 8, round_=False)
+            x += w + 30
+        shape(image, [(8, foot), (552, foot), (552, foot + 34), (8, foot + 34)], wood, 10, round_=False, shade=shade)
+        d = ImageDraw.Draw(image)
+        for bx in (60, 500):
+            line(d, [(bx - 20, foot + 34), (bx, foot + 46), (bx + 20, foot + 34)], 9)
+    return image
+
+
+def bottle():
+    """A brown dropper bottle: 200 x 400, its base 8 px above the foot."""
+    image = canvas(200, 400)
+    body = [(76, 120), (124, 120), (126, 156), (176, 200), (180, 370), (160, 392), (40, 392), (20, 370), (24, 200), (74, 156)]
+    shape(image, body, (168, 96, 42, 255), 10, shade=(112, 60, 24, 255), light=(214, 142, 74, 255))
+    shape(image, [(44, 240), (156, 240), (156, 332), (44, 332)], (246, 240, 220, 255), 8, round_=False)
+    d = ImageDraw.Draw(image)
+    for y, w in ((268, 76), (292, 60), (312, 68)):
+        line(d, [(100 - w / 2, y), (100 + w / 2, y)], 7, (110, 96, 84, 255))
+    line(d, [(44, 210), (40, 362)], 9, (255, 226, 190, 220))
+    shape(image, [(68, 92), (132, 92), (134, 122), (66, 122)], (46, 42, 48, 255), 8, round_=False)
+    shape(image, [(82, 34), (100, 10), (118, 34), (116, 94), (84, 94)], (52, 46, 54, 255), 8, shade=(24, 20, 26, 255), light=(110, 102, 118, 255))
+    return image
+
+
+def still():
+    k = 2
+    image = Image.new("RGBA", (640 * k, 1100 * k), WALL)
+    d = ImageDraw.Draw(image)
+
+    def at(u, v):
+        return ((u + 50) * k, (v + 70) * k)
+
+    def rect(u0, v0, u1, v1, fill, width=0):
+        d.rectangle([*at(u0, v0), *at(u1, v1)], fill=fill, outline=INK if width else None, width=width * k)
+
+    for u, v, r in ((30, 250, 60), (470, 330, 74), (250, 120, 56), (540, 80, 50)):  # plaster patches
+        d.ellipse([*at(u - r, v - r * 0.7), *at(u + r, v + r * 0.7)], fill=(206, 214, 202, 255))
+    # the corner of the tall window at the upper left
+    rect(-50, -70, 190, 192, FRAME, 4)
+    rect(-30, -70, 170, 170, (206, 226, 240, 255), 4)
+    rect(66, -70, 78, 170, FRAME, 3)
+    rect(-30, 62, 170, 76, FRAME, 3)
+    rect(-50, 192, 204, 214, FRAME, 4)
+    # the bench: its top, seen a little from above, the lip and the front with two drawers
+    rect(-60, 488, 600, 596, (176, 130, 86, 255))
+    for v in (522, 558):
+        rect(-60, v, 600, v + 3, (118, 80, 48, 255))
+    for u, v in ((40, 505), (330, 506), (190, 541), (480, 542), (60, 579), (300, 578)):
+        rect(u, v, u + 90, v + 2, (132, 92, 58, 255))
+    rect(-60, 486, 600, 492, INK)
+    rect(-60, 596, 600, 620, (124, 84, 52, 255), 4)
+    rect(-60, 620, 600, 1030, (104, 70, 44, 255))
+    for u0 in (-20, 290):
+        rect(u0, 644, u0 + 270, 760, (128, 88, 54, 255), 4)
+        d.ellipse([*at(u0 + 120, 690), *at(u0 + 150, 716)], fill=BRASS, outline=INK, width=4 * k)
+        rect(u0, 784, u0 + 270, 1040, (116, 78, 48, 255), 4)
+    # contact shadows
+    shadows = Image.new("RGBA", image.size, (0, 0, 0, 0))
+    sd = ImageDraw.Draw(shadows)
+    for u, v, rx, ry in ((282, 503, 208, 13), (122, 568, 58, 13), (437, 568, 66, 13)):
+        sd.ellipse([*at(u - rx, v - ry), *at(u + rx, v + ry)], fill=(40, 24, 14, 150))
+    image.alpha_composite(shadows.filter(ImageFilter.GaussianBlur(4 * k)))
+    return image
+
+
+def jar_solid():
+    """The jar painted opaque, for the close insert: see-through glass turns to grain there."""
+    image = canvas(300, 340)
+    body = [(60, 90), (240, 90), (262, 160), (262, 290), (240, 326), (60, 326), (38, 290), (38, 160)]
+    shape(image, body, (190, 222, 226, 255), 10, shade=(140, 180, 190, 255), light=(232, 246, 248, 255))
+    d = ImageDraw.Draw(image)
+    line(d, [(64, 140), (64, 286)], 9, (255, 255, 255, 255))
+    line(d, [(70, 250), (230, 250)], 7, (150, 186, 194, 255))
+    shape(image, [(54, 40), (246, 40), (252, 92), (48, 92)], (150, 152, 160, 255), 10, round_=False, shade=(104, 106, 116, 255))
+    return image
+
+
 def draw(folder):
     wall().save(folder / "lab_bench_wall.png")
     wall_plain().save(folder / "lab_bench_wall_plain.png")
@@ -151,3 +277,7 @@ def draw(folder):
     planks().save(folder / "lab_bench_planks.png")
     save(dropper(), folder / "lab_bench_dropper.png")
     save(jar(), folder / "lab_bench_jar.png")
+    save(shelf(), folder / "lab_bench_shelf.png")
+    save(bottle(), folder / "lab_bench_bottle.png")
+    still().save(folder / "lab_bench_still.png")
+    save(jar_solid(), folder / "lab_bench_jar_solid.png")

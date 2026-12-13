@@ -13,11 +13,13 @@ Place settings (times in seconds from the start of the Shot; "keys" is one value
     jar       false to leave the glass jar off the bench
     jar_at    [x, y]: where the jar stands (default [-0.1, 1.95])
 
-    backdrop  (opt-in, for a chest-up head) {"slate": [x, y, z], "slate_size": 1.0, "lamp": [x, y, z]}: a plain wall with the
-              tall window only, the slate (its bottom middle) and the gas lamp with a flickering flame where given,
-              and no bench or anything on it
-    insert    (opt-in) true: the bench seen from above for a close insert: planks, the tray of blue rippled water
-              with a mirror patch spreading over it (film radius, metres), the dropper bottle and jar behind it
+    backdrop  (opt-in, for a chest-up head) {"shelf": [x, y, z], "lamp": [x, y, z]}: a plain wall with the tall window
+              only, the wall shelves and the gas lamp with a flickering flame where given (also "slate": [x, y, z] its
+              bottom middle, with "slate_size"), and no bench or anything on it
+    still     (opt-in) true: a straight-on close insert for a camera at (1.0, 0.0, 1.5): the 1890 slate leaning on the
+              wall, a dropper bottle and a jar standing on the bench with their shadows, the gas lamp; its light flickers
+              and a glint runs along the bottle
+    shelf     in `backdrop`: [x, y, z] the middle of three wall shelves of glass bottles and flasks
 
 It publishes empties updated every frame: <name>.grip (the held spot of the dropper), <name>.tip, <name>.tray (the middle of
 the water) and <name>.bench (the middle of the bench's top edge).
@@ -39,10 +41,14 @@ BENCH_Z = 0.9
 def _backdrop(textures, place, name, drawn, quiet):
     spec = place["backdrop"]
     quiet(c.card(f"{name}_wall", 8.0, 4.0, drawn("wall_plain"), location=(0.8, 3.4, 2.0)))
-    size = float(spec.get("slate_size", 1.0))
-    slate = c.image_material(f"{name}_slate", textures / "numeral_board_slate.png", flat=True)
-    sx, sy, sz = spec["slate"]
-    quiet(c.card(f"{name}_slate", 0.62 * size, 0.434 * size, slate, location=(sx, sy, sz + 0.217 * size)))
+    quiet(c.card(f"{name}_foot", 8.0, 1.2, c.flat_material(f"{name}_foot", "5c6c64"), location=(0.8, 3.41, -0.55)))  # no gap below it
+    if spec.get("slate"):
+        size = float(spec.get("slate_size", 1.0))
+        slate = c.image_material(f"{name}_slate", textures / "numeral_board_slate.png", flat=True)
+        sx, sy, sz = spec["slate"]
+        quiet(c.card(f"{name}_slate", 0.62 * size, 0.434 * size, slate, location=(sx, sy, sz + 0.217 * size)))
+    if spec.get("shelf"):
+        quiet(c.card(f"{name}_shelf", 0.56, 0.9, drawn("shelf"), location=tuple(spec["shelf"])))
     lx, ly, lz = spec["lamp"]
     quiet(c.card(f"{name}_lamp", 0.3, 0.42, drawn("lamp"), location=(lx, ly, lz)))
     glow_mat = ws.soft_glass_material(f"{name}_glow", "ffe9a0")
@@ -65,58 +71,59 @@ def _backdrop(textures, place, name, drawn, quiet):
     return animate
 
 
-def _insert(textures, place, name, drawn, quiet):
-    tx, ty = place.get("tray_at", (1.0, 2.0))
-    planks = drawn("planks")
-    next(n for n in planks.node_tree.nodes if n.type == "TEX_IMAGE").extension = "REPEAT"
-    quiet(c.mesh_object(f"{name}_top", [(tx - 3, ty - 3, BENCH_Z), (tx + 3, ty - 3, BENCH_Z), (tx + 3, ty + 4, BENCH_Z), (tx - 3, ty + 4, BENCH_Z)],
-                        [(0, 1, 2, 3)], planks, uvs=[(0, 0), (6, 0), (6, 7), (0, 7)]))
-    w, d = 0.62, 0.44
+def _still(textures, place, name, drawn, quiet):
+    """The close insert, straight on: the plate of wall and bench, the slate, a dropper bottle and a jar standing on the
+    bench, the gas lamp, its light flickering over slate and glass, and a glint that runs along the bottle."""
+    plane, per_metre = 2.0, 466.5  # the plate stands at y = 2; a camera at (1.0, 0.0, 1.5) sees it at this many pixels
 
-    def sheet(label, grow, z, colour):
-        hw, hd = w / 2 + grow, d / 2 + grow
-        quiet(c.mesh_object(f"{name}_{label}", [(tx - hw, ty - hd, z), (tx + hw, ty - hd, z), (tx + hw, ty + hd, z), (tx - hw, ty + hd, z)],
-                            [(0, 1, 2, 3)], c.flat_material(f"{name}_{label}", colour)))
+    def spot(u, v, nearer=0.0):
+        # screen pixel (u, v) of the 540 x 960 frame, on a plane `nearer` metres in front of the plate
+        k = (plane - nearer) / plane
+        return (1.0 + (u - 270) / per_metre * k, plane - nearer, 1.5 + (480 - v) / per_metre * k)
 
-    sheet("tray_ink", 0.052, BENCH_Z + 0.004, "231d1a")
-    sheet("tray", 0.043, BENCH_Z + 0.006, "f6f4ee")
-    sheet("tray_inner", 0.008, BENCH_Z + 0.008, "8c9aa2")
-    sheet("water", 0.0, BENCH_Z + 0.010, "4f86a6")
-    rng = np.random.default_rng(4)
-    gx, gy = np.meshgrid(np.linspace(-0.43, 0.43, 7), np.linspace(-0.42, 0.42, 8))
-    homes = np.stack([tx + gx.ravel() * w + rng.uniform(-0.02, 0.02, gx.size), ty + gy.ravel() * d + rng.uniform(-0.012, 0.012, gx.size)], axis=1)
-    strokes = ws.Strokes(name, homes, 0.17)
-    for ribbons in (strokes.dark, strokes.pale):
-        ribbons.obj.location.z = BENCH_Z - 0.019
-    mirror = ws.MirrorSheet(f"{name}_mirror", tx - w / 2, tx + w / 2, ty - d / 2, ty + d / 2, nx=200, ny=150, z=BENCH_Z + 0.015,
-                            sky=((0, (240, 236, 218)), (45, (214, 232, 242)), (90, (176, 208, 232))))
-    # the dropper stands in its bottle; a second, empty jar beside it
-    for label, file, x, y, z, cw, ch in (("bottle", "dropper", tx - 0.15, ty + 0.37, 0.2, 0.15, 0.39), ("bottle_glass", "jar", tx - 0.15, ty + 0.36, 0.11, 0.21, 0.24),
-                                         ("jar", "jar", tx + 0.17, ty + 0.36, 0.09, 0.18, 0.2)):
-        quiet(c.card(f"{name}_{label}", cw, ch, drawn(file), location=(x, y, BENCH_Z + z)))
+    def card(label, mat, u, v, wide, tall, nearer=0.0):
+        k = (plane - nearer) / plane
+        return quiet(c.card(f"{name}_{label}", wide / per_metre * k, tall / per_metre * k, mat, location=spot(u, v, nearer)))
+
+    card("plate", drawn("still"), 270, 480, 640, 1100)
+    slate = c.image_material(f"{name}_slate", textures / "numeral_board_slate.png", flat=True)
+    card("slate", slate, 270, 368, 378, 265, 0.01)
+    card("bottle", drawn("bottle"), 122, 500, 74, 148, 0.03)
+    card("jar", drawn("jar_solid"), 437, 517, 108, 122, 0.03)
+    card("lamp", drawn("lamp"), 446, 139, 90, 126, 0.02)
+
+    def glow(label, u, v, ru, rv, strength, nearer):
+        ring = 40
+        k = (plane - nearer) / plane
+        centre = spot(u, v, nearer)
+        verts = [centre] + [(centre[0] + ru / per_metre * k * math.cos(a), centre[1], centre[2] + rv / per_metre * k * math.sin(a))
+                            for a in np.linspace(0, math.tau, ring, endpoint=False)]
+        cols = [(1, 1, 1, strength)] + [(1, 1, 1, 0.0)] * ring
+        obj = ws._make(f"{name}_{label}", verts, [(0, 1 + i, 1 + (i + 1) % ring) for i in range(ring)],
+                       ws.soft_glass_material(f"{name}_{label}", "ffe29a"), cols)
+        return obj, np.array(cols, dtype=np.float32)
+
+    glows = [(glow("halo", 446, 130, 150, 150, 0.6, 0.015), 0.6), (glow("warm", 340, 330, 250, 200, 0.34, 0.05), 0.34)]
+    glint = glow("glint", 103, 520, 7, 44, 0.95, 0.06)[0]
+    home = glint.location.copy()
+    star = [glow("star_up", 122, 500, 5, 26, 1.0, 0.07)[0], glow("star_side", 122, 500, 26, 5, 1.0, 0.07)[0]]
+    homes = [part.location.copy() for part in star]
 
     def animate(view):
         t = ws.clock(place, view)
-        radius = float(c.track((place.get("film") or {}).get("radius", 0.0), t))
-        shapes = [{"oval": [tx, ty, radius, radius * 0.75]}]
-        mask = ws.mirror_mask(shapes, mirror.x, mirror.y, t * 0.3, 0.008) if radius > 0.02 else np.zeros_like(mirror.x)
-        if radius > 0.42:
-            mask = np.ones_like(mirror.x)
-        # the window's frame, mirrored in the still water
-        mirror.set(view["camera"], mask, (), t)
-        if not mirror.obj.hide_render:
-            u, v = (mirror.x - tx) / w, (mirror.y - ty) / d
-            bars = (np.abs(u - 0.17 - 0.25 * v) < 0.11) & (np.abs(v - 0.12) < 0.3)
-            frame = bars & ~((np.abs(u - 0.17 - 0.25 * v) < 0.012) | (np.abs(v - 0.12) < 0.016))
-            colours = mirror.colours.reshape(*mirror.x.shape, 4)
-            colours[frame, :3] = colours[frame, :3] * 0.25 + 0.75
-            mirror.obj.data.color_attributes["Col"].data.foreach_set("color", mirror.colours.ravel())
-            mirror.obj.data.update()
-
-        def mask_at(x, y):
-            return ws.mirror_mask(shapes, x, y, t * 0.3, 0.008) if radius > 0.02 else np.zeros_like(x)
-
-        strokes.set(t, (1.0, 0.0), mask_at, drift=0.05)
+        share = view["p"]
+        flicker = 0.75 + 0.45 * math.sin(t * 13.0) * math.sin(t * 5.3 + 1.0) + 0.25 * math.sin(t * 8.1)
+        for (obj, cols), strength in glows:
+            colours = cols.copy()
+            colours[0, 3] = max(0.0, strength * flicker)
+            obj.data.color_attributes["Col"].data.foreach_set("color", colours.ravel())
+            obj.data.update()
+        rise = (share * 90) / per_metre  # the glint climbs the bottle, then a star flashes at its shoulder
+        glint.location = home + Vector((0, 0, rise))
+        flash = max(0.0, 1 - abs(share - 0.75) / 0.3)
+        for part, where in zip(star, homes):
+            part.hide_render = flash <= 0
+            part.location = where
         return None
 
     return animate
@@ -134,8 +141,8 @@ def build(textures, place):
         obj.visible_shadow = False
         return obj
 
-    if place.get("insert"):
-        return _insert(textures, place, name, drawn, quiet)
+    if place.get("still"):
+        return _still(textures, place, name, drawn, quiet)
     if place.get("backdrop") is not None:
         return _backdrop(textures, place, name, drawn, quiet)
     quiet(c.card(f"{name}_wall", 8.0, 4.0, drawn("wall"), location=(0.8, 3.4, 2.0)))

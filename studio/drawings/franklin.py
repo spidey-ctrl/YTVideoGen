@@ -445,7 +445,7 @@ def _side_mouth(image, expression, mouth):
         lift = 30 if expression == "wry_smile" else 26
         line(draw, curve((fx - 4, fy), (fx - 56, fy + 8), (fx - 96, fy - 6), (fx - 116, fy - lift)), 9)
         end = (fx - 116, fy - lift)
-    elif expression == "frustrated":
+    elif expression in ("frustrated", "puzzled"):
         line(draw, curve((fx - 4, fy + 2), (fx - 60, fy + 4), (fx - 96, fy + 10), (fx - 108, fy + 28)), 9)
         end = (fx - 108, fy + 28)
     else:
@@ -454,7 +454,7 @@ def _side_mouth(image, expression, mouth):
     # The cheek line round the corner of the mouth.
     if expression in ("wry_smile", "satisfied_smile"):
         line(draw, curve((end[0] + 6, end[1] - 22), (end[0] - 16, end[1] - 2), (end[0] + 2, end[1] + 22)), 5, WRINKLE)
-    elif expression == "frustrated":
+    elif expression in ("frustrated", "puzzled"):
         line(draw, curve((fx - 70, fy - 34), (fx - 108, fy - 8), (end[0] - 4, end[1] + 22)), 5, WRINKLE)
     else:
         line(draw, curve((end[0] + 4, end[1] - 16), (end[0] - 8, end[1]), (end[0] + 4, end[1] + 14)), 4, WRINKLE)
@@ -635,6 +635,12 @@ def draw(folder):
                 save(picture, folder / f"franklin_head_{facing}_{expression}_{mouth}.png")
     for facing in SIDE:
         for expression in EXPRESSIONS:
+            for mouth in ("closed", "open"):
+                save(head(expression, facing, mouth), folder / f"franklin_head_{facing}_{expression}_{mouth}.png")
+        # Side views only: the eyes up and one brow lifted ("musing"), then the mouth turned down too ("puzzled"). Neither
+        # draws the forehead lines, which stick out past the wig in profile.
+        for expression in ("musing", "puzzled"):
+            EYES[expression], SIDE_BROWS[expression] = EYES["thoughtful"], (-90, -116)
             for mouth in ("closed", "open"):
                 save(head(expression, facing, mouth), folder / f"franklin_head_{facing}_{expression}_{mouth}.png")
     save(coat(), folder / "franklin_coat.png")

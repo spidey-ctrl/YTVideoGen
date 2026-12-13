@@ -22,6 +22,7 @@ The floor is z 0 and the camera looks toward +y. Place settings (times in second
 
     plain     true (study): no bookshelves, books or chair: a bare wall, the window, the desk and the candle
     pedestal  true: a slim wooden stand carries the candle where it is
+    front_panel  true (study): a panel closes the gap between the desk's pedestals
     no_desk   true: no desk either
 
 It publishes empties, updated every frame, for hands and for other assets (only those that the dressing has):
@@ -198,6 +199,8 @@ def _study(textures, rng, place, wood, mats):
         w.inked_box("shelf_top", (3.12, 0.38, 0.1), (-0.8, wall_y - 0.2, 2.32), wood, bevel=0.01, ink=0.005)
     patch = _window(textures, 1.9, 1.85, 0.95, 1.42, wall_y, "window", wood)
     marks = {"desk_top": (dx, dy, 0.76)} if place.get("no_desk") else _desk_study(textures, rng, dx, dy, wood, mats, plain)
+    if place.get("front_panel"):  # opt-in: the gap between the pedestals is closed, so that nothing shows under the desk
+        w.inked_box("front_panel", (0.7, 0.04, 0.69), (dx, dy - 0.38, 0.345), wood, bevel=0.01, ink=0.005)
     if not plain:
         _chair(wood, dx, dy + 0.78)
     stand = place.get("stand")

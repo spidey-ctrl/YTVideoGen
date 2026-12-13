@@ -5,7 +5,9 @@ squiggled handwriting, a printed page of dark type lines, a goose quill, and an 
 Every entry places one item. Place settings (times in seconds from the start of the Shot; "keys" is one
 value or [[seconds, value], ...]; items switch at their key):
 
-    item     keys: "folded", "half", "open", "printed", "quill" or "inkpot". Keys unfold a letter in place
+    item     keys: "folded", "half", "open", "printed", "quill" or "inkpot". Keys unfold a letter in place.
+             "page_a" / "page_b" (6 or 7 big lines) and "write_1" .. "write_14" (that many half lines: keys make the
+             writing appear line by line)
     at       keys: [x, y, z], where the held spot of the item is (default 0, 0, 0). A hand that holds it goes
              to <name>.grip, so give `at` the same points as the hand's keys
     hold     which spot of a sheet `at` is: "left" (the middle of its left edge, default), "right", "top",
@@ -31,7 +33,8 @@ import common as c
 
 # Pixels in each drawing, and 2000 px to the metre.
 SIZES = {"folded": (520, 360), "half": (680, 600), "open": (680, 880), "printed": (680, 880), "quill": (200, 920),
-         "inkpot": (320, 700), "page_a": (680, 880), "page_b": (680, 880)}
+         "inkpot": (320, 700), "page_a": (680, 880), "page_b": (680, 880),
+         **{f"write_{n}": (680, 880) for n in range(1, 15)}}
 PER_METRE = 2000.0
 # Fractions of the card (from the left, from the bottom) where each held spot is.
 SPOTS = {"left": (0.0, 0.5), "right": (1.0, 0.5), "top": (0.5, 1.0), "bottom": (0.5, 0.0), "centre": (0.5, 0.5)}

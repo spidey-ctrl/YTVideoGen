@@ -42,6 +42,7 @@ value or [[seconds, value], ...]):
 Expressions: neutral, wry_smile, raised_brow, thoughtful, satisfied_smile, reading (eyes down, lids low,
 for a letter or a page), watching (eyes wide, looking down at something falling), frustrated (brows pulled down
 toward the nose, mouth set with the corners down). Every one comes in every facing, with _open and _closed mouths.
+In side_right / side_left only: musing (eyes up, a brow lifted) and puzzled (musing with the mouth turned down).
 """
 
 import bpy  # noqa: F401  (the rig runs inside Blender)
