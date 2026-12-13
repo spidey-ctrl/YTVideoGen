@@ -1,7 +1,8 @@
-"""Asset: the craftsman, a drawn puppet whose cards turn to the camera and whose limbs are tubes."""
+"""Asset: the craftsman, a drawn puppet whose cards turn to the camera and whose limbs are 2D ink strokes."""
 
 import math
 
+import bmesh
 import bpy
 from mathutils import Matrix, Vector
 
@@ -10,10 +11,16 @@ import common as c
 EXPRESSIONS = ["focused_squint", "effort_grit", "blink", "surprised_wide", "proud_grin"]
 
 
+def _bezier(p0, elbow, p1, count=14):
+    ctrl = elbow * 2 - (p0 + p1) * 0.5
+    return [p0 * (1 - u) ** 2 + ctrl * 2 * u * (1 - u) + p1 * u * u
+            for u in (i / count for i in range(count + 1))]
+
+
 def build(textures, position):
     position = Vector(position)
     ink = c.flat_material("ink", "161214")
-    glove = c.flat_material("glove", "fdf6ee")
+    palm = c.flat_material("hand_pad", "edc89e")
     heads = {(facing, e): c.image_material(f"head_{facing}_{e}", textures / f"head_{facing}_{e}.png",
                                           flat=True)
              for facing in ("side", "front")
@@ -22,39 +29,62 @@ def build(textures, position):
     torso = c.card("torso", 0.42, 0.56, c.image_material("torso", textures / "torso.png", flat=True), root)
     head = c.card("head", 0.58, 0.58, heads[("side", "focused_squint")], root)
 
-    def limb(name, radius):
-        return c.tube(name, [(0, 0, 0)] * (7 if name.startswith("arm") else 3), radius, ink)
-
-    back_arm, front_arm = limb("arm_back", 0.016), limb("arm_front", 0.019)
-    back_leg, front_leg = limb("leg_back", 0.021), limb("leg_front", 0.021)
-
-    def hand(name):
-        obj = c.cylinder(name, 0.045, 0.05, (0, 0, 0), ink, segments=24)
-        c.cylinder(name + "_fill", 0.032, 0.054, (0, 0, 0), glove, obj, segments=24)
+    def limb(name):
+        obj = c.mesh_object(name, [], [], ink)
+        obj.visible_shadow = False
         return obj
 
-    back_hand, front_hand = hand("hand_back"), hand("hand_front")
-    cloth = c.flat_material("sleeve_cloth", "1c7c7a")
-    sleeves = [(c.tube(f"sleeve_ink{i}", [(0, 0, 0)] * 3, 0.036, ink),
-                c.tube(f"sleeve{i}", [(0, 0, 0)] * 3, 0.027, cloth)) for i in range(2)]
+    arm_near, arm_far = limb("arm_near"), limb("arm_far")
+    leg_back, leg_front = limb("leg_back"), limb("leg_front")
+    shoe_back, shoe_front = limb("shoe_back"), limb("shoe_front")
+
+    def hand(name):
+        bm = bmesh.new()
+        bmesh.ops.create_uvsphere(bm, u_segments=18, v_segments=12, radius=0.028)
+        mesh = bpy.data.meshes.new(name)
+        bm.to_mesh(mesh)
+        bm.free()
+        mesh.materials.append(ink)
+        obj = c.link(bpy.data.objects.new(name, mesh))
+
+        pbm = bmesh.new()
+        bmesh.ops.create_uvsphere(pbm, u_segments=16, v_segments=10, radius=0.017)
+        bmesh.ops.scale(pbm, vec=Vector((1.0, 0.45, 1.0)), verts=pbm.verts)
+        pmesh = bpy.data.meshes.new(name + "_pad")
+        pbm.to_mesh(pmesh)
+        pbm.free()
+        pmesh.materials.append(palm)
+        pad = c.link(bpy.data.objects.new(name + "_pad", pmesh), obj)
+        pad.location = (0.0, -0.024, 0.0)
+        obj.visible_shadow = pad.visible_shadow = False
+        return obj
+
+    hand_near, hand_far = hand("hand_near"), hand("hand_far")
     shadow_mat = c.image_material("contact_shadow", textures / "shadow.png", flat=True)
     shadow_mat.surface_render_method = "BLENDED"
-    shadow = c.card("contact_shadow", 0.75, 0.42, shadow_mat, root, (0.0, 0.0, 0.085))
+    shadow = c.card("contact_shadow", 0.72, 0.38, shadow_mat, root, (0.0, 0.0, 0.03))
     shadow.rotation_euler = (math.pi / 2, 0, 0)
-    arms = [back_arm, front_arm, back_hand, front_hand, *back_hand.children, *front_hand.children]
-    body = [torso, head, back_leg, front_leg, shadow, *(part for pair in sleeves for part in pair)]
+    torso.visible_shadow = head.visible_shadow = shadow.visible_shadow = False
+
+    arms = [arm_near, arm_far, hand_near, hand_far, *hand_near.children, *hand_far.children]
+    body = [torso, head, leg_back, leg_front, shoe_back, shoe_front, shadow]
 
     def animate(camera, facing, expression, hands, lean, bob, tilt, gesture=None, weights=(0.0, 0.0),
                 lift=0.0, hands_only=False, visible=True):
-        """lean tips the body toward screen right, in radians; bob lifts the body; lift is a jump.
+        """Pose the sleeveless craftsman in camera-facing 2.5D space.
 
-        gesture holds (x, z) targets for the two hands in the puppet's own plane; weights blend each
-        arm from its world target in hands (0) to the gesture (1). hands_only shows just the arms.
+        hands holds (knob, grip) world positions:
+          index 0 (near/left arm)  -> knob (stationary rear brace pommel / forehead wipe)
+          index 1 (far/right arm)  -> grip (orbiting crank handle / right cheer fist)
         """
         toward = camera - position
         yaw = math.atan2(toward.x, -toward.y)
         turn = Matrix.Rotation(yaw, 3, "Z")
         root.rotation_euler = (0, 0, yaw)
+
+        cam_axes = bpy.context.scene.camera.rotation_euler.to_matrix()
+        right = cam_axes.col[0].normalized()
+        above = cam_axes.col[1].normalized()
 
         hips = Vector((0, 0, 0.52 + bob * 0.5 + lift))
         up = Vector((math.sin(lean), 0, math.cos(lean)))
@@ -64,7 +94,7 @@ def build(textures, position):
         head.location = neck + Vector((0.04 + lean * 0.12, -0.03, 0.21 + bob * 0.5))
         head.rotation_euler = (0, tilt, 0)
         head.data.materials[0] = heads[(facing, expression)]
-        shadow.scale = (1.0 - 1.6 * lift,) * 3
+        shadow.scale = (max(0.55, 1.0 - 1.6 * lift),) * 3
         for part in arms:
             part.hide_render = part.hide_viewport = not visible
         for part in body:
@@ -76,32 +106,61 @@ def build(textures, position):
         def depth(local_y):
             return turn @ Vector((0, local_y, 0))
 
-        for index, (arm, obj, side, y, apart) in enumerate(((back_arm, back_hand, 0.1, 0.05, 0.14),
-                                                            (front_arm, front_hand, -0.1, -0.045, -0.14))):
+        low = max(0.0, min(1.0, (Vector(hands[0]).z - Vector(hands[1]).z) / 0.14))
+        # Shoulders adapt smoothly between 3/4 side view, brow wipe, and front cheer without ever crossing.
+        if facing == "front":
+            arm_specs = (
+                (arm_near, hand_near, -0.145, -0.035, -0.15, 0.34, 0.04 if low > 0.3 else -0.04),
+                (arm_far, hand_far, 0.145, -0.035, 0.15, 0.34, -0.05),
+            )
+        else:
+            wipe_shift = weights[0] * -0.05 if gesture else 0.0
+            near_sag = -0.026 * (1.0 - low) + 0.062 * low
+            far_sag = -0.038 * (1.0 - low) - 0.068 * low
+            arm_specs = (
+                (arm_near, hand_near, -0.042 + wipe_shift, -0.048, -0.095, 0.288 + 0.048 * low, near_sag),
+                (arm_far, hand_far, 0.135, 0.052, 0.18, 0.305 - 0.055 * low, far_sag),
+            )
+
+        for index, (arm, obj, sx, sy, apart, rise, sag) in enumerate(arm_specs):
             weight = weights[index]
-            shoulder = world(hips + up * 0.36 + Vector((side + (apart - side) * weight, y, 0)))
-            target = hands[index] + depth(-0.03)
-            elbow = shoulder.lerp(target, 0.45) + depth(-0.06) + Vector((0, 0, -0.14))
+            shoulder = world(hips + up * rise + Vector((sx, sy, 0)))
+            target = Vector(hands[index])
+            elbow_y = -0.045 if index == 0 else 0.035
+            elbow = shoulder.lerp(target, 0.48) + depth(elbow_y) + Vector((0, 0, sag))
+
             if gesture and weight:
                 gx, gz = gesture[index]
-                posed = world(Vector((gx, -0.09, gz + lift)))
-                bent = shoulder.lerp(posed, 0.5) + turn @ Vector((apart * 0.9, -0.03, -0.07))
-                target, elbow = target.lerp(posed, weight), elbow.lerp(bent, weight)
-            control = elbow * 2 - (shoulder + target) * 0.5
-            curve = [shoulder * (1 - u) ** 2 + control * 2 * u * (1 - u) + target * u * u
-                     for u in (i / 6 for i in range(7))]
-            c.set_tube(arm, curve)
-            outline, fill = sleeves[index]
-            c.set_tube(outline, [point + depth(0.01) for point in curve[:3]])
-            c.set_tube(fill, [point + depth(-0.012) for point in curve[:3]])
-            obj.location = target
-            obj.rotation_euler = (math.pi / 2, 0, yaw)
+                posed = world(Vector((gx, -0.075, gz + lift)))
+                bent = shoulder.lerp(posed, 0.45) + turn @ Vector((apart, -0.065, -0.03))
+                target = target.lerp(posed, weight)
+                elbow = elbow.lerp(bent, weight)
 
-        for leg, side, foot_x in ((back_leg, 0.08, 0.17), (front_leg, -0.08, -0.17)):
+            path = _bezier(shoulder, elbow, target, count=12)
+            radius = 0.0175 if index == 0 else 0.0165
+            c.ribbon(arm, path, [radius] * len(path), right, above)
+            # Nudge hand slightly forward on handle so fist grips clearly without clipping or floating behind.
+            obj.location = target + depth(-0.008 if index == 0 else -0.008)
+            obj.rotation_euler = (0.0, 0.0, yaw)
+
+        leg_specs = (
+            (leg_back, shoe_back, 0.08, 0.15, 0.055),
+            (leg_front, shoe_front, -0.08, -0.15, 0.045),
+        ) if facing == "side" else (
+            (leg_back, shoe_back, 0.085, 0.115, 0.04),
+            (leg_front, shoe_front, -0.085, -0.115, -0.04),
+        )
+        for leg, shoe, side, foot_x, toe_dx in leg_specs:
             top = hips + Vector((side, 0.01, 0.03))
             foot = Vector((foot_x, 0.0, 0.02 + lift))
-            knee = top.lerp(foot, 0.5) + Vector((0.07, 0, 0.01 + bob * 0.2))
-            c.set_tube(leg, [world(top), world(knee), world(foot)])
+            knee = top.lerp(foot, 0.52) + Vector((0.065 if facing == "side" else side * 0.15, -0.01,
+                                                   0.01 + bob * 0.25 + lift * 0.25))
+            lpath = _bezier(world(top), world(knee), world(foot), count=10)
+            c.ribbon(leg, lpath, [0.0205] * len(lpath), right, above)
+            heel = world(foot + Vector((-toe_dx * 0.2, 0.0, 0.0)))
+            toe = world(foot + Vector((toe_dx, 0.0, 0.0)))
+            c.ribbon(shoe, [heel, toe], [0.018, 0.016], right, above)
+
         bpy.context.view_layer.update()
 
     return animate

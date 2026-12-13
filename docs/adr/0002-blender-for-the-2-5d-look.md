@@ -10,13 +10,11 @@ On the development machine (Intel Arc, 16 GB RAM), 1080x1920 at 30 fps:
 
 - Attempt 2: 1414 s for 270 frames, 5.2 s per frame. At that pace a 60-75 s Short takes about 2.6-3.3 hours.
 - Attempt 3: 12810 s for 270 frames, 47 s per frame. Most frames took 4-6 s; the total includes long stalls whose cause is unknown.
+- Redone look test (2026-12-13): 1002.4 s for 270 frames, 3.71 s per frame (`out/look_test/render_report.json`). At that pace a 60-75 s Short takes about 1.9-2.3 hours.
 
 ## Consequences
 
-- The approval is of the method. The Critic failed all three attempts, and no pass mark has changed, so these faults in attempt 3 still have to be fixed before a Short can pass:
-  - the flyover has a flat dark slab, a stretch of empty field and an army cut off at the edge
-  - the distant landscape and the lighting are clearly below the Reference Video
-  - the commander's litter has no bearers
-  - hands do not stay on the crank, and sleeves look detached from arms
-  - the drill close-up is hard to read, and the breakthrough happens at the edge of the frame
-- A render cannot resume: an interrupted one starts again from frame 1. At Short length that has to be fixed.
+- The approval is of the method. On the redone look test (`out/look_test/critic_verdict.md`), independent Critic review passed **Technical Deliverables**, **Contact & Framing Integrity**, and **Visual Quality vs Reference Video** (fixing Attempt 3's dark valley slab, absent litter bearers, hand/sleeve contact faults, drill close-up clarity, and breakthrough framing), and added `--resume` support and isolated `--stills` previews.
+- Remaining items noted by the Critic for future Shorts (`out/look_test/critic_verdict.md`):
+  - **Motion & Shot Continuity (`FAIL`):** keep Hero Object progression continuous across direct cuts within the same set (Shot 4 -> Shot 5 cut jumped directly from drilling Column 5 to Column 6).
+  - **Polish notes:** crisper cel-painted distant mountains/hill contours, deeper shadowed tunnel inside the courtyard archway, softer gravel road cell variation, and closer 1:1 timestamp pairing for Shot 3 in `still_sheet.jpg`.

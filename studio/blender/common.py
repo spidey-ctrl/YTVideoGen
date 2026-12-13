@@ -1,8 +1,10 @@
 """Small Blender helpers shared by the Asset Library builders."""
 
+import math
+
 import bmesh
 import bpy
-from mathutils import Matrix, Vector
+from mathutils import Euler, Matrix, Vector
 
 
 def rgb(hex_color):
@@ -254,6 +256,58 @@ def ink_hull_material():
     links.new(mix.outputs[0], nodes["Material Output"].inputs["Surface"])
     mat.surface_render_method = "DITHERED"
     return mat
+
+
+def ribbon(obj, path, radii, normal_x, normal_z):
+    """Flatten a 2D ink stroke in screen plane (normal_x, normal_z) along 3D curve points."""
+    verts, faces = [], []
+
+    def at(p, a, b):
+        return p + normal_x * a + normal_z * b
+
+    for p, r in zip(path, radii):
+        base = len(verts)
+        verts += [at(p, r * math.cos(k * math.tau / 16), r * math.sin(k * math.tau / 16)) for k in range(16)]
+        faces.append(tuple(range(base, base + 16)))
+    for (p, r), (q, s) in zip(zip(path, radii), zip(path[1:], radii[1:])):
+        step = q - p
+        dx, dz = step.dot(normal_x), step.dot(normal_z)
+        length = math.hypot(dx, dz)
+        if length > 1e-6:
+            side = (normal_x * -dz + normal_z * dx) / length
+            base = len(verts)
+            verts += [p - side * r, q - side * s, q + side * s, p + side * r]
+            faces.append(tuple(range(base, base + 4)))
+    mats = list(obj.data.materials)
+    obj.data.clear_geometry()
+    obj.data.from_pydata(verts, [], faces)
+    if not obj.data.materials:
+        for mat in mats:
+            obj.data.materials.append(mat)
+    obj.data.update()
+
+
+def merged_boxes(name, items, mat, parent=None, bevel=0.0):
+    """Combine many static boxes [(size, location, rotation), ...] into one mesh per material."""
+    bm = bmesh.new()
+    for size, location, rotation in items:
+        sub = bmesh.new()
+        bmesh.ops.create_cube(sub, size=1.0, calc_uvs=False)
+        bmesh.ops.scale(sub, vec=Vector(size), verts=sub.verts)
+        if bevel:
+            bmesh.ops.bevel(sub, geom=sub.edges[:], offset=bevel, segments=2, affect="EDGES",
+                            profile=0.5, clamp_overlap=True)
+        xf = Matrix.Translation(Vector(location)) @ Euler(rotation).to_matrix().to_4x4()
+        bmesh.ops.transform(sub, matrix=xf, verts=sub.verts)
+        vert_map = {v: bm.verts.new(v.co) for v in sub.verts}
+        for face in sub.faces:
+            bm.faces.new([vert_map[v] for v in face.verts])
+        sub.free()
+    mesh = bpy.data.meshes.new(name)
+    bm.to_mesh(mesh)
+    bm.free()
+    mesh.materials.append(mat)
+    return link(bpy.data.objects.new(name, mesh), parent)
 
 
 def hull(obj, width):

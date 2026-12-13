@@ -27,7 +27,7 @@ def _arch_half_at(z):
     return math.sqrt(max(0.0, ARCH_HALF ** 2 - h ** 2))
 
 
-def _course(rng, stones, x0, x1, z, y, depth, gate):
+def _course(rng, batches, x0, x1, z, y, depth, gate):
     x = x0 - rng.random() * BLOCK_W
     while x < x1:
         width = BLOCK_W * rng.uniform(0.75, 1.25)
@@ -40,16 +40,18 @@ def _course(rng, stones, x0, x1, z, y, depth, gate):
                 spans = [(a, min(b, lo)), (max(a, hi), b)]
         for a, b in spans:
             if b - a > 0.05:
-                c.box("block", (b - a - GAP, depth, BLOCK_H - GAP),
-                      ((a + b) / 2, y + rng.uniform(-0.012, 0.012), z), rng.choice(stones), bevel=0.02)
+                idx = rng.randrange(len(batches))
+                batches[idx].append(((b - a - GAP, depth, BLOCK_H - GAP),
+                                     ((a + b) / 2, y + rng.uniform(-0.012, 0.012), z), (0, 0, 0)))
         x += width
 
 
 def _walls(rng, stones):
+    batches = [[] for _ in stones]
     for row in range(int(WALL_TOP / BLOCK_H)):
         z = row * BLOCK_H + BLOCK_H / 2
-        _course(rng, stones, -6.0, 6.0, z, WALL_Y, 0.4, True)
-        _course(rng, stones, 0.55, 1.75, z, WALL_Y - 0.5, 0.6, False)
+        _course(rng, batches, -6.0, 6.0, z, WALL_Y, 0.4, True)
+        _course(rng, batches, 0.55, 1.75, z, WALL_Y - 0.5, 0.6, False)
     mortar = c.material("mortar", "6f685b", rough=1.0)
     c.box("back_left", (6.0 - ARCH_HALF + ARCH_X, 0.1, WALL_TOP),
           ((-6.0 + ARCH_X - ARCH_HALF) / 2, WALL_Y + 0.17, WALL_TOP / 2), mortar, bevel=0)
@@ -58,25 +60,32 @@ def _walls(rng, stones):
     top = ARCH_SPRING + ARCH_HALF
     c.box("back_over", (ARCH_HALF * 2, 0.1, WALL_TOP - top),
           (ARCH_X, WALL_Y + 0.17, (WALL_TOP + top) / 2), mortar, bevel=0)
-    c.box("buttress_core", (1.16, 0.5, WALL_TOP), (1.15, WALL_Y - 0.45, WALL_TOP / 2), mortar, bevel=0)
+    c.box("buttress_core", (1.16, 0.5, WALL_TOP - 0.12), (1.15, WALL_Y - 0.45, (WALL_TOP - 0.12) / 2), mortar, bevel=0)
+    c.box("buttress_cap", (1.20, 0.62, 0.14), (1.15, WALL_Y - 0.48, WALL_TOP - 0.04), stones[0], bevel=0.02)
     x = -5.9
     while x < 6.0:
-        c.box("merlon", (0.34, 0.4, 0.34), (x, WALL_Y, WALL_TOP + 0.16), rng.choice(stones), bevel=0.025)
+        idx = rng.randrange(len(stones))
+        batches[idx].append(((0.34, 0.4, 0.34), (x, WALL_Y, WALL_TOP + 0.16), (0, 0, 0)))
         x += 0.6
+    return batches
 
 
-def _gate(rng, stones, textures):
+def _gate(rng, stones, batches, textures):
     for i in range(13):
         a = math.pi * (i + 0.5) / 13
         r = ARCH_HALF + 0.11
-        c.box("voussoir", (0.24, 0.5, 0.21),
-              (ARCH_X + r * math.cos(a), WALL_Y - 0.06, ARCH_SPRING + r * math.sin(a)),
-              rng.choice(stones), bevel=0.02, rotation=(0, math.pi / 2 - a, 0))
+        batches[rng.randrange(len(stones))].append((
+            (0.24, 0.5, 0.21),
+            (ARCH_X + r * math.cos(a), WALL_Y - 0.06, ARCH_SPRING + r * math.sin(a)),
+            (0, math.pi / 2 - a, 0),
+        ))
     for side in (-1, 1):
         for row in range(int(ARCH_SPRING / BLOCK_H)):
-            c.box("jamb", (0.22, 0.5, BLOCK_H - GAP),
-                  (ARCH_X + side * (ARCH_HALF + 0.11), WALL_Y - 0.06, row * BLOCK_H + BLOCK_H / 2),
-                  rng.choice(stones), bevel=0.02)
+            batches[rng.randrange(len(stones))].append((
+                (0.22, 0.5, BLOCK_H - GAP),
+                (ARCH_X + side * (ARCH_HALF + 0.11), WALL_Y - 0.06, row * BLOCK_H + BLOCK_H / 2),
+                (0, 0, 0),
+            ))
     dark = c.material("tunnel", "4a3d2c", rough=1.0)
     for side in (-1, 1):
         c.box("tunnel_side", (0.1, 1.6, 2.4), (ARCH_X + side * (ARCH_HALF + 0.05), WALL_Y + 1.0, 1.2), dark)
@@ -103,15 +112,16 @@ def _watchtower():
     for dx in (-1.35, -0.45, 0.45, 1.35):
         c.cylinder("pillar", 0.085, 1.25, (cx + dx, WALL_Y - 0.2, base + 0.7), red)
     c.box("rail", (3.0, 0.07, 0.07), (cx, WALL_Y - 0.3, base + 0.45), red)
-    for i in range(19):
-        c.box("baluster", (0.035, 0.035, 0.38), (cx - 1.35 + i * 0.15, WALL_Y - 0.3, base + 0.26), red)
+    balusters = [((0.035, 0.035, 0.38), (cx - 1.35 + i * 0.15, WALL_Y - 0.3, base + 0.26), (0, 0, 0))
+                 for i in range(19)]
+    c.merged_boxes("balusters", balusters, red)
     c.box("beam", (3.2, 0.7, 0.16), (cx, WALL_Y, base + 1.34), red)
     c.box("attic", (2.7, 0.6, 0.55), (cx, WALL_Y + 0.05, base + 1.68), c.material("attic", "4a1f18"))
-    for i in range(13):
-        c.box("bracket", (0.09, 0.78, 0.09), (cx - 1.44 + i * 0.24, WALL_Y - 0.06, base + 1.46), red)
+    brackets = [((0.09, 0.78, 0.09), (cx - 1.44 + i * 0.24, WALL_Y - 0.06, base + 1.46), (0, 0, 0))
+                for i in range(13)]
+    c.merged_boxes("brackets", brackets, red)
 
     def roof_point(u, t):
-        # u: -1..1 along the eave, t: 0 eave .. 1 ridge
         half = 2.1 - 0.85 * t
         lift = 0.34 * abs(u) ** 3 * (1 - t)
         z = base + 1.36 + 0.95 * (t ** 1.5) + lift
@@ -150,20 +160,25 @@ def _banner(textures):
             faces.append((a, a + 1, a + cols + 2, a + cols + 1))
     obj = c.mesh_object("banner", verts, faces, mat, uvs=[uvs_at[v] for f in faces for v in f])
     obj.location = (-0.12, WALL_Y - 0.27, 3.45)
-    c.box("banner_rod", (0.74, 0.05, 0.05), (-0.12, WALL_Y - 0.27, 3.46), c.material("rod", "3a2a1e"))
+    obj.visible_shadow = False
+    rod = c.box("banner_rod", (0.74, 0.05, 0.05), (-0.12, WALL_Y - 0.27, 3.46), c.material("rod", "3a2a1e"))
+    rod.visible_shadow = False
     return obj, [v for v in verts]
 
 
 def _ground(rng):
     dirt = c.material("dirt", "9a7448", rough=1.0, noise=0.35, noise_scale=2.4, bump=0.8)
-    ground = c.mesh_object("ground", [(-20, -8, 0), (20, -8, 0), (20, 6.2, 0), (-20, 6.2, 0)],
+    ground = c.mesh_object("ground", [(-20, -8, 0), (20, -8, 0), (20, 5.2, 0), (-20, 5.2, 0)],
                            [(0, 1, 2, 3)], dirt)
     ground.visible_shadow = False
     pebble = c.material("pebble", "b59a72", rough=0.9)
+    pebbles = []
     for _ in range(260):
         s = rng.uniform(0.012, 0.04)
-        c.box("pebble", (s, s, s * 0.6), (rng.uniform(-3, 3), rng.uniform(1.0, 3.8), s * 0.2), pebble,
-              bevel=s * 0.3, rotation=(0, 0, rng.random() * 3))
+        pebbles.append(((s, s, s * 0.6), (rng.uniform(-3, 3), rng.uniform(0.8, 3.8), s * 0.2),
+                        (0, 0, rng.random() * 3)))
+    pebble_obj = c.merged_boxes("pebbles", pebbles, pebble, bevel=0.004)
+    pebble_obj.visible_shadow = False
 
 
 def _grass(rng):
@@ -191,12 +206,14 @@ def _grass(rng):
         for _ in range(count):
             blade(x + rng.gauss(0, spread), y + rng.gauss(0, spread), height * rng.uniform(0.55, 1.15), k)
 
-    for _ in range(1500):
+    for _ in range(1550):
         x, y = rng.uniform(-3.4, 3.0), rng.uniform(-2.4, 0.95)
-        near_stand = abs(x - 0.2) < 0.6 and -0.2 < y < 0.8
-        # Short grass round the feet keeps the character standing on the ground.
-        underfoot = (x + 0.42) ** 2 + (y - 0.12) ** 2 < 0.2 or (-1.6 < x < 0.0 and -1.1 < y < 0.0)
-        tuft(x, y, 0.07 if underfoot else 0.17 if near_stand else 0.29, 14, 0.05)
+        near_stand = -0.08 < x < 0.65 and -0.15 < y < 0.72
+        # Rich grass tufts wrap around the craftsman's ankles so he is grounded like the reference.
+        feet_patch = (x + 0.44) ** 2 + (y - 0.22) ** 2 < 0.16
+        low_path = -1.6 < x < 0.0 and -1.0 < y < -0.15
+        height = 0.145 if feet_patch else 0.13 if near_stand else 0.18 if low_path else 0.30
+        tuft(x, y, height, 14, 0.05)
     for _ in range(130):
         tuft(rng.uniform(-5, 5), rng.uniform(3.5, 4.05), 0.3, 22, 0.08)
     for _ in range(220):
@@ -204,25 +221,28 @@ def _grass(rng):
         if abs(x) > 0.9 + (y - 1.0) * 0.25:
             tuft(x, y, 0.2, 14, 0.06)
     for (verts, faces), mat in zip(buckets, mats):
-        c.mesh_object("grass", verts, faces, mat)
+        g_obj = c.mesh_object("grass", verts, faces, mat)
+        g_obj.visible_shadow = False
 
 
 def _cart(textures):
     wood = c.image_material("cart_wood", textures / "wood_dark.png")
     iron = c.material("cart_iron", "2b2b30", rough=0.4, metal=0.7)
-    root = c.empty("cart", (-1.62, 1.35, 0))
-    root.rotation_euler = (0, 0, math.radians(18))
-    c.box("bed", (0.9, 0.55, 0.1), (0, 0, 0.52), wood, root)
+    root = c.empty("cart", (-1.88, 1.72, 0))
+    root.rotation_euler = (0, 0, math.radians(-22))
+    parts = [c.box("bed", (0.9, 0.55, 0.1), (0, 0, 0.52), wood, root)]
     for y in (-0.27, 0.27):
-        c.box("side", (0.9, 0.05, 0.22), (0, y, 0.66), wood, root)
+        parts.append(c.box("side", (0.9, 0.05, 0.22), (0, y, 0.66), wood, root))
         wheel = c.empty("wheel", (0.12, y * 1.35, 0.36), root)
-        c.tube("rim", [(0.34 * math.cos(a * math.tau / 16), 0, 0.34 * math.sin(a * math.tau / 16))
-                       for a in range(17)], 0.04, wood, wheel)
+        parts.append(c.tube("rim", [(0.34 * math.cos(a * math.tau / 16), 0, 0.34 * math.sin(a * math.tau / 16))
+                                    for a in range(17)], 0.04, wood, wheel))
         for i in range(8):
             a = i * math.tau / 8
-            c.tube("spoke", [(0, 0, 0), (0.32 * math.cos(a), 0, 0.32 * math.sin(a))], 0.018, wood, wheel)
-        c.cylinder("hub", 0.07, 0.1, (0, 0, 0), iron, wheel, rotation=(math.pi / 2, 0, 0))
-    c.box("shaft", (0.75, 0.06, 0.06), (0.78, 0, 0.46), wood, root, rotation=(0, math.radians(20), 0))
+            parts.append(c.tube("spoke", [(0, 0, 0), (0.32 * math.cos(a), 0, 0.32 * math.sin(a))], 0.018, wood, wheel))
+        parts.append(c.cylinder("hub", 0.07, 0.1, (0, 0, 0), iron, wheel, rotation=(math.pi / 2, 0, 0)))
+    parts.append(c.box("shaft", (0.75, 0.06, 0.06), (-0.76, 0, 0.46), wood, root, rotation=(0, math.radians(-18), 0)))
+    for p in parts:
+        p.visible_shadow = False
 
 
 def _sky_and_sun():
@@ -246,29 +266,32 @@ def _sky_and_sun():
     links.new(mapping.outputs["Vector"], noise.inputs["Vector"])
     links.new(noise.outputs["Fac"], clouds.inputs["Fac"])
     background = nodes["Background"]
-    # The camera sees the blue sky; surfaces are lit by a warmer ambient so stone stays sandy.
+    # Blue cloudy sky directly; slightly cool warm sky bounce so key sunlight sculpts contrast cleanly.
     seen = nodes.new("ShaderNodeLightPath")
     pick = nodes.new("ShaderNodeMix")
     pick.data_type = "RGBA"
-    pick.inputs[6].default_value = c.rgb("a89c8c")
+    pick.inputs[6].default_value = c.rgb("9298a4")
     links.new(seen.outputs["Is Camera Ray"], pick.inputs[0])
     links.new(clouds.outputs["Color"], pick.inputs[7])
     links.new(pick.outputs[2], background.inputs["Color"])
-    background.inputs["Strength"].default_value = 0.9
+    background.inputs["Strength"].default_value = 0.85
 
     sun = bpy.data.lights.new("sun", "SUN")
-    sun.color, sun.energy, sun.angle = (1.0, 0.87, 0.66), 3.5, math.radians(2)
+    sun.color, sun.energy, sun.angle = (1.0, 0.87, 0.65), 4.0, math.radians(0.85)
     obj = c.link(bpy.data.objects.new("sun", sun))
-    obj.rotation_euler = (math.radians(46), math.radians(-34), 0)
+    obj.rotation_euler = (math.radians(45), math.radians(-33), 0)
 
 
 def build(textures):
     rng = random.Random(11)
     stones = _stones()
-    _walls(rng, stones)
-    _gate(rng, stones, textures)
+    stone_batches = _walls(rng, stones)
+    _gate(rng, stones, stone_batches, textures)
+    for i, (items, mat) in enumerate(zip(stone_batches, stones)):
+        if items:
+            c.merged_boxes(f"stone_batch_{i}", items, mat, bevel=0.02)
     _watchtower()
-    # Shadows of the wall and tower would fall outward, as a dark blot across the valley.
+    # Shadows of the wall and tower would fall outward as a dark blot across the valley.
     for obj in bpy.context.scene.collection.objects:
         obj.visible_shadow = False
     banner, rest = _banner(textures)

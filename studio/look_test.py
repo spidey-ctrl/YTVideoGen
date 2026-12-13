@@ -21,6 +21,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--stills", help="comma-separated frame numbers; renders only these")
     parser.add_argument("--scale", type=float, default=1.0)
+    parser.add_argument("--resume", action="store_true", help="skip frames already rendered on disk")
     parser.add_argument("--out", type=Path, help="default: out/look_test, or out/look_test/preview for stills or a reduced scale")
     args = parser.parse_args()
 
@@ -30,21 +31,29 @@ def main() -> int:
     out = (args.out or default_out).resolve()
     frames, textures = out / "frames", out / "textures"
     frames.mkdir(parents=True, exist_ok=True)
-    for stale in frames.glob("frame_*.png"):
-        stale.unlink()
+    if not args.stills and not args.resume:
+        for stale in frames.glob("frame_*.png"):
+            stale.unlink()
     art.build_all(textures)
 
     blender_args = ["--shots", str(SHOTS), "--textures", str(textures),
                     "--frames", str(frames), "--scale", str(args.scale)]
     if args.stills:
         blender_args += ["--stills", args.stills]
+    if args.resume:
+        blender_args += ["--resume"]
     elapsed, code = run_blender_script(BLENDER_SCRIPT, blender_args, log_path=out / "render.log")
     if code != 0:
         return code
 
-    count = len(list(frames.glob("frame_*.png")))
     plan = json.loads(SHOTS.read_text(encoding="utf-8"))
-    expected = len(args.stills.split(",")) if args.stills else plan["shots"][-1]["frame_end"]
+    if args.stills:
+        requested = [frames / f"frame_{int(s):04d}.png" for s in args.stills.split(",")]
+        count = sum(1 for p in requested if p.exists())
+        expected = len(requested)
+    else:
+        count = len(list(frames.glob("frame_*.png")))
+        expected = plan["shots"][-1]["frame_end"]
     if count != expected:
         print(f"FAIL: expected {expected} frames, found {count}")
         return 1
