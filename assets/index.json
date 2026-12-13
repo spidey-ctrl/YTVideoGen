@@ -236,7 +236,7 @@
       "source": "studio/blender/clapham_pond.py",
       "draw": "studio/drawings/clapham_pond.py",
       "uses": [
-        "water_surface_cutaway"
+        "glass_water", "water_surface_cutaway"
       ],
       "textures": [
         "clapham_pond_*.png"
@@ -297,7 +297,7 @@
       "source": "studio/blender/ship_at_sea.py",
       "draw": "studio/drawings/ship_at_sea.py",
       "uses": [
-        "water_surface_cutaway",
+        "glass_water", "water_surface_cutaway",
         "bamboo_cane"
       ],
       "textures": [
@@ -327,6 +327,8 @@
         "lab_bench_*.png"
       ],
       "description": "A plain 1890 laboratory: pale plaster wall with a tall plain window, a brass gas lamp and a slate painted 1890; a long plain wooden bench with a shallow white tray of still water that takes a thin gold film, a clear glass dropper bottle (held by a hand, a drop falls from its tip) and a glass jar. No candles, no wigs, no bookshelves. Publishes grip, tip, tray and bench. Pair with gentleman costume rayleigh."
-    }
+    },
+    {"id": "figure", "kind": "character", "source": "studio/blender/figure.py", "draw": "studio/drawings/figure.py", "uses": ["scholar"], "textures": ["figure_*.png"], "description": "Second character rig, opt-in beside gentleman: captain, minister, bishop, rayleigh, friend_a and friend_b, each with his own face, drawn in true front, three-quarter and side-profile views on a coat with shoulders, with attached posable arms and grip, cup, point, open and fist hands. No talking mouth."},
+    {"id": "glass_water", "kind": "set", "source": "studio/blender/glass_water.py", "textures": [], "description": "Opt-in glassy water for clapham_pond and ship_at_sea: mirrored sky, clouds, trees, leaf or ship painted per pixel at full resolution, with a clean edge, flattened ripples round it and glints."}
   ]
 }

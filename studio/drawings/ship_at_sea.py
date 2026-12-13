@@ -32,6 +32,7 @@ from PIL import Image, ImageDraw, ImageFilter
 
 from studio.drawings.otto import INK, SS, box, canvas, curve, line, pts, save, shape, smooth
 
+SHIP_AFLOAT = 814  # the row where the afloat ship meets the water
 HAND = (1005, 560)  # where the leaning sailor's fist is, in the ship card's pixels (y down)
 WATERLINE = 800
 
@@ -123,7 +124,7 @@ def _sail(image, x0, x1, ytop, ybot, bulge):
                 fill=CANVAS_SHADE, outline=INK, width=3 * SS)  # a patch
 
 
-def ship(storm):
+def ship(storm, afloat=False):
     image = canvas(1400, 1100)
     draw = ImageDraw.Draw(image)
     deck = 650
@@ -136,9 +137,11 @@ def ship(storm):
     spec = ((640, (206, 500), (3, 130)), (930, (270, 520), (3, 110)), (330, (330, 560), (3, 90)))
     if storm:
         spec = ((640, (440, 560), (1, 140)), (930, (470, 570), (1, 100)), (330, (480, 570), (1, 90)))
+    if afloat:  # sails that read as sails from far off
+        spec = ((640, (250, 540), (1, 165)), (930, (320, 540), (1, 130)), (330, (370, 540), (1, 105)))
     for mx, (ya, yb), (n, half) in spec:
         if storm:
-            _sail(image, mx - half, mx + half, ya, yb, 14)
+            _sail(image, mx - half, mx + half, ya, yb, 58 if afloat else 14)
             line(draw, [(mx - half - 16, ya), (mx + half + 16, ya)], 18)
             line(draw, [(mx - half - 16, ya), (mx + half + 16, ya)], 11, WOOD)
         else:
@@ -171,7 +174,7 @@ def ship(storm):
     line(d, [(150, 560), (440, 560)], 10)
     line(d, [(1240, 640), (1396, 574)], 14)
     line(d, [(1240, 640), (1396, 574)], 8, WOOD)
-    jib = [(1260, 616), (1384, 584), (1290, 520)]
+    jib = [(1394, 574), (975, 262), (1060, 596)] if afloat else [(1260, 616), (1384, 584), (1290, 520)]
     shape(image, jib, CANVAS, 9, round_=False, shade=CANVAS_SHADE)
     # standing rigging
     d = ImageDraw.Draw(image)
@@ -193,6 +196,37 @@ def ship(storm):
     for x in (280, 360):  # two on the raised stern
         _sailor(d, x, 556, (240, 238, 232, 255) if x == 280 else (190, 58, 52, 255), (52, 82, 150, 255))
     return image
+
+
+def ship_afloat():
+    """The storm ship under full lower sails, cut along a wavy waterline so that it sits in the water."""
+    image = ship(True, afloat=True)
+    water = [(x, SHIP_AFLOAT + 5 * math.sin(x / 47) + 3 * math.sin(x / 19)) for x in range(0, 1401, 10)]
+    ImageDraw.Draw(image).polygon(pts(water + [(1400, 1100), (0, 1100)]), fill=(0, 0, 0, 0))
+    line(ImageDraw.Draw(image), [p for p in water if 205 <= p[0] <= 1085], 9)
+    return image
+
+
+def rigging_clean():
+    """2048x2048 backdrop for the deck: a mast at the right and shrouds with rungs that run down to the rail (the
+    picture's foot). Nothing hangs loose and no rope stops in mid-air."""
+    image = Image.new("RGBA", (2048 * SS, 2048 * SS), (0, 0, 0, 0))
+    d = ImageDraw.Draw(image)
+    mast = 1925
+    line(d, [(mast, 2048), (mast, 0)], 74)
+    line(d, [(mast, 2048), (mast, 0)], 54, WOOD)
+    line(d, [(mast - 16, 2048), (mast - 16, 0)], 12, WOOD_LIGHT)
+    top = 900
+    feet = (1275, 1430)
+    for foot in feet:
+        line(d, [(mast - 20, top), (foot, 2048)], 17)
+        line(d, [(mast - 20, top), (foot, 2048)], 8, ROPE)
+    for y in range(1340, 2000, 96):
+        u = (y - top) / (2048 - top)
+        a, b = (mast - 20 + (foot - mast + 20) * u for foot in feet)
+        line(d, [(a, y), (b, y)], 11)
+        line(d, [(a, y), (b, y)], 5, ROPE)
+    return image.resize((2048, 2048), Image.Resampling.LANCZOS)
 
 
 def boat():
@@ -296,7 +330,7 @@ def _edge(base, amp, cycles, phase, peaked):
     return y
 
 
-def flat_wave(weather, k, n=8):
+def flat_wave(weather, k, n=8, caps=True):
     """One 1024x512 tile of sea: transparent above its wavy top edge, banded water below."""
     storm = weather == "storm"
     rng = random.Random(100 * (2 if storm else 1) + k)
@@ -321,8 +355,13 @@ def flat_wave(weather, k, n=8):
     # light line along the first band
     inner = [(x, y + 20) for x, y in top]
     d.line(pts(inner), fill=_mix(body, (255, 255, 255), 0.45) + (255,), width=int(5 * SS), joint="curve")
+    if storm and not caps:  # a thin lip of foam along each crest: no outlined white shapes
+        for cx, w in ((400, 92 + 10 * u), (556, 40)):
+            lip = [(x, y_of(x) + 9) for x in range(int(cx - w), int(cx + w) + 1, 8)]
+            line(d, lip, 9, FLAT_FOAM)
+            line(d, [(x, y + 13) for x, y in lip[2:-3]], 4, FLAT_FOAM)
     if storm:  # a white cap on the crest of the swell, with a ragged lower edge
-        for cx, w in ((400, 86 + 10 * u), (548, 44)):
+        for cx, w in ((400, 86 + 10 * u), (548, 44)) if caps else ():
             y = y_of(cx)
             cap = smooth([(cx - w, y + 14), (cx - w * 0.45, y - 6), (cx + w * 0.3, y - 8), (cx + w, y + 10), (cx + w * 0.62, y + 28),
                           (cx + w * 0.2, y + 18), (cx - w * 0.15, y + 34), (cx - w * 0.6, y + 24)], steps=6)
@@ -477,6 +516,8 @@ def draw(folder):
     sky(True).save(folder / "ship_at_sea_sky_storm.png")
     save(ship(False), folder / "ship_at_sea_ship.png")
     save(ship(True), folder / "ship_at_sea_ship_storm.png")
+    save(ship_afloat(), folder / "ship_at_sea_ship_storm_afloat.png")
+    rigging_clean().save(folder / "ship_at_sea_rigging_clean.png")
     save(boat(), folder / "ship_at_sea_boat.png")
     stone().save(folder / "ship_at_sea_stone.png")
     planks().save(folder / "ship_at_sea_planks.png")
@@ -485,6 +526,8 @@ def draw(folder):
     for weather in ("day", "storm"):
         for k in range(8):
             flat_wave(weather, k).save(folder / f"ship_at_sea_flat_{'wave'}_{weather}_{k}.png")
+            if weather == "storm":  # opt-in: foam lips in place of outlined caps
+                flat_wave(weather, k, caps=False).save(folder / f"ship_at_sea_flat_wave_plain_{weather}_{k}.png")
     flat_patch().save(folder / "ship_at_sea_flat_patch.png")
     flat_wall().save(folder / "ship_at_sea_flat_wall.png")
     flat_rail().save(folder / "ship_at_sea_flat_rail.png")

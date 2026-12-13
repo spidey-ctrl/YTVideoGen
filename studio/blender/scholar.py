@@ -224,6 +224,8 @@ def rig(textures, place, spec, extras=None):
             last = len(path) - 1
             # An arm's ink line closes up over its last stretch, so that no square end shows beside the hand.
             rim = [INK_EDGE * grow * size * (min(1.0, (last - i) / (last * 0.3)) if close else 1.0) for i in range(len(path))]
+            if close and spec.get("soft_shoulder"):  # opt-in: no ink across the shoulder, so the sleeve grows out of the coat
+                rim = [k * min(1.0, i / (last * 0.35)) - (0.004 if i < last * 0.1 else 0.0) for i, k in enumerate(rim)]
             _ribbon(edge, behind, [r + k for r, k in zip(radii, rim)], right, above)
 
         points = {}

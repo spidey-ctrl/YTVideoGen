@@ -9,6 +9,8 @@ import random
 
 from PIL import Image, ImageDraw, ImageFilter
 
+from studio.drawings.otto import canvas, curve, line, shape
+
 INK = (36, 30, 34, 255)
 
 
@@ -324,7 +326,26 @@ def leaf():
     return image.resize((128, 128), Image.Resampling.LANCZOS)
 
 
+def leaf_floating():
+    """512x512: one dry oak leaf seen from above as it lies on water: rounded lobes, a curled stalk, a midrib and
+    veins, lit on one side."""
+    image = canvas(512, 512)
+    half = [(256, 44), (292, 62), (300, 104), (282, 126), (336, 128), (372, 162), (362, 204), (318, 212), (378, 236),
+            (408, 282), (384, 318), (322, 306), (350, 344), (340, 388), (296, 392), (272, 364), (262, 420)]
+    outline = half + [(512 - x, y) for x, y in half[::-1]][1:-1]
+    shape(image, outline, (186, 112, 40, 255), 13, shade=(132, 72, 26, 255), light=(236, 176, 84, 255))
+    d = ImageDraw.Draw(image)
+    stalk = curve((256, 90), (252, 250), (262, 396), (288, 450), (322, 468))
+    line(d, stalk, 20)
+    line(d, stalk, 8, (112, 66, 30, 255))
+    for x, y, x0 in ((320, 92, 150), (356, 164, 222), (380, 268, 300), (332, 368, 350)):
+        for tip, sign in ((x, 1), (512 - x, -1)):
+            line(d, curve((256, x0), (256 + sign * 40, x0 - 26), (tip - sign * 8, y + 4)), 6, (116, 66, 26, 255))
+    return image.resize((512, 512), Image.Resampling.LANCZOS)
+
+
 def draw(folder):
+    leaf_floating().save(folder / "clapham_pond_leaf_floating.png")
     leaf().save(folder / "clapham_pond_leaf.png")
     sky().save(folder / "clapham_pond_sky.png")
     sky_wide().save(folder / "clapham_pond_sky_wide.png")

@@ -202,3 +202,12 @@ Ids, words, start/end times and coverage unchanged. script.json and claims.json 
 
 ## Note
 Front-on Franklin Shots are s1, s11, s18, s26 (still four). The hero cane is not in s32.
+
+## Extra attempt allowed by the human (after retry 2)
+
+Human's words: "fix the water drawing and character rig, then test four Shots".
+Scope: shared water and character-rig fixes, tested on s10, s27, s8, s22 and judged by a fresh Critic. The other failing Shots are not touched until that result is seen.
+
+Human's words after the r7 result: "do one more pass on the same four Shots, then judge them".
+
+Human's words after the r8 result (s8, s10, s22 PASS; s27 FAIL on contact): "roll out the fixes, test two Shots with hands first". Hand test Shots: s9, s36 (plus the s27 leaf fix).

@@ -48,7 +48,15 @@ The sea level is z = 0 and the camera looks toward +y. Place settings (times in 
                           is drawn at that depth (it looks the same) so that it floats on the patch, with its reflection
                 wall      (opt-in) {"y": distance, "top": z}: a low stone harbour wall across the view
                 brighten  (opt-in) keys 0..1: the sky lightens
-                rigging.swing (opt-in) degrees the rigging sways
+                crisp     (opt-in) no faint line at the top edge of each swell card
+                plain_caps (opt-in) storm swell with a lip of foam on its crests, not outlined white caps
+                glass     (opt-in) paint the sea and sky pixel by pixel in place of the swell cards and sky card, with
+                          depth: {"clear": keys 0..1 how far the sky opens, "depth": metres of the picture (behind
+                          everything near)}, and for a calm area that mirrors the sky and the ship: {"u", "v", "w", "h":
+                          keys, its middle and size in pixels of a 540 x 960 frame, "glints": [[across, down, pixels]]}.
+                          A calm area needs a ship with "front" and "afloat"; "roll_deg" and "settle": keys 0..1 give a
+                          roll that dies away
+                rigging.file  (opt-in) "clean": ropes that run down to the rail, no loose blocks
 It publishes empties updated every frame: <name>.ship (the ship's waterline middle), <name>.hand (the fist of the
 leaning sailor at the rail, for a jar), <name>.film (the middle of the patch), <name>.rail (the middle of the top
 of the rail: deck scene) and <name>.deck (the deck floor, where a man stands).
@@ -61,6 +69,7 @@ import numpy as np
 from mathutils import Matrix, Vector
 
 import common as c
+import glass_water as gw
 import water_surface_cutaway as ws
 
 SHIP_PX, SHIP_W, SHIP_H, SHIP_WATER = 100.0, 1400, 1100, 800
@@ -340,9 +349,91 @@ def _hexc(rgb):
     return "%02x%02x%02x" % tuple(rgb)
 
 
-def _quad_uv(mesh_obj, u0, u1):
+def _quad_uv(mesh_obj, u0, u1, inset=0.0):
     layer = mesh_obj.data.uv_layers[0]
-    layer.data.foreach_set("uv", np.array([u0, 0.0, u1, 0.0, u1, 1.0, u0, 1.0], dtype=np.float32))
+    lo, hi = inset, 1.0 - inset
+    layer.data.foreach_set("uv", np.array([u0, lo, u1, lo, u1, hi, u0, hi], dtype=np.float32))
+
+
+# Clouds of the painted storm sky, by bearing and height in degrees: (bearing, height, half width, half depth). The far
+# ones are small and crowded, the near ones big, so that the sky goes back into the distance.
+_rng = np.random.default_rng(77)
+STORM_CLOUDS = tuple(
+    [(float(a + _rng.uniform(-2, 2)), float(h + _rng.uniform(-0.5, 0.5)), float(w * _rng.uniform(0.75, 1.25)), float(d))
+     for a in np.arange(low, high, step)]
+    for low, high, step, h, w, d in ((-34, 35, 6.0, 3.4, 2.4, 0.9), (-33, 35, 9.5, 7.6, 4.2, 1.7),
+                                     (-32, 36, 13.0, 14.5, 6.4, 2.9), (-30, 40, 17.0, 25.0, 9.5, 4.6)))
+CLOUD_TONES = (((142, 152, 170), (118, 128, 150), (176, 184, 194)), ((112, 122, 146), (88, 98, 124), (164, 172, 188)),
+               ((88, 96, 122), (66, 72, 98), (140, 148, 168)), ((68, 76, 102), (48, 54, 80), (112, 120, 144)))
+
+
+def _storm_sky(eye, az, el, clear, t):
+    """A storm sky with depth that opens over the middle: a glow and shafts of light (soft), with flat-drawn clouds in
+    four rows from far to near drawing apart. Used for the sky and, mirrored, for the calm water."""
+    stops = (-2, 3, 9, 16, 26, 45)
+    colours = ((170, 178, 186), (152, 164, 178), (124, 136, 158), (104, 114, 140), (80, 90, 116), (58, 66, 92))
+    rgb = np.stack([np.interp(el, stops, [col[i] for col in colours]) for i in range(3)], axis=-1)
+    reach = np.hypot(az / 17.0, (el - 10.0) / 12.0)
+    glow = np.clip(1 - reach, 0, 1) ** 1.3 * (0.35 + 0.65 * clear)
+    rgb = gw.over(rgb, (252, 238, 200), np.clip(glow * 1.35, 0, 1))
+    bearing = np.arctan2(az, np.maximum(22.0 - el, 0.5))
+    shaft = np.clip(np.sin(bearing * 13 + 0.7) * 2.2 - 1.0, 0, 1) * np.clip(1 - np.abs(bearing) / 1.3, 0, 1)
+    rgb = gw.over(rgb, (246, 236, 208), shaft * np.clip((22 - el) / 14, 0, 1) * np.clip(el / 4, 0, 1) * 0.3 * clear)
+    for row, (clouds, (body_c, under_c, rim_c)) in enumerate(zip(STORM_CLOUDS, CLOUD_TONES)):
+        part = (1.0 + 2.2 * row) * clear
+        moved = [(x + math.copysign(part * max(0.0, 1 - abs(x) / 30), x) + 0.25 * t * (row + 1), y, w, d) for x, y, w, d in clouds
+                 if not (abs(x) < 3 + 2.5 * row and row > 0)]
+        body, under = gw.puffs(eye, az, el, moved)
+        lit, _ = gw.puffs(eye, az, el + 0.12 * (row + 1.6), moved)
+        rgb = gw.over(rgb, rim_c, body)
+        rgb = gw.over(rgb, body_c, body * lit)
+        rgb = gw.over(rgb, under_c, under * lit)
+        rgb = gw.over(rgb, (250, 236, 202), body * np.clip(glow * 0.55, 0, 1))  # the light catches the near clouds' edges
+    return rgb
+
+
+# The painted sea's rows of swell, by distance from the camera in metres.
+SEA_ROWS = tuple(float(4.2 * 1.19 ** k) for k in range(24))
+
+
+def _painted_sea(rgb, eye, horizon, height, t, swell, flatten):
+    """Rows of swell drawn far to near, each smaller and paler with distance. `height` is the camera above the sea;
+    flatten(u, v) is 0 where the water is calm and 1 where the sea runs free."""
+    u, v = eye.u, eye.v
+    for k in range(len(SEA_ROWS) - 1, -1, -1):
+        far = SEA_ROWS[k]
+        level = horizon + eye.f * height / far
+        x = (u - 270.0) / eye.f * far
+        a = math.tau / (6.0 + 1.3 * math.sin(k * 2.7))
+        drift = t * (1.5 + 0.4 * math.sin(k)) * (-1 if k % 2 else 1)
+        peak = (1 - np.abs(np.sin(0.5 * (a * x + k * 2.4 + 0.5 * drift)))) ** 1.7
+        wave = 1.9 * peak - 0.55 + 0.34 * np.sin(2.35 * a * x + k * 1.3 + drift) + 0.12 * np.sin(5.3 * a * x + k)
+        free = flatten(u, np.full_like(u, level))
+        crest = level - eye.f * 0.5 * swell * wave * free / far
+        below = v - crest
+        cover = eye.cover(-below)
+        if not cover.any():
+            continue
+        haze = float(ws.smooth(far, 9.0, 150.0))
+        def tone(colour):
+            return np.array(colour, dtype=float) * (1 - haze) + np.array((158, 170, 182)) * haze
+        band = max(eye.f * 0.9 / far, 2.0)
+        deep = np.clip(below / band, 0, 1)[..., None]
+        shade = tone((66, 112, 132)) * (1 - deep) + tone((16, 40, 58)) * deep
+        if k % 2:
+            shade = shade * 0.93
+        # thin lines of light running down the face of the swell
+        run = np.sin(x * 2.3 + 2.0 * np.sin(x * 0.7 + k) + below * far / eye.f * 7.0)
+        face = np.clip((run - 0.86) * 9, 0, 1) * np.clip(1 - below / band, 0, 1) * np.clip(below / (band * 0.12), 0, 1)
+        shade = gw.over(shade, tone((136, 184, 196)), face * free * 0.7)
+        rgb = gw.over(rgb, shade, cover)
+        lip = max(eye.f * 0.05 / far, 0.8)
+        rgb = gw.over(rgb, tone((164, 200, 210)), eye.cover(np.abs(below - lip * 0.6) - lip * 0.6) * (0.4 + 0.6 * free))
+        # foam on the peaks: a ragged white lip that thins to nothing
+        foam = np.clip((peak - 0.55) * 2.6, 0, 1) * (np.sin(x * 0.9 + k * 3.1 + 0.3 * drift) > -0.2) * free
+        thick = eye.f * 0.17 / far * foam * (1 + 0.45 * np.sin(x * 9.0 + k) + 0.25 * np.sin(x * 23.0))
+        rgb = gw.over(rgb, tone((236, 244, 244)), eye.cover(np.maximum(-below, below - thick)) * (foam > 0.02))
+    return rgb
 
 
 def build_flat(textures, place):
@@ -378,7 +469,7 @@ def build_flat(textures, place):
         total = max(frame * 3.6, 90.0)
         top_pad, bottom_pad = 150 / 1024, 362 / 1024  # the tile's top edge is 150 of its 512 px down
         mesh = c.mesh_object(f"{name}_swell{k}", [(-total / 2, 0, 0), (total / 2, 0, 0), (total / 2, 0, 1), (-total / 2, 0, 1)], [(0, 1, 2, 3)],
-                             drawn(f"flat_wave_{weather}_{k}", True), uvs=[(0, 0), (1, 0), (1, 1), (0, 1)])
+                             drawn(f"flat_wave_{'plain_' if place.get('plain_caps') else ''}{weather}_{k}", True), uvs=[(0, 0), (1, 0), (1, 1), (0, 1)])
         nolight(mesh)
         body = _mixc(FLAT_FAR[weather], FLAT_NEAR[weather], k / 7.0)
         fill = nolight(c.mesh_object(f"{name}_swell_fill{k}", [(-total / 2, 0, 0), (total / 2, 0, 0), (total / 2, 0, 1), (-total / 2, 0, 1)],
@@ -417,7 +508,8 @@ def build_flat(textures, place):
         spec = place.get("rigging", {})
         size = spec.get("size", 8.0)
         at = spec.get("at", (-2.2, rail_y + 0.6, deck_z + size * 0.5))
-        rig_card = nolight(c.card(f"{name}_rigging", size, size, drawn("rigging"), location=tuple(at)))
+        rig_card = nolight(c.card(f"{name}_rigging", size, size, drawn("rigging_" + spec["file"] if "file" in spec else "rigging"),
+                                  location=tuple(at)))
 
     if scene == "hull":
         hull_y = float(place.get("hull_y", 4.0))
@@ -453,6 +545,8 @@ def build_flat(textures, place):
     ship_card = None
     if ship_spec:
         file = "ship_storm" if (ship_spec.get("storm", weather == "storm")) else "ship"
+        if ship_spec.get("afloat"):  # opt-in: full sails, and the hull cut at the waterline
+            file = "ship_storm_afloat"
         w, h = SHIP_W / SHIP_PX, SHIP_H / SHIP_PX
         z0, z1 = -(SHIP_H - SHIP_WATER) / SHIP_PX, SHIP_WATER / SHIP_PX
         ship_root = c.empty(f"{name}_ship_root")
@@ -498,6 +592,90 @@ def build_flat(textures, place):
     marks["rail"].location = (0, rail_y, deck_z + 1.0)
     marks["deck"].location = (0, 0.0, deck_z)
 
+    # Opt-in painted sea and sky (see glass_water), with a calm area that mirrors the sky and the ship.
+    glass = place.get("glass")
+    pane = None
+    if glass:
+        pane = gw.Sheet(f"{name}_glass", [(0, 0, 0), (1, 0, 0), (1, 0, 1), (0, 0, 1)])
+        ship_picture = gw.texture(textures / "ship_at_sea_ship_storm_afloat.png") if ship_spec else None
+        for obj in bpy.data.objects:
+            if obj.name == f"{name}_sky" or obj.name.startswith(f"{name}_swell"):
+                obj.hide_render = True
+        spray = np.random.default_rng(5)
+        flecks = [(float(spray.uniform(0, math.tau)), float(spray.uniform(0.95, 1.3)), float(spray.uniform(9, 30)),
+                   float(spray.uniform(1.0, 2.2))) for _ in range(46)]
+
+    def paint_glass(t, swell):
+        clear = float(c.track(glass.get("clear", 0.0), t))
+        cam_obj = bpy.context.scene.camera
+        bpy.context.view_layer.update()
+        depth = float(glass.get("depth", 5.4))
+        half_h = depth * 18.0 / cam_obj.data.lens * 1.04
+        half_w = half_h * 0.5625
+        pane.place([cam_obj.matrix_world @ Vector((x * half_w, y * half_h, -depth)) for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
+        eye = gw.View(pane)
+        az, el = eye.angles()
+        ahead = eye.rot @ np.array((0.0, 0.0, -1.0))
+        horizon = 480.0 + eye.f * ahead[2] / math.hypot(ahead[0], ahead[1])
+        calm = "u" in glass
+        if calm:
+            u0, v0, wide, deep = (float(c.track(glass[key], t)) for key in ("u", "v", "w", "h"))
+            a, b = wide / 2, deep / 2
+
+        def field(u, v):
+            """Pixels outside the calm area's smooth edge."""
+            qx, qy = (u - u0) / a, (v - v0) / b
+            qy = np.where(qy < 0, qy * 1.1, qy)
+            return (np.hypot(qx, qy) - 1) * b
+
+        flatten = (lambda u, v: ws.smooth(field(u, v), -6.0, 70.0)) if calm else (lambda u, v: np.ones_like(u))
+        sky = _storm_sky(eye, az, el, clear, t)
+        sea = _painted_sea(sky.copy(), eye, horizon, eye.eye[2] - sea_z, t, swell, flatten)
+        rgb = np.where((eye.v >= horizon - 70)[..., None], sea, sky)
+        if calm:
+            theta = np.arctan2((eye.v - v0) / b, (eye.u - u0) / a)
+            inside, edge = gw.ragged(eye, field(eye.u, eye.v), theta, t)
+            inside = inside * (eye.v > horizon + 3)
+            mirrored = -el + 0.14 * np.sin(el * 8.0 + 2.0 * t)
+            glassy = _storm_sky(eye, az + 0.2 * np.sin(el * 5.0 - 1.6 * t), mirrored, clear, t)
+            near = np.clip((eye.v - (v0 - b)) / deep, 0, 1)
+            glassy = gw.over(glassy, (16, 54, 76), 0.22 + 0.56 * near ** 1.2)
+            glassy = gw.over(glassy, (48, 84, 104), edge * 0.45)  # the reflection fades toward the ripples
+
+            if ship_spec:
+                # the ship, mirrored about its waterline, on its own card
+                m = np.array(ship_root.matrix_world)
+                back = np.linalg.inv(m)
+                origin = back[:3, :3] @ eye.eye + back[:3, 3]
+                ray = eye.dir @ back[:3, :3].T
+                s_ = -origin[1] / ray[..., 1]
+                lx, lz = origin[0] + s_ * ray[..., 0], origin[2] + s_ * ray[..., 2]
+                foot = float(glass.get("foot", -0.14))
+                below = np.clip(foot - lz, 0, None)
+                lx = lx + 0.05 * np.sin(lz * 11.0 + 2.4 * t) * np.clip(below * 0.8, 0, 1)
+                src = foot + below / float(glass.get("squash", 0.85))
+                colour, seen = gw.sample(ship_picture, (lx * SHIP_PX + SHIP_W / 2) / SHIP_W, (src * SHIP_PX + SHIP_H - SHIP_WATER) / SHIP_H)
+                seen = seen * (lz < foot)
+                for level, half in ((foot - 1.5, 0.06), (foot - 2.6, 0.11), (foot - 3.5, 0.16), (foot - 4.3, 0.2)):
+                    seen = seen * (1 - eye.cover(eye.pixels_from(np.abs(lz - level) - half)))  # bars of glassy light
+                seen = seen * np.clip(1 - (below - 2.5) / 4.5, 0, 1)
+                glassy = gw.over(glassy, colour * 0.7 + np.array((18, 50, 72)) * 0.3, seen)
+            rgb = gw.over(rgb, glassy, inside)
+            # a few level strokes of light where the hull meets the water, and round the calm area's edge
+            if ship_spec:
+                foot_u, foot_v = eye.project(m[:3, :3] @ np.array((0.1, 0.0, foot)) + m[:3, 3])
+                long = 6.0 * np.linalg.norm(m[:3, 0]) * eye.f / np.linalg.norm(m[:3, 3] - eye.eye)
+                hull = [(foot_u + o * long, foot_v + d + 1.5 * math.sin(3 * t + o * 9), w * long, h) for o, d, w, h in
+                        ((-0.72, 1.0, 0.22, 2.2), (-0.22, 3.0, 0.17, 1.6), (0.3, 1.5, 0.24, 2.0), (0.82, -1.0, 0.16, 2.4),
+                         (-0.5, 7.0, 0.1, 1.2), (0.6, 8.0, 0.12, 1.2))]
+                rgb = gw.dashes(rgb, eye, hull, (214, 236, 238), 0.9)
+            around = [(u0 + a * r * math.cos(q), v0 + b * r * math.sin(q), half, thick) for q, r, half, thick in flecks
+                      if v0 + b * r * math.sin(q) > horizon + 8]
+            rgb = gw.dashes(rgb, eye, around, (172, 206, 218), 0.8)
+            spots = [(u0 + ox * a, v0 + oy * b, size) for ox, oy, size in glass.get("glints", ())]
+            rgb = gw.glints(rgb, eye, spots, t, inside)
+        pane.paint(rgb, np.ones_like(az))
+
     def animate(view):
         t = ws.clock(place, view)
         swell = float(c.track(place.get("swell", 1.0), t))
@@ -511,7 +689,7 @@ def build_flat(textures, place):
             reps = total / tile_w
             speed = FLAT_SPEED[weather] * 0.58 * y * (0.5 + 0.5 * (k + 1) / len(layers)) * (-1 if k % 2 else 1)
             shift = (layer_phase[k] + t * speed / tile_w) % 1.0
-            _quad_uv(mesh, shift, shift + reps)
+            _quad_uv(mesh, shift, shift + reps, 0.002 if place.get("crisp") else 0.0)  # crisp: no bleed across the top
             for vertex, (x, z) in zip(fill.data.vertices, ((-half, sea_z - 0.9 * y), (half, sea_z - 0.9 * y), (half, z_bottom + 0.02), (-half, z_bottom + 0.02))):
                 vertex.co = (x, y + 0.001, z)
             fill.data.update()
@@ -521,7 +699,10 @@ def build_flat(textures, place):
             ship_at = np.array(c.track(ship_spec.get("at", (0, 26)), t), dtype=float)
             size = float(ship_spec.get("size", 1.0))
             bob = 0.1 * size * math.sin(1.1 * t + 0.6)
-            roll = math.radians(2.6) * math.sin(0.9 * t + 1.1)
+            roll = math.radians(float(ship_spec.get("roll_deg", 2.6))) * math.sin(3.1 * t if "roll_deg" in ship_spec else 0.9 * t + 1.1)
+            if "settle" in ship_spec:  # opt-in keys 0..1: the roll and bob die away
+                calmed = 1 - float(c.track(ship_spec["settle"], t))
+                roll, bob = roll * calmed, bob * calmed
             yaw = math.atan2(view["camera"].x - ship_at[0], -(view["camera"].y - ship_at[1]))
             spot = Vector((ship_at[0], ship_at[1], sea_z + bob - 0.12 * size))
             if "front" in ship_spec:  # drawn nearer along the line of sight: it looks the same, but lies over the patch
@@ -533,6 +714,8 @@ def build_flat(textures, place):
             hx, hz = (SHIP_HAND[0] - SHIP_W / 2) / SHIP_PX, (SHIP_WATER - SHIP_HAND[1]) / SHIP_PX
             marks["hand"].location = ship_root.matrix_world @ Vector((hx, -0.01, hz))
 
+        if glass:
+            paint_glass(t, swell)
         if brighten is not None:
             next(n for n in brighten[1].node_tree.nodes if n.type == "MIX_SHADER").inputs["Fac"].default_value = 0.6 * float(c.track(place["brighten"], t))
         if scene == "deck" and place.get("rigging", {}).get("swing"):

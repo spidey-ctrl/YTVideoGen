@@ -47,6 +47,11 @@ Opt-in, for oil shown as a mirror patch (each leaves a Shot without it unchanged
             oaks. It brings bold ripple strokes over the rest of the water; `ripples` sets their {"size", "n", "speed"}
     cloud   keys: [cx, cy, rx, ry] a cloud reflected in the mirror
     calm_soft  how soft the mirror's edge is, in metres (default 0.16)
+    glass   opt-in, with calm: paint all the water pixel by pixel; the mirror has a ragged edge and no outline:
+            {"oval": [cx, cy, rx, ry] (the same water as calm), "streaks": [[bearing, height, half width, half depth,
+            strength], ...] cloud light drawn out on the mirror, in degrees of mirrored sky, "film": {"at": [x, y],
+            "size": [x, y], "strength"} a faint rainbow sheen (in the oval's own units), "glints": [[across, along,
+            pixels], ...]}; leaves become the lobed, stalked floating leaf, resting in the water
     rim     "soft": a thin ragged earth-and-grass rim with tufts and pebbles, in place of the inked bank rings
     soft_grass  true: the grass is drawn with soft tufts, not inked blades
     no_path true: leave out the dirt path
@@ -67,7 +72,12 @@ import numpy as np
 from mathutils import Matrix
 
 import common as c
+import glass_water as gw
 import water_surface_cutaway as ws
+
+# What a glass patch shows, by the height in degrees of the mirrored ray: pale at the far side, deep near the viewer.
+GLASS_SKY = ((0, (188, 208, 212)), (16, (164, 196, 210)), (28, (110, 158, 188)), (45, (54, 102, 138)), (62, (24, 62, 94)),
+             (90, (12, 40, 66)))
 
 DEFAULT_POND = POND = (1.6, 8.5, 3.6, 2.7)  # x, y, half width, half depth
 PATH = [(-3.6, -10.0), (-3.3, -3.0), (-3.0, 1.5), (-3.6, 5.5), (-5.0, 9.5), (-4.5, 13.5), (-1.0, 16.5), (4.0, 17.5), (10.0, 20.0)]
@@ -485,6 +495,91 @@ def build(textures, place):
                            for x in (-60.0, 0.0, 60.0)]
         inside = 1 - ws.smooth(np.hypot((mirror_sheet.x - POND[0]) / POND[2], (mirror_sheet.y - POND[1]) / POND[3]), 0.965, 0.995)
 
+    glass_spec = place.get("glass") if calm is not None else None
+    pane = None
+    if glass_spec:  # opt-in: all the water is painted pixel by pixel instead (see glass_water)
+        mirror_sheet.obj.hide_render = True
+        pane = gw.Sheet(f"{name}_glass", [(POND[0] - POND[2], POND[1] - POND[3], 0.037), (POND[0] + POND[2], POND[1] - POND[3], 0.037),
+                                          (POND[0] + POND[2], POND[1] + POND[3], 0.037), (POND[0] - POND[2], POND[1] + POND[3], 0.037)])
+        leaf_picture = gw.texture(textures / "clapham_pond_leaf_floating.png")
+        floating = c.image_material(f"{name}_leaf_floating", textures / "clapham_pond_leaf_floating.png", flat=True)
+        for card_, *_ in leaf_cards:
+            card_.data.materials[0] = floating
+        jitter = np.random.default_rng(41)
+        chop_homes = [(gx_ + jitter.uniform(-0.07, 0.07), gy_ + jitter.uniform(-0.04, 0.04))
+                      for j_, gy_ in enumerate(np.arange(6.3, 9.4, 0.11))
+                      for gx_ in np.arange(glass_spec["oval"][0] - 0.95, glass_spec["oval"][0] + 0.95, 0.16) + 0.08 * (j_ % 2)]
+        flecks = [(float(jitter.uniform(0, math.tau)), float(jitter.uniform(1.04, 1.34)), float(jitter.uniform(10, 34)),
+                   float(jitter.uniform(1.0, 2.4))) for _ in range(40)]
+
+    def paint_glass(t):
+        eye = gw.View(pane)
+        x, y, hit = eye.on_level(0.037)
+        cx, cy, rx, ry = glass_spec["oval"]
+        theta = np.arctan2((y - cy) / ry, (x - cx) / rx)
+        field = (np.hypot((x - cx) / rx, (y - cy) / ry) - 1) * min(rx, ry)
+        out = eye.pixels_from(field)
+        inside, edge = gw.ragged(eye, out, theta, t, 96.0)
+        inside = inside * hit
+        # open water: paler far off, deeper close by, so that the pond goes back into the distance
+        water = np.stack([np.interp(y, (6.4, 7.1, 7.9, 9.2), col) for col in ((52, 66, 84, 118), (94, 112, 134, 166),
+                                                                              (118, 138, 158, 186))], axis=-1)
+
+        def field_at(px, py):
+            return (math.hypot((px - cx) / rx, (py - cy) / ry) - 1) * min(rx, ry)
+
+        water, _ = gw.chop(water, np.ones_like(field), eye, chop_homes, 0.037, field_at, t)
+
+        az, down = eye.angles()
+        high = -down  # the height in the sky that the mirror shows at this pixel
+        az = az + 0.22 * np.sin(high * 1.9 + 2.0 * t) + 0.12 * np.sin(high * 4.3 - 1.3 * t)  # a slow glassy waver
+        stops = [s_[0] for s_ in GLASS_SKY]
+        rgb = np.stack([np.interp(high, stops, [s_[1][i_] for s_ in GLASS_SKY]) for i_ in range(3)], axis=-1)
+        # the pale sky's clouds, drawn out into level strokes by the water
+        for az0, el0, half, thick, strength in glass_spec.get("streaks", ()):
+            d = np.maximum(np.abs(high - el0 - 0.25 * np.sin(az * 0.5 + az0)) - thick * np.clip(1 - ((az - az0 - 0.4 * t) / half) ** 2, 0, 1),
+                           np.abs(az - az0 - 0.4 * t) - half)
+            soft = np.clip(0.5 - eye.pixels_from(d) / 14.0, 0, 1)  # drawn out by the water, with no cut edge
+            rgb = gw.over(rgb, (196, 220, 230), soft * strength)
+        # the oil is very thin: faint rainbow bands, like a soap film, over part of the calm water and with no outline
+        film = glass_spec.get("film")
+        if film:
+            fx, fy = (x - cx) / rx, (y - cy) / ry
+            warp = fy + 0.55 * fx + 0.13 * np.sin(fx * 4.0 + 0.5 * t) + 0.08 * np.sin(fy * 7.0 - 0.4 * t + 1.0)
+            patchy = np.clip(1 - np.hypot((fx - film["at"][0] - 0.05 * t) / film["size"][0], (fy - film["at"][1]) / film["size"][1]), 0, 1)
+            fade = np.clip(patchy * 2.2, 0, 1) * film.get("strength", 0.42)
+            for k_, colour in enumerate(((236, 160, 200), (244, 214, 140), (150, 224, 186), (150, 184, 246),
+                                         (226, 168, 226), (240, 220, 156), (146, 220, 208))):
+                band = np.clip(1.5 - np.abs(warp * 9.0 - (k_ - 3) * 1.25) * 2.0, 0, 1)
+                rgb = gw.over(rgb, colour, band * fade)
+        rgb = gw.over(rgb, water, edge * 0.8)  # the mirror fades into the water round it
+
+        for card_, *_ in leaf_cards:  # each floating leaf rests in the water: a tight dark contact, no second leaf
+            m = np.array(card_.matrix_world)
+            back = np.linalg.inv(m)
+
+            def seen_at(px, py, grow=1.0):
+                lx = (back[0, 0] * (px - m[0, 3]) + back[0, 1] * (py - m[1, 3])) / grow
+                lz = (back[2, 0] * (px - m[0, 3]) + back[2, 1] * (py - m[1, 3])) / grow
+                return gw.sample(leaf_picture, lx + 0.5, lz + 0.5)[1]
+
+            rgb = gw.over(rgb, (12, 30, 42), seen_at(x - 0.004, y + 0.014) * 0.8)
+            u0, v0 = eye.project((m[0, 3], m[1, 3], 0.037))
+            wide = eye.project((m[0, 3] + 0.5 * np.linalg.norm(m[:3, 0]), m[1, 3], 0.037))[0] - u0
+            # short level ripples that the leaf's edge has stirred
+            touches = [(u0 + o * wide, v0 + d * wide + 1.5 * math.sin(4 * t + o * 7), w * wide, h) for o, d, w, h in
+                       ((-0.2, 0.86, 0.3, 1.5), (0.5, 0.74, 0.16, 1.2))]
+            rgb = gw.dashes(rgb, eye, touches, (196, 224, 236), 0.9)
+        rgb = water * (1 - inside[..., None]) + rgb * inside[..., None]
+        spray = []
+        for q, r, half, thick in flecks:  # level slivers of light where the mirror breaks up
+            u_, v_ = eye.project((cx + rx * r * math.cos(q), cy + ry * r * math.sin(q), 0.037))
+            spray.append((u_, v_, half, thick))
+        rgb = gw.dashes(rgb, eye, spray, (176, 210, 226), 0.75)
+        spots = [(*eye.project((cx + ox * rx, cy + oy * ry, 0.037)), size) for ox, oy, size in glass_spec.get("glints", ())]
+        rgb = gw.glints(rgb, eye, spots, t, inside)
+        pane.paint(rgb, hit.astype(float))
+
     dusk_mat = dusk_card = None
     if place.get("dusk") is not None:
         dusk_mat = ws.glass_material(f"{name}_dusk", 0.0, "ff9a3c")
@@ -541,7 +636,8 @@ def build(textures, place):
 
             strokes.set(t * float(place.get("ripples", {}).get("speed", 1.0)), wind, mask_at)
             clouds = [c.track(place["cloud"], t)] if "cloud" in place else []
-            mirror_sheet.set(view["camera"], mask_at(mirror_sheet.x, mirror_sheet.y) * inside, reflectors, t, clouds)
+            if pane is None:
+                mirror_sheet.set(view["camera"], mask_at(mirror_sheet.x, mirror_sheet.y) * inside, reflectors, t, clouds)
             crest.hide(True)
         for rib, rest, tall, along in swaying:
             moved = rest.copy()
@@ -618,8 +714,15 @@ def build(textures, place):
             if leaf_spec.get("float"):  # flat on the water, turning slowly, with its reflection under it
                 flat = Matrix.Rotation(0.5 + t * 0.5 * spin, 4, "Z") @ Matrix.Rotation(math.radians(-90), 4, "X")
                 lx = x0 + (x1 - x0) * u
-                card.matrix_world = Matrix.Translation((lx, ly, 0.075)) @ flat @ Matrix.Scale(size_l, 4)
+                height = 0.075 if pane is None else 0.0385  # on the painted water the leaf lies in it, not over it
+                card.matrix_world = Matrix.Translation((lx, ly, height)) @ flat @ Matrix.Scale(size_l, 4)
                 under[k].matrix_world = Matrix.Translation((lx + 0.02, ly - 0.07, 0.048)) @ flat @ Matrix.Scale(size_l, 4)
+        if pane is not None:
+            for spare in under.values():  # the leaf's contact is painted on the water itself
+                spare.hide_render = True
+            strokes.dark.hide(True)
+            strokes.pale.hide(True)
+            paint_glass(t)
         if dusk_card is not None:
             amount = float(c.track(place.get("dusk", 0.0), t))
             next(n_ for n_ in dusk_mat.node_tree.nodes if n_.type == "MIX_SHADER").inputs["Fac"].default_value = 0.34 * amount
