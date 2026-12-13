@@ -9,7 +9,8 @@ Place settings (times in seconds from the start of the Shot; "keys" is one value
     fill     keys 0..1: how much of the dish the oil fills (default 0.5)
     bead     keys 0..1: a bead of oil hanging over the lip (default 0)
     drip     {"at": second the first drop leaves, "every": 0.55, "count": 3, "to_z": height of the water below
-             (default 0), "size": 1}: drops that fall from the lip, each with rings where it lands
+             (default 0), "size": 1, "straight": true: with "to", a straight path that never rises on screen,
+             "bold_ring": true: an ink line round each ring}: drops that fall from the lip, each with rings where it lands
     size     scale (default 1; the drawing is already 1.4 times life size)
 
 It publishes empties: <name>.grip (the held spot on the handle), <name>.lip (where the oil spills), <name>.bowl
@@ -175,7 +176,8 @@ def build(textures, place):
             if 0 <= fall < flight:
                 eye = start + Vector((0, 0, -0.5 * G * fall * fall)) + (camera - start).normalized() * 0.005
                 if spec.get("to"):  # opt-in: it falls to this point on the water
-                    u = fall / flight
+                    # "straight": x and y gather pace with the fall, so the drop only ever moves down the screen
+                    u = (fall / flight) ** (2 if spec.get("straight") else 1)
                     eye = Vector((start.x + (spec["to"][0] - start.x) * u, start.y + (spec["to"][1] - start.y) * u, eye.z))
                 for obj in (fill_obj, ink_obj):
                     obj.hide_render = False
@@ -189,7 +191,8 @@ def build(textures, place):
                 radius = (0.03 + 0.17 * (1 - math.exp(-2.4 * since))) * spec.get("size", 1.0)
                 fade = max(0.0, 1.0 - since / 1.6)
                 if fade > 0.02:
-                    for obj, grow, drop in ((ring_fill, 0.004, 0.0),):
+                    bold = ((ring_ink, 0.014, -0.001),) if spec.get("bold_ring") else ()
+                    for obj, grow, drop in bold + ((ring_fill, 0.004, 0.0),):
                         verts, faces = [], []
                         n = 40
                         for i in range(n):
