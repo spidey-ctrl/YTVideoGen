@@ -61,6 +61,9 @@ Opt-in, for oil shown as a mirror patch (each leaves a Shot without it unchanged
             leaves.float true: they lie flat on the water with their reflection under them
     reeds.sway  metres the reed tips swing with the gusts
 
+    painted {...} the whole picture is painted pixel by pixel instead, with an irregular shore (see painted_pond); every
+            other setting here is then ignored
+
 It publishes <name>.patch (the middle of the calm patch, on the water) and <name>.pond (the middle of the pond).
 """
 
@@ -154,6 +157,9 @@ def _soft_rim(name):
 
 
 def build(textures, place):
+    if place.get("painted"):  # opt-in: the whole picture is painted instead (see painted_pond)
+        import painted_pond
+        return painted_pond.build(textures, place)
     global POND
     POND = DEFAULT_POND  # each Shot builds its own set; pond_at moves the water for this Shot only
     if place.get("pond_at"):

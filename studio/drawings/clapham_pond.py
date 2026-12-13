@@ -344,7 +344,78 @@ def leaf_floating():
     return image.resize((512, 512), Image.Resampling.LANCZOS)
 
 
+def painted_oak(variant):
+    """1024 x 1024: a tall bare winter oak for the painted pond: a thick furrowed trunk with spreading roots, limbs
+    that taper to fine twigs inside one ink outline, and a few dry leaves. Its foot is the middle of the bottom edge."""
+    rng = random.Random(404 + variant * 17)
+    s = 2
+    size = 1024 * s
+    limbs, ends = [], []
+
+    def grow(x, y, angle, length, width, depth):
+        bend = rng.uniform(-0.28, 0.28)
+        mx, my = x + math.sin(angle + bend) * length * 0.55, y - math.cos(angle + bend) * length * 0.55
+        ex, ey = x + math.sin(angle) * length, y - math.cos(angle) * length
+        limbs.append(((x, y), (mx, my), (ex, ey), width, width * 0.66))
+        if depth == 0 or width < 4:
+            ends.append((ex, ey))
+            return
+        spread = rng.uniform(0.42, 0.72)
+        side = rng.choice((-1, 1))
+        for turn, share in ((side * spread, 0.62), (-side * spread * rng.uniform(0.5, 1.0), 0.7)):
+            a = angle + turn
+            a = max(-1.5, min(1.5, a * 0.94))
+            grow(ex, ey, a, length * rng.uniform(0.7, 0.84), width * share, depth - 1)
+        if depth > 2 and rng.random() < 0.7:
+            grow(mx, my, angle - side * rng.uniform(0.8, 1.2), length * 0.55, width * 0.38, depth - 2)
+
+    foot = 1000
+    limbs.append(((512, foot), (500 + variant * 30, 870), (512, 740), 96, 70))
+    for angle, length, width in (((-1.0, 190, 46), (-0.3, 215, 50), (0.34, 205, 48), (1.04, 185, 42)) if not variant else
+                                 ((-0.92, 200, 50), (-0.08, 230, 52), (0.8, 205, 46))):
+        grow(512, 748, angle, length * 0.83, width, 4)
+    for side in (-1, 1):  # roots spreading into the ground
+        limbs.append(((512, 930), (512 + side * 46, 988), (512 + side * 150, foot + 4), 58, 6))
+
+    def stroke(draw, limb, extra, fill, shift=0.0, thin=1.0):
+        a, b, e, w0, w1 = limb
+        steps = 90
+        for i in range(steps + 1):
+            q = i / steps
+            x = (1 - q) ** 2 * a[0] + 2 * q * (1 - q) * b[0] + q * q * e[0]
+            y = (1 - q) ** 2 * a[1] + 2 * q * (1 - q) * b[1] + q * q * e[1]
+            w = (w0 + (w1 - w0) * q) * thin / 2
+            r = max(1.5, w) + extra
+            x += shift * w
+            draw.ellipse([(x - r) * s, (y - r) * s, (x + r) * s, (y + r) * s], fill=fill)
+
+    image = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(image)
+    for limb in limbs:
+        stroke(draw, limb, 5, INK)
+    for limb in limbs:
+        stroke(draw, limb, 0, (108, 82, 66, 255))
+    for limb in limbs:
+        if limb[3] > 12:
+            stroke(draw, limb, 0, (140, 110, 86, 255), shift=-0.4, thin=0.42)
+            stroke(draw, limb, 0, (82, 60, 50, 255), shift=0.55, thin=0.22)
+    for _ in range(26):  # bark furrows
+        x, y = 512 + rng.uniform(-30, 30), rng.uniform(790, 975)
+        draw.line([(x * s, y * s), ((x + rng.uniform(-6, 6)) * s, (y + rng.uniform(16, 44)) * s)], fill=(66, 48, 40, 255), width=4 * s)
+    for ex, ey in ends:  # a few dry leaves still on the twigs, each a small pointed oval
+        for _ in range(rng.randint(0, 3)):
+            x, y, a = ex + rng.uniform(-18, 18), ey + rng.uniform(-14, 18), rng.uniform(0, math.tau)
+            tone = rng.choice(((168, 108, 50, 255), (190, 132, 62, 255), (142, 90, 46, 255)))
+            shape_ = [(x + 11 * math.cos(a) * math.cos(t) - 6 * math.sin(a) * math.sin(t),
+                       y + 11 * math.sin(a) * math.cos(t) + 6 * math.cos(a) * math.sin(t))
+                      for t in [math.tau * k / 14 for k in range(14)]]
+            draw.polygon([(px * s, py * s) for px, py in shape_], fill=tone, outline=INK, width=2 * s)
+    return image.resize((1024, 1024), Image.Resampling.LANCZOS)
+
+
 def draw(folder):
+    for i in range(2):
+        painted_oak(i).save(folder / f"clapham_pond_painted_oak_{i}.png")
     leaf_floating().save(folder / "clapham_pond_leaf_floating.png")
     leaf().save(folder / "clapham_pond_leaf.png")
     sky().save(folder / "clapham_pond_sky.png")
