@@ -111,6 +111,9 @@ def build(textures, place):
         turn = Matrix.Rotation(yaw, 4, "Z")
         root.matrix_world = (Matrix.Translation(at) @ turn @ Matrix.Rotation(tilt, 4, "Y") @ Matrix.Scale(size, 4)
                              @ Matrix.Translation((-GRIP[0], 0, -GRIP[1])))
+        if place.get("flip"):  # opt-in: the handle at the right, the bowl at the left, for a man facing left
+            root.matrix_world = (Matrix.Translation(at) @ turn @ Matrix.Scale(-1, 4, (1, 0, 0)) @ Matrix.Rotation(tilt, 4, "Y")
+                                 @ Matrix.Scale(size, 4) @ Matrix.Translation((-GRIP[0], 0, -GRIP[1])))
         world = root.matrix_world
         heights = [-p[0] * math.sin(tilt) + p[1] * math.cos(tilt) for p in dish]
 
@@ -171,6 +174,9 @@ def build(textures, place):
             flight = math.sqrt(2 * max(height, 0.02) / G)
             if 0 <= fall < flight:
                 eye = start + Vector((0, 0, -0.5 * G * fall * fall)) + (camera - start).normalized() * 0.005
+                if spec.get("to"):  # opt-in: it falls to this point on the water
+                    u = fall / flight
+                    eye = Vector((start.x + (spec["to"][0] - start.x) * u, start.y + (spec["to"][1] - start.y) * u, eye.z))
                 for obj in (fill_obj, ink_obj):
                     obj.hide_render = False
                     obj.matrix_world = (Matrix.Translation(eye) @ Matrix.Rotation(yaw, 4, "Z")
@@ -178,6 +184,8 @@ def build(textures, place):
             elif fall >= flight:
                 since = fall - flight
                 land = Vector((start.x, start.y, water + 0.004))
+                if spec.get("to"):
+                    land = Vector((spec["to"][0], spec["to"][1], water + 0.02))
                 radius = (0.03 + 0.17 * (1 - math.exp(-2.4 * since))) * spec.get("size", 1.0)
                 fade = max(0.0, 1.0 - since / 1.6)
                 if fade > 0.02:

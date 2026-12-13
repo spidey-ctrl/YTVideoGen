@@ -11,6 +11,11 @@ OUTLINE = 9
 CENTRE_Y = 0.70
 BAND = (CENTRE_Y - 0.04, CENTRE_Y + 0.04)  # the share of the frame height the text covers
 MAX_WORDS = 3
+# On-screen text a Shot asks for: {"text": {"lines": [...], "from": seconds, "to": seconds}}, times in the Short.
+TITLE_SIZE = 230  # the ASS size, which is the height of one line of text
+TITLE_OUTLINE = 12
+TITLE_TOP = 80  # pixels from the frame's top to the first line's box
+TITLE_MARGIN = 120  # pixels kept clear at each side
 FIT = 0.96  # the widest a caption may be, as a share of the frame width
 
 
@@ -54,19 +59,43 @@ def too_wide(captions: list) -> list:
     return [text for _, _, text in captions if not fits(text)]
 
 
+def titles(shots: list) -> list:
+    """(start, end, lines) for each Shot that has on-screen text."""
+    return [(text["from"], text["to"], text["lines"]) for text in (shot.get("text") for shot in shots) if text]
+
+
+def title_box(lines: list) -> tuple:
+    """(left, top, right, bottom) a title covers at most, as shares of the frame."""
+    font = ImageFont.truetype(str(FONT_FILE), TITLE_SIZE)
+    # An ASS size is the font's line height, not its em, so the text is narrower than PIL draws it at that size.
+    half = max(font.getlength(line) for line in lines) / 2 * TITLE_SIZE / sum(font.getmetrics()) + TITLE_OUTLINE
+    return ((WIDTH / 2 - half) / WIDTH, (TITLE_TOP - TITLE_OUTLINE) / HEIGHT,
+            (WIDTH / 2 + half) / WIDTH, (TITLE_TOP + TITLE_SIZE * len(lines) + TITLE_OUTLINE) / HEIGHT)
+
+
+def title_fits(lines: list) -> bool:
+    return title_box(lines)[0] * WIDTH >= TITLE_MARGIN
+
+
 def _stamp(seconds: float) -> str:
     centiseconds = round(seconds * 100)
     minutes, centiseconds = divmod(centiseconds, 6000)
     return f"0:{minutes:02d}:{centiseconds / 100:05.2f}"
 
 
-def ass(captions: list) -> str:
-    """The captions as an ASS subtitle file."""
+def ass(captions: list, on_screen: list = ()) -> str:
+    """The captions, and the Shots' on-screen text, as an ASS subtitle file."""
     position = f"{{\\pos({WIDTH // 2},{round(HEIGHT * CENTRE_Y)})}}"
     events = "".join(
         f"Dialogue: 0,{_stamp(start)},{_stamp(end)},Caption,,0,0,0,,"
         f"{position}{text.replace('{', '(').replace('}', ')')}\n"
         for start, end, text in captions)
+    style = ""
+    if on_screen:
+        style = (f"\nStyle: Title,{FONT_NAME},{TITLE_SIZE},&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,"
+                 f"{TITLE_OUTLINE},0,8,0,0,0,1")
+        events += "".join(f"Dialogue: 0,{_stamp(start)},{_stamp(end)},Title,,0,0,0,,{{\\pos({WIDTH // 2},{TITLE_TOP})}}"
+                          + "\\N".join(lines) + "\n" for start, end, lines in on_screen)
     return f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {WIDTH}
@@ -75,7 +104,7 @@ WrapStyle: 2
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Caption,{FONT_NAME},{FONT_SIZE},&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,{OUTLINE},0,5,0,0,0,1
+Style: Caption,{FONT_NAME},{FONT_SIZE},&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,{OUTLINE},0,5,0,0,0,1{style}
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text

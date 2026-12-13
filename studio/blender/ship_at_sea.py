@@ -42,6 +42,13 @@ The sea level is z = 0 and the camera looks toward +y. Place settings (times in 
                           edge, behind the ship's hull; it hides the swell layers behind it
                 props     a list of {"item": "barrel" | "coil", "at": [x, y, z] (its foot), "size": 1.0}
                 rail_y    (deck) distance of the rail (default 3.4); the rail top is 1.0 above the deck
+                mirror    (opt-in) the oil as a mirror patch: {"u", "v", "w", "h": keys, its middle and size in pixels of a
+                          540 x 960 frame, "depth": metres from the camera (6.2: in front of every swell layer)}: smooth water
+                          with no wave lines, the sky's light and a warm tint, a soft ragged edge. A ship given "front": depth
+                          is drawn at that depth (it looks the same) so that it floats on the patch, with its reflection
+                wall      (opt-in) {"y": distance, "top": z}: a low stone harbour wall across the view
+                brighten  (opt-in) keys 0..1: the sky lightens
+                rigging.swing (opt-in) degrees the rigging sways
 It publishes empties updated every frame: <name>.ship (the ship's waterline middle), <name>.hand (the fist of the
 leaning sailor at the rail, for a jar), <name>.film (the middle of the patch), <name>.rail (the middle of the top
 of the rail: deck scene) and <name>.deck (the deck floor, where a man stands).
@@ -410,7 +417,7 @@ def build_flat(textures, place):
         spec = place.get("rigging", {})
         size = spec.get("size", 8.0)
         at = spec.get("at", (-2.2, rail_y + 0.6, deck_z + size * 0.5))
-        nolight(c.card(f"{name}_rigging", size, size, drawn("rigging"), location=tuple(at)))
+        rig_card = nolight(c.card(f"{name}_rigging", size, size, drawn("rigging"), location=tuple(at)))
 
     if scene == "hull":
         hull_y = float(place.get("hull_y", 4.0))
@@ -419,6 +426,19 @@ def build_flat(textures, place):
         nolight(c.mesh_object(f"{name}_hull", [(-20, hull_y, sea_z - 0.3), (20, hull_y, sea_z - 0.3), (20, hull_y, sea_z - 0.3 + hull_h),
                                               (-20, hull_y, sea_z - 0.3 + hull_h)], [(0, 1, 2, 3)], drawn("flat_hull", True),
                               uvs=[(0, 0), (40 / tile, 0), (40 / tile, 1), (0, 1)]))
+
+    if place.get("wall"):
+        top, wy = float(place["wall"]["top"]), float(place["wall"]["y"])
+        stone = drawn("stone", True)
+        nolight(c.mesh_object(f"{name}_wall_face", [(-9, wy, sea_z - 2.0), (9, wy, sea_z - 2.0), (9, wy, top), (-9, wy, top)], [(0, 1, 2, 3)], stone,
+                              uvs=[(-9 / 0.9, (sea_z - 2.0) / 0.9), (9 / 0.9, (sea_z - 2.0) / 0.9), (9 / 0.9, top / 0.9), (-9 / 0.9, top / 0.9)]))
+        for label, colour, lo, hi, out in (("cap_ink", "231d1a", -0.075, 0.075, 0.01), ("cap", "c9bfae", -0.055, 0.055, 0.02)):
+            nolight(c.mesh_object(f"{name}_wall_{label}", [(-9, wy - out, top + lo), (9, wy - out, top + lo), (9, wy - out, top + hi), (-9, wy - out, top + hi)],
+                                  [(0, 1, 2, 3)], c.flat_material(f"{name}_wall_{label}", colour)))
+    brighten = None
+    if "brighten" in place:
+        bright_mat = ws.glass_material(f"{name}_bright", 0.0, "f4f1e2")
+        brighten = (nolight(c.card(f"{name}_bright", 150.0, 75.0, bright_mat, location=(0, 69.0, 37.5 + sea_z - 0.6))), bright_mat)
 
     props = []
     for k, spec in enumerate(place.get("props") or []):
@@ -438,6 +458,36 @@ def build_flat(textures, place):
         ship_root = c.empty(f"{name}_ship_root")
         ship_card = nolight(c.mesh_object(f"{name}_ship", [(-w / 2, 0, z0), (w / 2, 0, z0), (w / 2, 0, z1), (-w / 2, 0, z1)], [(0, 1, 2, 3)],
                                           drawn(file), ship_root, uvs=[(0, 0), (1, 0), (1, 1), (0, 1)]))
+
+    mirror = place.get("mirror")
+    sheet = reflection = None
+    if mirror:
+        nx, ny = 200, 100
+        faces = [(j * nx + i, j * nx + i + 1, (j + 1) * nx + i + 1, (j + 1) * nx + i) for j in range(ny - 1) for i in range(nx - 1)]
+        px, pz = np.meshgrid(np.linspace(-1.12, 1.12, nx), np.linspace(-1.12, 1.12, ny))
+        colours = np.ones((nx * ny, 4), dtype=np.float32)
+        sheet = (ws._make(f"{name}_mirror", np.zeros((nx * ny, 3)), faces, ws.soft_glass_material(f"{name}_mirror_mat", "ffffff"), colours),
+                 px, pz, colours)
+        mat = sheet[0].data.materials[0]
+        nodes = mat.node_tree.nodes
+        mat.node_tree.links.new(next(n for n in nodes if n.type == "VERTEX_COLOR").outputs["Color"],
+                                next(n for n in nodes if n.type == "EMISSION").inputs["Color"])
+        if ship_card is not None and "front" in ship_spec:
+            file = "ship_storm" if (ship_spec.get("storm", weather == "storm")) else "ship"
+            faint = c.image_material(f"{name}_reflect", textures / f"ship_at_sea_{file}.png", flat=True)
+            tree = faint.node_tree
+            mix = next(n for n in tree.nodes if n.type == "MIX_SHADER")
+            tex = next(n for n in tree.nodes if n.type == "TEX_IMAGE")
+            less = tree.nodes.new("ShaderNodeMath")
+            less.operation = "MULTIPLY"
+            less.inputs[1].default_value = 0.2
+            tree.links.new(tex.outputs["Alpha"], less.inputs[0])
+            tree.links.new(less.outputs[0], mix.inputs["Fac"])
+            faint.surface_render_method = "BLENDED"
+            w, h = SHIP_W / SHIP_PX, SHIP_H / SHIP_PX
+            reflection = nolight(c.mesh_object(f"{name}_reflect", [(-w / 2, 0, 0), (w / 2, 0, 0), (w / 2, 0, -6.5), (-w / 2, 0, -6.5)], [(0, 1, 2, 3)],
+                                               faint, ship_root, uvs=[(0, (SHIP_H - SHIP_WATER) / SHIP_H), (1, (SHIP_H - SHIP_WATER) / SHIP_H),
+                                                                      (1, (SHIP_H - SHIP_WATER + 650) / SHIP_H), (0, (SHIP_H - SHIP_WATER + 650) / SHIP_H)]))
 
     # The oil: a glossy pale-gold oval low over the water.
     film = place.get("film")
@@ -473,11 +523,55 @@ def build_flat(textures, place):
             bob = 0.1 * size * math.sin(1.1 * t + 0.6)
             roll = math.radians(2.6) * math.sin(0.9 * t + 1.1)
             yaw = math.atan2(view["camera"].x - ship_at[0], -(view["camera"].y - ship_at[1]))
-            ship_root.matrix_world = (Matrix.Translation((ship_at[0], ship_at[1], sea_z + bob - 0.12 * size)) @ Matrix.Rotation(yaw, 4, "Z")
+            spot = Vector((ship_at[0], ship_at[1], sea_z + bob - 0.12 * size))
+            if "front" in ship_spec:  # drawn nearer along the line of sight: it looks the same, but lies over the patch
+                near = float(ship_spec["front"]) / (spot - view["camera"]).length
+                spot, size = view["camera"] + (spot - view["camera"]) * near, size * near
+            ship_root.matrix_world = (Matrix.Translation(spot) @ Matrix.Rotation(yaw, 4, "Z")
                                       @ Matrix.Rotation(roll, 4, "Y") @ Matrix.Scale(size, 4))
             marks["ship"].location = ship_root.matrix_world @ Vector((0, 0, 0))
             hx, hz = (SHIP_HAND[0] - SHIP_W / 2) / SHIP_PX, (SHIP_WATER - SHIP_HAND[1]) / SHIP_PX
             marks["hand"].location = ship_root.matrix_world @ Vector((hx, -0.01, hz))
+
+        if brighten is not None:
+            next(n for n in brighten[1].node_tree.nodes if n.type == "MIX_SHADER").inputs["Fac"].default_value = 0.6 * float(c.track(place["brighten"], t))
+        if scene == "deck" and place.get("rigging", {}).get("swing"):
+            rig_card.rotation_euler = (0, math.radians(float(place["rigging"]["swing"])) * math.sin(t * 3.0), 0)
+        if sheet is not None:
+            obj, px, pz, colours = sheet
+            u, v, w, h = (float(c.track(mirror[key], t)) for key in ("u", "v", "w", "h"))
+            obj.hide_render = w < 4 or h < 2
+            bpy.context.view_layer.update()
+            cam_obj = bpy.context.scene.camera
+            rot = cam_obj.matrix_world.to_3x3()
+            right, up, ahead = rot.col[0], rot.col[1], -rot.col[2]
+            f = 960.0 * cam_obj.data.lens / 36.0
+            depth = float(mirror.get("depth", 6.2))
+            unit = depth / f
+            middle = view["camera"] + ahead * depth + right * ((u - 270) * unit) - up * ((v - 480) * unit)
+            pts = (np.array(middle)[None, None, :] + px[..., None] * np.array(right) * (w / 2 * unit)
+                   + pz[..., None] * np.array(up) * (h / 2 * unit))
+            ws._push(obj, pts.reshape(-1, 3))
+            angle = np.arctan2(pz, px)
+            wobble = 1 + 0.035 * np.sin(angle * 5 + t) + 0.025 * np.sin(angle * 9 - 1.4 * t + 1.0) + 0.012 * np.sin(angle * 17)
+            alpha = 0.97 * (1 - ws.smooth(np.hypot(px, pz) / wobble, 0.88, 1.03))
+            far_colour, near_colour = ((212, 220, 222), (98, 134, 156)) if weather == "storm" else ((252, 242, 210), (140, 196, 226))
+            mix = ws.smooth(pz + 0.12 * np.sin(px * 7 + t), -0.8, 0.8)[..., None]
+            rgb_ = np.array(near_colour) * (1 - mix) + np.array(far_colour) * mix
+            # a few long soft bars of light lying flat on the glassy water
+            for bx_, bz_, lx_ in ((-0.35, 0.3, 0.42), (0.3, -0.12, 0.5), (-0.1, -0.5, 0.3)):
+                shine = (1 - ws.smooth(np.hypot((px - bx_ - 0.03 * math.sin(t * 2)) / lx_, (pz - bz_) / 0.05), 0.75, 1.1))[..., None]
+                rgb_ = rgb_ * (1 - 0.7 * shine) + np.array((250, 248, 232)) * 0.7 * shine
+            # and the darker reflections of the clouds, which only still water holds
+            for bx_, bz_, lx_ in ((0.15, 0.55, 0.55), (-0.3, -0.3, 0.45), (0.42, -0.55, 0.25)):
+                dim = (1 - ws.smooth(np.hypot((px - bx_ - 0.05 * math.sin(t * 1.7)) / lx_, (pz - bz_) / 0.075), 0.8, 1.1))[..., None]
+                rgb_ = rgb_ * (1 - 0.8 * dim) + np.array((76, 106, 130)) * 0.8 * dim
+            rgb_ = rgb_ * 0.9 + np.array((250, 214, 130)) * 0.1
+            s = rgb_ / 255.0
+            colours[:, :3] = np.where(s <= 0.04045, s / 12.92, ((s + 0.055) / 1.055) ** 2.4).reshape(-1, 3)
+            colours[:, 3] = alpha.ravel()
+            obj.data.color_attributes["Col"].data.foreach_set("color", colours.ravel())
+            obj.data.update()
 
         if patch is not None:
             radius = float(c.track(film.get("radius", 0.0), t))

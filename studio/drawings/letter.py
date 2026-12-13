@@ -130,6 +130,16 @@ def opened():
     return image
 
 
+def page(lines):
+    """The written page Franklin reads: big bold lines of squiggles, `lines` of them."""
+    w, h = SIZES["open"]
+    image, draw, rng = _sheet(w, h, 7)
+    for k in range(lines):
+        short = 150 if k == 6 else 0
+        _squiggle_line(draw, 80, w - 80 - short, 130 + k * 105, rng, height=40, width=13)
+    return image
+
+
 def printed():
     w, h = SIZES["printed"]
     image, draw, rng = _sheet(w, h, 9)
@@ -198,5 +208,5 @@ def inkpot():
 
 def draw(folder):
     for name, make in (("folded", folded), ("half", half), ("open", opened), ("printed", printed), ("quill", quill),
-                       ("inkpot", inkpot)):
+                       ("inkpot", inkpot), ("page_a", lambda: page(6)), ("page_b", lambda: page(7))):
         save(make(), folder / f"letter_{name}.png")

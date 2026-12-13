@@ -105,6 +105,25 @@ def board(number):
     return _board(number=number)
 
 
+def board_tall(number):
+    """The same board, much taller, with a numeral that fills it, on a short post."""
+    image = canvas(*SIZE)
+    shape(image, [(392, 1270), (508, 1270), (516, 1450), (504, 1478), (398, 1480), (386, 1450)], WOOD, 15, round_=False,
+          shade=WOOD_DARK, light=WOOD_LIGHT)
+    shape(image, [(340, 1478), (390, 1440), (450, 1462), (520, 1438), (570, 1478), (450, 1494)], (96, 130, 60, 255), 10)
+    l, t, r, b = 40, 40, 860, 1280
+    frame = [(l, t + 8), (l + 10, t), (r - 10, t), (r, t + 8), (r, b - 8), (r - 10, b), (l + 10, b), (l, b - 8)]
+    shape(image, frame, WOOD, 17, round_=False, shade=WOOD_DARK, light=WOOD_LIGHT)
+    f = 44
+    shape(image, [(l + f, t + f), (r - f, t + f), (r - f, b - f), (l + f, b - f)], FACE, 12, round_=False, shade=(24, 40, 44, 255),
+          light=FACE_LIGHT)
+    draw = ImageDraw.Draw(image)
+    for x, y in ((l + 22, t + 24), (r - 22, t + 24), (l + 22, b - 24), (r - 22, b - 24)):
+        draw.ellipse(box(x - 8, y - 8, x + 8, y + 8), fill=WOOD_DARK, outline=INK, width=4 * SS)
+    _numeral(image, number, (l + r) / 2 - (20 if number == 1 else 0), (t + b) / 2, {1: 820, 2: 800, 3: 800}[number], 108)
+    return image
+
+
 def squares():
     return _board(squares=True)
 
@@ -176,6 +195,7 @@ def dust():
 def draw(folder):
     for n in (1, 2, 3):
         save(board(n), folder / f"numeral_board_board_{n}.png")
+        save(board_tall(n), folder / f"numeral_board_board_{n}_tall.png")
     save(squares(), folder / "numeral_board_board_squares.png")
     save(slate(), folder / "numeral_board_slate.png")
     save(cross(), folder / "numeral_board_cross.png")

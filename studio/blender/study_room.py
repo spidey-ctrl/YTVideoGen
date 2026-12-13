@@ -20,6 +20,10 @@ The floor is z 0 and the camera looks toward +y. Place settings (times in second
               [px - 0.78, py - 0.48] to [px - 0.23, py - 0.48] while the platen goes down with it
     lamp      keys: 0..1 brightness of the window light (default 1)
 
+    plain     true (study): no bookshelves, books or chair: a bare wall, the window, the desk and the candle
+    pedestal  true: a slim wooden stand carries the candle where it is
+    no_desk   true: no desk either
+
 It publishes empties, updated every frame, for hands and for other assets (only those that the dressing has):
     <name>.desk_top  the middle of the desk's top       <name>.candle  the top of the candle
     <name>.lectern_top  the middle of the lectern's sloped top (its front edge is <name>.lectern_edge)
@@ -151,7 +155,7 @@ def _lamp(x, y, z, side, wall_mats):
     return flame
 
 
-def _desk_study(textures, rng, dx, dy, wood, mats):
+def _desk_study(textures, rng, dx, dy, wood, mats, plain=False):
     top_z = 0.76
     marks = {}
     w.inked_box("desk_top", (1.9, 0.9, 0.07), (dx, dy, top_z - 0.035), wood, bevel=0.012)
@@ -166,7 +170,7 @@ def _desk_study(textures, rng, dx, dy, wood, mats):
     # A leather inlay on the top, a stack of books and a pewter plate.
     leather = w.lit("desk_leather", "3a4a3a", rough=0.8, glow=0.15)
     w.inked_box("inlay", (1.4, 0.62, 0.012), (dx, dy - 0.02, top_z + 0.004), leather, bevel=0.004, ink=0.003)
-    for k, (bw, bd, bh) in enumerate(((0.34, 0.24, 0.07), (0.3, 0.22, 0.06), (0.26, 0.2, 0.05))):
+    for k, (bw, bd, bh) in enumerate(() if plain else ((0.34, 0.24, 0.07), (0.3, 0.22, 0.06), (0.26, 0.2, 0.05))):
         w.inked_box("stack", (bw, bd, bh), (dx + 0.6 + 0.02 * (k % 2), dy + 0.05, top_z + 0.05 + sum((0.07, 0.06, 0.05)[:k])),
                     c.flat_material(f"stack{k}", BOOK_COLOURS[k]), bevel=0.006, ink=0.004)
     marks["desk_top"] = (dx, dy, top_z)
@@ -184,15 +188,18 @@ def _study(textures, rng, place, wood, mats):
     wall_y = 2.8
     dx, dy = place.get("desk", (0.75, 1.5))
     # Shelves on the back wall, full of books.
-    for z in (0.12, 0.74, 1.36, 1.98):
+    plain = bool(place.get("plain"))
+    for z in (() if plain else (0.12, 0.74, 1.36, 1.98)):
         w.inked_box("shelf", (3.0, 0.34, 0.05), (-0.8, wall_y - 0.19, z), wood, bevel=0.008, ink=0.005)
         _books(rng, -2.25, 0.65, wall_y - 0.2, z + 0.025, mats)
-    for x in (-2.3, 0.7):
+    for x in (() if plain else (-2.3, 0.7)):
         w.inked_box("shelf_side", (0.06, 0.34, 2.3), (x, wall_y - 0.19, 1.15), wood, bevel=0.008, ink=0.005)
-    w.inked_box("shelf_top", (3.12, 0.38, 0.1), (-0.8, wall_y - 0.2, 2.32), wood, bevel=0.01, ink=0.005)
+    if not plain:
+        w.inked_box("shelf_top", (3.12, 0.38, 0.1), (-0.8, wall_y - 0.2, 2.32), wood, bevel=0.01, ink=0.005)
     patch = _window(textures, 1.9, 1.85, 0.95, 1.42, wall_y, "window", wood)
-    marks = _desk_study(textures, rng, dx, dy, wood, mats)
-    _chair(wood, dx, dy + 0.78)
+    marks = {"desk_top": (dx, dy, 0.76)} if place.get("no_desk") else _desk_study(textures, rng, dx, dy, wood, mats, plain)
+    if not plain:
+        _chair(wood, dx, dy + 0.78)
     stand = place.get("stand")
     if stand:  # a small round table that carries a candle in the foreground, away from the desk
         sx_, sy_ = stand
@@ -200,6 +207,9 @@ def _study(textures, rng, place, wood, mats):
         w.inked_box("stand_stem", (0.08, 0.08, 0.72), (sx_, sy_, 0.36), wood, bevel=0.01, ink=0.004)
         w.inked_box("stand_foot", (0.4, 0.4, 0.04), (sx_, sy_, 0.02), wood, bevel=0.01, ink=0.004)
     candle_at = Vector(place.get("candle", (dx - 0.62, dy - 0.05, 0.77)))
+    if place.get("pedestal"):
+        w.inked_box("pedestal", (0.09, 0.09, candle_at.z), (candle_at.x, candle_at.y, candle_at.z / 2), wood, bevel=0.01, ink=0.004)
+        w.inked_box("pedestal_top", (0.2, 0.2, 0.04), (candle_at.x, candle_at.y, candle_at.z - 0.02), wood, bevel=0.01, ink=0.004)
     flames = [(_candle(candle_at))]
     glow = _glow(candle_at)
     c.card("picture", 0.55, 0.7, w.flat("picture", textures / "study_room_panel.png"), location=(-2.9, wall_y - 0.03, 1.6)).visible_shadow = False

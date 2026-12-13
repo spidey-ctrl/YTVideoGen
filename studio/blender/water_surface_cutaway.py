@@ -655,3 +655,138 @@ def _top(place):
         return None
 
     return animate
+
+
+# ---- the mirror patch: oil on water, drawn as smooth water that reflects what stands behind it ----
+
+# Sky colours of a reflection, by the height of the reflected ray in degrees.
+MIRROR_SKY = ((0, (238, 234, 214)), (8, (222, 231, 228)), (22, (196, 218, 234)), (45, (170, 202, 228)), (90, (146, 184, 218)))
+
+
+def card_reflector(path, y, x_centre, width, z0, height, tint=None):
+    """An upright drawn card facing -Y, as a thing a mirror patch can reflect. tint mixes its colour with the water's."""
+    image = bpy.data.images.load(str(path), check_existing=True)
+    w, h = image.size
+    pixels = np.empty(w * h * 4, dtype=np.float32)
+    image.pixels.foreach_get(pixels)
+    return {"y": y, "x0": x_centre - width / 2, "width": width, "z0": z0, "height": height, "pixels": pixels.reshape(h, w, 4),
+            "tint": tint}
+
+
+class MirrorSheet:
+    """A grid lying just over the water. Where its mask is on, it shows what a flat mirror would: the reflected sky,
+    trees and hills, a little warm, with a soft edge and no outline. set() takes the camera and the mask."""
+
+    def __init__(self, name, x0, x1, y0, y1, nx=320, ny=260, z=0.037, warm=0.09, sky=MIRROR_SKY):
+        self.x, self.y = np.meshgrid(np.linspace(x0, x1, nx), np.linspace(y0, y1, ny))
+        self.z, self.warm, self.sky = z, warm, sky
+        faces = [(j * nx + i, j * nx + i + 1, (j + 1) * nx + i + 1, (j + 1) * nx + i) for j in range(ny - 1) for i in range(nx - 1)]
+        self.colours = np.zeros((nx * ny, 4), dtype=np.float32)
+        verts = np.stack([self.x, self.y, np.full_like(self.x, z)], axis=-1).reshape(-1, 3)
+        self.obj = _make(name, verts, faces, soft_glass_material(f"{name}_mirror", "ffffff"), self.colours)
+        material = self.obj.data.materials[0]
+        nodes = material.node_tree.nodes
+        emission = next(n for n in nodes if n.type == "EMISSION")
+        vertex = next(n for n in nodes if n.type == "VERTEX_COLOR")
+        material.node_tree.links.new(vertex.outputs["Color"], emission.inputs["Color"])
+
+    def colour(self, eye, reflectors, t):
+        """The sRGB colour (0..255) of the mirrored view at every point of the grid."""
+        dx, dy, dz = self.x - eye[0], self.y - eye[1], self.z - eye[2]  # the ray from the camera to the water
+        up = np.degrees(np.arctan2(-dz, np.hypot(dx, dy)))
+        out = np.stack([np.interp(up, [s[0] for s in self.sky], [s[1][i] for s in self.sky]) for i in range(3)], axis=-1)
+        # A very slow waver, so that the reflections are alive but the water stays smooth.
+        waver = 0.012 * np.sin(self.y * 9.0 + t * 2.2) + 0.008 * np.sin(self.x * 7.0 - t * 1.6)
+        for r in sorted(reflectors, key=lambda r: -r["y"]):
+            ahead = np.where(dy > 1e-3, (r["y"] - self.y) / np.where(dy > 1e-3, dy, 1.0), -1.0)
+            u = (self.x + ahead * dx + waver - r["x0"]) / r["width"]
+            v = (ahead * -dz - r["z0"]) / r["height"]
+            hit = (ahead > 0) & (u >= 0) & (u < 1) & (v >= 0) & (v < 1)
+            if not hit.any():
+                continue
+            h, w = r["pixels"].shape[:2]
+            texel = r["pixels"][(v[hit] * h).astype(int), (u[hit] * w).astype(int)]  # image rows run bottom up
+            colour = texel[:, :3] * 255.0
+            if r["tint"]:
+                colour = colour * (1 - r["tint"][1]) + np.array(r["tint"][0]) * r["tint"][1]
+            alpha = texel[:, 3:4]
+            out[hit] = out[hit] * (1 - alpha) + colour * alpha
+        return out
+
+    def set(self, eye, mask, reflectors=(), t=0.0, clouds=()):
+        show = mask.max() > 0.004
+        self.obj.hide_render = not show
+        if not show:
+            return
+        rgb_ = self.colour(eye, reflectors, t)
+        for cx, cy, rx, ry in clouds:  # a reflected cloud: a few soft white puffs lying on the mirror
+            for ox, oy, size in ((0.0, 0.0, 0.8), (-0.85, -0.2, 0.52), (0.82, -0.22, 0.56), (0.28, 0.55, 0.55), (-0.38, 0.45, 0.48)):
+                d = np.hypot((self.x - cx - ox * rx) / (rx * size), (self.y - cy - oy * ry) / (ry * size))
+                puff = 0.82 * (1 - smooth(d, 0.82, 1.08))[..., None]
+                rgb_ = rgb_ * (1 - puff) + np.array((252, 250, 244)) * puff
+        rgb_ = rgb_ * (1 - self.warm) + np.array((250, 214, 130)) * self.warm
+        s = np.clip(rgb_ / 255.0, 0, 1)
+        linear = np.where(s <= 0.04045, s / 12.92, ((s + 0.055) / 1.055) ** 2.4)
+        self.colours[:, :3] = linear.reshape(-1, 3)
+        self.colours[:, 3] = np.clip(mask, 0, 1).ravel() * 0.97
+        self.obj.data.color_attributes["Col"].data.foreach_set("color", self.colours.ravel())
+        self.obj.data.update()
+
+
+def mirror_mask(shapes, x, y, t, soft=0.16):
+    """Where a mirror patch lies, 0..1, on the grid points (x, y). shapes: a list, each one of
+    {"box": [x0, x1, y0, y1]} (each a number or keys), {"oval": [cx, cy, rx, ry]} (the same) or {"all": true}.
+    Every edge wanders a little, so that no patch is a drawn shape."""
+    ragged = 0.09 * np.sin(y * 3.7 + 0.8 * t) + 0.05 * np.sin(y * 8.3 + x * 2.0 + 1.0) + 0.07 * np.sin(x * 3.1 - 0.6 * t + 2.0)
+    mask = np.zeros_like(x, dtype=float)
+    for spec in shapes:
+        if spec.get("all"):
+            one = np.ones_like(mask)
+        elif "box" in spec:
+            x0, x1, y0, y1 = (float(c.track(v, t)) for v in spec["box"])
+            d = np.maximum(np.maximum(x0 - x, x - x1), np.maximum(y0 - y, y - y1)) + ragged
+            one = 1 - smooth(d, -soft, soft)
+        else:
+            cx, cy, rx, ry = (float(c.track(v, t)) for v in spec["oval"])
+            if min(rx, ry) <= 0.02:
+                continue
+            d = (np.hypot((x - cx) / rx, (y - cy) / ry) - 1) * min(rx, ry) + ragged
+            one = 1 - smooth(d, -soft, soft)
+        mask = np.maximum(mask, one)
+    return mask
+
+
+class Strokes:
+    """Bold ripple strokes on open water: short dark arcs, each with a pale crest beside it, that drift with the wind.
+    A mirror patch wipes them out. `where` maps (n, 2) unit randoms to water points."""
+
+    def __init__(self, name, homes, size=1.0, seed=7, dark="1f4660", pale="e4f2f8"):
+        rng = np.random.default_rng(seed)
+        n = len(homes)
+        self.home, self.size = np.asarray(homes, dtype=float), size
+        self.length = rng.uniform(0.22, 0.46, n) * size
+        self.offset, self.rate = rng.random(n), rng.uniform(0.3, 0.55, n)
+        self.n, self.points = n, 7
+        self.dark = Ribbons(f"{name}_stroke_dark", n, self.points, c.flat_material(f"{name}_stroke_dark", dark))
+        self.pale = Ribbons(f"{name}_stroke_pale", n, self.points, c.flat_material(f"{name}_stroke_pale", pale))
+
+    def set(self, t, wind, mask_at, drift=0.55):
+        s = np.linspace(-0.5, 0.5, self.points)
+        bow = 1 - (2 * s) ** 2
+        taper = bow ** 0.5
+        phase = (t * self.rate + self.offset) % 1.0
+        life = 0.55 + 0.45 * np.sin(math.pi * phase)
+        xc = self.home[:, 0] + wind[0] * (phase - 0.5) * drift
+        yc = self.home[:, 1] + wind[1] * (phase - 0.5) * drift
+        ends = np.maximum(mask_at(xc - self.length / 2, yc), mask_at(xc + self.length / 2, yc))
+        size = life * (np.maximum(mask_at(xc, yc), ends) < 0.12)
+        xk = xc[:, None] + s[None, :] * (self.length * size)[:, None]
+        arc = bow[None, :] * (0.055 * self.size * size)[:, None]
+        for ribbon, shift, thick in ((self.dark, 0.0, 0.05), (self.pale, 0.055, 0.032)):
+            v = np.empty((self.n, self.points, 2, 3))
+            v[..., 0] = xk[:, :, None]
+            half = (thick * self.size * size)[:, None] * taper[None, :] / 2
+            v[:, :, 0, 1] = yc[:, None] + arc + shift * self.size - half
+            v[:, :, 1, 1] = yc[:, None] + arc + shift * self.size + half
+            v[..., 2] = 0.0325 if shift else 0.031
+            ribbon.set(v)

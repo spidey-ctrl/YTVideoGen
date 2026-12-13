@@ -209,6 +209,10 @@ def _cane(textures, place):
     for obj in (drop, bead, stream, stream_ink, *[o for pair in ripples for o in pair]):
         obj.visible_shadow = False
     hold = place.get("hold", GRIP_AT) * scale
+    glint = None
+    if "glint" in place:
+        glint = c.card(f"{name}_glint", 0.09, 0.09, drawn("bamboo_cane_glint"))
+        glint.visible_shadow = False
 
     def animate(view):
         t, camera = view["t"], view["camera"]
@@ -244,7 +248,13 @@ def _cane(textures, place):
             fall = t - spec["at"]
             sideways = right * spec.get("sideways", 0.45) * (1 if axis.dot(right) >= 0 else -1) * (1 if abs(tilt) > 0.2 else 0.0)
 
+            goal = spec.get("to")  # opt-in: the pour is aimed at this point (to land farther off than it would fall)
+
             def along(tau):
+                if goal:
+                    u = tau / flight
+                    return Vector((mouth_pos.x + (goal[0] - mouth_pos.x) * u, mouth_pos.y + (goal[1] - mouth_pos.y) * u,
+                                   mouth_pos.z - 0.5 * G * tau * tau))
                 return mouth_pos + sideways * tau + Vector((0, 0, -0.5 * G * tau * tau))
 
             if 0 <= fall < flight:
@@ -290,6 +300,13 @@ def _cane(textures, place):
                             faces.append((2 * i, 2 * i + 1, 2 * j + 1, 2 * j))
                         _fill(obj, verts, faces)
                         obj.hide_render = False
+        if glint is not None:  # opt-in: a sparkle that blinks on the cork
+            top = foot_pos + axis * LENGTH * scale
+            since = t - float(place["glint"])
+            grow = max(0.0, math.sin(min(1.0, max(0.0, since / 0.7)) * math.pi)) * 3.0
+            glint.hide_render = grow < 0.05
+            glint.matrix_world = (Matrix.Translation(top + turn_toward(camera, top) * 0.05) @ Matrix.Rotation(yaw, 4, "Z")
+                                  @ Matrix.Rotation(since * 1.5, 4, "Y") @ Matrix.Scale(grow, 4))
         spot = place.get("cork_at")
         if spot is not None:
             # The cork that came out of the top, lying or held where the Shot says.

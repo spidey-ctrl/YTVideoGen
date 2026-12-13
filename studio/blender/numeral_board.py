@@ -10,6 +10,7 @@ Place settings (times in seconds from the start of the Shot; "keys" is one value
     crosses  a list of {"at": second, "u": 0..1 across the board face, "v": 0..1 up it, "size": 1.0}: a red cross
              stamped there at that second (it lands with a thump, the board jolts and dust puffs). With "squares",
              "u" is 0.2, 0.5 and 0.8 for the three squares
+    tall     true (numerals only): a tall board with a much bigger numeral, on a short post
     tilt     degrees: lean the whole board, clockwise in the picture (default 0)
 
 It publishes empties updated every frame: <name>.board (the middle of the face), <name>.edge_left and <name>.edge_right
@@ -27,6 +28,8 @@ PER_METRE = 1000.0
 CARD = (900, 1500)
 BOARD = (40, 50, 860, 700)  # the framed board in the card's pixels (left, top, right, bottom); y down
 FACE = (84, 94, 816, 656)   # its painted face
+TALL_BOARD = (40, 40, 860, 1280)
+TALL_FACE = (84, 84, 816, 1236)
 SLATE = (800, 560)
 SLATE_FACE = (52, 50, 748, 510)
 STAMP_SECONDS = 0.12
@@ -66,7 +69,8 @@ def build(textures, place):
         size = float(place.get("size", 1.0))
         px, py = SLATE if slate else CARD
         w, h = px / PER_METRE * size, py / PER_METRE * size
-        card.data.materials[0] = drawn("slate" if slate else f"board_{item}")
+        tall = bool(place.get("tall"))
+        card.data.materials[0] = drawn("slate" if slate else f"board_{item}_tall" if tall else f"board_{item}")
         for vertex, (u, v) in zip(card.data.vertices, ((0, 0), (1, 0), (1, 1), (0, 1))):
             vertex.co = ((u - 0.5) * w, 0, v * h)  # the foot is at the root's origin
         card.data.update()
@@ -86,8 +90,8 @@ def build(textures, place):
         def on_card(x, y):
             return Vector(((x / px - 0.5) * w, -0.01, (1 - y / py) * h))
 
-        l, t_, r, b = SLATE_FACE if slate else FACE
-        fl, ft, fr, fb = (0, 0, SLATE[0], SLATE[1]) if slate else BOARD
+        l, t_, r, b = SLATE_FACE if slate else TALL_FACE if tall else FACE
+        fl, ft, fr, fb = (0, 0, SLATE[0], SLATE[1]) if slate else TALL_BOARD if tall else BOARD
         marks["board"].location = root.matrix_world @ on_card((fl + fr) / 2, (ft + fb) / 2)
         marks["edge_left"].location = root.matrix_world @ on_card(fl, (ft + fb) / 2)
         marks["edge_right"].location = root.matrix_world @ on_card(fr, (ft + fb) / 2)

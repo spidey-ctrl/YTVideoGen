@@ -25,6 +25,7 @@ value or [[seconds, value], ...]):
                       cane, cuffs) works as in front view.
                   front_curl   front-on with tidy hair: it hangs close to the head and ends in curls, no flaps
                       (wind_a / wind_b and the side views use the same tidy hair)
+    true_coat   true: with side_left the side coat is mirrored too (buttons and waistcoat in front)
     lean, bob, tilt   keys: body lean to screen right, body lift, head tilt
     hands       {"left": keys, "right": keys}, screen left and right. Each value is a hand:
                 {"to": point | object name (e.g. "cane.grip") | "@preset", "pose": grip|cup|point|open|fist,
@@ -87,6 +88,11 @@ def _sideways(ctx, spec, seated):
             return
         kept["side"] = bool(direction)
         ctx["torso"].data.materials[0] = drawn("franklin_coat_side" if direction else "franklin_coat")
+        if place.get("true_coat"):  # opt-in: facing left, the coat is turned over too, so its front is in front
+            layer = ctx["torso"].data.uv_layers[0]
+            u0, u1 = (1.0, 0.0) if direction < 0 else (0.0, 1.0)
+            for loop, uv in zip(layer.data, ((u0, 0.0), (u1, 0.0), (u1, 1.0), (u0, 1.0))):
+                loop.uv = uv
         spec["shoulder_out"] = 0.0 if direction else base_out
         if base_legs:
             spec["legs"].update({"top_x": 0.02, "foot_x": 0.045} if direction else

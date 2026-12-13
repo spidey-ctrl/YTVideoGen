@@ -28,7 +28,7 @@ MOUTH = (110, 40, 44, 255)
 
 # Small turns only (see franklin): features of a round drawn head slide off it when it is turned far.
 FACINGS = {"front": 0, "right": 26, "left": -26, "profile_right": 40, "profile_left": -40}
-EXPRESSIONS = ["neutral", "listening", "intent", "surprised", "reading", "smile", "blink"]
+EXPRESSIONS = ["neutral", "listening", "intent", "surprised", "reading", "smile", "blink", "down"]
 CX, CY = 400, 500
 
 COSTUMES = {
@@ -298,11 +298,11 @@ def _bare_head(costume, facing):
 
 EYES = {"neutral": ("open", 0, 2, 0.0), "listening": ("open", 12, 0, 0.0), "intent": ("open", 0, 4, 0.22),
         "surprised": ("open", 0, 0, 0.0), "reading": ("open", 0, 11, 0.3), "smile": ("happy", 0, 0, 0),
-        "blink": ("shut", 0, 0, 0)}
+        "blink": ("shut", 0, 0, 0), "down": ("open", 0, 15, 0.0)}
 # Height of each brow end above the eye line: left outer, left inner, right inner, right outer.
 BROWS = {"neutral": (-88, -92, -92, -88), "listening": (-98, -108, -108, -98), "intent": (-84, -66, -66, -84),
          "surprised": (-128, -142, -142, -128), "reading": (-80, -82, -82, -80), "smile": (-98, -102, -102, -98),
-         "blink": (-88, -92, -92, -88)}
+         "blink": (-88, -92, -92, -88), "down": (-84, -88, -88, -84)}
 
 
 def _mouth(image, expression, mx, my, w):

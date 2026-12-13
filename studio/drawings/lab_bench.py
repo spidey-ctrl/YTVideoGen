@@ -54,6 +54,66 @@ def wall():
     return image
 
 
+def wall_plain():
+    """The same wall with the tall window only: no lamp, no slate, the dado low."""
+    image = Image.new("RGBA", (2048, 1024), WALL)
+    d = ImageDraw.Draw(image)
+    for x in range(0, 2048, 256):
+        d.ellipse([x + 40, 160, x + 220, 330], fill=(206, 214, 202, 255))
+        d.ellipse([x + 150, 420, x + 260, 520], fill=(194, 202, 190, 255))
+    for x in range(64, 2048, 192):  # tongue-and-groove panelling below a rail
+        d.line([(x, 690), (x, 1024)], fill=(62, 78, 72, 255), width=8)
+    d.rectangle([0, 660, 2048, 1024], outline=DADO, width=2)
+    under = Image.new("RGBA", image.size, (92, 108, 100, 255))
+    mask = Image.new("L", image.size, 0)
+    ImageDraw.Draw(mask).rectangle([0, 660, 2048, 1024], fill=255)
+    image.paste(under, mask=mask)
+    d = ImageDraw.Draw(image)
+    for x in range(64, 2048, 96):
+        d.line([(x, 690), (x, 1024)], fill=(62, 78, 72, 255), width=8)
+    d.rectangle([0, 644, 2048, 686], fill=(60, 76, 70, 255), outline=INK, width=6)
+    wx0, wy0, wx1, wy1 = 840, 130, 990, 600
+    d.rectangle([wx0 - 24, wy0 - 24, wx1 + 24, wy1 + 24], fill=FRAME, outline=INK, width=8)
+    d.rectangle([wx0, wy0, wx1, wy1], fill=(206, 226, 240, 255), outline=INK, width=8)
+    d.rectangle([wx0, (wy0 + wy1) // 2 - 10, wx1, (wy0 + wy1) // 2 + 10], fill=FRAME, outline=INK, width=6)
+    d.rectangle([(wx0 + wx1) // 2 - 8, wy0, (wx0 + wx1) // 2 + 8, wy1], fill=FRAME, outline=INK, width=6)
+    d.rectangle([wx0 - 40, wy1 + 24, wx1 + 40, wy1 + 52], fill=FRAME, outline=INK, width=8)
+    return image
+
+
+def lamp():
+    """A brass wall gas lamp with a glass globe and its flame."""
+    image = canvas(300, 420)
+    d = ImageDraw.Draw(image)
+    line(d, [(60, 400), (60, 320), (150, 320)], 26)
+    line(d, [(60, 400), (60, 320), (150, 320)], 12, BRASS)
+    shape(image, [(30, 372), (90, 372), (90, 416), (30, 416)], BRASS, 9, round_=False)
+    d = ImageDraw.Draw(image)
+    d.ellipse(box(76, 60, 224, 260), fill=(255, 244, 196, 255), outline=INK, width=9 * SS)
+    shape(image, [(150, 96), (182, 178), (150, 222), (118, 178)], (255, 178, 46, 255), 7)
+    shape(image, [(150, 140), (166, 188), (150, 208), (134, 188)], (255, 240, 170, 255), 0)
+    shape(image, [(112, 254), (188, 254), (176, 312), (124, 312)], BRASS, 10, round_=False, shade=(150, 108, 30, 255))
+    shape(image, [(116, 46), (184, 46), (196, 76), (104, 76)], BRASS, 9, round_=False)
+    return image
+
+
+def planks():
+    """512 x 512, tiles both ways: a scrubbed plank bench top."""
+    image = Image.new("RGBA", (512, 512), (156, 112, 72, 255))
+    d = ImageDraw.Draw(image)
+    rng = __import__("random").Random(6)
+    for k in range(4):
+        y = k * 128
+        d.rectangle([0, y, 512, y + 127], fill=[(156, 112, 72), (166, 120, 78), (148, 104, 66), (160, 116, 74)][k] + (255,))
+        for _ in range(9):
+            x, gy, length = rng.randrange(380), y + rng.randint(14, 112), rng.randint(60, 130)
+            d.line([(x, gy), (x + length, gy + rng.randint(-4, 4))], fill=(118, 80, 48, 255), width=4)
+        d.line([(0, y + 2), (512, y + 2)], fill=(70, 46, 28, 255), width=8)
+        x = rng.randrange(60, 450)
+        d.line([(x, y), (x, y + 128)], fill=(70, 46, 28, 255), width=6)
+    return image
+
+
 def dropper():
     """A glass pipette: a clear tube that narrows to a short blunt nozzle, pale oil inside, a brass collar and a round dark rubber bulb."""
     image = canvas(200, 520)
@@ -86,5 +146,8 @@ def jar():
 
 def draw(folder):
     wall().save(folder / "lab_bench_wall.png")
+    wall_plain().save(folder / "lab_bench_wall_plain.png")
+    save(lamp(), folder / "lab_bench_lamp.png")
+    planks().save(folder / "lab_bench_planks.png")
     save(dropper(), folder / "lab_bench_dropper.png")
     save(jar(), folder / "lab_bench_jar.png")

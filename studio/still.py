@@ -9,14 +9,29 @@ out/<id>/stills and touch nothing a run keeps.
 import argparse
 import json
 import shutil
+import subprocess
 import tempfile
 from pathlib import Path
 
 import soundfile
 
-from studio.config import OUT_DIR
+from studio import captions
+from studio.config import FPS, OUT_DIR, find_ffmpeg
 from studio.render import run_blender_script
 from studio.short import SHOT_SCRIPT, Failed, Run, read_json
+
+
+def burn_text(frame: Path, shot: dict, second: float, folder: Path) -> None:
+    """Draw the Shot's on-screen text on the frame, as the full render does, if it is up at that second."""
+    up = [(0, 1, lines) for start, end, lines in captions.titles([shot]) if start <= second < end]
+    if not up:
+        return
+    (folder / "text.ass").write_text(captions.ass([], up), encoding="utf-8")
+    (folder / "fonts").mkdir(exist_ok=True)
+    shutil.copy(captions.FONT_FILE, folder / "fonts")
+    subprocess.run([find_ffmpeg(), "-y", "-i", frame.name, "-vf", "ass=text.ass:fontsdir=fonts", "titled.png"],
+                   cwd=folder, check=True, capture_output=True)
+    (folder / "titled.png").replace(frame)
 
 
 def main() -> int:
@@ -37,11 +52,11 @@ def main() -> int:
     sound = soundfile.info(out / "voiceover.wav")
     run.seconds = sound.frames / sound.samplerate
     try:
-        planned = {shot["id"]: (shot, frames) for shot, _, frames in run.shot_frames(read_json(out / "words.json"))}
+        planned = {shot["id"]: (shot, start, frames) for shot, start, frames in run.shot_frames(read_json(out / "words.json"))}
         if args.shot not in planned:
             print(f"FAIL: no Shot {args.shot!r}")
             return 1
-        shot, frames = planned[args.shot]
+        shot, start, frames = planned[args.shot]
         index = round(min(1.0, max(0.0, args.at)) * (len(frames) - 1))
         job = {**run.job(shot, frames), "only": [index]}
     except Failed as failure:
@@ -59,6 +74,7 @@ def main() -> int:
         if code != 0 or not frame.is_file():
             print(f"FAIL: the still did not render; see {stills / 'render.log'}")
             return 1
+        burn_text(frame, shot, (start + index) / FPS, folder)
         target = stills / f"{args.shot}_{index + 1:04d}.png"
         shutil.copy(frame, target)
     print(target)

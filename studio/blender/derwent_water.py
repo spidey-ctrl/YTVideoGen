@@ -13,6 +13,12 @@ y = 100 to 170. Place settings (times in seconds from the start of the Shot):
     wind    keys: [x, y] unit direction the chop drifts (default [0, -1], toward the viewer)
     reeds   "all" (default), "far" (only the line along the far shore) or "none": which reeds to draw
 
+Opt-in (a Shot without them is unchanged):
+    shore_y     a natural pebble shore across the whole view, reaching out to this y with a ragged tufted edge; the
+                left bank, its foam line and the inked chop are left out, and the water beyond has soft ripple strokes
+    calm        a list of shapes (water_surface_cutaway.mirror_mask): a mirror patch reflecting sky and fells
+    cloud_shadows  true: soft shadows slide over the fells
+
 It publishes <name>.patch, an empty on the middle of the calm patch, for air_marks.
 """
 
@@ -130,34 +136,35 @@ def build(textures, place):
     sky_mat = c.image_material(f"{name}_sky_m", textures / "derwent_water_sky.png", flat=True)
     mirrors.append(_mirror(f"{name}_sky_mirror", 0, 300, 900, 160 - 225, 450, sky_mat))
 
-    # Pebble shore on the left, with a dark wet edge and grass banks behind.
     rng = random.Random(4)
-    ys = np.linspace(-8, 96, 70)
-    edge = shore_x(ys)
-    pebbles = _tiled(textures, "pebbles")
-    inner = edge - 6.5 - 0.05 * ys
-    verts, faces, uvs = [], [], []
-    for y, e, i in zip(ys, edge, inner):
-        verts += [(i, y, 0.02), (e, y, 0.01)]
-    for k in range(len(ys) - 1):
-        faces.append((2 * k, 2 * k + 1, 2 * k + 3, 2 * k + 2))
-    mesh_uvs = []
-    for k in range(len(ys) - 1):
-        for corner in (2 * k, 2 * k + 1, 2 * k + 3, 2 * k + 2):
-            mesh_uvs.append((verts[corner][0] / 1.4, verts[corner][1] / 1.4))
-    c.mesh_object(f"{name}_pebbles", verts, faces, pebbles, uvs=mesh_uvs).visible_shadow = False
-    # The shoreline: a band of wet dark stones that fades toward the water, then a thin pale foam line where the water meets it.
-    for label, colour, lo, hi, z in (("wet", "7c8a90", -0.09, 0.04, 0.012), ("foam", "d8e8ee", -0.015, 0.04, 0.014)):
-        strip = ws.Ribbons(f"{name}_{label}", 1, len(ys), c.flat_material(f"{name}_{label}", colour))
-        wv = np.empty((1, len(ys), 2, 3))
-        wv[0, :, 0, 0], wv[0, :, 1, 0] = edge + lo, edge + hi
-        wv[0, :, :, 1] = ys[:, None]
-        wv[0, :, :, 2] = z
-        strip.set(wv)
-    bank = c.flat_material(f"{name}_bank", "55783c")
-    grass = [(-600, -8, 0.4), (float(inner[0]), -8, 0.4)] + [(float(i - 0.2), float(y), 0.4 + 0.02 * float(y)) for y, i in zip(ys, inner)] \
-        + [(float(inner[-1]), 96, 2.0), (-600, 96, 2.0)]
-    c.mesh_object(f"{name}_bank", [(x, y, z) for x, y, z in grass], [tuple(range(len(grass)))], bank).visible_shadow = False
+    if place.get("shore_y") is None:
+        # Pebble shore on the left, with a dark wet edge and grass banks behind.
+        ys = np.linspace(-8, 96, 70)
+        edge = shore_x(ys)
+        pebbles = _tiled(textures, "pebbles")
+        inner = edge - 6.5 - 0.05 * ys
+        verts, faces, uvs = [], [], []
+        for y, e, i in zip(ys, edge, inner):
+            verts += [(i, y, 0.02), (e, y, 0.01)]
+        for k in range(len(ys) - 1):
+            faces.append((2 * k, 2 * k + 1, 2 * k + 3, 2 * k + 2))
+        mesh_uvs = []
+        for k in range(len(ys) - 1):
+            for corner in (2 * k, 2 * k + 1, 2 * k + 3, 2 * k + 2):
+                mesh_uvs.append((verts[corner][0] / 1.4, verts[corner][1] / 1.4))
+        c.mesh_object(f"{name}_pebbles", verts, faces, pebbles, uvs=mesh_uvs).visible_shadow = False
+        # The shoreline: a band of wet dark stones that fades toward the water, then a thin pale foam line where the water meets it.
+        for label, colour, lo, hi, z in (("wet", "7c8a90", -0.09, 0.04, 0.012), ("foam", "d8e8ee", -0.015, 0.04, 0.014)):
+            strip = ws.Ribbons(f"{name}_{label}", 1, len(ys), c.flat_material(f"{name}_{label}", colour))
+            wv = np.empty((1, len(ys), 2, 3))
+            wv[0, :, 0, 0], wv[0, :, 1, 0] = edge + lo, edge + hi
+            wv[0, :, :, 1] = ys[:, None]
+            wv[0, :, :, 2] = z
+            strip.set(wv)
+        bank = c.flat_material(f"{name}_bank", "55783c")
+        grass = [(-600, -8, 0.4), (float(inner[0]), -8, 0.4)] + [(float(i - 0.2), float(y), 0.4 + 0.02 * float(y)) for y, i in zip(ys, inner)] \
+            + [(float(inner[-1]), 96, 2.0), (-600, 96, 2.0)]
+        c.mesh_object(f"{name}_bank", [(x, y, z) for x, y, z in grass], [tuple(range(len(grass)))], bank).visible_shadow = False
 
     # Reeds: clumps by the shore, a bed out in the water, and a line along the far shore.
     reed_mats = [_cutout(textures, f"reeds_{i}") for i in range(3)]
@@ -171,6 +178,8 @@ def build(textures, place):
     for x, y, size in sorted(spots, key=lambda s: -s[1]):
         reed = rng.choice(reed_mats)
         keep = place.get("reeds", "all")
+        if place.get("shore_y") is not None and y <= 85:
+            continue
         if keep == "none" or (keep == "far" and y <= 85):
             continue
         card = c.card(f"{name}_reeds", size, size, reed, location=(x, y, size * 0.5 - 0.02))
@@ -223,6 +232,58 @@ def build(textures, place):
     ring_shine = ws.Ribbons(f"{name}_ring_shine", 1, rim + 1, ws.glass_material(f"{name}_ring_shine", 0.5, "fff6d0"))
     marker = c.empty(f"{name}.patch")
     view_y = float(place.get("viewer", [0.0, -3.5])[1])
+    shore_y = place.get("shore_y")
+    calm = place.get("calm")
+    strokes = mirror_sheet = None
+    shadows = []
+    if shore_y is not None:
+        shore_y = float(shore_y)
+        xs = np.linspace(-70, 60, 520)
+        edge_y = shore_y + 0.22 * np.sin(xs * 1.7) + 0.13 * np.sin(xs * 4.3 + 1.0) + 0.35 * np.sin(xs * 0.45 + 2.0)
+        tile = _tiled(textures, "pebbles")
+        for label, z, out, mat in (("wet", 0.014, 0.16, c.flat_material(f"{name}_wet_edge", "4f5a52")),
+                                   ("shingle", 0.016, 0.0, tile)):
+            verts, faces, uvs = [], [], []
+            for x, y in zip(xs, edge_y):
+                verts += [(x, -12.0, z), (x, y + out, z)]
+            for k in range(len(xs) - 1):
+                faces.append((2 * k, 2 * k + 2, 2 * k + 3, 2 * k + 1))
+                uvs += [(verts[i][0] / 1.4, verts[i][1] / 1.4) for i in (2 * k, 2 * k + 2, 2 * k + 3, 2 * k + 1)]
+            c.mesh_object(f"{name}_front_{label}", verts, faces, mat, uvs=uvs).visible_shadow = False
+        trng = np.random.default_rng(21)
+        tuft_n = 520
+        bx = trng.uniform(-30, 22, tuft_n)
+        by = np.interp(bx, xs, edge_y) - trng.uniform(0.05, 0.5, tuft_n) ** 1.0
+        for k, colour in enumerate(("4f6e2c", "87a24a")):
+            rib = ws.Ribbons(f"{name}_front_tuft{k}", tuft_n * 3, 3, c.flat_material(f"{name}_front_tuft{k}", colour))
+            v = np.zeros((tuft_n * 3, 3, 2, 3))
+            for b in range(3):
+                lean, tall = (b - 1) * 0.05, trng.uniform(0.07, 0.16, tuft_n) * (1.0 if k else 0.75)
+                for j, (u, width) in enumerate(((0.0, 0.018), (0.55, 0.011), (1.0, 0.001))):
+                    for side, sign in ((0, -1), (1, 1)):
+                        v[b::3, j, side] = np.stack([bx + (b - 1) * 0.025 + lean * u * u + sign * width, by - 0.002 * k,
+                                                     0.018 + tall * u], axis=1)
+            rib.set(v)
+        stroke_n = 420
+        d = np.exp(np.random.default_rng(8).uniform(math.log(0.3), math.log(70), stroke_n))
+        homes = np.stack([np.random.default_rng(9).uniform(-1, 1, stroke_n) * (3.0 + 0.7 * (d + shore_y - view_y)), shore_y + 0.5 + d], axis=1)
+        strokes = ws.Strokes(name, homes, 1.0, dark="3a627e", pale="cfe2ee")
+        strokes.length = strokes.length * (1 + 0.05 * (homes[:, 1] - shore_y))
+    if calm is not None:
+        mirror_sheet = ws.MirrorSheet(f"{name}_calm", -90.0, 90.0, shore_y + 0.3, 100.0, nx=420, ny=300, z=0.03,
+                                      sky=((0, (228, 228, 214)), (10, (206, 222, 232)), (40, (160, 196, 224)), (90, (126, 176, 214))))
+        reflectors = []
+        for index, (y, wide, high) in enumerate(((190, 640, 120), (150, 520, 88), (110, 420, 56))):
+            reflectors.append(ws.card_reflector(textures / f"derwent_water_fell_{index}.png", y, index * 37 - 40, wide,
+                                                high * 0.5 - high * 0.30 + 2 * index - high / 2, high, ((206, 224, 236), 0.74)))
+    if place.get("cloud_shadows"):
+        dark = ws.soft_glass_material(f"{name}_cloud_shadow", "0c1830")
+        for k, (x, z, rx, rz) in enumerate(((-34, 18, 22, 8), (8, 26, 30, 10), (46, 14, 18, 7))):
+            film = ws.SoftFilm(f"{name}_shadow{k}", 6, 40, "0c1830", 0.6, core=0.3)
+            a = np.linspace(0, math.tau, 40, endpoint=False)
+            u = np.linspace(0, 1, 7)[:, None]
+            film.set(np.stack([x + rx * u * np.cos(a), np.full((7, 40), 108.0), z + rz * u * np.sin(a)], axis=-1))
+            shadows.append(film)
 
     def animate(view):
         t = ws.clock(place, view)
@@ -285,6 +346,20 @@ def build(textures, place):
                 v[:, :, 0, 2] = s_lift + s_width
                 v[:, :, 1, 2] = s_lift - s_width
                 ribbon.set(v)
+
+        for k, film in enumerate(shadows):
+            film.obj.location.x = 16.0 * t + 2.0 * k
+        if strokes is not None:
+            for ribbon in (body, ink, cap):
+                ribbon.hide(True)
+
+            def mask_at(x, y):
+                return ws.mirror_mask(calm or [], x, y, t, 0.8)
+
+            strokes.set(t, wind, mask_at)
+        if mirror_sheet is not None:
+            eye = view["camera"]
+            mirror_sheet.set(eye, ws.mirror_mask(calm, mirror_sheet.x, mirror_sheet.y, t, 1.2), reflectors, t)
 
         have = radius > 0.3
         glass.hide(not have)

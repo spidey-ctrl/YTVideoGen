@@ -31,7 +31,7 @@ import common as c
 
 # Pixels in each drawing, and 2000 px to the metre.
 SIZES = {"folded": (520, 360), "half": (680, 600), "open": (680, 880), "printed": (680, 880), "quill": (200, 920),
-         "inkpot": (320, 700)}
+         "inkpot": (320, 700), "page_a": (680, 880), "page_b": (680, 880)}
 PER_METRE = 2000.0
 # Fractions of the card (from the left, from the bottom) where each held spot is.
 SPOTS = {"left": (0.0, 0.5), "right": (1.0, 0.5), "top": (0.5, 1.0), "bottom": (0.5, 0.0), "centre": (0.5, 0.5)}

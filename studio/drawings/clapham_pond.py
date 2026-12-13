@@ -83,6 +83,29 @@ def grass():
     return image
 
 
+def grass_soft():
+    """512 x 512, tiles both ways: the same green as grass(), with soft two-tone tufts and no ink."""
+    rng = random.Random(22)
+    image = Image.new("RGBA", (512, 512), (110, 150, 68, 255))
+    draw = ImageDraw.Draw(image)
+    for _ in range(46):
+        x, y, r = rng.randrange(512), rng.randrange(512), rng.randint(40, 90)
+        color = rng.choice([(100, 142, 62), (122, 162, 74), (106, 148, 66), (128, 168, 80)])
+        for dx in (-512, 0, 512):
+            for dy in (-512, 0, 512):
+                draw.ellipse([x + dx - r, y + dy - r * 0.6, x + dx + r, y + dy + r * 0.6], fill=color)
+    for _ in range(230):
+        x, y = rng.randrange(512), rng.randrange(512)
+        tone = rng.choice([(82, 122, 50), (90, 132, 54), (142, 180, 88)])
+        height = rng.randint(14, 26)
+        for dx in (-512, 0, 512):
+            for dy in (-512, 0, 512):
+                px, py = x + dx, y + dy
+                for k in (-1, 0, 1):
+                    draw.polygon([(px + k * 6 - 3, py), (px + k * 6 + 3, py), (px + k * 11, py - height + abs(k) * 6)], fill=tone)
+    return image
+
+
 def path():
     """512 x 512 tile of packed tan earth with flints and wheel ruts; tiles both ways."""
     rng = random.Random(23)
@@ -306,6 +329,7 @@ def draw(folder):
     sky().save(folder / "clapham_pond_sky.png")
     sky_wide().save(folder / "clapham_pond_sky_wide.png")
     grass().save(folder / "clapham_pond_grass.png")
+    grass_soft().save(folder / "clapham_pond_grass_soft.png")
     path().save(folder / "clapham_pond_path.png")
     for i in range(3):
         oak(i).save(folder / f"clapham_pond_oak_{i}.png")

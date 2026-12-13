@@ -341,7 +341,7 @@ class Run:
 
     def job(self, shot: dict, frames: list) -> dict:
         """Everything that decides how one Shot looks, apart from code and drawings."""
-        return {"shot": {k: v for k, v in shot.items() if k not in ("id", "from", "assets")},
+        return {"shot": {k: v for k, v in shot.items() if k not in ("id", "from", "assets", "text")},
                 "assets": self.assets_of(shot), "stage": self.shots.get("stage", {}), "frames": frames,
                 "scale": self.scale, "fps": FPS, "resolution": [WIDTH, HEIGHT]}
 
@@ -423,7 +423,16 @@ class Run:
                 shot, start, _ = [entry for entry in planned if entry[1] <= covered[0]][-1]
                 frame = self.out / "shots" / shot["id"] / f"frame_{covered[0] - start + 1:04d}.png"
                 problems.append(f"{text!r} covers eyes or mouth at {covered[0] / FPS:.2f}s, see {frame}")
-        self.write("captions.ass", captions.ass(shown).encode())
+        on_screen = captions.titles([shot for shot, _, _ in planned])
+        for start, end, lines in on_screen:
+            if not captions.title_fits(lines):
+                problems.append(f"on-screen text {' '.join(lines)!r} is wider than the margins allow")
+            left, high, right, low = captions.title_box(lines)
+            covered = [n for n in range(math.ceil(start * FPS), math.ceil(end * FPS))
+                       if any(box[1] < low and box[3] > high and box[0] < right and box[2] > left for box in faces.get(n, []))]
+            if covered:
+                problems.append(f"on-screen text {' '.join(lines)!r} covers eyes or mouth at {covered[0] / FPS:.2f}s")
+        self.write("captions.ass", captions.ass(shown, on_screen).encode())
         self.state["outputs"].append("captions.ass")
         self.verdict("captions", problems, count=len(shown))
 
@@ -530,7 +539,7 @@ class Run:
                 elif changed:
                     items.append((f"Shot {shot['id']}", "its look or timing changed, or frames are missing"))
 
-        shown = captions.ass(captions.timed(words)).encode()
+        shown = captions.ass(captions.timed(words), captions.titles([shot for shot, _, _ in planned])).encode()
         written = self.out / "captions.ass"
         if stale or not written.is_file() or written.read_bytes() != shown:
             items.append(("captions", "the words or their times changed"))

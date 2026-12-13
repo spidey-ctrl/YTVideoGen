@@ -42,6 +42,20 @@ start of the Shot):
     soft_chop  true: the chop crests are thin pale lines with no dark ink (for low close views, where inked crests
             would read as black wave strokes)
 
+Opt-in, for oil shown as a mirror patch (each leaves a Shot without it unchanged):
+    calm    a list of shapes (see water_surface_cutaway.mirror_mask): where the water is smooth and reflects the sky and
+            oaks. It brings bold ripple strokes over the rest of the water; `ripples` sets their {"size", "n", "speed"}
+    cloud   keys: [cx, cy, rx, ry] a cloud reflected in the mirror
+    calm_soft  how soft the mirror's edge is, in metres (default 0.16)
+    rim     "soft": a thin ragged earth-and-grass rim with tufts and pebbles, in place of the inked bank rings
+    soft_grass  true: the grass is drawn with soft tufts, not inked blades
+    no_path true: leave out the dirt path
+    pond_size [half width, half depth]: a bigger or smaller pond for this Shot
+    oaks    [{"at": [x, y], "size": 6, "file": 0, "sway": degrees}]: more oaks, which a mirror patch reflects
+    leaves.once true: a leaf crosses once and stays where it lands; leaves.spread_z: they fly at different heights;
+            leaves.float true: they lie flat on the water with their reflection under them
+    reeds.sway  metres the reed tips swing with the gusts
+
 It publishes <name>.patch (the middle of the calm patch, on the water) and <name>.pond (the middle of the pond).
 """
 
@@ -87,11 +101,57 @@ def _band(name, inner, outer, z, colour):
     return ring
 
 
+def _soft_rim(name):
+    """A thin ragged rim of earth and grass round the pond, with tufts and pebbles: no thick dark ring, no kerb."""
+    n = 180
+    angles = np.linspace(0, math.tau, n, endpoint=False)
+    rng = np.random.default_rng(31)
+    wobble = 1 + 0.012 * np.sin(angles * 11 + 1.0) + 0.009 * np.sin(angles * 23 + 2.0) + 0.006 * np.sin(angles * 47)
+
+    def ring(grow, rough=1.0):  # metres out from the water's edge
+        sx, sy = POND[2] + grow, POND[3] + grow
+        w = 1 + (wobble - 1) * rough
+        return np.stack([POND[0] + sx * w * np.cos(angles), POND[1] + sy * w * np.sin(angles)], axis=1)
+
+    _band(f"{name}_rim_grass", ring(0.16), ring(0.36, 2.2), 0.021, "6f8c40")
+    _band(f"{name}_rim_earth", ring(-0.03, 0.4), ring(0.21, 1.6), 0.022, "96804e")
+    _band(f"{name}_rim_wet", ring(-0.045, 0.4), ring(0.045, 0.8), 0.024, "6b5a38")
+    _band(f"{name}_rim_lit", ring(0.07, 1.0), ring(0.13, 1.3), 0.025, "b09a62")
+    count = 230
+    blades = 5
+    for k, colour in enumerate(("4f6e2c", "7c9c44")):
+        rib = ws.Ribbons(f"{name}_tuft{k}", count * blades, 3, c.flat_material(f"{name}_tuft{k}", colour))
+        a = rng.uniform(0, math.tau, count)
+        out = rng.uniform(0.17, 0.42, count)
+        bx = POND[0] + (POND[2] + out) * np.cos(a)
+        by = POND[1] + (POND[3] + out) * np.sin(a)
+        v = np.zeros((count * blades, 3, 2, 3))
+        for b in range(blades):
+            lean = (b - 2) * 0.035 + rng.uniform(-0.015, 0.015, count)
+            tall = rng.uniform(0.07, 0.15, count) * (1.0 if k else 0.8)
+            for j, (u, width) in enumerate(((0.0, 0.016), (0.55, 0.01), (1.0, 0.001))):
+                x = bx + (b - 2) * 0.018 + lean * u ** 2 * 2
+                for side, sign in ((0, -1), (1, 1)):
+                    v[b::blades, j, side] = np.stack([x + sign * width, by - 0.001 * k, 0.026 + tall * u], axis=1)
+        rib.set(v)
+    stone = c.flat_material(f"{name}_rim_stone", "b7ab90")
+    for k in range(46):
+        a = rng.uniform(0, math.tau)
+        out = rng.uniform(0.02, 0.2)
+        blob = c.cylinder(f"{name}_rim_pebble{k}", rng.uniform(0.022, 0.045), 0.016,
+                          (POND[0] + (POND[2] + out) * math.cos(a), POND[1] + (POND[3] + out) * math.sin(a), 0.032), stone, segments=8)
+        blob.visible_shadow = False
+
+
 def build(textures, place):
     global POND
     POND = DEFAULT_POND  # each Shot builds its own set; pond_at moves the water for this Shot only
     if place.get("pond_at"):
         POND = (float(place["pond_at"][0]), float(place["pond_at"][1]), POND[2], POND[3])
+    if place.get("pond_size"):
+        POND = (POND[0], POND[1], float(place["pond_size"][0]), float(place["pond_size"][1]))
+    calm = place.get("calm")
+    soft_rim = place.get("rim") == "soft"
     name = place.get("name", "pond")
     camera = bpy.context.scene.camera.data
     camera.clip_start, camera.clip_end = 0.1, 600.0
@@ -137,7 +197,7 @@ def build(textures, place):
             far.visible_shadow = False
 
     # Grass, with the path laid over it.
-    grass_mat = _tiled(textures, "grass")
+    grass_mat = _tiled(textures, "grass_soft" if place.get("soft_grass") else "grass")
     half = 140.0
     ground = c.mesh_object(f"{name}_ground", [(-half, -40, 0), (half, -40, 0), (half, 90, 0), (-half, 90, 0)], [(0, 1, 2, 3)],
                            grass_mat, uvs=[(-half / 2.4, -40 / 2.4), (half / 2.4, -40 / 2.4), (half / 2.4, 90 / 2.4),
@@ -151,14 +211,17 @@ def build(textures, place):
     width = np.linspace(1.5, 1.9, len(dense)) * (1 + 0.12 * np.sin(np.linspace(0, 9, len(dense))))
     left, right = dense - normals * width[:, None], dense + normals * width[:, None]
     verts, faces, uvs = [], [], []
+    if place.get("no_path"):
+        left, right, dense = left[:0], right[:0], dense[:0]
     for i, (a, b) in enumerate(zip(left, right)):
         verts += [(a[0], a[1], 0.012), (b[0], b[1], 0.012)]
     for i in range(len(dense) - 1):
         faces.append((2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2))
     for face in faces:
         uvs += [(verts[k][0] / 1.6, verts[k][1] / 1.6) for k in face]
-    c.mesh_object(f"{name}_path", verts, faces, _tiled(textures, "path"), uvs=uvs).visible_shadow = False
-    for side, pts in ((0, left), (1, right)):  # worn edges with an ink line
+    if faces:
+        c.mesh_object(f"{name}_path", verts, faces, _tiled(textures, "path"), uvs=uvs).visible_shadow = False
+    for side, pts in (((0, left), (1, right)) if faces else ()):  # worn edges with an ink line
         edge = ws.Ribbons(f"{name}_path_edge{side}", 1, len(pts), c.flat_material(f"{name}_path_edge{side}", "3a2c22"))
         v = np.empty((1, len(pts), 2, 3))
         v[0, :, 0, :2], v[0, :, 1, :2] = pts, pts + normals * (0.07 if side == 0 else -0.07)
@@ -167,12 +230,15 @@ def build(textures, place):
 
     # The pond: muddy bank, ink line, water, a pale sky reflection on the far side.
     n = 96
-    _band(f"{name}_bank_ink", _ring_ellipse(n, 1.04, 1.04), _ring_ellipse(n, 1.17, 1.17), 0.006, "2a2018")
-    _band(f"{name}_bank", _ring_ellipse(n, 1.07, 1.07), _ring_ellipse(n, 1.14, 1.14), 0.008, "7a6a3c")
-    _band(f"{name}_bank_lit", _ring_ellipse(n, 1.07, 1.07), _ring_ellipse(n, 1.1, 1.1), 0.010, "b49e5e")
+    if not soft_rim:
+     _band(f"{name}_bank_ink", _ring_ellipse(n, 1.04, 1.04), _ring_ellipse(n, 1.17, 1.17), 0.006, "2a2018")
+    if not soft_rim:
+     _band(f"{name}_bank", _ring_ellipse(n, 1.07, 1.07), _ring_ellipse(n, 1.14, 1.14), 0.008, "7a6a3c")
+    if not soft_rim:
+     _band(f"{name}_bank_lit", _ring_ellipse(n, 1.07, 1.07), _ring_ellipse(n, 1.1, 1.1), 0.010, "b49e5e")
     angles = np.linspace(0, math.tau, n, endpoint=False)
     water_ink = ws.Fans(f"{name}_water_ink", 1, n, c.flat_material(f"{name}_water_ink", "1a2a34"))
-    water = ws.Fans(f"{name}_water", 1, n, c.flat_material(f"{name}_water", "6e96a8"))
+    water = ws.Fans(f"{name}_water", 1, n, c.flat_material(f"{name}_water", "4f7d99" if calm is not None else "6e96a8"))
     rim = _ring_ellipse(n, 1.0, 1.0)
     ink_rim = _ring_ellipse(n, 1.035, 1.035)
     centre = np.array([[POND[0], POND[1], 0.02]])
@@ -186,6 +252,11 @@ def build(textures, place):
     v = np.empty((1, 40, 2, 3))
     v[0, :, 0, :2], v[0, :, 1, :2], v[0, :, :, 2] = sheen_outer, sheen_inner, 0.023
     sheen.set(v)
+    if calm is not None or soft_rim:
+        sheen.hide()
+    if soft_rim:
+        water_ink.hide()
+        _soft_rim(name)
 
     # Oaks, gorse and houses as upright drawn cards (their foot is the card's bottom edge).
     def stand(label, file, x, y, width, height, lift=0.0):
@@ -199,6 +270,11 @@ def build(textures, place):
                                                 (0.5, 24.0, 10.0, "oak_1"), (-14.0, 26.0, 10.0, "oak_0"))):
             if k not in place.get("skip_oaks", ()):
                 stand(f"oak{k}", file, x, y, size, size)
+    extra_oaks = []
+    for k, spec_o in enumerate(place.get("oaks", ())):
+        size = float(spec_o.get("size", 6.0))
+        file = f"oak_{int(spec_o.get('file', 0))}"
+        extra_oaks.append((stand(f"more_oak{k}", file, *spec_o["at"], size, size), spec_o, file))
     for k, (x, y, size, file) in enumerate(() if far_stuff != "all" else ((-2.0, 0.6, 1.5, "gorse_0"), (5.8, 3.4, 1.9, "gorse_1"), (-4.4, 11.0, 1.4, "gorse_1"),
                                             (5.6, 12.2, 1.2, "gorse_0"), (-1.2, 15.0, 1.5, "gorse_1"), (8.2, 7.0, 1.3, "gorse_0"),
                                             (-8.0, 7.0, 1.6, "gorse_0"), (11.0, 14.0, 1.8, "gorse_1"))):
@@ -296,6 +372,7 @@ def build(textures, place):
             px, py = POND[0] + POND[2] * r_ * math.cos(a_), POND[1] + POND[3] * r_ * math.sin(a_)
             c.cylinder(f"{name}_rise_stone{kk}", 0.05 + 0.04 * crumbs.random(), 0.04, (px, py, 0.012 + height * 0.95), c.flat_material(f"{name}_rise_stone{kk}", "5a4a38"), segments=8).visible_shadow = False
 
+    swaying = []
     reed_spec = place.get("reeds")
     if reed_spec:
         # A rim of tall grass and reeds: tapering curved blades in two crossing planes, so that they read from any side,
@@ -311,8 +388,9 @@ def build(textures, place):
         bh = hmax * rr.uniform(0.35, 1.0, count) * edge
         lean = rr.uniform(0.04, 0.2, count) * hmax * float(reed_spec.get("lean", 1.0))
         u = np.linspace(0, 1, pts_n)
+        edge_colour, fills = ("56682c", ("8c9c44", "a8ac52")) if place.get("soft_grass") else ("2c3a1c", ("5e7a32", "6f8a3c"))
         for plane in (0, 1):
-            for ink, (grow, colour, lift) in enumerate(((1.7, "2c3a1c", 0.0), (1.0, ("5e7a32", "6f8a3c")[plane], 0.001))):
+            for ink, (grow, colour, lift) in enumerate(((1.7, edge_colour, 0.0), (1.0, fills[plane], 0.001))):
                 rib = ws.Ribbons(f"{name}_reed{plane}{ink}", count, pts_n, c.flat_material(f"{name}_reed{plane}{ink}", colour))
                 v = np.zeros((count, pts_n, 2, 3))
                 width = 0.012 * (1 - u) ** 0.7 * grow
@@ -326,6 +404,8 @@ def build(textures, place):
                         v[:, :, side, 0] = bx[:, None] + along * 0.5 + lift
                         v[:, :, side, 1] = by[:, None] + sgn * width[None, :]
                 rib.set(v)
+                if reed_spec.get("sway"):
+                    swaying.append((rib, v.copy(), bh, u))
 
     film_spec = place.get("film")
     if film_spec:
@@ -368,7 +448,7 @@ def build(textures, place):
             c.cylinder(f"{name}_dot{k}", r_, r_ * 0.9, (dx_, dot_spec["at"][1] - 0.002, 0.039), dot_gold, segments=14).visible_shadow = False
 
     leaf_spec = place.get("leaves")
-    leaf_cards = []
+    leaf_cards, under = [], {}
     if leaf_spec:
         lrng = random.Random(int(leaf_spec.get("seed", 1)))
         leaf_mat = c.image_material(f"{name}_leaf", textures / "clapham_pond_leaf.png", flat=True)
@@ -376,6 +456,34 @@ def build(textures, place):
             card = c.card(f"{name}_leaf{k}", 1.0, 1.0, leaf_mat)
             card.visible_shadow = False
             leaf_cards.append((card, lrng.random(), lrng.uniform(0.7, 1.3), lrng.random(), lrng.uniform(-1, 1)))
+            if leaf_spec.get("float"):
+                shade = c.image_material(f"{name}_leaf_under", textures / "clapham_pond_leaf.png", flat=True, strength=0.25)
+                under[k] = c.card(f"{name}_leaf_under{k}", 1.0, 1.0, shade)
+                under[k].visible_shadow = False
+
+    mirror_sheet = strokes = None
+    if calm is not None:
+        ripple = place.get("ripples", {})
+        count = int(ripple.get("n", 420))
+        srng = np.random.default_rng(int(ripple.get("seed", 17)))
+        # Spread evenly over the pond: a jittered sunflower pattern.
+        k = np.arange(count) + 0.5
+        rr = np.sqrt(k / count) * 0.93
+        th = k * 2.39996 + srng.uniform(-0.25, 0.25, count)
+        homes = np.stack([POND[0] + POND[2] * rr * np.cos(th), POND[1] + POND[3] * rr * np.sin(th)], axis=1)
+        strokes = ws.Strokes(name, homes, float(ripple.get("size", 1.0)))
+        mirror_sheet = ws.MirrorSheet(f"{name}_calm", POND[0] - POND[2], POND[0] + POND[2], POND[1] - POND[3], POND[1] + POND[3])
+        sides = ((-7.5, 7.0, 9.0, 0), (8.6, 6.0, 8.6, 1), (-3.0, 15.0, 8.5, 2), (4.5, 13.5, 7.5, 0), (10.0, 19.0, 9.5, 2),
+                 (-9.0, 19.0, 9.0, 1), (0.5, 24.0, 10.0, 1), (-14.0, 26.0, 10.0, 0))
+        stood = [(x, y, size, f) for k_, (x, y, size, f) in enumerate(sides)
+                 if place.get("trees", "all") == "all" and k_ not in place.get("skip_oaks", ())]
+        stood += [(*o["at"], float(o.get("size", 6.0)), int(o.get("file", 0))) for o in place.get("oaks", ())]
+        reflectors = [ws.card_reflector(textures / f"clapham_pond_oak_{f}.png", y, x, size, 0.0, size, ((88, 118, 138), 0.22))
+                      for x, y, size, f in stood]
+        if far_stuff != "none":
+            reflectors += [ws.card_reflector(textures / "clapham_pond_treeline.png", 41.0, x, 60.0, 0.0, 9.4, ((140, 160, 170), 0.3))
+                           for x in (-60.0, 0.0, 60.0)]
+        inside = 1 - ws.smooth(np.hypot((mirror_sheet.x - POND[0]) / POND[2], (mirror_sheet.y - POND[1]) / POND[3]), 0.965, 0.995)
 
     dusk_mat = dusk_card = None
     if place.get("dusk") is not None:
@@ -423,7 +531,29 @@ def build(textures, place):
         deep = 0.07 * size
         xk = xc[:, None] + s[None, :] * run[:, None]
         soft = bool(place.get("soft_chop"))
-        crest_ink.hide(soft)
+        crest_ink.hide(soft or calm is not None)
+        if calm is not None:  # the bold strokes and the mirror patch take the place of the little crests
+            size, run, high, deep = size * 0, run * 0, high * 0, deep * 0
+            xk = xc[:, None] + s[None, :] * run[:, None]
+
+            def mask_at(x, y):
+                return ws.mirror_mask(calm, x, y, t, float(place.get("calm_soft", 0.16)))
+
+            strokes.set(t * float(place.get("ripples", {}).get("speed", 1.0)), wind, mask_at)
+            clouds = [c.track(place["cloud"], t)] if "cloud" in place else []
+            mirror_sheet.set(view["camera"], mask_at(mirror_sheet.x, mirror_sheet.y) * inside, reflectors, t, clouds)
+            crest.hide(True)
+        for rib, rest, tall, along in swaying:
+            moved = rest.copy()
+            gust = 0.6 * math.sin(t * 5.0) + 0.4 * math.sin(t * 8.3 + 1.0)
+            moved[:, :, :, 0] += (float(reed_spec["sway"]) * (1 + gust) * along[None, :] ** 2 * tall[:, None] / max(tall.max(), 1e-6))[:, :, None]
+            rib.set(moved)
+        for card_, spec_o, _ in extra_oaks:
+            if spec_o.get("sway"):
+                lean = math.radians(float(spec_o["sway"])) * (0.6 + 0.4 * math.sin(t * 4.3 + spec_o["at"][0]))
+                size_o = float(spec_o.get("size", 6.0))
+                foot = Matrix.Translation((spec_o["at"][0], spec_o["at"][1], 0.0))
+                card_.matrix_world = foot @ Matrix.Rotation(lean, 4, "Y") @ Matrix.Translation((0, 0, size_o / 2))
         for ribbon, grow, lift in ((crest_ink, 1.5, 0.0), (crest, 0.4 if soft else 0.7, 0.003)):
             vv = np.empty((crest_n, points, 2, 3))
             vv[:, :, :, 0] = xk[:, :, None]
@@ -466,15 +596,30 @@ def build(textures, place):
         for k, (card, phase, spd, hop, spin) in enumerate(leaf_cards):
             x0, x1 = leaf_spec.get("x", (-4.0, 6.0))
             y0, y1 = leaf_spec.get("y", (4.0, 7.0))
-            u = (leaf_spec.get("phase", phase) + t * leaf_spec.get("speed", 1.4) * spd / (x1 - x0)) % 1.0
+            u = leaf_spec.get("phase", phase) + t * leaf_spec.get("speed", 1.4) * spd / (x1 - x0)
+            if leaf_spec.get("once"):  # one crossing: they start in a loose flock and stop where they land
+                u = min(phase * 0.45 + t * leaf_spec.get("speed", 1.4) * spd / (x1 - x0), 0.8 + 0.2 * ((k * 0.61) % 1.0))
+            else:
+                u %= 1.0
             lx = x0 + (x1 - x0) * u
             ly = y0 + (y1 - y0) * ((k * 0.37 + 0.1) % 1.0)
             lz = 0.04 + leaf_spec.get("lift", 0.0) + 0.16 * abs(math.sin(t * 3.0 * spd + hop * 6))
+            if leaf_spec.get("spread_z"):
+                lz += leaf_spec["spread_z"] * ((k * 0.53 + 0.2) % 1.0)
+            if leaf_spec.get("once"):  # comes to rest on the ground
+                settle = float(ws.smooth(u, 0.55, 0.8))
+                lz = lz * (1 - settle) + 0.05 * settle
+                spin *= 1 - settle
             size_l = leaf_spec.get("size", 0.16)
             cam = view["camera"]
             yawl = math.atan2(cam.x - lx, -(cam.y - ly))
             card.matrix_world = (Matrix.Translation((lx, ly, lz)) @ Matrix.Rotation(yawl, 4, "Z")
                                  @ Matrix.Rotation(t * 5.0 * spin + hop * 6, 4, "Y") @ Matrix.Scale(size_l, 4))
+            if leaf_spec.get("float"):  # flat on the water, turning slowly, with its reflection under it
+                flat = Matrix.Rotation(0.5 + t * 0.5 * spin, 4, "Z") @ Matrix.Rotation(math.radians(-90), 4, "X")
+                lx = x0 + (x1 - x0) * u
+                card.matrix_world = Matrix.Translation((lx, ly, 0.075)) @ flat @ Matrix.Scale(size_l, 4)
+                under[k].matrix_world = Matrix.Translation((lx + 0.02, ly - 0.07, 0.048)) @ flat @ Matrix.Scale(size_l, 4)
         if dusk_card is not None:
             amount = float(c.track(place.get("dusk", 0.0), t))
             next(n_ for n_ in dusk_mat.node_tree.nodes if n_.type == "MIX_SHADER").inputs["Fac"].default_value = 0.34 * amount
