@@ -147,3 +147,58 @@ Every fist-only Shot now shows a person with at least head, shoulder and torso, 
 - Franklin side view holding a teaspoon (s17), a cane top with a bold cork (s20, s26) at a larger scale: the cane or spoon may need `scale`.
 - Hooded cloaks (dropped in s36). The vertical bank strip (s35, s37). The smoothing patch around the ship (s7, s10) and the thin pale film that is not an outlined oval or a rigid stick (s33, s34, s15, s37, s38, s40).
 - s9: both fists on the jar plus the rail and the sea inside one frame with no hull wall.
+
+# Retry 2 (last Shot plan retry, after the r5 stills review) - Director
+
+Ids, words, start/end times and coverage unchanged. script.json and claims.json untouched. s1, s3, s12, s18, s19, s20 untouched. No new asset is needed. Where a drawing had failed twice, the staging was swapped for a simpler one.
+
+## Shared drawing fixes (Builder, once, all opt-in so the six passing Shots do not move)
+1. Oil is a mirror patch: no ripple strokes inside, faint warm tint, reflected sky/trees, soft edge; bold ripple strokes outside. No outline, gold streak, ring or blob. Needed on clapham_pond, derwent_water, ship_at_sea and the lab tray. It must move or grow visibly. Used by nearly every water Shot.
+2. Pond and lake edges: a thin soft earth-and-grass or ragged pebble rim. No thick black wedge, no grey kerb, no black-edged white wedges.
+3. No water-level cameras. Water Shots are seen from above with a rim, tree or leaf for scale.
+4. Hands: cuff on the arm side of the fist (several side-view and gentleman gloves are reversed), sleeve continuous from the shoulder.
+5. Gentleman: coat opaque, legs behind the coat. Chest-up crops keep arms out of frame.
+6. Grass foreground: replace the black block stamps with soft tufts.
+7. Wind reads through large leaves and bent reeds, not hair or neck-cloth.
+8. Supply two stills per Shot and check that the change between them is visible.
+
+## Per failing Shot
+- s33: raised view of the right bank; rippled pond, thin mirror strip crushed at his feet; no pour.
+- s34: high view of the whole pond turned mirror, Franklin tiny (no longer the mirror image of s33).
+- s2: high whole-pond view; mirror patch blown right; no person.
+- s35: raised close view of the right rim; crescent and piling leaves.
+- s4: Builder only, plus cross moved to the board corner; keep the board 60 px from the edge.
+- s5: bigger ship, mirror patch beside it; sailor and jar dropped.
+- s6: whole bishop, empty hands, large boat.
+- s36: chest-up two-shot, one arm only (bishop with flask).
+- s7: storm wide with no people or pour; mirror patch in the foreground, tiny ship.
+- s8: captain chest-up, no jar.
+- s9: pulled back; jar rests on the rail, one short arm, sea above the rail.
+- s10: ship large inside a wide mirror patch.
+- s11: Builder only (pond edge, torso and lappets).
+- s13: whole side-view Franklin, big leaves flying past.
+- s14: high whole pond; mirror squeezed to the right rim.
+- s15: raised view so the landing is above the caption line.
+- s37: oak, reeds and flying leaves only.
+- s16: same view; mirror front instead of a pale banded lid.
+- s38: far shore with an oak reflected.
+- s17: waist-up, spoon over water only.
+- s21: two friends, whole figures spaced apart, no pour.
+- s39: Builder only, with a mirror patch in place of the glint.
+- s22: Farish chest-up, no hands, head turns.
+- s23: Farish close behind the desk, hands hidden, letter on the desk above the caption line.
+- s24: Builder only (large board and numeral as s19), cross moved to the corner.
+- s40: raised view, push in on the mirror.
+- s25: whole side-view Franklin with spoon, wide calm pond behind.
+- s26: Franklin chest-up puzzled, no hands or cane; set now clapham_pond.
+- s27: one leaf on mirror water.
+- s28: Rayleigh chest-up with slate, no hands.
+- s29: tray insert from above, film spreads; no person.
+- s41: the s12 view at dusk, empty.
+- s30: the s20 stance at dusk; post and board removed.
+- s31: full-length cane tip at the water, mirror opening; no string or ring.
+- s32: chest-up holding the written page; no quill, no cane.
+- s42: Franklin holds the cane beside the oak over the mirror pond (no unheld cane anywhere).
+
+## Note
+Front-on Franklin Shots are s1, s11, s18, s26 (still four). The hero cane is not in s32.
