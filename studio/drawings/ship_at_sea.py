@@ -124,7 +124,7 @@ def _sail(image, x0, x1, ytop, ybot, bulge):
                 fill=CANVAS_SHADE, outline=INK, width=3 * SS)  # a patch
 
 
-def ship(storm, afloat=False):
+def ship(storm, afloat=False, crew=True):
     image = canvas(1400, 1100)
     draw = ImageDraw.Draw(image)
     deck = 650
@@ -187,6 +187,8 @@ def ship(storm, afloat=False):
     flag = [(640, 112), (760, 128), (640, 150)]
     shape(image, flag, (200, 56, 52, 255), 7, round_=False)
     # small sailors along the deck (the near rail is at y 640); the third one leans out with his arm out
+    if not crew:
+        return image
     d = ImageDraw.Draw(image)
     shirts = ((52, 82, 150, 255), (190, 58, 52, 255), (240, 238, 232, 255), (52, 82, 150, 255), (190, 58, 52, 255))
     caps = ((190, 58, 52, 255), (52, 82, 150, 255), (190, 58, 52, 255), (232, 232, 228, 255), (52, 82, 150, 255))
@@ -198,9 +200,9 @@ def ship(storm, afloat=False):
     return image
 
 
-def ship_afloat():
+def ship_afloat(crew=True):
     """The storm ship under full lower sails, cut along a wavy waterline so that it sits in the water."""
-    image = ship(True, afloat=True)
+    image = ship(True, afloat=True, crew=crew)
     water = [(x, SHIP_AFLOAT + 5 * math.sin(x / 47) + 3 * math.sin(x / 19)) for x in range(0, 1401, 10)]
     ImageDraw.Draw(image).polygon(pts(water + [(1400, 1100), (0, 1100)]), fill=(0, 0, 0, 0))
     line(ImageDraw.Draw(image), [p for p in water if 205 <= p[0] <= 1085], 9)
@@ -239,6 +241,54 @@ def boat():
     for x in (150, 280):  # thwarts
         line(d, [(x, 100), (x, 116)], 9)
     line(d, [(250, 100), (390, 32)], 7, WOOD_DARK)  # an oar resting
+    return image
+
+
+def boat_afloat():
+    """The rowing boat cut along a wavy waterline, with a few strokes of water and its reflection under it."""
+    hull = boat()
+    wide, high = hull.size
+    water = [(x, 172 + 4 * math.sin(x / 31) + 2 * math.sin(x / 13)) for x in range(0, 501, 10)]
+    ImageDraw.Draw(hull).polygon(pts(water + [(500, 240), (0, 240)]), fill=(0, 0, 0, 0))
+    line(ImageDraw.Draw(hull), [p for p in water if 78 <= p[0] <= 422], 9)
+    image = canvas(500, 320)
+    under = hull.crop((0, 0, wide, 172 * SS)).transpose(Image.Transpose.FLIP_TOP_BOTTOM)
+    under.putalpha(under.getchannel("A").point(lambda a: a * 2 // 5))
+    under = under.crop((0, 0, wide, 108 * SS))
+    image.alpha_composite(under, (0, 176 * SS))
+    for y in (196, 222, 250):  # ripples break the reflection
+        ImageDraw.Draw(image).rectangle(box(0, y, 500, y + 7), fill=(0, 0, 0, 0))
+    image.alpha_composite(hull, (0, 0))
+    draw = ImageDraw.Draw(image)
+    for x0, x1, y in ((30, 130, 182), (370, 480, 180), (150, 330, 192), (90, 200, 238), (300, 420, 266)):
+        line(draw, [(x0, y), (x1, y)], 5, (226, 244, 248, 255))
+    return image
+
+
+def rail_open():
+    """1080x1920, a whole 540 x 960 frame: the ship's top rail from the left edge to an opening at the middle, a
+    stanchion head standing on it, the rail taking up again at the far right, and the deck along the foot."""
+    image = canvas(540, 960)
+    draw = ImageDraw.Draw(image)
+
+    def beam(x0, y0, x1, y1, face, width=7):
+        draw.rounded_rectangle(box(x0, y0, x1, y1), radius=7 * SS, fill=face, outline=INK, width=width * SS)
+
+    for x0, x1 in ((22, 66), (248, 292), (500, 544)):  # posts down to the deck
+        beam(x0, 350, x1, 850, WOOD)
+        line(draw, [(x0 + 11, 376), (x0 + 11, 830)], 6, WOOD_LIGHT)
+        line(draw, [(x1 - 10, 376), (x1 - 10, 830)], 7, WOOD_DARK)
+    for x0, x1 in ((-30, 304), (484, 570)):
+        beam(x0, 334, x1, 378, WOOD)
+        beam(x0, 334, x1, 352, WOOD_LIGHT)
+        line(draw, [(max(x0, 0) + 30, 366), (x1 - 40, 366)], 4, WOOD_DARK)
+    draw.ellipse(box(122, 328, 292, 346), fill=WOOD_DARK)  # the jar's contact shadow
+    beam(84, 242, 128, 340, WOOD)  # the stanchion head the jar is wedged against
+    beam(76, 232, 136, 258, WOOD_LIGHT)
+    line(draw, [(95, 268), (95, 326)], 6, WOOD_LIGHT)
+    for k, y in enumerate(range(822, 960, 44)):  # deck planks
+        beam(-20, y, 560, y + 46, (150, 106, 66, 255) if k % 2 else (168, 120, 76, 255), 5)
+        line(draw, [(90 + 170 * (k % 3), y), (90 + 170 * (k % 3), y + 46)], 5)
     return image
 
 
@@ -517,6 +567,9 @@ def draw(folder):
     save(ship(False), folder / "ship_at_sea_ship.png")
     save(ship(True), folder / "ship_at_sea_ship_storm.png")
     save(ship_afloat(), folder / "ship_at_sea_ship_storm_afloat.png")
+    save(ship_afloat(crew=False), folder / "ship_at_sea_ship_storm_nocrew_afloat.png")
+    save(boat_afloat(), folder / "ship_at_sea_boat_afloat.png")
+    save(rail_open(), folder / "ship_at_sea_rail_open.png")
     rigging_clean().save(folder / "ship_at_sea_rigging_clean.png")
     save(boat(), folder / "ship_at_sea_boat.png")
     stone().save(folder / "ship_at_sea_stone.png")

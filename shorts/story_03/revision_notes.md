@@ -255,3 +255,5 @@ New small drawing items: barrel and flask on the deck (s36), jar lying on the ra
 3. Franklin whole or waist-up on the bank: s13, s15, s30, s25, s17, s24.
 4. Wide and close views (lake, pond, leaf, spoon): s21, s39, s42, s41, s27, s40.
 5. Indoor and chest-up: s28, s29, s23, s32, s26, s11.
+
+Human's words during batch 2: "stop after batch 2 and render the animatic". Do not start batches 3-5.

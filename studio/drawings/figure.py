@@ -692,29 +692,29 @@ def _mix(a, b, f):
     return tuple(int(x * (1 - f) + y * f) for x, y in zip(a[:3], b[:3])) + (255,)
 
 
-def bust(person, view):
+def bust(person, view, foot=900):
     """600x900: head-and-chest body for a chest-up Shot: shaped shoulders, a collar that rises round the neck and no
     arms, hem or pockets, so that the frame cuts him at the chest. front, or three_quarter / side facing right."""
     k = PEOPLE[person]
     wide, drop, waist, back, chest = BUILD[person]
-    image = canvas(600, 900)
+    image = canvas(600, foot)
     cut = k["cut"]
     button = BRASS if cut in ("double", "robe") else (158, 140, 118, 255)
     if view == "side":
         hump = 232 + drop * 0.5 - (60 if person == "minister" else 0)
         body = [(212, 44), (300, 26), (392, 52), (300 + chest * 0.74, 150 + drop * 0.4), (300 + chest, 290),
-                (300 + chest - waist * 0.6, 520), (300 + chest - 14, 900), (300 - back + 40, 900),
+                (300 + chest - waist * 0.6, 520), (300 + chest - 14, foot), (300 - back + 40, foot),
                 (300 - back + 16 + waist * 0.5, 560), (300 - back, hump + 130), (300 - back + 14, hump), (168, 112 + drop * 0.4)]
         shape(image, body, k["coat"], 0, shade=k["deep"], light=k["light"])
         draw = ImageDraw.Draw(image)
         line(draw, smooth(body) + smooth(body)[:2], 17)
         opening = [(384, 70), (300 + chest * 0.74 - 10, 160 + drop * 0.4), (300 + chest - 20, 290),
-                   (300 + chest - waist * 0.6 - 24, 520), (300 + chest - 34, 900)]
+                   (300 + chest - waist * 0.6 - 24, 520), (300 + chest - 34, foot)]
         if cut in ("double", "robe"):
             edge = curve(*opening)
             draw.line(pts([(x - 16, y) for x, y in edge]), fill=k["vest"], width=26 * SS, joint="curve")
             line(draw, [(x - 34, y) for x, y in edge], 8)
-        for y in range(250, 900, 96):  # buttons down the front edge
+        for y in range(250, foot, 96):  # buttons down the front edge
             x = 300 + chest - 52 - waist * 0.5 * min(1.0, (y - 250) / 270)
             draw.ellipse(box(x - 9, y - 13, x + 9, y + 13), fill=button, outline=INK, width=5 * SS)
         line(draw, curve((250, 150 + drop * 0.5), (316, 232 + drop * 0.5), (322, 330 + drop * 0.5), (300, 420)), 6, k["deep"])
@@ -889,6 +889,10 @@ def draw(folder):
             else:
                 save(picture, folder / f"figure_{person}_coat_bust_{name}_right.png")
                 save(ImageOps.mirror(picture), folder / f"figure_{person}_coat_bust_{name}_left.png")
+        if person in ("bishop", "traveller"):  # the side bust drawn longer, for a small head high in the frame
+            long_one = bust(person, "side", 1200)
+            save(long_one, folder / f"figure_{person}_coat_long_side_right.png")
+            save(ImageOps.mirror(long_one), folder / f"figure_{person}_coat_long_side_left.png")
         save(formed(person, "front"), folder / f"figure_{person}_coat_formed_front.png")
         side_on = formed(person, "side")
         save(side_on, folder / f"figure_{person}_coat_formed_side_right.png")

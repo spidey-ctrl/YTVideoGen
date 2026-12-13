@@ -12,7 +12,7 @@ Place settings are the scholar rig's (at, facing, cues, lean, bob, tilt, march, 
 
 Hands left out of `hands` hang at his sides. With "bust": true (a chest-up Shot) they are not drawn at all: the body
 is the person's chest-up one, with his own shoulders and collar, and the legs are left out. With "formed": true as
-well, the shoulders are formed, the body runs out of the frame's foot and an asked hand is on a shaped arm ("elbow_at":
+well ("long": true instead: the side bust drawn longer, bishop and traveller), the shoulders are formed, the body runs out of the frame's foot and an asked hand is on a shaped arm ("elbow_at":
 [right, up] in metres on screen places the elbow). "barrel": {"at": [x, y, top], "w"} stands a barrel before him. A hand holds or touches by giving it "to" (a point or an object's name) or
 "body": [out, up] from where he stands, and a "pose": grip|cup|point|open|fist.
 
@@ -62,6 +62,9 @@ def build(textures, place):
     if formed:  # formed shoulders, a body long enough to leave the frame, and arms shaped from shoulder to wrist
         spec.update({"torso_px": (600, 1400), "torso_up": -0.355, "torso_file": "coat_formed_side_right", "shaped": True,
                      "shoulder_up": 0.30, "sleeve_color": SHAPED[person], "hand": 0.27})
+    long_bust = chest_up and bool(place.get("long"))  # opt-in: the side bust drawn further down, out of the frame
+    if long_bust:
+        spec.update({"torso_px": (600, 1200), "torso_up": -0.225, "torso_file": "coat_long_side_right"})
     hands = {}  # filled for each frame's view: the rig reads this dict after `before` has run
 
     def extras(ctx):
@@ -70,7 +73,7 @@ def build(textures, place):
         def before(state):
             facing = state["facing"]
             view, way = ("front", "") if facing == "front" else facing.rsplit("_", 1)
-            ctx["torso"].data.materials[0] = drawn(f"figure_{person}_coat_{'formed_' if formed else 'bust_' if chest_up else ''}{view}" + (f"_{way}" if way else ""))
+            ctx["torso"].data.materials[0] = drawn(f"figure_{person}_coat_{'formed_' if formed else 'long_' if long_bust else 'bust_' if chest_up else ''}{view}" + (f"_{way}" if way else ""))
             spec["shoulder_out"] = SHOULDER[view]
             if formed:  # the near shoulder sits back of the middle in a side view, at the body's edge face on
                 spec["shoulder_out"] = -0.05 if view == "side" else 0.24
