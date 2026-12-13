@@ -58,8 +58,9 @@ The sea level is z = 0 and the camera looks toward +y. Place settings (times in 
                           roll that dies away
                 glass.look  (opt-in) "day" or "dusk": a fair sky and sea in place of the storm's (see sea_looks); glass.foam:
                           keys, how much foam the swell carries; glass.dim: keys 0..1 the whole picture darkens;
-                          glass.sharp: keys 0..1 the ship's reflection stops wavering; glass.sheen: {"at": second, "u", "v"}
-                          gold rings that spread on the water from where the oil lands
+                          glass.sharp: keys 0..1 the ship's reflection stops wavering; glass.base: true fills the far sea
+                          up to the horizon, for a raised camera whose swell rows stop short of it; glass.smear: degrees of
+                          sky the reflection is drawn out over, up and down
                 ship.flip / ship.crew  (opt-in) true: bow to the left / false: nobody aboard (with afloat)
                 cards     (opt-in) a list of {"file", "u", "v", "w", "depth", "bob"}: a drawing ship_at_sea_<file>.png
                           facing the camera, its middle at pixel u, v of a 540 x 960 frame, w pixels wide, depth metres
@@ -652,7 +653,12 @@ def build_flat(textures, place):
         sky_of = ((lambda a_, e_: _storm_sky(eye, a_, e_, clear, t)) if name_ == "storm"
                   else (lambda a_, e_: sea_looks.sky(name_, eye, a_, e_, t)))
         sky = sky_of(az, el)
-        sea = _painted_sea(sky.copy(), eye, horizon, eye.eye[2] - sea_z, t, swell, flatten, look,
+        under = sky.copy()
+        if glass.get("base"):  # opt-in: water right up to the horizon, pale there and dark nearer
+            fall = np.clip((eye.v - horizon) / 170.0, 0, 1)[..., None]
+            far_sea = ((np.array(look["crest"]) + np.array(look["haze"])) / 2 * (1 - fall) + np.array(look["trough"]) * fall)
+            under = gw.over(under, far_sea, eye.cover(horizon - eye.v))
+        sea = _painted_sea(under, eye, horizon, eye.eye[2] - sea_z, t, swell, flatten, look,
                            float(c.track(glass.get("foam", 1.0), t)))
         rgb = np.where((eye.v >= horizon - 70)[..., None], sea, sky)
         if calm:
@@ -661,6 +667,10 @@ def build_flat(textures, place):
             inside = inside * (eye.v > horizon + 3)
             mirrored = -el + 0.14 * np.sin(el * 8.0 + 2.0 * t)
             glassy = sky_of(az + 0.2 * np.sin(el * 5.0 - 1.6 * t), mirrored)
+            smear = float(glass.get("smear", 0.0))
+            if smear:  # opt-in: the mirrored sky drawn out up and down, so that its clouds are no hard dark shapes
+                glassy = sum(sky_of(az + 0.2 * np.sin(el * 5.0 - 1.6 * t), mirrored + smear * o)
+                             for o in (-1.0, -0.6, -0.2, 0.2, 0.6, 1.0)) / 6.0
             near = np.clip((eye.v - (v0 - b)) / deep, 0, 1)
             glassy = gw.over(glassy, look["deep"], (0.22 + 0.56 * near ** 1.2) * float(glass.get("dark", 1.0)))  # opt-in: paler
             glassy = gw.over(glassy, look["edge"], edge * 0.45)  # the reflection fades toward the ripples
@@ -698,16 +708,6 @@ def build_flat(textures, place):
             rgb = gw.dashes(rgb, eye, around, look["fleck"], 0.8)
             spots = [(u0 + ox * a, v0 + oy * b, size) for ox, oy, size in glass.get("glints", ())]
             rgb = gw.glints(rgb, eye, spots, t, inside)
-        sheen = glass.get("sheen")
-        if sheen and t > sheen["at"]:  # gold rings spreading over the water from where the oil lands
-            since = t - sheen["at"]
-            far_ = np.hypot(eye.u - sheen["u"], (eye.v - sheen["v"]) * 2.9)
-            reach_ = 26.0 + 150.0 * since
-            on_sea = (eye.v > horizon + 3)
-            rgb = gw.over(rgb, (232, 196, 112), np.clip((reach_ - far_) / 40.0, 0, 1) * 0.3 * on_sea)
-            for share in (1.0, 0.68, 0.38):
-                ring = np.abs(far_ - reach_ * share) - 2.6
-                rgb = gw.over(rgb, (255, 232, 160), eye.cover(ring) * 0.85 * on_sea)
         if "dim" in glass:
             rgb = rgb * (1 - float(c.track(glass["dim"], t))) + np.array((24, 26, 44)) * float(c.track(glass["dim"], t))
         pane.paint(rgb, np.ones_like(az))

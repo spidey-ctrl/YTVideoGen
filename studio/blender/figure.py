@@ -64,7 +64,7 @@ def build(textures, place):
                      "shoulder_up": 0.30, "sleeve_color": SHAPED[person], "hand": 0.27})
     long_bust = chest_up and bool(place.get("long"))  # opt-in: the side bust drawn further down, out of the frame
     if long_bust:
-        spec.update({"torso_px": (600, 1200), "torso_up": -0.225, "torso_file": "coat_long_side_right"})
+        spec.update({"torso_px": (600, 1400), "torso_up": -0.355, "torso_file": "coat_long_side_right"})
     hands = {}  # filled for each frame's view: the rig reads this dict after `before` has run
 
     def extras(ctx):
@@ -88,7 +88,7 @@ def build(textures, place):
                 # "body" x is mirrored for the left hand, so a small forward reach is the same number for either near arm.
                 hands[near] = {"body": [0.16, 0.45], "pose": "fist", "elbow": [-0.13, -0.05]}
             hands.update(asked)
-            if formed:  # nothing stands on a floor in a chest-up frame: its edge would cross the coat
+            if formed or long_bust:  # nothing stands on a floor in a chest-up frame: its edge would cross the coat
                 bpy.data.objects[f"{name}_shadow"].hide_render = True
             for side in ("left", "right"):
                 for label in ("sleeve", "sleeve_ink", "cuff", "cuff_ink", "hand"):

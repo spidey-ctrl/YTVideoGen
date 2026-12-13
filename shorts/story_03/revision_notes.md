@@ -257,3 +257,5 @@ New small drawing items: barrel and flask on the deck (s36), jar lying on the ra
 5. Indoor and chest-up: s28, s29, s23, s32, s26, s11.
 
 Human's words during batch 2: "stop after batch 2 and render the animatic". Do not start batches 3-5.
+
+Human's words after watching the animatic with batches 3-5 unbuilt: "yes, finish batches 2 to 5 and make a new animatic" (asked: finish batches 2 to 5 of the re-plan, have them judged, make a new animatic).

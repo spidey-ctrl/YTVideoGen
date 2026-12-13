@@ -551,6 +551,22 @@ def barrel():
     return image
 
 
+def cask():
+    """360x900: a tall cask seen close, its head like the barrel's and its foot left out of the frame."""
+    image = canvas(360, 900)
+    body = [(70, 30), (290, 30), (336, 150), (350, 390), (338, 650), (312, 900), (48, 900), (22, 650), (10, 390), (24, 150)]
+    d = shape(image, body, (148, 100, 58, 255), 15, shade=WOOD_DARK, light=WOOD_LIGHT)
+    for x in (120, 180, 240):
+        line(d, curve((x, 36), (x + (x - 180) * 0.3, 420), (x, 900)), 5, WOOD_DARK)
+    for y in (96, 340, 640):
+        wide = 146 if y == 96 else 166 if y == 340 else 156
+        line(d, curve((180 - wide, y), (180, y + 18), (180 + wide, y)), 20, INK)
+        line(d, curve((180 - wide, y), (180, y + 18), (180 + wide, y)), 12, (96, 98, 106, 255))
+    top = [(70, 30), (130, 14), (230, 14), (290, 30), (230, 48), (130, 48)]
+    shape(image, top, (120, 82, 48, 255), 12)
+    return image
+
+
 def coil():
     """300x150: a flat coil of rope."""
     image = canvas(300, 150)
@@ -588,3 +604,4 @@ def draw(folder):
     flat_hull().save(folder / "ship_at_sea_flat_hull.png")
     save(barrel(), folder / "ship_at_sea_barrel.png")
     save(coil(), folder / "ship_at_sea_coil.png")
+    save(cask(), folder / "ship_at_sea_cask.png")

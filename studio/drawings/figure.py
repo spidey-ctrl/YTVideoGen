@@ -890,7 +890,7 @@ def draw(folder):
                 save(picture, folder / f"figure_{person}_coat_bust_{name}_right.png")
                 save(ImageOps.mirror(picture), folder / f"figure_{person}_coat_bust_{name}_left.png")
         if person in ("bishop", "traveller"):  # the side bust drawn longer, for a small head high in the frame
-            long_one = bust(person, "side", 1200)
+            long_one = bust(person, "side", 1400)
             save(long_one, folder / f"figure_{person}_coat_long_side_right.png")
             save(ImageOps.mirror(long_one), folder / f"figure_{person}_coat_long_side_left.png")
         save(formed(person, "front"), folder / f"figure_{person}_coat_formed_front.png")
