@@ -19,6 +19,14 @@ The `painted` setting (metres; a number may be keys over the Shot's clock):
     leaves  [{"from": [x, y, z], "to": [x, y, z], "start": s, "time": s, "size": m, "spin": turns, "arc": m}]
     glints  [[x, y, pixels], ...] on the calm water
     clouds  [[bearing, height, half width, half depth], ...] in degrees; they are mirrored too
+
+Opt-in (a Shot without them is unchanged):
+    rainbow {"at": keys [u, v], "size": [ru, rv], "strength"}: a very faint rainbow tint on the water that fades away with
+            no edge, in frame pixels
+    sprites [{"file": texture name, "at": keys [u, v], "width": frame pixels, "angle": keys degrees, "squash": 0..1 (foreshortened, lying flat), "float": true (it lies
+            on the water: a thin waterline and a soft reflection joined to its lower edge)}], drawn over the painting
+    sparks  [{"at": keys [u, v], "size": keys pixels}]: four-pointed glints over the sprites
+    dusk    keys 0..1 (in the place, not in `painted`): a warm amber light over everything in front of the camera too
 """
 
 import math
@@ -27,6 +35,7 @@ import numpy as np
 
 import common as c
 import glass_water as gw
+import water_surface_cutaway as ws
 
 FAR = 42.0  # metres: where the grass ends and the far wood stands
 SKY = ((-90, (232, 234, 222)), (0, (232, 234, 222)), (4, (206, 224, 230)), (11, (160, 197, 226)), (30, (110, 160, 208)),
@@ -276,6 +285,65 @@ class Painting:
         rgb = self._stones(rgb)
         rgb = self._things(rgb)
         rgb = self._leaves(rgb)
+        rgb = self._sprites(rgb)
+        return rgb
+
+    def _rainbow(self, water):
+        spec = self.spec.get("rainbow")
+        if not spec:
+            return water
+        view = self.view
+        u0, v0 = c.track(spec["at"], self.t)
+        ru, rv = spec["size"]
+        du, dv = (view.u - u0) / ru, (view.v - v0) / rv
+        r = np.hypot(du, dv) * (1 + 0.16 * np.sin(3 * np.arctan2(dv, du) + 0.8 * self.t) + 0.1 * np.sin(du * 4 + dv * 3))
+        fade = np.clip(1 - r, 0, 1) ** 1.3 * float(spec.get("strength", 0.3))
+        phase = (du * 0.55 + dv * 1.1 + 0.25 * np.sin(du * 2.3 + self.t * 0.6)) * 6.5 + self.t * 0.5
+        tint = np.stack([178 + 62 * np.sin(phase + shift) for shift in (0.0, 2.1, 4.2)], axis=-1)
+        return water * (1 - fade[..., None]) + tint * fade[..., None]
+
+    def _sprites(self, rgb):
+        view, t = self.view, self.t
+        for item in self.spec.get("sprites", ()):
+            picture = self.pictures[item["file"]]
+            u0, v0 = c.track(item["at"], t)
+            wide = float(item["width"])
+            tall = wide * picture.shape[0] / picture.shape[1]
+            turn = math.radians(float(c.track(item.get("angle", 0.0), t)))
+            small = _shrink(picture, wide * view.k)
+            du, dv = view.u - u0, (view.v - v0) / float(item.get("squash", 1.0))  # flat things are seen foreshortened
+            x = (du * math.cos(turn) + dv * math.sin(turn)) / wide + 0.5
+            y = 0.5 - (-du * math.sin(turn) + dv * math.cos(turn)) / tall
+            colour, cover = gw.sample(small, x, y)
+            if item.get("float"):
+                # the reflection hangs from the lower edge of the thing, column by column, so nothing gaps between them
+                solid = cover > 0.5
+                has = solid.any(axis=0)
+                low = np.where(has, solid.shape[0] - 1 - np.argmax(solid[::-1], axis=0), 0)
+                rows = np.arange(solid.shape[0])[:, None]
+                below = rows - low[None, :]
+                wave = np.round(2.2 * view.k * np.sin(below / (3.5 * view.k) + 2.4 * t)).astype(int)
+                source = np.clip(low[None, :] - below, 0, solid.shape[0] - 1)
+                cols = np.clip(np.arange(solid.shape[1])[None, :] + wave * (below > 4), 0, solid.shape[1] - 1)
+                mirrored, m_cover = colour[source, cols], cover[source, cols]
+                fade = np.clip(1 - below / (tall * item.get("squash", 1.0) * 0.5 * view.k), 0, 1) * (below > 0) * has[None, :]
+                rgb = gw.over(rgb, mirrored * 0.45 + np.array((24, 54, 84)) * 0.55, m_cover * fade * 0.75)
+                # the thin line where it touches the water
+                line = np.zeros_like(cover)
+                for step, weight in ((2, 0.9), (4, 0.7), (6, 0.35)):
+                    n = max(1, int(round(step * view.k)))
+                    moved = np.roll(cover, n, axis=0)
+                    moved[:n] = 0
+                    line = np.maximum(line, np.clip(moved - cover, 0, 1) * weight)
+                rgb = gw.over(rgb, (26, 44, 60), line)
+            rgb = gw.over(rgb, colour, cover)
+        for i, spark in enumerate(self.spec.get("sparks", ())):
+            (u0, v0), size = c.track(spark["at"], t), float(c.track(spark["size"], t))
+            if size <= 0.5:
+                continue
+            du, dv = np.abs(view.u - u0), np.abs(view.v - v0)
+            star = np.sqrt(du / size) + np.sqrt(dv / size) - 1.0
+            rgb = gw.over(rgb, (255, 255, 246), np.clip(0.5 - view.pixels_from(star) * view.k, 0, 1))
         return rgb
 
     def _grass(self, x, y, dist):
@@ -355,7 +423,7 @@ class Painting:
         for gx, gy, size in spec.get("glints", ()):
             u0, v0 = view.project((gx, gy, 0.0))
             water = gw.glints(water, view, [(u0, v0, size)], t + gx, inside)
-        return water
+        return self._rainbow(water)
 
     def _edge(self, out, theta, t, width):
         """The smooth water's edge, with no line round it: it breaks up into short level flecks of uneven length that
@@ -607,6 +675,7 @@ class Painting:
 def build(textures, place):
     """The asset hook: called by clapham_pond when its place has a `painted` setting."""
     import bpy
+    from mathutils import Matrix
 
     spec = place["painted"]
     name = place.get("name", "pond")
@@ -614,6 +683,8 @@ def build(textures, place):
     camera.clip_start, camera.clip_end = 0.1, 600.0
     pictures = {f"oak{k}": gw.texture(textures / f"clapham_pond_painted_oak_{k}.png") for k in range(2)}
     pictures["leaf"] = gw.texture(textures / "clapham_pond_leaf.png")
+    for item in spec.get("sprites", ()):
+        pictures[item["file"]] = gw.texture(textures / f"{item['file']}.png")
     painting = Painting(spec, pictures)
     sheet = gw.Sheet(f"{name}_painted", [(0, 0, 0), (1, 0, 0), (1, 1, 0), (0, 1, 0)])
     c.empty(f"{name}.patch")
@@ -627,6 +698,12 @@ def build(textures, place):
 
     bpy.app.handlers.render_pre.append(paint)
 
+    dusk_mat = dusk_card = None
+    if place.get("dusk") is not None:  # the same amber glass before the lens as the unpainted pond
+        dusk_mat = ws.glass_material(f"{name}_dusk", 0.0, "ff9a3c")
+        dusk_card = c.card(f"{name}_dusk", 3.0, 5.5, dusk_mat)
+        dusk_card.visible_shadow = False
+
     def animate(view):
         t = view["p"] * place["span"] if "span" in place else view["t"]
         bpy.context.view_layer.update()
@@ -635,6 +712,14 @@ def build(textures, place):
         sheet.place([tuple((world @ type(world.translation)((sx * 6.0, sy * 9.0, -10.0))))
                      for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
         now.update(view=eye, t=t)
+        if dusk_card is not None:
+            amount = float(c.track(place["dusk"], t))
+            next(n for n in dusk_mat.node_tree.nodes if n.type == "MIX_SHADER").inputs["Fac"].default_value = 0.34 * amount
+            rot = world.to_3x3()
+            columns = (rot.col[0], -rot.col[2], rot.col[1])
+            frame = Matrix([[columns[k][i] for k in range(3)] for i in range(3)]).to_4x4()
+            frame.translation = world.translation + (-rot.col[2]) * 0.5
+            dusk_card.matrix_world = frame
         return None
 
     return animate

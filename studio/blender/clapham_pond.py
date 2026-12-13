@@ -61,6 +61,11 @@ Opt-in, for oil shown as a mirror patch (each leaves a Shot without it unchanged
             leaves.float true: they lie flat on the water with their reflection under them
     reeds.sway  metres the reed tips swing with the gusts
 
+Opt-in, for time passing:
+    wash    keys [r, g, b]: the light over everything, as multipliers 0..1 ([1, 1, 1] is day)
+    orbs    [{"at": keys [u, v] in pixels of a 540 x 960 frame, "r": pixels, "colour": hex, "alpha": keys}]: flat discs
+            in front of the wash (a sun, a moon, stars)
+
     painted {...} the whole picture is painted pixel by pixel instead, with an irregular shore (see painted_pond); every
             other setting here is then ignored
 
@@ -621,8 +626,50 @@ def build(textures, place):
         dusk_card = c.card(f"{name}_dusk", 3.0, 5.5, dusk_mat)
         dusk_card.visible_shadow = False
 
+    wash_card = wash_colour = None
+    if place.get("wash"):  # opt-in: a clear glass before the lens that multiplies the light, for time passing
+        mat = bpy.data.materials.new(f"{name}_wash")
+        mat.use_nodes = True
+        nodes = mat.node_tree.nodes
+        clear = nodes.new("ShaderNodeBsdfTransparent")
+        mat.node_tree.links.new(clear.outputs[0], nodes["Material Output"].inputs["Surface"])
+        mat.surface_render_method = "BLENDED"
+        wash_colour = clear.inputs["Color"]
+        wash_card = c.card(f"{name}_wash", 3.0, 5.5, mat)
+        wash_card.visible_shadow = False
+    orbs = []
+    for k, spec_b in enumerate(place.get("orbs", ())):
+        mat = ws.glass_material(f"{name}_orb{k}", 1.0, spec_b.get("colour", "ffffff"))
+        verts = [(math.cos(math.tau * i / 40), 0.0, math.sin(math.tau * i / 40)) for i in range(40)]
+        disc = c.mesh_object(f"{name}_orb{k}", verts, [tuple(range(40))], mat)
+        disc.visible_shadow = False
+        orbs.append((spec_b, disc, next(n_ for n_ in mat.node_tree.nodes if n_.type == "MIX_SHADER").inputs["Fac"]))
+
+    def before_lens(t):
+        bpy.context.view_layer.update()  # the camera was just aimed; read its new pose
+        cam_obj = bpy.context.scene.camera
+        world = cam_obj.matrix_world
+        rot = world.to_3x3()
+        right, up, ahead = rot.col[0], rot.col[1], -rot.col[2]
+        turn = Matrix([[right[i], ahead[i], up[i]] for i in range(3)]).to_4x4()
+        if wash_card is not None:
+            wash_colour.default_value = tuple(c.track(place["wash"], t)) + (1.0,)
+            turn.translation = world.translation + ahead * 0.5
+            wash_card.matrix_world = turn
+        f = 960.0 * cam_obj.data.lens / 36.0
+        for spec_b, disc, fac in orbs:
+            u, v = c.track(spec_b["at"], t)
+            deep = 0.45
+            fac.default_value = float(c.track(spec_b.get("alpha", 1.0), t))
+            r = spec_b["r"] / f * deep
+            disc.matrix_world = turn
+            disc.location = world.translation + ahead * deep + right * ((u - 270) / f * deep) + up * ((480 - v) / f * deep)
+            disc.scale = (r, r, r)
+
     def animate(view):
         t = ws.clock(place, view)
+        if wash_card is not None or orbs:
+            before_lens(t)
         spec = place.get("patch", {})
         centre_p = np.array(spec.get("at", (POND[0], POND[1])), dtype=float)
         radius = float(c.track(spec.get("radius", 0.0), t))

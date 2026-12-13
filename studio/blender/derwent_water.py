@@ -18,6 +18,8 @@ Opt-in (a Shot without them is unchanged):
                 left bank, its foam line and the inked chop are left out, and the water beyond has soft ripple strokes
     calm        a list of shapes (water_surface_cutaway.mirror_mask): a mirror patch reflecting sky and fells
     cloud_shadows  true: soft shadows slide over the fells
+    reflect     0..1: how much the water's own pale colour covers the fells in the mirror (default 0.74)
+    far_ragged  true: the far shore runs in and out in bays and points with bushes, not a ruled line
 
 It publishes <name>.patch, an empty on the middle of the calm patch, for air_marks.
 """
@@ -236,6 +238,24 @@ def build(textures, place):
     calm = place.get("calm")
     strokes = mirror_sheet = None
     shadows = []
+    if place.get("far_ragged"):
+        frng = np.random.default_rng(17)
+        xs = np.linspace(-200, 200, 640)
+        out = 90 - 7 * np.maximum(0, np.sin(xs * 0.11 + 1.0)) - 4 * np.maximum(0, np.sin(xs * 0.29)) - 1.2 * np.sin(xs * 0.9)
+        ribbon = ws.Ribbons(f"{name}_far_edge", 1, len(xs), c.flat_material(f"{name}_far_edge", "35523a"))
+        v = np.empty((1, len(xs), 2, 3))
+        v[0, :, :, 0] = xs[:, None]
+        v[0, :, 0, 1], v[0, :, 1, 1] = out, 97.0
+        v[0, :, :, 2] = 0.06
+        ribbon.set(v)
+        for k, colour in enumerate(("2c4632", "466a44", "5c7e48")):
+            for i in range(150):
+                x = frng.uniform(-110, 110)
+                at = float(np.interp(x, xs, out)) + frng.uniform(-0.4, 2.0)
+                size = frng.uniform(0.5, 1.5) * (1.0 - 0.2 * k)
+                bush = c.cylinder(f"{name}_bush{k}_{i}", size, 0.05, (x + 0.3 * k, at - 0.06 * k, size * 0.45 + 0.1 * k),
+                                  c.flat_material(f"{name}_bush{k}_{i}", colour), segments=9, rotation=(math.pi / 2, 0, 0))
+                bush.visible_shadow = False
     if shore_y is not None:
         shore_y = float(shore_y)
         xs = np.linspace(-70, 60, 520)
@@ -275,7 +295,8 @@ def build(textures, place):
         reflectors = []
         for index, (y, wide, high) in enumerate(((190, 640, 120), (150, 520, 88), (110, 420, 56))):
             reflectors.append(ws.card_reflector(textures / f"derwent_water_fell_{index}.png", y, index * 37 - 40, wide,
-                                                high * 0.5 - high * 0.30 + 2 * index - high / 2, high, ((206, 224, 236), 0.74)))
+                                                high * 0.5 - high * 0.30 + 2 * index - high / 2, high,
+                                                ((206, 224, 236), float(place.get("reflect", 0.74)))))
     if place.get("cloud_shadows"):
         dark = ws.soft_glass_material(f"{name}_cloud_shadow", "0c1830")
         for k, (x, z, rx, rz) in enumerate(((-34, 18, 22, 8), (8, 26, 30, 10), (46, 14, 18, 7))):
