@@ -37,6 +37,7 @@ Expressions: neutral, scoff, indignant, astonished, baffled, peering (spectacles
 import math
 
 import bpy
+import numpy as np
 from mathutils import Matrix, Vector
 
 import common as c
@@ -215,10 +216,12 @@ def rig(textures, place, spec, extras=None):
             return [p0 * (1 - u) ** 3 + p1 * 3 * u * (1 - u) ** 2 + p2 * 3 * u * u * (1 - u) + p3 * u ** 3
                     for u in (i / count for i in range(count + 1))]
 
-        def paint(fill, edge, path, width, taper, depth, close=False):
+        def paint(fill, edge, path, width, taper, depth, close=False, widths=None):
             """The limb and, just behind it, its wider ink line."""
             size = depth / own
             radii = [width * size * (1 - taper * i / (len(path) - 1)) for i in range(len(path))]
+            if widths:  # opt-in: the limb's own width along its length, [(share of the way, radius), ...]
+                radii = [size * float(np.interp(i / (len(path) - 1), *zip(*widths))) for i in range(len(path))]
             _ribbon(fill, path, radii, right, above)
             behind = [at_depth(p, depth + 0.004) for p in path]
             last = len(path) - 1
@@ -302,7 +305,16 @@ def rig(textures, place, spec, extras=None):
             elbow = at_depth(elbow, layer + 0.012)
             path = bezier(shoulder, elbow, at_depth(end - along * 0.13 * scale * grow, layer + 0.012), end)
             wider = float(place.get("sleeve_wide", 1.0))
-            paint(arm["sleeve"], arm["sleeve_ink"], path, spec["sleeve"] * 1.18 * grow * wider, spec["sleeve_taper"], layer + 0.012, close=True)
+            widths = None
+            if spec.get("shaped") and "elbow_at" in spec_:
+                # opt-in: a shaped arm, thick at the shoulder, down to the elbow and forward to the wrist
+                ex, ez = spec_["elbow_at"]
+                elbow = at_depth(shoulder + (right * ex + above * ez) * scale * grow, layer + 0.012)
+                turn_at = (elbow - (shoulder + end) * 0.125) / 0.75
+                path = bezier(shoulder, turn_at, turn_at, end)
+                widths = [(0.0, 0.082 * grow), (0.18, 0.078 * grow), (0.55, 0.062 * grow), (1.0, 0.043 * grow)]
+            paint(arm["sleeve"], arm["sleeve_ink"], path, spec["sleeve"] * 1.18 * grow * wider, spec["sleeve_taper"], layer + 0.012,
+                  close=True, widths=widths)
             if place.get("cuffs") and not place.get("wrists"):
                 # A cuff at the wrist: a lighter band, a little wider than the sleeve, so the sleeve ends in the hand.
                 last = len(path) - 1

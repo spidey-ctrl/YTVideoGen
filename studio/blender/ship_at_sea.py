@@ -639,7 +639,7 @@ def build_flat(textures, place):
             mirrored = -el + 0.14 * np.sin(el * 8.0 + 2.0 * t)
             glassy = _storm_sky(eye, az + 0.2 * np.sin(el * 5.0 - 1.6 * t), mirrored, clear, t)
             near = np.clip((eye.v - (v0 - b)) / deep, 0, 1)
-            glassy = gw.over(glassy, (16, 54, 76), 0.22 + 0.56 * near ** 1.2)
+            glassy = gw.over(glassy, (16, 54, 76), (0.22 + 0.56 * near ** 1.2) * float(glass.get("dark", 1.0)))  # opt-in: paler
             glassy = gw.over(glassy, (48, 84, 104), edge * 0.45)  # the reflection fades toward the ripples
 
             if ship_spec:

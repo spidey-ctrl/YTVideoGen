@@ -72,6 +72,17 @@ PEOPLE = {
         "coat": (54, 52, 58, 255), "light": (88, 86, 96, 255), "deep": (30, 28, 34, 255),
         "vest": (108, 100, 96, 255), "vest_shade": (72, 66, 66, 255), "cut": "single",
     },
+    "traveller": {
+        "skin": (222, 170, 132, 255), "shade": (164, 108, 96, 255), "blush": (196, 92, 76, 90),
+        "half": [(0, -244), (138, -228), (200, -140), (206, -20), (214, 92), (196, 190), (140, 250), (70, 268), (0, 270)],
+        "nose": "straight", "ear": 1.06, "eye": (29, 24, 12), "spread": 84, "lid": 0.18,
+        "brow": (52, 34, 28, 255), "brow_w": 26, "brow_tilt": 2,
+        "hair": "crop", "hair_c": (74, 48, 36, 255), "hair_d": (44, 28, 24, 255),
+        "hat": "round", "hat_c": ((140, 98, 58, 255), (92, 60, 34, 255), (184, 140, 92, 255)),
+        "neck": "cravat", "mouth_w": 44, "cheek_lines": True,
+        "coat": (84, 104, 62, 255), "light": (120, 142, 90, 255), "deep": (48, 62, 36, 255),
+        "vest": (150, 104, 66, 255), "vest_shade": (104, 68, 42, 255), "cut": "single",
+    },
     "friend_a": {
         "skin": (252, 224, 200, 255), "shade": (196, 140, 130, 255), "blush": (236, 100, 96, 120),
         "half": [(0, -232), (146, -214), (228, -122), (240, 0), (236, 100), (196, 184), (126, 232), (56, 250), (0, 252)],
@@ -418,7 +429,7 @@ def _hat(image, k, view, x):
         return
     top = k["half"][0][1]
     off = {"front": 0, "three_quarter": 18, "side": -16}[view]
-    black, deep, lit = (38, 36, 48, 255), (16, 14, 22, 255), (92, 90, 112, 255)
+    black, deep, lit = k.get("hat_c", ((38, 36, 48, 255), (16, 14, 22, 255), (92, 90, 112, 255)))
     h = CX + off
     if kind == "cap":
         cap, shade = (236, 224, 190, 255), (184, 170, 132, 255)
@@ -673,6 +684,7 @@ BUILD = {
     "rayleigh": (236, 6, 16, 150, 142),
     "friend_a": (212, 24, 14, 138, 132),
     "friend_b": (262, 46, -24, 188, 204),
+    "traveller": (244, 12, 24, 160, 160),
 }
 
 
@@ -761,7 +773,102 @@ def bust(person, view):
     return image
 
 
+def formed(person, view):
+    """600x1400: the chest-up body with its shoulders formed (the slope from the neck, the round of the shoulder and the
+    upper arm hanging from it) and long enough to run out of the bottom of the frame. front, or side facing right."""
+    k = PEOPLE[person]
+    wide, drop, waist, back, chest = BUILD[person]
+    wide = min(wide, 262)
+    image = canvas(600, 1400)
+    button = BRASS if k["cut"] in ("double", "robe") else (158, 140, 118, 255)
+    seam = _mix(k["deep"], (0, 0, 0), 0.35)
+    if view == "side":
+        back, chest = min(232, back * 1.25), min(236, chest * 1.3)  # a full chest seen side on, not a post
+        body = [(214, 40), (300, 24), (388, 50), (300 + chest * 0.78, 138 + drop * 0.4), (300 + chest, 280),
+                (300 + chest - 18, 520), (300 + chest - 22, 900), (300 + chest - 16, 1394), (300 - back + 36, 1394),
+                (300 - back + 26, 900), (300 - back + 34, 560), (300 - back - 6, 320 + drop * 0.4),
+                (300 - back + 6, 196 + drop * 0.5), (206, 96 + drop * 0.4)]
+        shape(image, body, k["coat"], 0, shade=k["deep"], light=k["light"])
+        draw = ImageDraw.Draw(image)
+        line(draw, smooth(body) + smooth(body)[:2], 17)
+        opening = curve((386, 68), (300 + chest * 0.78 - 14, 150 + drop * 0.4), (300 + chest - 26, 290),
+                        (300 + chest - 46, 520), (300 + chest - 48, 900), (300 + chest - 42, 1390))
+        if k["cut"] in ("double", "robe"):
+            draw.line(pts([(x - 12, y) for x, y in opening]), fill=k["vest"], width=24 * SS, joint="curve")
+        line(draw, [(x - 30, y) for x, y in opening], 8, seam)
+        for y in range(250, 1340, 104):
+            x = 300 + chest - 46 - 24 * min(1.0, max(0.0, (y - 280) / 220))
+            draw.ellipse(box(x - 9, y - 13, x + 9, y + 13), fill=button, outline=INK, width=5 * SS)
+        if person == "traveller":  # his arm hangs by his side, the hand below the crop: no asked hand covers it
+            rear = curve((244, 214), (218, 330), (212, 500), (222, 700), (246, 880))
+            fore = curve((352, 252), (358, 390), (336, 540), (352, 720), (372, 880))
+            draw.polygon(pts(curve((244, 214), (306, 176), (352, 252)) + fore + rear[::-1]), fill=_mix(k["coat"], k["light"], 0.2))
+            line(draw, curve((246, 880), (306, 898), (372, 880)), 9, seam)  # the cuff
+            line(draw, curve((244, 214), (306, 176), (352, 252)), 9, seam)
+            line(draw, rear, 9, seam)
+            line(draw, fore, 9, seam)
+        # the collar standing behind the neck
+        shape(image, [(196, 62), (232, 28), (262, 70), (326, 84), (316, 122), (242, 112)], _mix(k["coat"], k["light"], 0.45),
+              12, shade=k["deep"])
+        return image
+    right = [(96, 20), (wide * 0.6, 50 + drop * 0.5), (wide - 34, 90 + drop * 0.9), (wide + 4, 156 + drop),
+             (wide + 10, 250 + drop), (wide - 4, 420 + drop), (wide - 12, 700), (wide - 24, 1000), (wide - 20, 1394)]
+    body = [(300 + x, y) for x, y in right] + [(300 - x, y) for x, y in right[::-1]]
+    shape(image, body, k["coat"], 0, shade=k["deep"], light=k["light"])
+    draw = ImageDraw.Draw(image)
+    line(draw, smooth(body) + smooth(body)[:2], 17)
+    for side in (-1, 1):  # where each upper arm lies against the body
+
+        def at(x, y):
+            return (300 + side * x, y)
+
+        line(draw, curve(at(wide - 62, 200 + drop), at(wide - 76, 340 + drop), at(wide - 82, 640), at(wide - 74, 1000),
+                         at(wide - 80, 1390)), 10, seam)
+    if k["cut"] == "robe":
+        for side in (-1, 1):
+            band = [(300 + side * 16, 90), (300 + side * 82, 70), (300 + side * 100, 1394), (300 + side * 30, 1394)]
+            shape(image, band, k["vest"], 10, shade=k["vest_shade"], round_=False)
+        draw = ImageDraw.Draw(image)
+        line(draw, curve((232, 190), (300, 300), (368, 190)), 7)
+        draw.rounded_rectangle(box(287, 300, 313, 420), radius=4 * SS, fill=BRASS, outline=INK, width=7 * SS)
+        draw.rounded_rectangle(box(252, 332, 348, 358), radius=4 * SS, fill=BRASS, outline=INK, width=7 * SS)
+    else:
+        vest = [(214, 76), (300, 120), (386, 76), (328, 470), (300, 500), (272, 470)]
+        shape(image, vest, k["vest"], 11, shade=k["vest_shade"], round_=False)
+        draw = ImageDraw.Draw(image)
+        line(draw, [(300, 500), (304, 1394)], 9)
+        for y in range(230, 470, 62):
+            draw.ellipse(box(290, y - 10, 310, y + 10), fill=button, outline=INK, width=5 * SS)
+        for side in (-1, 1):
+            lapel = [(300 + side * x, y) for x, y in ((88, 74), (146, 130), (122, 182), (154, 214), (30, 494), (52, 320))]
+            shape(image, lapel, _mix(k["coat"], k["light"], 0.45), 11, shade=k["deep"], round_=False)
+    for side in (-1, 1):
+        flap = [(300 + side * x, y) for x, y in ((56, 14), (100, 34), (118, 92), (74, 118))]
+        shape(image, flap, _mix(k["coat"], k["light"], 0.6), 9, round_=False)
+    return image
+
+
+def barrel():
+    """520x760: a standing water barrel: bowed staves, two iron hoops and the lid seen a little from above."""
+    image = canvas(520, 760)
+    wood, shade, lit = (150, 98, 56, 255), (96, 60, 34, 255), (196, 140, 86, 255)
+    body = [(70, 90), (260, 66), (450, 90), (494, 250), (504, 400), (494, 560), (452, 730), (260, 750), (68, 730), (26, 560),
+            (16, 400), (26, 250)]
+    shape(image, body, wood, 16, shade=shade, light=lit)
+    draw = ImageDraw.Draw(image)
+    for x, bow in ((130, -46), (196, -24), (262, 0), (328, 24), (394, 46)):
+        line(draw, curve((x, 100), (x + bow, 400), (x, 736)), 7, shade)
+    for y in (196, 560):
+        hoop = curve((24, y), (260, y + 40), (496, y))
+        line(draw, hoop, 46)
+        line(draw, hoop, 30, (112, 110, 124, 255))
+    draw.ellipse(box(66, 30, 454, 132), fill=lit, outline=INK, width=16 * SS)
+    draw.ellipse(box(98, 50, 422, 112), fill=wood, outline=INK, width=8 * SS)
+    return image
+
+
 def draw(folder):
+    save(barrel(), folder / "figure_barrel.png")
     for person in PEOPLE:
         for view in VIEWS:
             for expression in EXPRESSIONS:
@@ -782,6 +889,10 @@ def draw(folder):
             else:
                 save(picture, folder / f"figure_{person}_coat_bust_{name}_right.png")
                 save(ImageOps.mirror(picture), folder / f"figure_{person}_coat_bust_{name}_left.png")
+        save(formed(person, "front"), folder / f"figure_{person}_coat_formed_front.png")
+        side_on = formed(person, "side")
+        save(side_on, folder / f"figure_{person}_coat_formed_side_right.png")
+        save(ImageOps.mirror(side_on), folder / f"figure_{person}_coat_formed_side_left.png")
         for pose in ("grip", "cup", "point", "open", "fist"):
             save(hand(person, pose), folder / f"figure_{person}_hand_{pose}.png")
         save(_shoe(), folder / f"figure_{person}_shoe.png")

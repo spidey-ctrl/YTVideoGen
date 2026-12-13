@@ -11,14 +11,19 @@ Place settings are the scholar rig's (at, facing, cues, lean, bob, tilt, march, 
               far arm is hidden unless `hands` names it.
 
 Hands left out of `hands` hang at his sides. With "bust": true (a chest-up Shot) they are not drawn at all: the body
-is the person's chest-up one, with his own shoulders and collar, and the legs are left out. A hand holds or touches by giving it "to" (a point or an object's name) or
+is the person's chest-up one, with his own shoulders and collar, and the legs are left out. With "formed": true as
+well, the shoulders are formed, the body runs out of the frame's foot and an asked hand is on a shaped arm ("elbow_at":
+[right, up] in metres on screen places the elbow). "barrel": {"at": [x, y, top], "w"} stands a barrel before him. A hand holds or touches by giving it "to" (a point or an object's name) or
 "body": [out, up] from where he stands, and a "pose": grip|cup|point|open|fist.
 
 Expressions: neutral, listening, intent, surprised, reading, smile, blink, down. Nobody speaks.
 """
 
+import math
+
 import bpy  # noqa: F401  (the rig runs inside Blender)
 
+import common as c
 import scholar
 
 scholar.FACINGS.update({"three_quarter_right": 40, "three_quarter_left": -40, "side_right": 70, "side_left": -70})
@@ -37,7 +42,10 @@ FIGURE = {
 }
 # Each arm's sleeve: a shade lighter than its coat, so that it stands off the body.
 SLEEVES = {"captain": "2b3c6e", "minister": "383646", "bishop": "66427a", "rayleigh": "3a383f", "friend_a": "427650",
-           "friend_b": "8a603a"}
+           "friend_b": "8a603a", "traveller": "637a48"}
+# The shaped arm's cloth: the coat's own colour, a shade lighter so that it reads against the body.
+SHAPED = {"captain": "2c3d6d", "bishop": "694279", "traveller": "637a48", "minister": "3e3c4c", "rayleigh": "424047",
+          "friend_a": "477e59", "friend_b": "94663c"}
 SHOULDER = {"front": 0.185, "three_quarter": 0.15, "side": 0.0}
 
 
@@ -50,6 +58,10 @@ def build(textures, place):
     if chest_up:
         place = {**place, "no_legs": True}
         spec.update({"torso_m": 0.0013, "torso_up": -0.03})  # a broader body, its collar at the same height
+    formed = chest_up and bool(place.get("formed"))
+    if formed:  # formed shoulders, a body long enough to leave the frame, and arms shaped from shoulder to wrist
+        spec.update({"torso_px": (600, 1400), "torso_up": -0.355, "torso_file": "coat_formed_side_right", "shaped": True,
+                     "shoulder_up": 0.30, "sleeve_color": SHAPED[person], "hand": 0.27})
     hands = {}  # filled for each frame's view: the rig reads this dict after `before` has run
 
     def extras(ctx):
@@ -58,8 +70,10 @@ def build(textures, place):
         def before(state):
             facing = state["facing"]
             view, way = ("front", "") if facing == "front" else facing.rsplit("_", 1)
-            ctx["torso"].data.materials[0] = drawn(f"figure_{person}_coat_{'bust_' if chest_up else ''}{view}" + (f"_{way}" if way else ""))
+            ctx["torso"].data.materials[0] = drawn(f"figure_{person}_coat_{'formed_' if formed else 'bust_' if chest_up else ''}{view}" + (f"_{way}" if way else ""))
             spec["shoulder_out"] = SHOULDER[view]
+            if formed:  # the near shoulder sits back of the middle in a side view, at the body's edge face on
+                spec["shoulder_out"] = -0.05 if view == "side" else 0.24
             spec["legs"].update({"top_x": 0.02, "foot_x": 0.045} if view == "side" else
                                 {"top_x": FIGURE["legs"]["top_x"], "foot_x": FIGURE["legs"]["foot_x"]})
             hands.clear()
@@ -71,10 +85,27 @@ def build(textures, place):
                 # "body" x is mirrored for the left hand, so a small forward reach is the same number for either near arm.
                 hands[near] = {"body": [0.16, 0.45], "pose": "fist", "elbow": [-0.13, -0.05]}
             hands.update(asked)
+            if formed:  # nothing stands on a floor in a chest-up frame: its edge would cross the coat
+                bpy.data.objects[f"{name}_shadow"].hide_render = True
             for side in ("left", "right"):
                 for label in ("sleeve", "sleeve_ink", "cuff", "cuff_ink", "hand"):
                     bpy.data.objects[f"{name}_{label}_{side}"].hide_render = side not in asked and (chest_up or side == far)
 
         return before, None
 
-    return scholar.rig(textures, {**place, "hands": hands}, spec, extras)
+    animate = scholar.rig(textures, {**place, "hands": hands}, spec, extras)
+    prop = place.get("barrel")  # opt-in: a water barrel standing before him, so that he is seen from the waist up
+    if not prop:
+        return animate
+    x, y, top = prop["at"]
+    width = float(prop.get("w", 0.5))
+    height = width * 760 / 520
+    keg = c.card(f"{name}_barrel", width, height, c.image_material(f"{name}_barrel", textures / "figure_barrel.png", flat=True))
+    keg.visible_shadow = False
+    keg.location = (x, y, top - height / 2)
+
+    def with_barrel(view):
+        keg.rotation_euler = (0, 0, math.atan2(view["camera"].x - x, -(view["camera"].y - y)))
+        return animate(view)
+
+    return with_barrel

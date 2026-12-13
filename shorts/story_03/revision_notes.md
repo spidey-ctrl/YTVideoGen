@@ -211,3 +211,47 @@ Scope: shared water and character-rig fixes, tested on s10, s27, s8, s22 and jud
 Human's words after the r7 result: "do one more pass on the same four Shots, then judge them".
 
 Human's words after the r8 result (s8, s10, s22 PASS; s27 FAIL on contact): "roll out the fixes, test two Shots with hands first". Hand test Shots: s9, s36 (plus the s27 leaf fix).
+
+Human's words after the r9 hand test (s9, s36, s27 FAIL): "have the Director re-plan those Shots without hands, then roll out".
+
+## No-hands re-plan
+
+Human's words after the r9 hand test: "have the Director re-plan those Shots without hands, then roll out". Only Franklin now needs arms or hands. Ids, words, start/end times and coverage unchanged. script.json and claims.json untouched. The 12 passing Shots (s1 s3 s4 s8 s10 s12 s18 s19 s20 s22 s33 s34) are untouched.
+
+- s2: closer, lower water view so it no longer repeats s34.
+- s5: calm water round the hull (the s10 recipe) instead of a separate patch.
+- s6: bishop chest-up in profile, no arms or flask.
+- s36: two armless busts; the flask stands on a barrel between them; deck and rail instead of the quay.
+- s7: no patch or crew; the whole sea calms round a tiny ship.
+- s9: no captain; the jar lies on the rail, wedged on a post, and pours into the sea.
+- s11: chest-up (the s1 recipe).
+- s13: margins and leaves in front of him.
+- s15: cane held clear of his body.
+- s37: bigger oak wholly inside, less bare grass.
+- s17: spoon and Franklin sizes; the drop falls from the bowl.
+- s21: the two friends are small in the distance.
+- s39: no people; broader lake.
+- s23: Farish armless in profile, letter flat on the desk.
+- s24: the s19 recipe; cane clear of the board.
+- s40: teaspoon resting on a flat stone, no person.
+- s25: whole pond must read; Franklin about 55%.
+- s26: profile bust, so no repeated front-on close-up.
+- s27: leaf on smooth water with a faint tint; no patch edge or ripple rings.
+- s28: armless profile bust with a shelf of bottles; the slate moves to s29.
+- s29: the 1890 slate with bottle and jar on the bench, replacing the tray.
+- s41: sky runs through many days, text "100+ YEARS LATER".
+- s30: whole figure; the cane waves "no".
+- s31: the ship in calm water at dusk ("what sailors already knew"); set is now ship_at_sea.
+- s32: page flat on the desk with writing appearing, quill in the inkwell; Franklin's hands hidden.
+- s42: camera back so the whole pond is in frame.
+
+Unchanged in the plan, still failing (drawing faults only): s14, s16, s35, s38.
+
+New small drawing items: barrel and flask on the deck (s36), jar lying on the rail (s9), teaspoon on a stone (s40), shelf of bottles (s28), slate with bottle and jar (s29), cycling sky (s41).
+
+### Build batches
+1. Pond water, no people: s2, s35, s14, s16, s38, s37.
+2. Ship, sea and vessels: s5, s7, s31, s9, s6, s36.
+3. Franklin whole or waist-up on the bank: s13, s15, s30, s25, s17, s24.
+4. Wide and close views (lake, pond, leaf, spoon): s21, s39, s42, s41, s27, s40.
+5. Indoor and chest-up: s28, s29, s23, s32, s26, s11.

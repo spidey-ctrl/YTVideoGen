@@ -1266,7 +1266,7 @@
    ],
    "assets": [
     "ship_at_sea",
-    "gentleman",
+    "figure",
     "oil_vessel"
    ],
    "focal_mm": 35,
@@ -1274,25 +1274,25 @@
    "cam": [
     [
      0.0,
-     0.3,
-     3.55
+     0.45,
+     3.5
     ],
     [
      0.0,
-     0.42,
-     3.55
+     0.53,
+     3.5
     ]
    ],
    "look": [
     [
      0.0,
-     4.261754574120442,
-     2.998184184318938
+     4.45,
+     3.5
     ],
     [
      0.0,
-     4.381754574120442,
-     2.998184184318938
+     4.53,
+     3.5
     ]
    ],
    "place": [
@@ -1302,11 +1302,21 @@
      "flat": true,
      "span": 1.55,
      "scene": "sea",
-     "weather": "day",
+     "weather": "storm",
      "swell": 0.8,
-     "wall": {
-      "y": 2.75,
-      "top": 2.7701
+     "crisp": true,
+     "plain_caps": true,
+     "glass": {
+      "clear": [
+       [
+        0,
+        0.75
+       ],
+       [
+        1.55,
+        0.0
+       ]
+      ]
      }
     },
     {
@@ -1314,36 +1324,36 @@
      "name": "flask",
      "item": "flask",
      "fill": 0.6,
+     "size": 0.82,
      "at": [
       [
        0,
        [
-        -0.0754,
+        -0.036,
         2.6,
-        3.0571
+        3.54
        ]
       ],
       [
        1.2,
        [
-        0.0301,
+        0.012,
         2.6,
-        3.1031
+        3.555
        ]
       ]
-     ],
-     "size": 1.1
+     ]
     },
     {
-     "asset": "gentleman",
+     "asset": "figure",
      "name": "bishop",
-     "costume": "bishop",
+     "person": "bishop",
      "at": [
-      -0.3152,
+      -0.31,
       3.0,
-      2.05
+      2.485
      ],
-     "facing": "profile_right",
+     "facing": "side_right",
      "cues": [
       [
        0,
@@ -1354,34 +1364,31 @@
        "smile"
       ]
      ],
+     "bust": true,
+     "formed": true,
+     "wrists": true,
      "hands": {
       "right": {
        "to": "flask.grip",
        "pose": "grip",
        "angle": 0,
-       "elbow": [
-        0.08,
-        -0.14
+       "elbow_at": [
+        -0.09,
+        -0.24
        ]
       }
-     },
-     "wrists": true,
-     "sleeve_wide": 1.15,
-     "hide_arms": [
-      "left"
-     ],
-     "no_legs": true
+     }
     },
     {
-     "asset": "gentleman",
-     "name": "t1",
-     "costume": "brownrigg",
+     "asset": "figure",
+     "name": "traveller",
+     "person": "traveller",
      "at": [
-      0.2923,
+      0.292,
       3.0,
-      2.05
+      2.46
      ],
-     "facing": "profile_left",
+     "facing": "side_left",
      "cues": [
       [
        0,
@@ -1389,26 +1396,33 @@
       ],
       [
        0.85,
-       "surprised"
+       "listening"
       ]
      ],
-     "hands": {},
-     "wrists": true,
-     "sleeve_wide": 1.15,
-     "no_arms": true,
-     "no_legs": true,
-     "tilt": [
+     "bust": true,
+     "formed": true,
+     "lean": [
       [
        0,
-       -0.05
-      ],
-      [
-       0.7,
-       -0.05
+       -0.03
       ],
       [
        1.0,
-       0.08
+       -0.07
+      ]
+     ],
+     "tilt": [
+      [
+       0,
+       -0.07
+      ],
+      [
+       0.7,
+       -0.07
+      ],
+      [
+       1.05,
+       0.1
       ]
      ]
     }
@@ -1676,7 +1690,7 @@
    "assets": [
     "ship_at_sea",
     "oil_vessel",
-    "gentleman"
+    "figure"
    ],
    "focal_mm": 35,
    "f_stop": 8.0,
@@ -1713,7 +1727,7 @@
      "scene": "deck",
      "weather": "storm",
      "swell": 0.9,
-     "deck_z": 3.093,
+     "deck_z": 3.108,
      "rail_y": 2.4,
      "rigging": {
       "at": [
@@ -1724,56 +1738,69 @@
       "size": 6.0,
       "swing": 2.0
      },
-     "mirror": {
+     "crisp": true,
+     "plain_caps": true,
+     "glass": {
       "u": [
        [
         0,
-        385
-       ],
-       [
-        1.67,
-        372
+        418
        ]
       ],
       "v": [
        [
         0,
-        480
-       ],
-       [
-        1.67,
-        462
+        508
        ]
       ],
       "w": [
        [
         0,
-        0
+        4
        ],
        [
-        0.45,
-        60
+        0.4,
+        80
        ],
        [
         1.67,
-        370
+        236
        ]
       ],
       "h": [
        [
         0,
-        0
+        2
        ],
        [
-        0.45,
-        24
+        0.4,
+        44
        ],
        [
         1.67,
-        128
+        138
        ]
       ],
-      "depth": 6.2
+      "dark": 0.15,
+      "depth": 5.4,
+      "clear": 0.55,
+      "glints": [
+       [
+        -0.5,
+        -0.2,
+        7
+       ],
+       [
+        0.0,
+        -9.0,
+        1
+       ],
+       [
+        0.55,
+        -0.45,
+        6
+       ]
+      ]
      }
     },
     {
@@ -1781,19 +1808,19 @@
      "name": "jar",
      "item": "jar",
      "at": [
-      0.3101,
+      0.272,
       2.35,
-      4.133
+      4.235
      ],
-     "size": 1.25,
+     "size": 1.1,
      "tilt": [
       [
        0,
-       55
+       68
       ],
       [
-       0.6,
-       115
+       0.7,
+       108
       ]
      ],
      "cork": "out",
@@ -1809,47 +1836,53 @@
      ],
      "drop": {
       "at": 0.45,
-      "to_z": 3.8356,
-      "width": 0.02,
-      "drop_size": 1.6,
-      "ring_size": 0.0001,
-      "sideways": 0.45,
-      "soft": true
+      "to_z": 4.098,
+      "width": 0.022,
+      "drop_size": 1.2,
+      "ring_size": 0.14,
+      "sideways": 0.8,
+      "soft": false
      }
     },
     {
-     "asset": "gentleman",
+     "asset": "figure",
      "name": "captain",
-     "costume": "dutch_captain",
+     "person": "captain",
      "at": [
-      -0.2308,
+      -0.34,
       2.15,
-      3.093
+      3.4
      ],
-     "facing": "profile_right",
+     "scale": 0.9,
+     "facing": "side_right",
      "cues": [
       [
        0,
        "intent"
       ]
      ],
+     "bust": true,
+     "formed": true,
+     "wrists": true,
      "hands": {
       "right": {
-       "to": "jar.grip",
+       "to": "jar.base",
        "pose": "grip",
        "angle": 0,
-       "elbow": [
-        0.02,
-        -0.16
+       "elbow_at": [
+        -0.04,
+        -0.24
        ]
       }
      },
-     "wrists": true,
-     "sleeve_wide": 1.15,
-     "hide_arms": [
-      "left"
-     ],
-     "scale": 0.9
+     "barrel": {
+      "at": [
+       -0.34,
+       2.0,
+       4.02
+      ],
+      "w": 0.74
+     }
     }
    ]
   },

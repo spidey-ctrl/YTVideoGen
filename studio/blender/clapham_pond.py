@@ -554,21 +554,50 @@ def build(textures, place):
                 rgb = gw.over(rgb, colour, band * fade)
         rgb = gw.over(rgb, water, edge * 0.8)  # the mirror fades into the water round it
 
-        for card_, *_ in leaf_cards:  # each floating leaf rests in the water: a tight dark contact, no second leaf
+        for card_, *_ in leaf_cards:  # each floating leaf lies on the mirror: its soft image under it and a waterline
             m = np.array(card_.matrix_world)
             back = np.linalg.inv(m)
-
-            def seen_at(px, py, grow=1.0):
-                lx = (back[0, 0] * (px - m[0, 3]) + back[0, 1] * (py - m[1, 3])) / grow
-                lz = (back[2, 0] * (px - m[0, 3]) + back[2, 1] * (py - m[1, 3])) / grow
-                return gw.sample(leaf_picture, lx + 0.5, lz + 0.5)[1]
-
-            rgb = gw.over(rgb, (12, 30, 42), seen_at(x - 0.004, y + 0.014) * 0.8)
+            lx = back[0, 0] * (x - m[0, 3]) + back[0, 1] * (y - m[1, 3])
+            lz = back[2, 0] * (x - m[0, 3]) + back[2, 1] * (y - m[1, 3])
+            picture, cover = gw.sample(leaf_picture, lx + 0.5, lz + 0.5)
+            solid = cover > 0.5
+            if not solid.any():
+                continue
+            height = solid.shape[0]
+            row = np.arange(height)[:, None]
+            # the lowest point of the leaf in each column of the picture: it is mirrored about that line
+            low = np.where(solid.any(axis=0), height - 1 - np.argmax(solid[::-1], axis=0), -1)
+            below = (row - low[None, :]).astype(float) / eye.k  # in the 540x960 units the Shot is composed in
+            source = np.clip(np.round(low[None, :] - (row - low[None, :]) / 0.8).astype(int), 0, height - 1)
+            shift = np.round((2.6 * np.sin(eye.v * 0.34 + 3.1 * t) + 1.2 * np.sin(eye.v * 0.8 - 2.0 * t))
+                             * np.clip(below / 30, 0, 1) * eye.k).astype(int)
+            column = np.clip(np.arange(solid.shape[1])[None, :] + shift, 0, solid.shape[1] - 1)
+            from_column = low[column]
+            source = np.clip(np.round(from_column - (row - low[None, :]) / 0.8).astype(int), 0, height - 1)
+            image = picture[source, column]
+            seen = cover[source, column] * ((below > 0) & (low[None, :] >= 0) & (from_column >= 0))
+            span = max(1.0, (np.nonzero(solid.any(axis=1))[0][-1] - np.nonzero(solid.any(axis=1))[0][0]) / eye.k)
+            fade = np.clip(1 - below / (span * 0.8), 0, 1) * (0.78 + 0.22 * np.sin(below * 0.55 + 2.0 * t))
+            soft = seen.copy()
+            for step in (2, 4):  # softened sideways, as moving water smears it
+                n = int(round(step * eye.k))
+                soft += np.roll(seen, n, axis=1) + np.roll(seen, -n, axis=1)
+            seen = soft / 5
+            rgb = gw.over(rgb, image * 0.62 + np.array((34, 74, 104)) * 0.38, np.clip(seen * fade * 1.05, 0, 1))
+            # the waterline: the water stands up a little where it meets the leaf
+            n = max(1, int(round(1.8 * eye.k)))
+            ring = np.zeros_like(cover)
+            for dy, dx in ((n, 0), (-n, 0), (0, n), (0, -n), (n, n), (n, -n)):
+                ring = np.maximum(ring, np.roll(cover, (dy, dx), axis=(0, 1)))
+            ring = np.clip(ring - cover, 0, 1)
+            lower = np.clip((row / eye.k - np.nonzero(solid.any(axis=1))[0].mean() / eye.k) / (span * 0.35), 0, 1)
+            broken = np.clip(0.75 + 0.6 * np.sin(eye.u * 0.16 + 2.5 * t) * np.sin(eye.u * 0.053 + eye.v * 0.07), 0, 1)
+            rgb = gw.over(rgb, (178, 214, 228), ring * lower * broken * 0.8)
             u0, v0 = eye.project((m[0, 3], m[1, 3], 0.037))
             wide = eye.project((m[0, 3] + 0.5 * np.linalg.norm(m[:3, 0]), m[1, 3], 0.037))[0] - u0
             # short level ripples that the leaf's edge has stirred
             touches = [(u0 + o * wide, v0 + d * wide + 1.5 * math.sin(4 * t + o * 7), w * wide, h) for o, d, w, h in
-                       ((-0.2, 0.86, 0.3, 1.5), (0.5, 0.74, 0.16, 1.2))]
+                       ((-1.02, 0.12, 0.3, 1.5), (1.04, 0.3, 0.26, 1.4))]
             rgb = gw.dashes(rgb, eye, touches, (196, 224, 236), 0.9)
         rgb = water * (1 - inside[..., None]) + rgb * inside[..., None]
         spray = []
