@@ -259,3 +259,6 @@ New small drawing items: barrel and flask on the deck (s36), jar lying on the ra
 Human's words during batch 2: "stop after batch 2 and render the animatic". Do not start batches 3-5.
 
 Human's words after watching the animatic with batches 3-5 unbuilt: "yes, finish batches 2 to 5 and make a new animatic" (asked: finish batches 2 to 5 of the re-plan, have them judged, make a new animatic).
+
+## Result of batches 2-5 (2026-12-14)
+Built and judged once each (r11-r14): only s29 passes. 17 of 42 pass. Fail: s5 s6 s7 s9 s11 s13 s14 s15 s17 s21 s23 s24 s25 s26 s27 s28 s30 s31 s32 s36 s37 s39 s40 s41 s42. New animatic made; not approved. No fix rounds started; waiting for the human.
