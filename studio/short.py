@@ -684,7 +684,8 @@ def main() -> int:
         return 0
     # Asked before the Shot list is read: a Story has none until its script is approved.
     waiting = approval_stop(short)
-    if not waiting and args.scale == 1.0 and (short / "shots.json").is_file():
+    # The Voiceover times the stills the Shots are judged by, so it comes before the animatic.
+    if not waiting and args.scale == 1.0 and not args.voice and (short / "shots.json").is_file():
         waiting = animatic_stop(short, out)
     no_shots = "" if (short / "shots.json").is_file() else (
         "Shot list: there is none yet" if (out / "words.json").is_file() else "Shot list: first run with --voice")

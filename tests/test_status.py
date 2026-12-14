@@ -275,6 +275,20 @@ class Story(unittest.TestCase):
         (made / "state.json").write_text(json.dumps({"inputs": "older", "scale": 0.35}), encoding="utf-8")
         self.assert_next("--scale 0.35")
 
+    def test_the_voiceover_it_asks_for_is_made_though_the_animatic_is_not_approved(self):
+        self.approve_script()
+        self.build()
+
+        def spoken(run):
+            self.voice()
+            run.seconds = 2.0
+
+        with mock.patch.object(studio_short.Run, "voiceover", spoken), \
+                mock.patch("sys.argv", ["short", str(self.short), "--out", str(self.out), "--voice"]), \
+                contextlib.redirect_stdout(io.StringIO()) as said:
+            code = studio_short.main()
+        self.assertEqual(code, 0, said.getvalue())
+
     def test_a_crash_while_speaking_does_not_send_the_script_back_to_the_writer(self):
         self.approve_script()
         studio_short.Run(self.short, self.out, 1.0).record_failure("voiceover", ["RuntimeError: no model"])
