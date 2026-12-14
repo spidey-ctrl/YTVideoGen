@@ -1,0 +1,360 @@
+diff --git a/assets/index.json b/assets/index.json
+index b6951b5..a9d9f49 100644
+--- a/assets/index.json
++++ b/assets/index.json
+@@ -201,7 +201,7 @@
+       "textures": [
+         "franklin_*.png"
+       ],
+-      "description": "Benjamin Franklin: drawn puppet in a brown 18th-century coat over a cream waistcoat, white neck-cloth, grey shoulder-length hair, small round spectacles, no hat; nine expressions (neutral, wry_smile, raised_brow, thoughtful, satisfied_smile, reading, watching, blink, frustrated), front, three-quarter and profile faces, plus opt-in facings three_quarter_right/left (turned head) and side_right/left (true side view on a side-on coat, near arm only), stockinged legs that walk, posable arms and grip, cup, point, open and fist hands that hold a cane, quill, letter or spoon. Uses the scholar's puppet rig. No talking mouth. His mouth moves during his own Dialogue Line (open-mouth faces for every expression, shown when studio.short sends <expression>_open)."
++      "description": "Benjamin Franklin: drawn puppet in a brown 18th-century coat over a cream waistcoat, white neck-cloth, grey shoulder-length hair, small round spectacles, no hat; nine expressions (neutral, wry_smile, raised_brow, thoughtful, satisfied_smile, reading, watching, blink, frustrated), front, three-quarter and profile faces, plus opt-in facings three_quarter_right/left (turned head) and side_right/left (true side view on a side-on coat, near arm only), stockinged legs that walk, posable arms and grip, cup, point, open and fist hands that hold a cane, quill, letter or spoon. Uses the scholar's puppet rig. Opt-in: a front-facing \"looking_down\" expression (eyes down to screen left) and soft_shoulder (no ink across the sleeve tops). No talking mouth. His mouth moves during his own Dialogue Line (open-mouth faces for every expression, shown when studio.short sends <expression>_open)."
+     },
+     {
+       "id": "bamboo_cane",
+@@ -306,7 +306,7 @@
+       "textures": [
+         "ship_at_sea_*.png"
+       ],
+-      "description": "Sea set for the sailors' oil Shots: an old wooden three-masted sailing ship in side view under sail (full or reefed) with small drawn sailors on deck, one leaning at the rail; open sea in daylight or a stormy sea with heavy swell, dark sky and white caps, drawn as one shaded mesh with travelling swells (no wave strokes) and a hazed far horizon; a stone quay with piles and a small boat; a planked deck with a wooden rail and a mast with ropes. A thin pale-gold film opens a smooth glossy patch where the swell flattens (same film as clapham_pond), with a falling gold drop. Publishes ship, hand, film, rail and deck. Opt-in option flat: a flat sea of eight drawn swell cards that scroll (day or storm, white caps), a level flat ship that only bobs, a quay, a deck with rail, barrel and rope, an outer hull side, and a glossy pale-gold oil patch card; nothing pitched or upside down."
++      "description": "Sea set for the sailors' oil Shots: an old wooden three-masted sailing ship in side view under sail (full or reefed) with small drawn sailors on deck, one leaning at the rail; open sea in daylight or a stormy sea with heavy swell, dark sky and white caps, drawn as one shaded mesh with travelling swells (no wave strokes) and a hazed far horizon; a stone quay with piles and a small boat; a planked deck with a wooden rail and a mast with ropes. A thin pale-gold film opens a smooth glossy patch where the swell flattens (same film as clapham_pond), with a falling gold drop. Publishes ship, hand, film, rail and deck. Opt-in option flat: a flat sea of eight drawn swell cards that scroll (day or storm, white caps), a level flat ship that only bobs, a quay, a deck with rail, barrel and rope, an outer hull side, and a glossy pale-gold oil patch card; nothing pitched or upside down. Opt-in: ship.crew \"mixed\" (seven sailors no two alike); glass.pale, glass.warm and glass.edge_width make the painted calm area stand out on a dark sea."
+     },
+     {
+       "id": "numeral_board",
+diff --git a/shorts/story_03/shots.json b/shorts/story_03/shots.json
+index ece69c1..73b9541 100644
+--- a/shorts/story_03/shots.json
++++ b/shorts/story_03/shots.json
+@@ -2750,7 +2750,8 @@
+         1.5,
+         1
+        ]
+-      ]
++      ],
++      "crew": "mixed"
+      },
+      "crisp": true,
+      "plain_caps": true,
+@@ -2759,31 +2760,31 @@
+       "v": [
+        [
+         0,
+-        500
++        504
+        ],
+        [
+         2.07,
+-        500
++        504
+        ]
+       ],
+       "w": [
+        [
+         0,
+-        446
++        440
+        ],
+        [
+         2.07,
+-        500
++        460
+        ]
+       ],
+       "h": [
+        [
+         0,
+-        188
++        184
+        ],
+        [
+         2.07,
+-        204
++        192
+        ]
+       ],
+       "depth": 5.4,
+@@ -2828,7 +2829,11 @@
+         -0.2,
+         5
+        ]
+-      ]
++      ],
++      "dark": 0.12,
++      "warm": 0.3,
++      "edge_width": 14,
++      "pale": 0.66
+      }
+     }
+    ]
+@@ -2915,7 +2920,7 @@
+      "name": "cane",
+      "girth": 0.7,
+      "tip": [
+-      2.19,
++      2.17,
+       5.9,
+       0.3
+      ],
+@@ -3003,7 +3008,7 @@
+      "cues": [
+       [
+        0,
+-       "watching"
++       "looking_down"
+       ],
+       [
+        1.2,
+@@ -3014,10 +3019,10 @@
+       "right": {
+        "to": "cane.grip",
+        "pose": "grip",
+-       "angle": 0,
++       "angle": 148,
+        "elbow": [
+-        0.1,
+-        -0.1
++        -0.01,
++        -0.24
+        ]
+       },
+       "left": {
+@@ -3027,7 +3032,8 @@
+        ]
+       }
+      },
+-     "cuffs": true
++     "sleeve_wide": 1.1,
++     "soft_shoulder": true
+     }
+    ]
+   },
+@@ -7044,24 +7050,24 @@
+    "cam": [
+     [
+      1.6,
+-     4.5,
++     4.25,
+      1.4
+     ],
+     [
+      1.6,
+-     4.56,
++     4.31,
+      1.4
+     ]
+    ],
+    "look": [
+     [
+      1.6,
+-     8.5,
++     8.25,
+      1.4
+     ],
+     [
+      1.6,
+-     8.56,
++     8.31,
+      1.4
+     ]
+    ],
+@@ -7225,7 +7231,7 @@
+      "asset": "franklin",
+      "name": "franklin",
+      "at": [
+-      1.625,
++      1.73,
+       6.0,
+       0.02
+      ],
+diff --git a/studio/blender/franklin.py b/studio/blender/franklin.py
+index ccc019e..c20c677 100644
+--- a/studio/blender/franklin.py
++++ b/studio/blender/franklin.py
+@@ -25,6 +25,7 @@ value or [[seconds, value], ...]):
+                       cane, cuffs) works as in front view.
+                   front_curl   front-on with tidy hair: it hangs close to the head and ends in curls, no flaps
+                       (wind_a / wind_b and the side views use the same tidy hair)
++    soft_shoulder  true: no ink across the top of each sleeve, so the arm grows out of the coat
+     true_coat   true: with side_left the side coat is mirrored too (buttons and waistcoat in front)
+     lean, bob, tilt   keys: body lean to screen right, body lift, head tilt
+     hands       {"left": keys, "right": keys}, screen left and right. Each value is a hand:
+@@ -42,6 +43,7 @@ value or [[seconds, value], ...]):
+ Expressions: neutral, wry_smile, raised_brow, thoughtful, satisfied_smile, reading (eyes down, lids low,
+ for a letter or a page), watching (eyes wide, looking down at something falling), frustrated (brows pulled down
+ toward the nose, mouth set with the corners down). Every one comes in every facing, with _open and _closed mouths.
++In front, wind_a and wind_b only: looking_down (eyes down and to screen left, at something low beside him).
+ In side_right / side_left only: musing (eyes up, a brow lifted) and puzzled (musing with the mouth turned down).
+ """
+ 
+@@ -122,6 +124,8 @@ def build(textures, place):
+     if seated:
+         spec = {**FRANKLIN, "hips": FRANKLIN["hips"] - SIT_DROP, "legs": None,
+                 "presets": {k: (x, z - SIT_DROP) for k, (x, z) in FRANKLIN["presets"].items()}}
++    if place.get("soft_shoulder"):  # opt-in: no ink ring across the shoulder, so the sleeve grows out of the coat
++        spec["soft_shoulder"] = True
+     name = place["name"]
+ 
+     def extras(ctx):
+diff --git a/studio/blender/ship_at_sea.py b/studio/blender/ship_at_sea.py
+index 783b8d7..3d35bf0 100644
+--- a/studio/blender/ship_at_sea.py
++++ b/studio/blender/ship_at_sea.py
+@@ -61,7 +61,11 @@ The sea level is z = 0 and the camera looks toward +y. Place settings (times in
+                           glass.sharp: keys 0..1 the ship's reflection stops wavering; glass.base: true fills the far sea
+                           up to the horizon, for a raised camera whose swell rows stop short of it; glass.smear: degrees of
+                           sky the reflection is drawn out over, up and down
+-                ship.flip / ship.crew  (opt-in) true: bow to the left / false: nobody aboard (with afloat)
++                glass.pale (opt-in) 0..1: a pale light over the calm water, for a dark sea round it
++                glass.warm (opt-in) 0..1: a warm tint over the calm water; glass.edge_width: pixels over which its ragged
++                          edge breaks up (default 46)
++                ship.flip / ship.crew  (opt-in) true: bow to the left / false: nobody aboard (with afloat), or "mixed":
++                          seven sailors no two alike in height, build, hat, hair and stance
+                 cards     (opt-in) a list of {"file", "u", "v", "w", "depth", "bob"}: a drawing ship_at_sea_<file>.png
+                           facing the camera, its middle at pixel u, v of a 540 x 960 frame, w pixels wide, depth metres
+                           away, bobbing "bob" pixels
+@@ -557,6 +561,8 @@ def build_flat(textures, place):
+         file = "ship_storm" if (ship_spec.get("storm", weather == "storm")) else "ship"
+         if ship_spec.get("afloat"):  # opt-in: full sails, and the hull cut at the waterline
+             file = "ship_storm_afloat" if ship_spec.get("crew", True) else "ship_storm_nocrew_afloat"
++            if ship_spec.get("crew") == "mixed":
++                file = "ship_storm_mixed_afloat"
+         afloat_file = file
+         w, h = SHIP_W / SHIP_PX, SHIP_H / SHIP_PX
+         z0, z1 = -(SHIP_H - SHIP_WATER) / SHIP_PX, SHIP_WATER / SHIP_PX
+@@ -663,7 +669,7 @@ def build_flat(textures, place):
+         rgb = np.where((eye.v >= horizon - 70)[..., None], sea, sky)
+         if calm:
+             theta = np.arctan2((eye.v - v0) / b, (eye.u - u0) / a)
+-            inside, edge = gw.ragged(eye, field(eye.u, eye.v), theta, t)
++            inside, edge = gw.ragged(eye, field(eye.u, eye.v), theta, t, float(glass.get("edge_width", 46.0)))
+             inside = inside * (eye.v > horizon + 3)
+             mirrored = -el + 0.14 * np.sin(el * 8.0 + 2.0 * t)
+             glassy = sky_of(az + 0.2 * np.sin(el * 5.0 - 1.6 * t), mirrored)
+@@ -674,6 +680,10 @@ def build_flat(textures, place):
+             near = np.clip((eye.v - (v0 - b)) / deep, 0, 1)
+             glassy = gw.over(glassy, look["deep"], (0.22 + 0.56 * near ** 1.2) * float(glass.get("dark", 1.0)))  # opt-in: paler
+             glassy = gw.over(glassy, look["edge"], edge * 0.45)  # the reflection fades toward the ripples
++            if "pale" in glass:  # opt-in: a sheet of pale light, so that the calm area stands out from a dark sea
++                glassy = gw.over(glassy, (192, 208, 214), float(glass["pale"]) * (1 - 0.35 * edge))
++            if "warm" in glass:  # opt-in: a faint warm tint, the oil's, strongest inside
++                glassy = gw.over(glassy, (255, 214, 142), float(glass["warm"]) * (1 - 0.4 * edge))
+ 
+             if ship_spec:
+                 # the ship, mirrored about its waterline, on its own card
+diff --git a/studio/drawings/franklin.py b/studio/drawings/franklin.py
+index 274ebd5..73ded21 100644
+--- a/studio/drawings/franklin.py
++++ b/studio/drawings/franklin.py
+@@ -282,7 +282,7 @@ def _mouth(image, expression, mx, my, w):
+                  6, WRINKLE)
+     elif expression == "raised_brow":
+         line(draw, curve((mx - 30 * w, my + 12), (mx, my + 16), (mx + 30 * w, my + 12)), 13)
+-    elif expression == "thoughtful":
++    elif expression in ("thoughtful", "looking_down"):
+         line(draw, curve((mx - 30 * w, my + 16), (mx + 6 * w, my + 12), (mx + 40 * w, my + 20)), 13)
+     elif expression in ("reading", "watching"):
+         line(draw, curve((mx - 34 * w, my + 14), (mx, my + 18), (mx + 34 * w, my + 14)), 13)
+@@ -643,6 +643,11 @@ def draw(folder):
+             EYES[expression], SIDE_BROWS[expression] = EYES["thoughtful"], (-90, -116)
+             for mouth in ("closed", "open"):
+                 save(head(expression, facing, mouth), folder / f"franklin_head_{facing}_{expression}_{mouth}.png")
++    # Front views only: the eyes well down and to screen left, at the water by his side ("looking_down").
++    EYES["looking_down"], BROWS["looking_down"] = ("open", -14, 15, 0.12), BROWS["thoughtful"]
++    for facing in ("front", "wind_a", "wind_b"):
++        for mouth in ("closed", "open"):
++            save(head("looking_down", facing, mouth), folder / f"franklin_head_{facing}_looking_down_{mouth}.png")
+     save(coat(), folder / "franklin_coat.png")
+     save(side_coat(), folder / "franklin_coat_side.png")
+     for pose in ("grip", "cup", "point", "open", "fist"):
+diff --git a/studio/drawings/ship_at_sea.py b/studio/drawings/ship_at_sea.py
+index 4f5ed83..d57f51e 100644
+--- a/studio/drawings/ship_at_sea.py
++++ b/studio/drawings/ship_at_sea.py
+@@ -110,6 +110,68 @@ def _sailor(draw, x, base, shirt, cap, lean=0.0, reach=None):
+         draw.ellipse(box(end[0] - 8, end[1] - 8, end[0] + 8, end[1] + 8), fill=(246, 206, 176, 255), outline=INK, width=4 * SS)
+ 
+ 
++# The mixed crew (opt-in): no two alike. (x, height, breadth, shirt, trousers, skin, hair, hat, beard, pose)
++_MATES = (
++    (532, 172, 0.85, (190, 58, 52, 255), (54, 50, 66, 255), (246, 206, 176, 255), (38, 28, 24, 255), "bare", True, "rest"),
++    (636, 136, 1.45, (240, 238, 232, 255), (120, 82, 50, 255), (222, 168, 128, 255), (170, 84, 38, 255), "knit", False, "hips"),
++    (756, 184, 1.0, (52, 82, 150, 255), (222, 214, 190, 255), (150, 100, 72, 255), (30, 22, 20, 255), "tricorn", False, "wave"),
++    (866, 118, 1.15, (86, 122, 74, 255), (54, 50, 66, 255), (250, 214, 186, 255), (226, 186, 96, 255), "bare", False, "rest"),
++    (968, 158, 0.95, (214, 152, 48, 255), (66, 60, 96, 255), (192, 136, 100, 255), (206, 206, 206, 255), "scarf", True, "lean"),
++)
++_STERN_MATES = (
++    (262, 170, 1.25, (38, 48, 82, 255), (222, 214, 190, 255), (240, 196, 164, 255), (120, 120, 126, 255), "tricorn", True, "hips"),
++    (372, 124, 0.8, (206, 112, 60, 255), (90, 66, 46, 255), (168, 114, 82, 255), (44, 30, 22, 255), "knit", False, "wave"),
++)
++
++
++def _mate(draw, x, base, tall, broad, shirt, legs, skin, hair, hat, beard, pose):
++    """One sailor of the mixed crew, `tall` px high, standing on y = base."""
++    hip, neck = base - tall * 0.46, base - tall * 0.72
++    half, head = 20 * broad, 21 if tall < 140 else 19
++    for side in (-1, 1):
++        step = [(x + side * 9 * broad, hip), (x + side * 14 * broad, base)]
++        line(draw, step, 16)
++        line(draw, step, 9, legs)
++    lean = 14 if pose == "lean" else 0
++    body = [(x - half, hip), (x + half, hip), (x + half * 1.1 + lean, neck), (x - half * 1.1 + lean, neck)]
++    draw.polygon(pts(body), fill=shirt, outline=INK)
++    line(draw, body + body[:1], 5)
++    sx = x + lean
++    ends = {"rest": ((-half - 8, hip - 4), (half + 8, hip - 4)), "hips": ((-half - 2, hip - 2), (half + 2, hip - 2)),
++            "wave": ((-half - 8, hip - 4), (half + 34, neck - 44)), "lean": ((-half - 6, hip - 8), (half + 40, hip - 20))}[pose]
++    for side, (ex, ey) in zip((-1, 1), ends):
++        shoulder = (sx + side * half * 0.9, neck + 8)
++        out = 24 if pose == "hips" else 8
++        elbow = ((shoulder[0] + x + ex) / 2 + side * out, (shoulder[1] + ey) / 2 + (10 if ey > neck else 6))
++        line(draw, [shoulder, elbow, (x + ex, ey)], 16)
++        line(draw, [shoulder, elbow, (x + ex, ey)], 9, shirt)
++        draw.ellipse(box(x + ex - 9, ey - 9, x + ex + 9, ey + 9), fill=skin, outline=INK, width=4 * SS)
++    hx, hy = x + lean * 1.4, neck - head + 2
++    draw.ellipse(box(hx - head, hy - head, hx + head, hy + head), fill=skin, outline=INK, width=5 * SS)
++    if beard:
++        draw.pieslice(box(hx - head, hy - head * 0.6, hx + head, hy + head * 1.5), 10, 170, fill=hair, outline=INK, width=4 * SS)
++    for side in (-1, 1):
++        draw.ellipse(box(hx + side * 7 - 3, hy - 5, hx + side * 7 + 3, hy + 1), fill=INK)
++    if hat == "bare":  # a mop of hair, down over the ears
++        draw.pieslice(box(hx - head - 5, hy - head - 9, hx + head + 5, hy + head - 6), 165, 375, fill=hair, outline=INK,
++                      width=4 * SS)
++    elif hat == "knit":
++        draw.pieslice(box(hx - head - 1, hy - head - 14, hx + head + 1, hy + head - 6), 180, 360, fill=(190, 58, 52, 255),
++                      outline=INK, width=4 * SS)
++        draw.ellipse(box(hx - 8, hy - head - 24, hx + 8, hy - head - 9), fill=(240, 238, 232, 255), outline=INK, width=4 * SS)
++    elif hat == "tricorn":
++        brim = [(hx - head - 18, hy - head + 6), (hx - 10, hy - head - 20), (hx + 10, hy - head - 20),
++                (hx + head + 18, hy - head + 6), (hx, hy - head - 2)]
++        draw.polygon(pts(brim), fill=(34, 28, 30, 255))
++        line(draw, brim + brim[:1], 5)
++    else:  # a kerchief knotted at the side
++        draw.pieslice(box(hx - head - 1, hy - head - 3, hx + head + 1, hy + head - 4), 180, 360, fill=(56, 140, 150, 255),
++                      outline=INK, width=4 * SS)
++        tail = [(hx + head - 2, hy - 8), (hx + head + 22, hy), (hx + head + 12, hy + 14)]
++        draw.polygon(pts(tail), fill=(56, 140, 150, 255))
++        line(draw, tail + tail[:1], 4)
++
++
+ def _sail(image, x0, x1, ytop, ybot, bulge):
+     """A square sail hanging from a yard, belly curved toward the right (the wind blows left to right)."""
+     left = [(x0, ytop), (x0 + 6, (ytop + ybot) / 2), (x0 + 14, ybot)]
+@@ -190,6 +252,11 @@ def ship(storm, afloat=False, crew=True):
+     if not crew:
+         return image
+     d = ImageDraw.Draw(image)
++    if crew == "mixed":
++        for mates, base in ((_MATES, deck - 4), (_STERN_MATES, 556)):
++            for x, *look in mates:
++                _mate(d, x, base, *look)
++        return image
+     shirts = ((52, 82, 150, 255), (190, 58, 52, 255), (240, 238, 232, 255), (52, 82, 150, 255), (190, 58, 52, 255))
+     caps = ((190, 58, 52, 255), (52, 82, 150, 255), (190, 58, 52, 255), (232, 232, 228, 255), (52, 82, 150, 255))
+     for k, x in enumerate((540, 640, 760, 870, 960)):
+@@ -584,6 +651,7 @@ def draw(folder):
+     save(ship(True), folder / "ship_at_sea_ship_storm.png")
+     save(ship_afloat(), folder / "ship_at_sea_ship_storm_afloat.png")
+     save(ship_afloat(crew=False), folder / "ship_at_sea_ship_storm_nocrew_afloat.png")
++    save(ship_afloat(crew="mixed"), folder / "ship_at_sea_ship_storm_mixed_afloat.png")
+     save(boat_afloat(), folder / "ship_at_sea_boat_afloat.png")
+     save(rail_open(), folder / "ship_at_sea_rail_open.png")
+     rigging_clean().save(folder / "ship_at_sea_rigging_clean.png")

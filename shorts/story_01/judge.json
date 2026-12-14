@@ -1,0 +1,1809 @@
+{
+ "shots": {
+  "s01": {
+   "judged": {
+    "38fef704ebce11dd614ad55bdf29040cba6406def373758f8c8bdeb0047b3655": {
+     "verdict": "FAIL",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s01_a shows Otto holding two copper halves apart by their handles; s01_b shows them joined into one ball, with raised brows and an open grin."
+      },
+      "framing": {
+       "verdict": "FAIL",
+       "evidence": "s01_a and s01_b: a straight-on full-length shot, hat to boots, not a medium close-up in front three-quarter view. The ball sits about 63-65% down the frame and Otto is small against the background. Fix: Builder."
+      },
+      "contact": {
+       "verdict": "PASS",
+       "evidence": "s01_a, s01_b: both gloves close on the side handles of the halves; both sleeves start at the shoulders; boots stand on the path. The arms are long elbowless curves but stay attached."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "s01_a to s01_b: the halves close, brows lift, mouth opens into a grin, and the camera pushes in slightly (hat brim widens by about 9%)."
+      },
+      "no_cropping": {
+       "verdict": "FAIL",
+       "evidence": "s01_a: the elbow of the sleeve on the frame's right reaches the right edge (0%) and is clipped. s01_b keeps it only about 5% in. Fix: Builder."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s01_a, s01_b against reference_01.jpg: ink-outlined flat figure, with foreground grass, path, horses and houses in separate depth layers. The plan's open field and town wall are replaced by horses crowding close behind him."
+      },
+      "props_readable": {
+       "verdict": "PASS",
+       "evidence": "s01_a, s01_b: the copper hemispheres with handles and valve read at once; horses, barrels and houses are recognisable, though the overlapping horses are blurred and busy."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s01_a, s01_b, s01_after: eyes open, face features in place, both arms have a body behind them, and the next Shot (stool, town wall) looks clearly different."
+      }
+     },
+     "review": "j01"
+    }
+   },
+   "tries": [
+    "38fef704ebce11dd614ad55bdf29040cba6406def373758f8c8bdeb0047b3655"
+   ],
+   "unclear": 0,
+   "status": "FAIL",
+   "checks": {
+    "framing": "s01_a and s01_b: a straight-on full-length shot, hat to boots, not a medium close-up in front three-quarter view. The ball sits about 63-65% down the frame and Otto is small against the background. Fix: Builder.",
+    "no_cropping": "s01_a: the elbow of the sleeve on the frame's right reaches the right edge (0%) and is clipped. s01_b keeps it only about 5% in. Fix: Builder."
+   }
+  },
+  "s02": {
+   "judged": {
+    "d98131223b81d432094bf94cb3af8cb561c340c1d0cd3cbd8fab2a73a4284a13": {
+     "verdict": "FAIL",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s02_a: a finger touches the seam of the joined ball. s02_b: open palms and a grin."
+      },
+      "framing": {
+       "verdict": "FAIL",
+       "evidence": "s02_a, s02_b: a near full-length view seen from slightly above, with hat, stool and legs. It is not an extreme close-up of the seam from below with only chin and smile at the top edge. Fix: Builder."
+      },
+      "contact": {
+       "verdict": "FAIL",
+       "evidence": "s02_a: both arms are thick purple loops coming out from beside the collar with no shoulder or elbow, draped over the ball like ribbons. The hands do touch the ball. Fix: Builder."
+      },
+      "motion": {
+       "verdict": "FAIL",
+       "evidence": "s02_a to s02_b: hands and face change, but the ball has not made the quarter turn (seam, handles and valve are in the same places) and there is no arc (stool, wall and trees are unchanged). Fix: Builder."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s02_a, s02_b: hat, hands, ball, handles and stool are all inside the frame; the nearest is the handle on the frame's right, about 24% from the edge."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s02_a, s02_b: outlined flat character behind a stool, with grass, fence, barrel, town wall and houses giving depth."
+      },
+      "props_readable": {
+       "verdict": "PASS",
+       "evidence": "s02_a, s02_b: the copper ball, seam, ring handles and stool read at once. The dark brown lump behind the ball at the left is hard to name but is a minor background item."
+      },
+      "human_review": {
+       "verdict": "FAIL",
+       "evidence": "s02_a: half-lidded, flat-topped dead eyes while he looks on blankly. Fix: Builder."
+      }
+     },
+     "review": "j01"
+    }
+   },
+   "tries": [
+    "d98131223b81d432094bf94cb3af8cb561c340c1d0cd3cbd8fab2a73a4284a13"
+   ],
+   "unclear": 0,
+   "status": "FAIL",
+   "checks": {
+    "framing": "s02_a, s02_b: a near full-length view seen from slightly above, with hat, stool and legs. It is not an extreme close-up of the seam from below with only chin and smile at the top edge. Fix: Builder.",
+    "contact": "s02_a: both arms are thick purple loops coming out from beside the collar with no shoulder or elbow, draped over the ball like ribbons. The hands do touch the ball. Fix: Builder.",
+    "motion": "s02_a to s02_b: hands and face change, but the ball has not made the quarter turn (seam, handles and valve are in the same places) and there is no arc (stool, wall and trees are unchanged). Fix: Builder.",
+    "human_review": "s02_a: half-lidded, flat-topped dead eyes while he looks on blankly. Fix: Builder."
+   }
+  },
+  "s03": {
+   "judged": {
+    "6e9669cc8772769918bb08d1d9b8e9dc93f3c00f998963749070b79613c7a3b4": {
+     "verdict": "FAIL",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "FAIL",
+       "evidence": "s03_a, s03_b: four horses stand upright in harness with a rope to a tiny ball. Nothing shows them trying to pull: no lean, no strain, no tossed heads. Fix: Builder."
+      },
+      "framing": {
+       "verdict": "FAIL",
+       "evidence": "s03_a, s03_b: the whole action sits in a thin band between about 47% and 63% of the height, under a half frame of empty sky and over bare dirt. The horses are stacked over one another rather than in a readable line, and the ball is very small. Fix: Director for the side-view group in a 9:16 frame, Builder for the camera."
+      },
+      "contact": {
+       "verdict": "FAIL",
+       "evidence": "s03_b: the rope is drawn across the near horse's flank, only that horse is plainly hitched, and the three behind merge through one another so bodies, necks and legs cannot be told apart. Fix: Builder."
+      },
+      "motion": {
+       "verdict": "FAIL",
+       "evidence": "s03_a to s03_b: horses shift and the camera moves in a little, but the rope is already taut in s03_a, so there is no slack-to-taut snap, no jerk of the ball and no lean. Fix: Builder."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s03_a, s03_b: the ball is about 12% from the left edge and the rightmost horse head about 7.5% from the right edge in s03_b (11% in s03_a). Only the rope leaves the frame."
+      },
+      "look": {
+       "verdict": "FAIL",
+       "evidence": "s03_a, s03_b against reference_01.jpg: a flat strip of cut-outs with an empty dirt slab filling the bottom third; clearly weaker than the reference. Fix: Builder."
+      },
+      "props_readable": {
+       "verdict": "FAIL",
+       "evidence": "s03_a, s03_b: the stitched brown ovals on the horses' chests read as footballs or shields, not harness, and the overlapped rear horses read as a jumble. Fix: Builder."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s03_a, s03_b, s03_before, s03_after: no people faces or loose limbs in this Shot, and the neighbouring Shots look different."
+      }
+     },
+     "review": "j01"
+    }
+   },
+   "tries": [
+    "6e9669cc8772769918bb08d1d9b8e9dc93f3c00f998963749070b79613c7a3b4"
+   ],
+   "unclear": 0,
+   "status": "FAIL",
+   "checks": {
+    "shows_the_words": "s03_a, s03_b: four horses stand upright in harness with a rope to a tiny ball. Nothing shows them trying to pull: no lean, no strain, no tossed heads. Fix: Builder.",
+    "framing": "s03_a, s03_b: the whole action sits in a thin band between about 47% and 63% of the height, under a half frame of empty sky and over bare dirt. The horses are stacked over one another rather than in a readable line, and the ball is very small. Fix: Director for the side-view group in a 9:16 frame, Builder for the camera.",
+    "contact": "s03_b: the rope is drawn across the near horse's flank, only that horse is plainly hitched, and the three behind merge through one another so bodies, necks and legs cannot be told apart. Fix: Builder.",
+    "motion": "s03_a to s03_b: horses shift and the camera moves in a little, but the rope is already taut in s03_a, so there is no slack-to-taut snap, no jerk of the ball and no lean. Fix: Builder.",
+    "look": "s03_a, s03_b against reference_01.jpg: a flat strip of cut-outs with an empty dirt slab filling the bottom third; clearly weaker than the reference. Fix: Builder.",
+    "props_readable": "s03_a, s03_b: the stitched brown ovals on the horses' chests read as footballs or shields, not harness, and the overlapped rear horses read as a jumble. Fix: Builder."
+   }
+  },
+  "s04": {
+   "judged": {
+    "65905eb85b8d63a7df497d79394c86e571305453f122e652d82510d1609c1437": {
+     "verdict": "FAIL",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "FAIL",
+       "evidence": "s04_a, s04_b: no horses heaving in both directions and nothing straining to tear the ball apart; only one still rump at the right. In s04_b Otto points off to the right towards the horse, not at the ball. Fix: Builder."
+      },
+      "framing": {
+       "verdict": "FAIL",
+       "evidence": "s04_a, s04_b: the ball is pushed to the left at mid-height, not the lower middle, and Otto's face is at about 43-51% down, not in the upper third. He already stands there in s04_a instead of arriving. Fix: Builder."
+      },
+      "contact": {
+       "verdict": "PASS",
+       "evidence": "s04_a, s04_b: the rope meets the ring on the ball and passes behind Otto, both sleeves join his shoulders, and his feet are in the grass."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "s04_a to s04_b: glare to closed-eye smile, arm raised to point, and the view tilts up (scene moves down the frame). The step up behind the ball is not visible."
+      },
+      "no_cropping": {
+       "verdict": "FAIL",
+       "evidence": "s04_a, s04_b: the horse's rump at the right is cut off by the frame edge so it cannot be read. s04_b: the ball is about 2-3% from the left edge and its brass ring is clipped there. Fix: Builder."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s04_a, s04_b: foreground grass, fence, barrels, towers, wall and sky in depth; outlined flat character comparable to the reference."
+      },
+      "props_readable": {
+       "verdict": "FAIL",
+       "evidence": "s04_a, s04_b: the brown shape with a dark striped oval at the right edge reads as a cask or drum, not a horse's rump. Fix: Builder."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s04_a, s04_b: eyes are an angry squint, then happily closed; face features in place; no loose limbs; the neighbouring Shots differ."
+      }
+     },
+     "review": "j01"
+    }
+   },
+   "tries": [
+    "65905eb85b8d63a7df497d79394c86e571305453f122e652d82510d1609c1437"
+   ],
+   "unclear": 0,
+   "status": "FAIL",
+   "checks": {
+    "shows_the_words": "s04_a, s04_b: no horses heaving in both directions and nothing straining to tear the ball apart; only one still rump at the right. In s04_b Otto points off to the right towards the horse, not at the ball. Fix: Builder.",
+    "framing": "s04_a, s04_b: the ball is pushed to the left at mid-height, not the lower middle, and Otto's face is at about 43-51% down, not in the upper third. He already stands there in s04_a instead of arriving. Fix: Builder.",
+    "no_cropping": "s04_a, s04_b: the horse's rump at the right is cut off by the frame edge so it cannot be read. s04_b: the ball is about 2-3% from the left edge and its brass ring is clipped there. Fix: Builder.",
+    "props_readable": "s04_a, s04_b: the brown shape with a dark striped oval at the right edge reads as a cask or drum, not a horse's rump. Fix: Builder."
+   }
+  },
+  "s05": {
+   "judged": {
+    "e42abe86b3fa73b3210d2145894952a580c98156a579fda01927f036d3413c39": {
+     "verdict": "FAIL",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s05_a: Otto with mayor's chain in a workshop, hand at his collar. s05_b: he holds the glass flask up by the window."
+      },
+      "framing": {
+       "verdict": "FAIL",
+       "evidence": "s05_a, s05_b: a full-length front view, not a medium side three-quarter shot, and no copper half passes in the foreground; both halves stay behind him. He holds the flask beside his head and does not peer into it. Fix: Builder."
+      },
+      "contact": {
+       "verdict": "FAIL",
+       "evidence": "s05_a: the glove at his collar has no readable arm leading to it, so it sits on the chest like a detached hand, and it is not on the chain. Fix: Builder."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "s05_a to s05_b: the hand goes from collar to a raised flask and the view shifts sideways (window moves right). No tap or one-eyed peer is seen."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s05_a, s05_b: hat, hands, flask and feet are inside the frame; the nearest hand is about 20% from an edge. Only bench items and the second copper half run off the sides."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s05_a, s05_b: outlined flat character in a room with shelves, window, bench and rug at different depths."
+      },
+      "props_readable": {
+       "verdict": "FAIL",
+       "evidence": "s05_a, s05_b: the white-and-yellow object cut at the left edge and the grey two-legged item on the bench cannot be named, and no pump reads. Fix: Builder."
+      },
+      "human_review": {
+       "verdict": "FAIL",
+       "evidence": "s05_a, s05_b: half-lidded dead eyes in both frames. Fix: Builder."
+      }
+     },
+     "review": "j01"
+    }
+   },
+   "tries": [
+    "e42abe86b3fa73b3210d2145894952a580c98156a579fda01927f036d3413c39"
+   ],
+   "unclear": 0,
+   "status": "FAIL",
+   "checks": {
+    "framing": "s05_a, s05_b: a full-length front view, not a medium side three-quarter shot, and no copper half passes in the foreground; both halves stay behind him. He holds the flask beside his head and does not peer into it. Fix: Builder.",
+    "contact": "s05_a: the glove at his collar has no readable arm leading to it, so it sits on the chest like a detached hand, and it is not on the chain. Fix: Builder.",
+    "props_readable": "s05_a, s05_b: the white-and-yellow object cut at the left edge and the grey two-legged item on the bench cannot be named, and no pump reads. Fix: Builder.",
+    "human_review": "s05_a, s05_b: half-lidded dead eyes in both frames. Fix: Builder."
+   }
+  },
+  "s06": {
+   "judged": {
+    "c3001ec249163cc2189fb8f711c65a3d3022e849660a5acb415bb43b990052a6": {
+     "verdict": "FAIL",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s06_a: a frowning scholar in a black gown with an open book, Otto with the flask raised. s06_b: the book is shut and Otto spreads an arm in a shrug."
+      },
+      "framing": {
+       "verdict": "FAIL",
+       "evidence": "s06_a, s06_b: two small full-length figures side by side at the same depth, not Otto and flask near left with the scholar further back; bare wall and floor fill most of the frame. Fix: Builder."
+      },
+      "contact": {
+       "verdict": "PASS",
+       "evidence": "s06_a, s06_b: gloves hold the flask and the book, sleeves join the bodies, and both figures stand on the rug."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "s06_a to s06_b: Otto's arm opens out, the flask drops low, the book closes. No rack of focus and hardly any easing in is visible."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s06_b: Otto's outstretched glove is only about 1% from the left edge, a concern, but it is whole. Heads, book and flask are clear of the edges."
+      },
+      "look": {
+       "verdict": "FAIL",
+       "evidence": "s06_a, s06_b against reference_01.jpg: a flat back wall square to the camera fills the upper 60% as an empty slab, with tiny figures; clearly weaker than the reference. Fix: Builder."
+      },
+      "props_readable": {
+       "verdict": "FAIL",
+       "evidence": "s06_a, s06_b: the white cylinder with yellow knobs and a long rod at the right reads as nothing in particular; in s06_b the flask reads as a goblet. Fix: Builder."
+      },
+      "human_review": {
+       "verdict": "FAIL",
+       "evidence": "s06_b: Otto has half-lidded dead eyes. Fix: Builder."
+      }
+     },
+     "review": "j01"
+    }
+   },
+   "tries": [
+    "c3001ec249163cc2189fb8f711c65a3d3022e849660a5acb415bb43b990052a6"
+   ],
+   "unclear": 0,
+   "status": "FAIL",
+   "checks": {
+    "framing": "s06_a, s06_b: two small full-length figures side by side at the same depth, not Otto and flask near left with the scholar further back; bare wall and floor fill most of the frame. Fix: Builder.",
+    "look": "s06_a, s06_b against reference_01.jpg: a flat back wall square to the camera fills the upper 60% as an empty slab, with tiny figures; clearly weaker than the reference. Fix: Builder.",
+    "props_readable": "s06_a, s06_b: the white cylinder with yellow knobs and a long rod at the right reads as nothing in particular; in s06_b the flask reads as a goblet. Fix: Builder.",
+    "human_review": "s06_b: Otto has half-lidded dead eyes. Fix: Builder."
+   }
+  },
+  "s07": {
+   "judged": {
+    "b71b1f370c5228553e0f2b5c61ae06cb65d4cd5917e49bd7655ad4e83f9fa214": {
+     "verdict": "FAIL",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s07_a: the scholar with finger raised and mouth open. s07_b: hand down on the book, mouth open."
+      },
+      "framing": {
+       "verdict": "FAIL",
+       "evidence": "s07_a, s07_b: the foreground copper half is huge, covering the left third and overlapping the scholar's cheek and book instead of sitting at the lower edge; the face is at mid-height, not the upper half. Fix: Builder."
+      },
+      "contact": {
+       "verdict": "FAIL",
+       "evidence": "s07_a: the raised arm is an even dark tube with a rounded bottom end and no elbow or readable shoulder, like a ribbon laid over the gown. Fix: Builder."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "s07_a to s07_b: the raised finger comes down to the book and the camera pushes in. The mouth is open in both, with only a slight change of shape."
+      },
+      "no_cropping": {
+       "verdict": "FAIL",
+       "evidence": "s07_a, s07_b: the copper half, a named prop, is cut off by the left edge; in s07_a the candle at the right is cut too. Fix: Builder."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s07_a, s07_b: outlined flat character between a foreground bench and a back wall with a window, with soft depth of field."
+      },
+      "props_readable": {
+       "verdict": "FAIL",
+       "evidence": "s07_a: the glowing white block with a yellow triangle at the right, the orange pot and the grey sticks do not read at once; the copper half reads as a giant ring. Fix: Builder."
+      },
+      "human_review": {
+       "verdict": "FAIL",
+       "evidence": "s07_a, s07_b: grey lid bars cross the upper part of both lenses, giving half-lidded eyes, and the grey-tan nose looks stuck on. Fix: Builder."
+      }
+     },
+     "review": "j01"
+    }
+   },
+   "tries": [
+    "b71b1f370c5228553e0f2b5c61ae06cb65d4cd5917e49bd7655ad4e83f9fa214"
+   ],
+   "unclear": 0,
+   "status": "FAIL",
+   "checks": {
+    "framing": "s07_a, s07_b: the foreground copper half is huge, covering the left third and overlapping the scholar's cheek and book instead of sitting at the lower edge; the face is at mid-height, not the upper half. Fix: Builder.",
+    "contact": "s07_a: the raised arm is an even dark tube with a rounded bottom end and no elbow or readable shoulder, like a ribbon laid over the gown. Fix: Builder.",
+    "no_cropping": "s07_a, s07_b: the copper half, a named prop, is cut off by the left edge; in s07_a the candle at the right is cut too. Fix: Builder.",
+    "props_readable": "s07_a: the glowing white block with a yellow triangle at the right, the orange pot and the grey sticks do not read at once; the copper half reads as a giant ring. Fix: Builder.",
+    "human_review": "s07_a, s07_b: grey lid bars cross the upper part of both lenses, giving half-lidded eyes, and the grey-tan nose looks stuck on. Fix: Builder."
+   }
+  },
+  "s08": {
+   "judged": {
+    "ff7a89d0d31ad91c37f76501dfb20696737688a688e5087d9ba78585b30196fe": {
+     "verdict": "FAIL",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s08_a, s08_b: Otto speaks with mouth open, hands on the copper half at the bench, then points at it."
+      },
+      "framing": {
+       "verdict": "FAIL",
+       "evidence": "s08_a, s08_b: a knee-length medium shot with the bench filling the lower right, not a close-up of Otto's face with the half in his hands. The half is never picked up. Fix: Builder."
+      },
+      "contact": {
+       "verdict": "FAIL",
+       "evidence": "s08_a, s08_b: the sleeve reaching to the top of the half comes out of the middle of his chest by the collar, a looping ribbon rather than an arm from a shoulder. Fix: Builder."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "s08_a to s08_b: the upper hand changes from open on the rim to a pointing tap, one brow lifts, and the camera moves in slightly. No smile is seen."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s08_a, s08_b: hands, face and the held half are inside the frame; his hair is about 4% from the left edge, a concern but not cut."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s08_a, s08_b: outlined flat character behind a bench, with rug, floor, shelves and window in depth."
+      },
+      "props_readable": {
+       "verdict": "PASS",
+       "evidence": "s08_a, s08_b: the copper half, bench, paper, window and bottles read at once."
+      },
+      "human_review": {
+       "verdict": "FAIL",
+       "evidence": "s08_a, s08_b: half-lidded dead eyes in both frames. Fix: Builder."
+      }
+     },
+     "review": "j01"
+    }
+   },
+   "tries": [
+    "ff7a89d0d31ad91c37f76501dfb20696737688a688e5087d9ba78585b30196fe"
+   ],
+   "unclear": 0,
+   "status": "FAIL",
+   "checks": {
+    "framing": "s08_a, s08_b: a knee-length medium shot with the bench filling the lower right, not a close-up of Otto's face with the half in his hands. The half is never picked up. Fix: Builder.",
+    "contact": "s08_a, s08_b: the sleeve reaching to the top of the half comes out of the middle of his chest by the collar, a looping ribbon rather than an arm from a shoulder. Fix: Builder.",
+    "human_review": "s08_a, s08_b: half-lidded dead eyes in both frames. Fix: Builder."
+   }
+  },
+  "s09": {
+   "judged": {
+    "2636aab35b55569c30111f58e579359efe96d347170fafcbe1bc24f911d62236": {
+     "verdict": "FAIL",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s09_a and s09_b: Otto holds the lever of a brass pump on an upright wooden barrel, water shows in the barrel window, and a blue stream runs from the spout into a bucket."
+      },
+      "framing": {
+       "verdict": "PASS",
+       "evidence": "s09_a and s09_b: full shot with the whole puppet and the barrel, pump and bucket; the action sits in the middle of the tall frame."
+      },
+      "contact": {
+       "verdict": "PASS",
+       "evidence": "s09_a and s09_b: the glove closes on the end of the lever in both; feet, barrel and bucket rest on the floor and rug."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "Lever tilts one way in s09_a and the other in s09_b, the face goes from clenched eyes to a frown, and the camera is closer in s09_b."
+      },
+      "no_cropping": {
+       "verdict": "FAIL",
+       "evidence": "s09_b: the bucket is cut by the right edge and Otto's hat brim and hair run into the left edge. s09_a: the bucket is about 3% of the width from the right edge. The second copper half is cut at the right in both. Fix: Builder."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s09_a and s09_b against reference_01: ink-outlined flat character standing on a floor in perspective with shelf, window and rug behind. Plainer than the reference but not a flat band."
+      },
+      "props_readable": {
+       "verdict": "FAIL",
+       "evidence": "s09_a and s09_b: the water from the spout is a solid outlined blue tube of the same shape in both, so it reads as a hose, not spurting water. The barrel window reads as a framed panel stuck on the front. Fix: Builder."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s09_a, s09_b, s09_before, s09_after: face features sit correctly, head meets the collar, no stray limbs, and the Shot differs clearly from both neighbours."
+      }
+     },
+     "review": "j02"
+    }
+   },
+   "tries": [
+    "2636aab35b55569c30111f58e579359efe96d347170fafcbe1bc24f911d62236"
+   ],
+   "unclear": 0,
+   "status": "FAIL",
+   "checks": {
+    "no_cropping": "s09_b: the bucket is cut by the right edge and Otto's hat brim and hair run into the left edge. s09_a: the bucket is about 3% of the width from the right edge. The second copper half is cut at the right in both. Fix: Builder.",
+    "props_readable": "s09_a and s09_b: the water from the spout is a solid outlined blue tube of the same shape in both, so it reads as a hose, not spurting water. The barrel window reads as a framed panel stuck on the front. Fix: Builder."
+   }
+  },
+  "s10": {
+   "judged": {
+    "15e472252753b703d1397eb15282f370a4f44164f683498d7757def869cf4262": {
+     "verdict": "FAIL",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "FAIL",
+       "evidence": "s10_a shows no water or air at all. In s10_b a few small drop and bubble icons sit on top of the barrel window; nothing reads as coming in through cracked wood. Otto does not lean in toward it. Fix: Builder."
+      },
+      "framing": {
+       "verdict": "FAIL",
+       "evidence": "s10_a and s10_b are a near full shot of Otto standing beside the barrel; the plan asks for a close-up of the wood and cut-away with his face upper right. The window is only about a third of the width. Fix: Builder."
+      },
+      "contact": {
+       "verdict": "PASS",
+       "evidence": "s10_a and s10_b: gloved hands rest on the hips, arms are joined to the coat, barrel and boots stand on the floor."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "s10_b is pushed in compared with s10_a and drops and bubbles appear. Otto's planned lean-in does not happen."
+      },
+      "no_cropping": {
+       "verdict": "FAIL",
+       "evidence": "s10_a and s10_b: the cut-away window and pump lever are cut by the left edge; Otto's hat feather and far hand are cut by the right edge. Fix: Builder."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s10_a and s10_b: outlined flat character in a room with floor boards in perspective, rug, window and wall."
+      },
+      "props_readable": {
+       "verdict": "FAIL",
+       "evidence": "s10_b: the cut-away is a framed panel with a cream strip, a wood strip and a blue block; it does not read as a slice through barrel staves, and the drops and bubbles look like stickers. Fix: Builder."
+      },
+      "human_review": {
+       "verdict": "FAIL",
+       "evidence": "s10_b: flat lids cut across both eyes, giving a half-lidded, dead-pan look more than a worried frown. Fix: Builder."
+      }
+     },
+     "review": "j02"
+    }
+   },
+   "tries": [
+    "15e472252753b703d1397eb15282f370a4f44164f683498d7757def869cf4262"
+   ],
+   "unclear": 0,
+   "status": "FAIL",
+   "checks": {
+    "shows_the_words": "s10_a shows no water or air at all. In s10_b a few small drop and bubble icons sit on top of the barrel window; nothing reads as coming in through cracked wood. Otto does not lean in toward it. Fix: Builder.",
+    "framing": "s10_a and s10_b are a near full shot of Otto standing beside the barrel; the plan asks for a close-up of the wood and cut-away with his face upper right. The window is only about a third of the width. Fix: Builder.",
+    "no_cropping": "s10_a and s10_b: the cut-away window and pump lever are cut by the left edge; Otto's hat feather and far hand are cut by the right edge. Fix: Builder.",
+    "props_readable": "s10_b: the cut-away is a framed panel with a cream strip, a wood strip and a blue block; it does not read as a slice through barrel staves, and the drops and bubbles look like stickers. Fix: Builder.",
+    "human_review": "s10_b: flat lids cut across both eyes, giving a half-lidded, dead-pan look more than a worried frown. Fix: Builder."
+   }
+  },
+  "s11": {
+   "judged": {
+    "deb67adfaec1ae0349e4eaab379de77ec173f6413d98cd83001ad3f11298239a": {
+     "verdict": "FAIL",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "FAIL",
+       "evidence": "s11_b: the pump is mostly hidden behind Otto's body, and the only sign of air is two tiny blue dots in mid-air; no wisps leave a nozzle. s11_a to s11_b does not show the barrel shoved aside or the pump dragged out. Fix: Builder."
+      },
+      "framing": {
+       "verdict": "FAIL",
+       "evidence": "s11_a and s11_b look down on the floor from a high angle; the plan asks for a low angle medium-wide. The bottom third is bare floor boards. Fix: Builder."
+      },
+      "contact": {
+       "verdict": "FAIL",
+       "evidence": "s11_a: a small brass piece hangs between Otto's legs with nothing holding it, and the arm to the barrel is a long thin curved band. s11_b: the hose end lies loose on the floor, not joined to anything visible. Fix: Builder."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "s11_a to s11_b: Otto moves from a hand on the barrel to a hand on the lever, eyes clench and teeth show, and the view shifts sideways."
+      },
+      "no_cropping": {
+       "verdict": "FAIL",
+       "evidence": "s11_a and s11_b: the barrel and its pump lever are cut by the left edge. Fix: Builder."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s11_a and s11_b: outlined flat character in a room with a floor in perspective, rug, bench, window and shelves."
+      },
+      "props_readable": {
+       "verdict": "FAIL",
+       "evidence": "s11_b: the air pump behind Otto cannot be made out as a pump, and the grey tube with a gold tip on the floor reads as a loose pipe. Fix: Builder."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s11_a, s11_b, s11_before, s11_after: face features in place, head has a collar under it, no body-less hands, and neighbours differ."
+      }
+     },
+     "review": "j02"
+    }
+   },
+   "tries": [
+    "deb67adfaec1ae0349e4eaab379de77ec173f6413d98cd83001ad3f11298239a"
+   ],
+   "unclear": 0,
+   "status": "FAIL",
+   "checks": {
+    "shows_the_words": "s11_b: the pump is mostly hidden behind Otto's body, and the only sign of air is two tiny blue dots in mid-air; no wisps leave a nozzle. s11_a to s11_b does not show the barrel shoved aside or the pump dragged out. Fix: Builder.",
+    "framing": "s11_a and s11_b look down on the floor from a high angle; the plan asks for a low angle medium-wide. The bottom third is bare floor boards. Fix: Builder.",
+    "contact": "s11_a: a small brass piece hangs between Otto's legs with nothing holding it, and the arm to the barrel is a long thin curved band. s11_b: the hose end lies loose on the floor, not joined to anything visible. Fix: Builder.",
+    "no_cropping": "s11_a and s11_b: the barrel and its pump lever are cut by the left edge. Fix: Builder.",
+    "props_readable": "s11_b: the air pump behind Otto cannot be made out as a pump, and the grey tube with a gold tip on the floor reads as a loose pipe. Fix: Builder."
+   }
+  },
+  "s12": {
+   "judged": {
+    "2457b8f942b345c6061ad063159dea44072739a91a7e4e79f79a067e3ce09ed1": {
+     "verdict": "FAIL",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "FAIL",
+       "evidence": "s12_a and s12_b: the piston and air dots are tiny inside a small cylinder, no vessel is in view, and the direction of the air cannot be read. The piston sits higher in s12_b than in s12_a, with no air shown leaving the exhaust. Fix: Builder."
+      },
+      "framing": {
+       "verdict": "FAIL",
+       "evidence": "s12_a and s12_b are a wide shot of the whole of Otto beside the pump; the plan asks for a close side view of the cylinder filling the tall frame. Fix: Builder."
+      },
+      "contact": {
+       "verdict": "FAIL",
+       "evidence": "s12_b: the sleeve runs straight out from under the chin to the lever like a flat bar continuing the beam, and no second arm can be seen. s12_a: the sleeves are crossed curved bands from the chest. Fix: Builder."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "The lever and Otto's hand rise between s12_a and s12_b and the piston moves."
+      },
+      "no_cropping": {
+       "verdict": "FAIL",
+       "evidence": "s12_b: the hat feather is cut by the right edge (s12_a: under 1% from it). The hose leaves the left edge in both, so what it drains is never seen. Fix: Builder."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s12_a and s12_b: room with a corner, floor in perspective and rug; outlined flat character."
+      },
+      "props_readable": {
+       "verdict": "FAIL",
+       "evidence": "s12_a and s12_b: the valve flaps read as small corks and the cylinder and side pipes as a small toy fitting; the parts the words name do not read at once. Fix: Builder."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s12_a, s12_b, s12_before, s12_after: brows and eyes read as a scowl, features in place, no stray limbs, neighbours differ."
+      }
+     },
+     "review": "j02"
+    }
+   },
+   "tries": [
+    "2457b8f942b345c6061ad063159dea44072739a91a7e4e79f79a067e3ce09ed1"
+   ],
+   "unclear": 0,
+   "status": "FAIL",
+   "checks": {
+    "shows_the_words": "s12_a and s12_b: the piston and air dots are tiny inside a small cylinder, no vessel is in view, and the direction of the air cannot be read. The piston sits higher in s12_b than in s12_a, with no air shown leaving the exhaust. Fix: Builder.",
+    "framing": "s12_a and s12_b are a wide shot of the whole of Otto beside the pump; the plan asks for a close side view of the cylinder filling the tall frame. Fix: Builder.",
+    "contact": "s12_b: the sleeve runs straight out from under the chin to the lever like a flat bar continuing the beam, and no second arm can be seen. s12_a: the sleeves are crossed curved bands from the chest. Fix: Builder.",
+    "no_cropping": "s12_b: the hat feather is cut by the right edge (s12_a: under 1% from it). The hose leaves the left edge in both, so what it drains is never seen. Fix: Builder.",
+    "props_readable": "s12_a and s12_b: the valve flaps read as small corks and the cylinder and side pipes as a small toy fitting; the parts the words name do not read at once. Fix: Builder."
+   }
+  },
+  "s13": {
+   "judged": {
+    "4d4b09de313fc6e6fcce272a136bc53ae316e36dc5f9f4695c3496de507d615a": {
+     "verdict": "FAIL",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "FAIL",
+       "evidence": "s13_a and s13_b: the two pegs swap between upright and tilted, but dots sit on both sides and overlap them, and nothing shows a dot trying to come back and bouncing off. A viewer would not read that the flaps stop the air. Fix: Builder."
+      },
+      "framing": {
+       "verdict": "FAIL",
+       "evidence": "s13_a and s13_b are centred on the cylinder and piston; the two flaps are very small at the sides, not an extreme close-up of the flaps. Fix: Builder."
+      },
+      "contact": {
+       "verdict": "PASS",
+       "evidence": "s13_a and s13_b: the rod joins the lever to the piston, the piston sits inside the cylinder, and the flaps hang from round hinges in the pipes."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "s13_a to s13_b: left and right flaps change position, the piston moves and the camera pushes in."
+      },
+      "no_cropping": {
+       "verdict": "FAIL",
+       "evidence": "s13_a and s13_b: the pipe end fittings and outer air dots are cut by the left edge; the right pipe and a dot run off the right edge. Fix: Builder."
+      },
+      "look": {
+       "verdict": "FAIL",
+       "evidence": "s13_a and s13_b against reference_01: a straight-on flat diagram in front of horizontal bands of wall, floor and rug, with little depth; clearly weaker than the reference close-ups. Fix: Builder."
+      },
+      "props_readable": {
+       "verdict": "FAIL",
+       "evidence": "s13_a and s13_b: the flaps look like corks or wooden pegs with yellow caps, not leather flaps. Fix: Builder."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s13_a, s13_b, s13_before, s13_after: no faces or limbs in the Shot, and it differs clearly from both neighbours."
+      }
+     },
+     "review": "j02"
+    }
+   },
+   "tries": [
+    "4d4b09de313fc6e6fcce272a136bc53ae316e36dc5f9f4695c3496de507d615a"
+   ],
+   "unclear": 0,
+   "status": "FAIL",
+   "checks": {
+    "shows_the_words": "s13_a and s13_b: the two pegs swap between upright and tilted, but dots sit on both sides and overlap them, and nothing shows a dot trying to come back and bouncing off. A viewer would not read that the flaps stop the air. Fix: Builder.",
+    "framing": "s13_a and s13_b are centred on the cylinder and piston; the two flaps are very small at the sides, not an extreme close-up of the flaps. Fix: Builder.",
+    "no_cropping": "s13_a and s13_b: the pipe end fittings and outer air dots are cut by the left edge; the right pipe and a dot run off the right edge. Fix: Builder.",
+    "look": "s13_a and s13_b against reference_01: a straight-on flat diagram in front of horizontal bands of wall, floor and rug, with little depth; clearly weaker than the reference close-ups. Fix: Builder.",
+    "props_readable": "s13_a and s13_b: the flaps look like corks or wooden pegs with yellow caps, not leather flaps. Fix: Builder."
+   }
+  },
+  "s14": {
+   "judged": {
+    "ec0d803200d42626ad541fcc62d115186b6eef88c5152a16d2de2332647d7ee6": {
+     "verdict": "FAIL",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "FAIL",
+       "evidence": "s14_a and s14_b: no pump is on screen, so nothing is patted or shown off. The sheet is blank in s14_a and has only a faint circle in s14_b, with no line splitting it, and it is never held up. Fix: Builder."
+      },
+      "framing": {
+       "verdict": "FAIL",
+       "evidence": "s14_a and s14_b face Otto from the front with him standing in front of the bench; the plan asks for over-the-shoulder, high angle, face in profile. Fix: Builder."
+      },
+      "contact": {
+       "verdict": "FAIL",
+       "evidence": "s14_b: the compass stands upright on the sheet with no hand on it; the glove is beside its left leg. Fix: Builder."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "s14_a to s14_b: the arm drops from the compass top to the sheet, the expression changes and a circle appears. The planned crane down is not visible."
+      },
+      "no_cropping": {
+       "verdict": "FAIL",
+       "evidence": "s14_a and s14_b: the candle pot is cut by the right edge and the right copper half is under 1% from it or touching. Fix: Builder."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s14_a and s14_b: outlined flat character with bench, rug and floor in perspective, shelves and window behind."
+      },
+      "props_readable": {
+       "verdict": "FAIL",
+       "evidence": "s14_a and s14_b: the two copper halves stand on edge facing the camera and read as horns or bowls; the drawing on the sheet can hardly be seen. Fix: Builder."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s14_a, s14_b, s14_before, s14_after: features in place, head joined, arms belong to the body, neighbours differ."
+      }
+     },
+     "review": "j02"
+    }
+   },
+   "tries": [
+    "ec0d803200d42626ad541fcc62d115186b6eef88c5152a16d2de2332647d7ee6"
+   ],
+   "unclear": 0,
+   "status": "FAIL",
+   "checks": {
+    "shows_the_words": "s14_a and s14_b: no pump is on screen, so nothing is patted or shown off. The sheet is blank in s14_a and has only a faint circle in s14_b, with no line splitting it, and it is never held up. Fix: Builder.",
+    "framing": "s14_a and s14_b face Otto from the front with him standing in front of the bench; the plan asks for over-the-shoulder, high angle, face in profile. Fix: Builder.",
+    "contact": "s14_b: the compass stands upright on the sheet with no hand on it; the glove is beside its left leg. Fix: Builder.",
+    "no_cropping": "s14_a and s14_b: the candle pot is cut by the right edge and the right copper half is under 1% from it or touching. Fix: Builder.",
+    "props_readable": "s14_a and s14_b: the two copper halves stand on edge facing the camera and read as horns or bowls; the drawing on the sheet can hardly be seen. Fix: Builder."
+   }
+  },
+  "s15": {
+   "judged": {
+    "d7a5eb53113f2e847d838c13a1468ea8d9ff6d63f07cd7efd692c1269a1b343e": {
+     "verdict": "FAIL",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s15_a shows two large copper halves on the bench; s15_b shows them joined with a knotted cord held across the full width."
+      },
+      "framing": {
+       "verdict": "FAIL",
+       "evidence": "s15_a: the halves are pushed half out of both sides. s15_b: the ball covers Otto's nose, mouth and chin, although the plan puts the face above it. Fix: Builder."
+      },
+      "contact": {
+       "verdict": "FAIL",
+       "evidence": "s15_a: both sleeves end at the sheet with no hands. s15_b: the sleeves show as flat dark ovals sticking out sideways behind the gloves. Fix: Builder."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "s15_a to s15_b: the halves are joined, the cord appears in his hands, the laugh becomes a calm closed-eye face and the camera pulls back."
+      },
+      "no_cropping": {
+       "verdict": "FAIL",
+       "evidence": "s15_a: both copper halves are cut by the left and right edges, and the flask at lower left is cut. s15_b: the candle is cut by the right edge. Fix: Builder."
+      },
+      "look": {
+       "verdict": "FAIL",
+       "evidence": "s15_a and s15_b against reference_01: dead straight-on view made of horizontal bands (wall, bench, a broad orange slab at the bottom) with almost no depth. Fix: Builder."
+      },
+      "props_readable": {
+       "verdict": "FAIL",
+       "evidence": "s15_a: the cut-off halves read as horns or dishes, not halves of a ball, and the compass legs behind read as loose sticks. Fix: Builder."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s15_a, s15_b, s15_before, s15_after: features in place, no floating head, neighbours differ. The missing hands are failed under contact."
+      }
+     },
+     "review": "j02"
+    }
+   },
+   "tries": [
+    "d7a5eb53113f2e847d838c13a1468ea8d9ff6d63f07cd7efd692c1269a1b343e"
+   ],
+   "unclear": 0,
+   "status": "FAIL",
+   "checks": {
+    "framing": "s15_a: the halves are pushed half out of both sides. s15_b: the ball covers Otto's nose, mouth and chin, although the plan puts the face above it. Fix: Builder.",
+    "contact": "s15_a: both sleeves end at the sheet with no hands. s15_b: the sleeves show as flat dark ovals sticking out sideways behind the gloves. Fix: Builder.",
+    "no_cropping": "s15_a: both copper halves are cut by the left and right edges, and the flask at lower left is cut. s15_b: the candle is cut by the right edge. Fix: Builder.",
+    "look": "s15_a and s15_b against reference_01: dead straight-on view made of horizontal bands (wall, bench, a broad orange slab at the bottom) with almost no depth. Fix: Builder.",
+    "props_readable": "s15_a: the cut-off halves read as horns or dishes, not halves of a ball, and the compass legs behind read as loose sticks. Fix: Builder."
+   }
+  },
+  "s16": {
+   "judged": {
+    "cbedee6f6dec25a6b2634d2c1b8d3cabc34794241e5f9414d6fb686ebda1f009": {
+     "verdict": "FAIL",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "FAIL",
+       "evidence": "s16_a and s16_b: the leather ring is never in Otto's hands and no thumb presses it; it is already on the rim and looks like a metal or wooden hoop. No wax pot can be made out. Fix: Builder."
+      },
+      "framing": {
+       "verdict": "FAIL",
+       "evidence": "s16_a and s16_b are a slightly high medium shot with a large bare tabletop below, not a high close-up looking down on the rim. Fix: Builder."
+      },
+      "contact": {
+       "verdict": "FAIL",
+       "evidence": "s16_a: the right glove only grazes the edge of the lifted half, with its cuff and sleeve stub pointing away from Otto to the right edge, so the half looks unsupported. Fix: Builder."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "s16_a to s16_b: the upper half comes down onto the lower one and the expression changes. The planned quarter orbit is not visible."
+      },
+      "no_cropping": {
+       "verdict": "FAIL",
+       "evidence": "s16_a and s16_b: the candle is cut by the right edge; in s16_a the right sleeve is under 1% from that edge. Fix: Builder."
+      },
+      "look": {
+       "verdict": "FAIL",
+       "evidence": "s16_a and s16_b: the bottom half of the frame is mostly an empty flat tabletop and bench front, against a flat wall; clearly weaker than reference_01. Fix: Builder."
+      },
+      "props_readable": {
+       "verdict": "FAIL",
+       "evidence": "s16_a: the rim ring does not read as waxed leather, the candle at the right edge is an unclear sliver, and a dark peg behind the lower half has no readable purpose. Fix: Builder."
+      },
+      "human_review": {
+       "verdict": "FAIL",
+       "evidence": "s16_a: the right hand reads as coming in from the right with no body behind it. s16_b: half-lidded eyes. Fix: Builder."
+      }
+     },
+     "review": "j02"
+    }
+   },
+   "tries": [
+    "cbedee6f6dec25a6b2634d2c1b8d3cabc34794241e5f9414d6fb686ebda1f009"
+   ],
+   "unclear": 0,
+   "status": "FAIL",
+   "checks": {
+    "shows_the_words": "s16_a and s16_b: the leather ring is never in Otto's hands and no thumb presses it; it is already on the rim and looks like a metal or wooden hoop. No wax pot can be made out. Fix: Builder.",
+    "framing": "s16_a and s16_b are a slightly high medium shot with a large bare tabletop below, not a high close-up looking down on the rim. Fix: Builder.",
+    "contact": "s16_a: the right glove only grazes the edge of the lifted half, with its cuff and sleeve stub pointing away from Otto to the right edge, so the half looks unsupported. Fix: Builder.",
+    "no_cropping": "s16_a and s16_b: the candle is cut by the right edge; in s16_a the right sleeve is under 1% from that edge. Fix: Builder.",
+    "look": "s16_a and s16_b: the bottom half of the frame is mostly an empty flat tabletop and bench front, against a flat wall; clearly weaker than reference_01. Fix: Builder.",
+    "props_readable": "s16_a: the rim ring does not read as waxed leather, the candle at the right edge is an unclear sliver, and a dark peg behind the lower half has no readable purpose. Fix: Builder.",
+    "human_review": "s16_a: the right hand reads as coming in from the right with no body behind it. s16_b: half-lidded eyes. Fix: Builder."
+   }
+  },
+  "s17": {
+   "judged": {
+    "921ba59d89f564e978f080441575fbb63bc7991df83bf8c7cc6b94a4a3ff6d9a": {
+     "verdict": "FAIL",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "FAIL",
+       "evidence": "s17_a, s17_b: the lever moves and a few pale dots show at the hose, but no valve tap can be seen on the ball and neither still shows a valve being shut. In b one hand is at the lever end by the ball and the other covers his nose. Builder: draw a clear tap on the ball and the hand turning it."
+      },
+      "framing": {
+       "verdict": "FAIL",
+       "evidence": "s17_a, s17_b: the plan asks for a medium side view with ball and tap in the middle. Otto is seen head to foot and facing the camera, the ball is left of centre, and there is no push from lever to tap (same framing in both). Builder."
+      },
+      "contact": {
+       "verdict": "FAIL",
+       "evidence": "s17_a, s17_b: the ball hangs in the air over the pump with no stand or neck holding it, and in b the lever cuts across just under it. In b the hand lies flat over his nose and moustache, not on his brow. Builder."
+      },
+      "motion": {
+       "verdict": "FAIL",
+       "evidence": "s17_a to s17_b: the lever angle, arms and eyes change, but the planned camera push and quarter turn of the tap are not there. Builder."
+      },
+      "no_cropping": {
+       "verdict": "FAIL",
+       "evidence": "s17_a, s17_b: the lever, its post and the pump's side tube are cut off by the left edge. The hat feather is about 4% from the right edge. Builder."
+      },
+      "look": {
+       "verdict": "FAIL",
+       "evidence": "s17_a, s17_b against reference_01: the set reads as one flat wall seen dead on, with shelves, window and chart stuck to it, much shallower than the reference sets. Otto himself is well ink-outlined. Builder."
+      },
+      "props_readable": {
+       "verdict": "FAIL",
+       "evidence": "s17_a, s17_b: the tap cannot be found, and the pump reads as a jumble of a white cylinder, a brass-ended tube and a grey bent rod. The ball reads. Builder."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s17_a, s17_b, s17_before, s17_after: face features stay on the head, the eyes are not dead, both hands have arms, and the Shots either side look clearly different."
+      }
+     },
+     "review": "j03"
+    }
+   },
+   "tries": [
+    "921ba59d89f564e978f080441575fbb63bc7991df83bf8c7cc6b94a4a3ff6d9a"
+   ],
+   "unclear": 0,
+   "status": "FAIL",
+   "checks": {
+    "shows_the_words": "s17_a, s17_b: the lever moves and a few pale dots show at the hose, but no valve tap can be seen on the ball and neither still shows a valve being shut. In b one hand is at the lever end by the ball and the other covers his nose. Builder: draw a clear tap on the ball and the hand turning it.",
+    "framing": "s17_a, s17_b: the plan asks for a medium side view with ball and tap in the middle. Otto is seen head to foot and facing the camera, the ball is left of centre, and there is no push from lever to tap (same framing in both). Builder.",
+    "contact": "s17_a, s17_b: the ball hangs in the air over the pump with no stand or neck holding it, and in b the lever cuts across just under it. In b the hand lies flat over his nose and moustache, not on his brow. Builder.",
+    "motion": "s17_a to s17_b: the lever angle, arms and eyes change, but the planned camera push and quarter turn of the tap are not there. Builder.",
+    "no_cropping": "s17_a, s17_b: the lever, its post and the pump's side tube are cut off by the left edge. The hat feather is about 4% from the right edge. Builder.",
+    "look": "s17_a, s17_b against reference_01: the set reads as one flat wall seen dead on, with shelves, window and chart stuck to it, much shallower than the reference sets. Otto himself is well ink-outlined. Builder.",
+    "props_readable": "s17_a, s17_b: the tap cannot be found, and the pump reads as a jumble of a white cylinder, a brass-ended tube and a grey bent rod. The ball reads. Builder."
+   }
+  },
+  "s18": {
+   "judged": {
+    "f5e8fbfe989e77a28ccec8fa669ed99ccb8a284d3b1140744caaacba8b3a680f": {
+     "verdict": "FAIL",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "FAIL",
+       "evidence": "s18_a, s18_b: horses are behind, but Otto is not carrying the ball by its ring, there is no trestle and no rope being hooked. The ball is already strung on ropes running off both sides. Builder for the action; Director if the plan's picture is to change."
+      },
+      "framing": {
+       "verdict": "FAIL",
+       "evidence": "s18_a, s18_b: the plan asks for a low full shot with the ball leading in the foreground. The ball is small and mid-distance, and the bottom third of the frame is empty grass and dirt. Builder."
+      },
+      "contact": {
+       "verdict": "FAIL",
+       "evidence": "s18_a, s18_b: the gloves sit beside the ball's rings and the rope, not gripping a carry ring, so the ball seems to hover. The grey horse and the brown horses run through one another in a tangle. Builder."
+      },
+      "motion": {
+       "verdict": "FAIL",
+       "evidence": "s18_a to s18_b: the horses shift and Otto's face changes, but he holds the same pose: no carrying along, setting down or hooking as planned. Builder."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s18_a, s18_b: Otto, his hat, the ball and the visible horse heads are inside the frame. Only horse hindquarters, a barrel and the ropes run off the sides."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s18_a, s18_b against reference_01: ink-outlined flat figures in a set with ground, fence, wall, town and sky at different depths."
+      },
+      "props_readable": {
+       "verdict": "PASS",
+       "evidence": "s18_a, s18_b: ball, ropes, barrels, flag, horses and town read. The small tan cones by the barrels are only weakly readable as hay."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s18_a, s18_b, s18_before, s18_after: face features stay put, the head sits on the collar, no loose hands, and the neighbouring Shots are clearly different."
+      }
+     },
+     "review": "j03"
+    }
+   },
+   "tries": [
+    "f5e8fbfe989e77a28ccec8fa669ed99ccb8a284d3b1140744caaacba8b3a680f"
+   ],
+   "unclear": 0,
+   "status": "FAIL",
+   "checks": {
+    "shows_the_words": "s18_a, s18_b: horses are behind, but Otto is not carrying the ball by its ring, there is no trestle and no rope being hooked. The ball is already strung on ropes running off both sides. Builder for the action; Director if the plan's picture is to change.",
+    "framing": "s18_a, s18_b: the plan asks for a low full shot with the ball leading in the foreground. The ball is small and mid-distance, and the bottom third of the frame is empty grass and dirt. Builder.",
+    "contact": "s18_a, s18_b: the gloves sit beside the ball's rings and the rope, not gripping a carry ring, so the ball seems to hover. The grey horse and the brown horses run through one another in a tangle. Builder.",
+    "motion": "s18_a to s18_b: the horses shift and Otto's face changes, but he holds the same pose: no carrying along, setting down or hooking as planned. Builder."
+   }
+  },
+  "s19": {
+   "judged": {
+    "5e020e0a4a1b208cdeba2ba895cbe41db24ccc3b15fbc8eb38f0bb76fca612dd": {
+     "verdict": "FAIL",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s19_a shows a line of horses on one side and s19_b a line on the other, roped toward the ball. The horses overlap so much that eight a side cannot be counted."
+      },
+      "framing": {
+       "verdict": "FAIL",
+       "evidence": "s19_a, s19_b: the plan asks for a wide side view from slightly high showing both teams. Both stills are from low down, each shows one team, and the top half is empty sky. Neither still shows both teams with the ball between them. Builder."
+      },
+      "contact": {
+       "verdict": "PASS",
+       "evidence": "s19_a, s19_b: the ropes run from the lead horses' harness, hooves meet the ground and the ball hangs on its rope. In s19_a the rope starts very slightly off the strap end."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "s19_a to s19_b: the camera has clearly swung from the left team to the right team, as the plan's whip pan says."
+      },
+      "no_cropping": {
+       "verdict": "FAIL",
+       "evidence": "s19_b: the ball, the thing the Shot is built around, is cut off by the left edge. Builder."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s19_a, s19_b against reference_01: ink-outlined horses, grass running into the distance, town wall, trees and sky."
+      },
+      "props_readable": {
+       "verdict": "PASS",
+       "evidence": "s19_a, s19_b: horses, harness, rope, ball, wall and trees read as what they are."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s19_a, s19_b, s19_before, s19_after: no people's faces or hands in the judged stills, and the Shots either side look different."
+      }
+     },
+     "review": "j03"
+    }
+   },
+   "tries": [
+    "5e020e0a4a1b208cdeba2ba895cbe41db24ccc3b15fbc8eb38f0bb76fca612dd"
+   ],
+   "unclear": 0,
+   "status": "FAIL",
+   "checks": {
+    "framing": "s19_a, s19_b: the plan asks for a wide side view from slightly high showing both teams. Both stills are from low down, each shows one team, and the top half is empty sky. Neither still shows both teams with the ball between them. Builder.",
+    "no_cropping": "s19_b: the ball, the thing the Shot is built around, is cut off by the left edge. Builder."
+   }
+  },
+  "s20": {
+   "judged": {
+    "7e07401dfa0506d4bec146ec60986ec1f3668d8bfbc82479bfc208e21d6435cf": {
+     "verdict": "FAIL",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s20_a: Otto's mouth is open in a call. s20_b: teeth set, the horse dips into a strain and faint dust sits at its hooves."
+      },
+      "framing": {
+       "verdict": "FAIL",
+       "evidence": "s20_a, s20_b: the plan asks for medium-wide with a drop and push toward the hooves. Otto and the horse are small in a band in the upper middle, about the bottom half is empty ground, and the camera barely changes. Builder."
+      },
+      "contact": {
+       "verdict": "FAIL",
+       "evidence": "s20_a, s20_b: the rope comes out of Otto's hair and chin instead of passing him or being held, and the ball sits against the horse's rump rather than hanging beside him. His open glove holds nothing and its arm is a thin curved strip. Builder."
+      },
+      "motion": {
+       "verdict": "FAIL",
+       "evidence": "s20_a to s20_b: the face and horse change, but the planned raised arm and chop never appear (his arm is low in both), nor does the camera drop and push. Builder."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s20_a, s20_b: no head, hand or hoof is cut. In s20_b the hat brim is about 7% from the left edge and the horse's nose about 8% from the right."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s20_a, s20_b against reference_01: ink-outlined figures, grass in depth, fence, towers and town behind."
+      },
+      "props_readable": {
+       "verdict": "PASS",
+       "evidence": "s20_a, s20_b: ball, rope, harness, horse and town read. The dust is very faint, and a small tan block on the rope in s20_b is unclear."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s20_a, s20_b, s20_before, s20_after: moustache and eyes stay on the face, the head sits on the collar, no dead eyes, and the neighbouring Shots differ."
+      }
+     },
+     "review": "j03"
+    }
+   },
+   "tries": [
+    "7e07401dfa0506d4bec146ec60986ec1f3668d8bfbc82479bfc208e21d6435cf"
+   ],
+   "unclear": 0,
+   "status": "FAIL",
+   "checks": {
+    "framing": "s20_a, s20_b: the plan asks for medium-wide with a drop and push toward the hooves. Otto and the horse are small in a band in the upper middle, about the bottom half is empty ground, and the camera barely changes. Builder.",
+    "contact": "s20_a, s20_b: the rope comes out of Otto's hair and chin instead of passing him or being held, and the ball sits against the horse's rump rather than hanging beside him. His open glove holds nothing and its arm is a thin curved strip. Builder.",
+    "motion": "s20_a to s20_b: the face and horse change, but the planned raised arm and chop never appear (his arm is low in both), nor does the camera drop and push. Builder."
+   }
+  },
+  "s21": {
+   "judged": {
+    "529e6488a54e734400e802c1f71c45f931da345cb3c0c868fbd7fcfa270ab348": {
+     "verdict": "FAIL",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "FAIL",
+       "evidence": "s21_a: of the harness only one strap and buckle show at the far right, with the collar out of frame. s21_b shows no harness at all, and the planned lowered head is never seen. Builder."
+      },
+      "framing": {
+       "verdict": "FAIL",
+       "evidence": "s21_a, s21_b: the plan asks for a ground-level close-up looking along the rope. a is a flat side view of the horse's flank and b is a wide view of the town wall with the rope across it. Builder."
+      },
+      "contact": {
+       "verdict": "FAIL",
+       "evidence": "s21_b, mid-frame just above the wall: the rope is two separate pieces, one rising from the ball and one level to the right, which do not join. Builder."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "s21_a to s21_b: the camera clearly slides along the rope from the horse to the ball, as planned."
+      },
+      "no_cropping": {
+       "verdict": "FAIL",
+       "evidence": "s21_a: the horse's head, collar and front hoof are cut off by the right edge. s21_b: the ball is cut off by the left edge. Builder."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s21_a, s21_b against reference_01: ink-outlined horse, deep grass, fence, wall, town and sky."
+      },
+      "props_readable": {
+       "verdict": "FAIL",
+       "evidence": "s21_b right edge: the leftover of the horse reads as a dark ridged brown shape like a leaf or wing, with a pale blob under it that does not read as dust. Builder."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s21_a, s21_b, s21_before, s21_after: no faces or hands, and the neighbouring Shots look different."
+      }
+     },
+     "review": "j03"
+    }
+   },
+   "tries": [
+    "529e6488a54e734400e802c1f71c45f931da345cb3c0c868fbd7fcfa270ab348"
+   ],
+   "unclear": 0,
+   "status": "FAIL",
+   "checks": {
+    "shows_the_words": "s21_a: of the harness only one strap and buckle show at the far right, with the collar out of frame. s21_b shows no harness at all, and the planned lowered head is never seen. Builder.",
+    "framing": "s21_a, s21_b: the plan asks for a ground-level close-up looking along the rope. a is a flat side view of the horse's flank and b is a wide view of the town wall with the rope across it. Builder.",
+    "contact": "s21_b, mid-frame just above the wall: the rope is two separate pieces, one rising from the ball and one level to the right, which do not join. Builder.",
+    "no_cropping": "s21_a: the horse's head, collar and front hoof are cut off by the right edge. s21_b: the ball is cut off by the left edge. Builder.",
+    "props_readable": "s21_b right edge: the leftover of the horse reads as a dark ridged brown shape like a leaf or wing, with a pale blob under it that does not read as dust. Builder."
+   }
+  },
+  "s22": {
+   "judged": {
+    "49f59eda474d51af0d6da4e0604f8acfbc7652bdca51f86307e8e937b80e3806": {
+     "verdict": "FAIL",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "FAIL",
+       "evidence": "s22_a: the scholar's mouth is hidden behind the ball. s22_b: it is a closed wavy line. The Dialogue Line is never seen being spoken, and no seam shows on the ball to say it stays shut. Builder."
+      },
+      "framing": {
+       "verdict": "PASS",
+       "evidence": "s22_a, s22_b: ball low, scholar's face above it, and the camera pushes in toward the face."
+      },
+      "contact": {
+       "verdict": "PASS",
+       "evidence": "s22_a, s22_b: the rope joins the ball's ring, the raised and open hands are on sleeves that lead to his body, and he holds nothing."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "s22_a to s22_b: clear push in and a changed hand pose. The planned jaw drop and lifting of the spectacles do not show."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s22_a, s22_b: head and ball are whole. Concern: in s22_b the open hand's fingers are under 1% from the right edge."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s22_a, s22_b against reference_01: ink-outlined scholar, large ball in front, town, towers and sky behind."
+      },
+      "props_readable": {
+       "verdict": "FAIL",
+       "evidence": "s22_a: the near rope is a stiff tapered tan bar that reads as a wooden pole stuck into the ball. The ball, with no seam, reads as a plain orange globe. Builder."
+      },
+      "human_review": {
+       "verdict": "FAIL",
+       "evidence": "s22_b: under the chin there is no neck, only a dark brown oval in the ruff, so the head seems to sit loose above an empty collar. Builder."
+      }
+     },
+     "review": "j03"
+    }
+   },
+   "tries": [
+    "49f59eda474d51af0d6da4e0604f8acfbc7652bdca51f86307e8e937b80e3806"
+   ],
+   "unclear": 0,
+   "status": "FAIL",
+   "checks": {
+    "shows_the_words": "s22_a: the scholar's mouth is hidden behind the ball. s22_b: it is a closed wavy line. The Dialogue Line is never seen being spoken, and no seam shows on the ball to say it stays shut. Builder.",
+    "props_readable": "s22_a: the near rope is a stiff tapered tan bar that reads as a wooden pole stuck into the ball. The ball, with no seam, reads as a plain orange globe. Builder.",
+    "human_review": "s22_b: under the chin there is no neck, only a dark brown oval in the ruff, so the head seems to sit loose above an empty collar. Builder."
+   }
+  },
+  "s23": {
+   "judged": {
+    "a9a9e91308d7fd97f979dffb71fe6e26fcee815a60c8a5ff5df59d909ba4531a": {
+     "verdict": "FAIL",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "FAIL",
+       "evidence": "s23_a, s23_b: the mouth goes from open to closed, but he never points at the ball or scratches under his cap (in a the hand is beside his ear, in b waved high), and the ball is in front of him, not behind. Builder."
+      },
+      "framing": {
+       "verdict": "FAIL",
+       "evidence": "s23_a, s23_b: the plan asks for a tight close-up with a dutch tilt. Both are waist-up shots with a level horizon and the ball filling the foreground. Builder."
+      },
+      "contact": {
+       "verdict": "FAIL",
+       "evidence": "s23_b: the raised arm is one long black curved band running from his body to the top right, like a ribbon. s23_a: the hand by his ear touches nothing although he should be scratching his head. Builder."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "s23_a to s23_b: the background shifts with the arc, and the mouth and arms change."
+      },
+      "no_cropping": {
+       "verdict": "FAIL",
+       "evidence": "s23_a: his left-of-frame hand is cut off by the left edge. s23_b: the ball is cut by the bottom and right edges and the raised hand is about 2% from the right edge. Builder."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s23_a, s23_b against reference_01: ink-outlined scholar, horses, wall, town and sky at different depths."
+      },
+      "props_readable": {
+       "verdict": "FAIL",
+       "evidence": "s23_b, left of the scholar: the horse seen end-on reads as a stack of brown shapes with a dark lump on top, not at once as a horse. Builder."
+      },
+      "human_review": {
+       "verdict": "FAIL",
+       "evidence": "s23_a, s23_b: no neck, the head sits over a dark oval opening in the ruff. s22_b and s23 also look much alike: same scholar, front-on, ball in front, same town. Builder for the neck, Director for the repeat."
+      }
+     },
+     "review": "j03"
+    }
+   },
+   "tries": [
+    "a9a9e91308d7fd97f979dffb71fe6e26fcee815a60c8a5ff5df59d909ba4531a"
+   ],
+   "unclear": 0,
+   "status": "FAIL",
+   "checks": {
+    "shows_the_words": "s23_a, s23_b: the mouth goes from open to closed, but he never points at the ball or scratches under his cap (in a the hand is beside his ear, in b waved high), and the ball is in front of him, not behind. Builder.",
+    "framing": "s23_a, s23_b: the plan asks for a tight close-up with a dutch tilt. Both are waist-up shots with a level horizon and the ball filling the foreground. Builder.",
+    "contact": "s23_b: the raised arm is one long black curved band running from his body to the top right, like a ribbon. s23_a: the hand by his ear touches nothing although he should be scratching his head. Builder.",
+    "no_cropping": "s23_a: his left-of-frame hand is cut off by the left edge. s23_b: the ball is cut by the bottom and right edges and the raised hand is about 2% from the right edge. Builder.",
+    "props_readable": "s23_b, left of the scholar: the horse seen end-on reads as a stack of brown shapes with a dark lump on top, not at once as a horse. Builder.",
+    "human_review": "s23_a, s23_b: no neck, the head sits over a dark oval opening in the ruff. s22_b and s23 also look much alike: same scholar, front-on, ball in front, same town. Builder for the neck, Director for the repeat."
+   }
+  },
+  "s24": {
+   "judged": {
+    "f5da448add15b64cb24f327c14c9a3e45508594bb74967676947fd9116948b0a": {
+     "verdict": "FAIL",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s24_a to s24_b: pale blue wisps fade in around Otto, the scholar, the ball and the horses, and Otto spreads both arms."
+      },
+      "framing": {
+       "verdict": "PASS",
+       "evidence": "s24_a, s24_b: a raised wide view of the field with both people and the ball in the middle and horses to each side."
+      },
+      "contact": {
+       "verdict": "FAIL",
+       "evidence": "s24_a, s24_b: the rope runs straight through Otto's body. In s24_b it ends in a loose stub beside him, joined to no horse on the left, so the ball hangs unsupported on that side. Builder."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "s24_a to s24_b: many more wisps, Otto's arms open, the scholar's arm rises and the view shifts."
+      },
+      "no_cropping": {
+       "verdict": "FAIL",
+       "evidence": "s24_a, s24_b: both horse teams are cut off by the side edges; on the left only hindquarters show, although the shot is meant to hold the whole field. Builder."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s24_a, s24_b against reference_01: ink-outlined figures on a deep field with wall, trees, town and sky."
+      },
+      "props_readable": {
+       "verdict": "FAIL",
+       "evidence": "s24_a: the faint wisps read as grey bent pipes or hooks. s24_b: they read as solid blue ribbons lying over Otto's face, not as air. Builder."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s24_a, s24_b, s24_before, s24_after: no sliding features, no loose hands or clone faces, and the neighbouring Shots differ."
+      }
+     },
+     "review": "j03"
+    }
+   },
+   "tries": [
+    "f5da448add15b64cb24f327c14c9a3e45508594bb74967676947fd9116948b0a"
+   ],
+   "unclear": 0,
+   "status": "FAIL",
+   "checks": {
+    "contact": "s24_a, s24_b: the rope runs straight through Otto's body. In s24_b it ends in a loose stub beside him, joined to no horse on the left, so the ball hangs unsupported on that side. Builder.",
+    "no_cropping": "s24_a, s24_b: both horse teams are cut off by the side edges; on the left only hindquarters show, although the shot is meant to hold the whole field. Builder.",
+    "props_readable": "s24_a: the faint wisps read as grey bent pipes or hooks. s24_b: they read as solid blue ribbons lying over Otto's face, not as air. Builder."
+   }
+  },
+  "s25": {
+   "judged": {
+    "96488a6fa42259046093e0d8284dba877fa8f1b4015ae5e60a88dc8cf87d0bb4": {
+     "verdict": "FAIL",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s25_a and s25_b: Otto, the scholar and the copper ball on its stool; in s25_b blue arrows press on the ball from above, below and both sides, and one points down at each man's hat. The hat nudge and gown flattening in the plan cannot be seen in these two stills."
+      },
+      "framing": {
+       "verdict": "PASS",
+       "evidence": "s25_a and s25_b: medium-wide at eye level with the ball centred between the two men; clear 9:16 composition."
+      },
+      "contact": {
+       "verdict": "PASS",
+       "evidence": "s25_a and s25_b: stool legs and both men stand in the grass, sleeves joined at the shoulders, nothing held and nothing floating except the diagram arrows."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "s25_a to s25_b: the viewpoint swings (the church spires move from left to right of the round tower), the arrows appear round the ball, and Otto's eyes and both mouths change."
+      },
+      "no_cropping": {
+       "verdict": "FAIL",
+       "evidence": "s25_a and s25_b: Otto is cut by the left edge (hat brim at 0% margin, his outer hand and arm off frame); in s25_b the scholar's sleeve and gown are cut by the right edge (0%). Builder: pull the camera back or move both men inward."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s25_a and s25_b beside reference_01.jpg: ink-outlined flat characters in a set with foreground grass, path, wall, towers and town at separate depths."
+      },
+      "props_readable": {
+       "verdict": "PASS",
+       "evidence": "s25_b: ball, stool, arrows, barrel, wall and houses each read at once."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s25_a, s25_b against s25_before (wide shot with horses) and s25_after (Otto holding the cut ball): distinct neighbours; heads seated on collars, glasses and moustache in place, two different faces. Otto's lids are lowered in s25_a but open by s25_b."
+      }
+     },
+     "review": "j04"
+    }
+   },
+   "tries": [
+    "96488a6fa42259046093e0d8284dba877fa8f1b4015ae5e60a88dc8cf87d0bb4"
+   ],
+   "unclear": 0,
+   "status": "FAIL",
+   "checks": {
+    "no_cropping": "s25_a and s25_b: Otto is cut by the left edge (hat brim at 0% margin, his outer hand and arm off frame); in s25_b the scholar's sleeve and gown are cut by the right edge (0%). Builder: pull the camera back or move both men inward."
+   }
+  },
+  "s26": {
+   "judged": {
+    "524be659878a696e5a3266d6c4e41db9ade49675f2612eaf6aa6ea60eba01788": {
+     "verdict": "FAIL",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s26_a and s26_b: the ball cut open with blue air dots inside; in s26_b large arrows inside point outward against the wall."
+      },
+      "framing": {
+       "verdict": "FAIL",
+       "evidence": "s26_a and s26_b: the plan asks for a close-up of the section face on, pushing into the inside. s26_a shows Otto full length down to his boots with the ball about 45% of the frame width; s26_b is only slightly closer (about 60%), with legs and boots still in view. Builder: frame the section itself and push into it."
+      },
+      "contact": {
+       "verdict": "PASS",
+       "evidence": "s26_a and s26_b: both gloves are on the brass ring handles and the sleeves run back behind the ball to the body."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "s26_a to s26_b: camera pushes in, inside arrows grow and Otto's brows and eyes change."
+      },
+      "no_cropping": {
+       "verdict": "FAIL",
+       "evidence": "s26_b: both of Otto's hands are cut by the side edges (0% margin), the two left-hand outside arrows are cut at the left edge and the bottom arrow is cut at the bottom; s26_a also has the side arrows cut. Most of the outside arrows that the inside ones should match one for one are out of frame. Builder."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s26_a and s26_b beside reference_01.jpg: inked flat character, layered grass, barrels, wall and town."
+      },
+      "props_readable": {
+       "verdict": "PASS",
+       "evidence": "s26_b: round copper section with centre seam, valve, ring handles, air dots and arrows read as a cut-open ball."
+      },
+      "human_review": {
+       "verdict": "FAIL",
+       "evidence": "s26_a and s27_a (the next Shot) look nearly the same: Otto full length, centred, holding the cut ball at his chest with dots and arrows, same field set, only a small change of angle and size. Director: give s26 and s27 clearly different pictures (s26 the planned close-up section)."
+      }
+     },
+     "review": "j04"
+    }
+   },
+   "tries": [
+    "524be659878a696e5a3266d6c4e41db9ade49675f2612eaf6aa6ea60eba01788"
+   ],
+   "unclear": 0,
+   "status": "FAIL",
+   "checks": {
+    "framing": "s26_a and s26_b: the plan asks for a close-up of the section face on, pushing into the inside. s26_a shows Otto full length down to his boots with the ball about 45% of the frame width; s26_b is only slightly closer (about 60%), with legs and boots still in view. Builder: frame the section itself and push into it.",
+    "no_cropping": "s26_b: both of Otto's hands are cut by the side edges (0% margin), the two left-hand outside arrows are cut at the left edge and the bottom arrow is cut at the bottom; s26_a also has the side arrows cut. Most of the outside arrows that the inside ones should match one for one are out of frame. Builder.",
+    "human_review": "s26_a and s27_a (the next Shot) look nearly the same: Otto full length, centred, holding the cut ball at his chest with dots and arrows, same field set, only a small change of angle and size. Director: give s26 and s27 clearly different pictures (s26 the planned close-up section)."
+   }
+  },
+  "s27": {
+   "judged": {
+    "f196f9a2439282b814acd6a8085c82aea32af1519f46c84a902d7a93575e2404": {
+     "verdict": "FAIL",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s27_a shows the whole cut ball with arrows inside and out; s27_b shows Otto holding the two halves apart with a calm, unbothered face. The shrug and setting it back cannot be seen in these two stills."
+      },
+      "framing": {
+       "verdict": "FAIL",
+       "evidence": "s27_a and s27_b: the plan asks for a medium shot, three-quarter. Both are front-on full-length views with wide ground and sky; Otto is only about half the frame height. Builder: move in to a medium shot and turn to three-quarter."
+      },
+      "contact": {
+       "verdict": "PASS",
+       "evidence": "s27_a and s27_b: each glove meets a ring handle, including with the halves apart, and the sleeves run to the shoulders."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "s27_a to s27_b: the halves separate, Otto's eyes and mouth change and the view shifts and pulls back slightly."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s27_a and s27_b: hat, feather, hands, halves and boots are all inside the frame; the nearest hand is about 10% from the left edge in s27_b."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s27_a and s27_b beside reference_01.jpg: inked flat character in a set with depth (grass, barrels, flag, wall, spires)."
+      },
+      "props_readable": {
+       "verdict": "PASS",
+       "evidence": "s27_b: the two copper bowls with ring handles read as the halves of the ball; flag and barrels read. The dots and arrows left hanging over his coat are diagram marks."
+      },
+      "human_review": {
+       "verdict": "FAIL",
+       "evidence": "s27_a and s26_a (the Shot before) look nearly the same: Otto full length holding the cut ball with dots and arrows in the same set. Director. (Otto's lowered lids in s27_b read as smug, not dead.)"
+      }
+     },
+     "review": "j04"
+    }
+   },
+   "tries": [
+    "f196f9a2439282b814acd6a8085c82aea32af1519f46c84a902d7a93575e2404"
+   ],
+   "unclear": 0,
+   "status": "FAIL",
+   "checks": {
+    "framing": "s27_a and s27_b: the plan asks for a medium shot, three-quarter. Both are front-on full-length views with wide ground and sky; Otto is only about half the frame height. Builder: move in to a medium shot and turn to three-quarter.",
+    "human_review": "s27_a and s26_a (the Shot before) look nearly the same: Otto full length holding the cut ball with dots and arrows in the same set. Director. (Otto's lowered lids in s27_b read as smug, not dead.)"
+   }
+  },
+  "s28": {
+   "judged": {
+    "e1e0c3f3ae029c056e5b12667ceb9532767a1da763ef41eab06aa334c8505cde": {
+     "verdict": "FAIL",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s28_a shows the cut ball full of dots joined by a blue hose to the pump with Otto at the lever; s28_b shows only three dots left and the lever raised."
+      },
+      "framing": {
+       "verdict": "FAIL",
+       "evidence": "s28_a and s28_b: the plan asks for a medium close-up with the ball upper middle and Otto's face beside it. Both are wide full-length shots; the ball is small (under 25% of the width) at the far left and Otto is at the far right. Builder."
+      },
+      "contact": {
+       "verdict": "FAIL",
+       "evidence": "s28_a: the glove at the end of the lever sits against Otto's white collar with no visible sleeve joining it to a shoulder, and his other arm is not seen at all; it reads as a pasted-on hand. Builder: draw the arm from shoulder to lever."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "s28_a to s28_b: lever rises, dots drop to three, Otto's eyes and mouth change and the view moves in slightly."
+      },
+      "no_cropping": {
+       "verdict": "FAIL",
+       "evidence": "s28_b: Otto's hat feather is cut by the right edge and the ball's left ring handle is cut by the left edge (0% margin). Builder."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s28_a and s28_b beside reference_01.jpg: inked flat character, pump and stool standing in a layered field with wall and town."
+      },
+      "props_readable": {
+       "verdict": "PASS",
+       "evidence": "s28_a: cylinder, piston rod, lever, pivot post, hose and ball on its stool read as a hand pump joined to the ball."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s28_a and s28_b against s28_before (s27 end) and s28_after (ball close-up): distinct neighbours; face features in place, squeezed eyes in s28_a and a squint in s28_b read as effort."
+      }
+     },
+     "review": "j04"
+    }
+   },
+   "tries": [
+    "e1e0c3f3ae029c056e5b12667ceb9532767a1da763ef41eab06aa334c8505cde"
+   ],
+   "unclear": 0,
+   "status": "FAIL",
+   "checks": {
+    "framing": "s28_a and s28_b: the plan asks for a medium close-up with the ball upper middle and Otto's face beside it. Both are wide full-length shots; the ball is small (under 25% of the width) at the far left and Otto is at the far right. Builder.",
+    "contact": "s28_a: the glove at the end of the lever sits against Otto's white collar with no visible sleeve joining it to a shoulder, and his other arm is not seen at all; it reads as a pasted-on hand. Builder: draw the arm from shoulder to lever.",
+    "no_cropping": "s28_b: Otto's hat feather is cut by the right edge and the ball's left ring handle is cut by the left edge (0% margin). Builder."
+   }
+  },
+  "s29": {
+   "judged": {
+    "d872da46ce61750de800a2a79d751fa5afedff8fb18fa4d9b26e289878bbfa2d": {
+     "verdict": "FAIL",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s29_a and s29_b: cut ball with only three dots and tiny arrows inside, large arrow outside at the top."
+      },
+      "framing": {
+       "verdict": "PASS",
+       "evidence": "s29_a and s29_b: the inside of the ball fills about 80 to 95% of the frame width, a clear centred close view."
+      },
+      "contact": {
+       "verdict": "PASS",
+       "evidence": "s29_a and s29_b: the ball sits in its ring on the stool; nothing held, no bodies."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "s29_a to s29_b: camera moves in and across, and the lower dots change place."
+      },
+      "no_cropping": {
+       "verdict": "FAIL",
+       "evidence": "s29_a: the outside arrows are cut by the top and right edges; s29_b: the top arrow is cut by the top edge, the right arrow is gone and the ball's outline runs into both side edges (0% margin). The 'large ones closing in' are not fully seen. Builder."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s29_a and s29_b: inked prop in front of a blurred town, wall and grass with real depth."
+      },
+      "props_readable": {
+       "verdict": "PASS",
+       "evidence": "s29_a: cut ball on a ringed stool and the air dots read, following s26 to s28. The blue sliver behind the stool legs is a hidden arrow and reads poorly."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s29_a and s29_b against s29_before (pump, wide) and s29_after (whole ball with ropes): distinct neighbours; no characters."
+      }
+     },
+     "review": "j04"
+    }
+   },
+   "tries": [
+    "d872da46ce61750de800a2a79d751fa5afedff8fb18fa4d9b26e289878bbfa2d"
+   ],
+   "unclear": 0,
+   "status": "FAIL",
+   "checks": {
+    "no_cropping": "s29_a: the outside arrows are cut by the top and right edges; s29_b: the top arrow is cut by the top edge, the right arrow is gone and the ball's outline runs into both side edges (0% margin). The 'large ones closing in' are not fully seen. Builder."
+   }
+  },
+  "s30": {
+   "judged": {
+    "95d720ed99d8fdbc97876b8e04da7bbf6d9952a85d931048c81e414c9b4f7cf4": {
+     "verdict": "FAIL",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s30_a and s30_b: blue arrows from all sides close on the two halves of the ball; in s30_b a pale dust puff shows at the seam."
+      },
+      "framing": {
+       "verdict": "FAIL",
+       "evidence": "s30_a and s30_b: the ball is centred and symmetrical, but the planned picture has horses behind pulling on the ropes, and no horse is visible in either still; the ropes just run off both edges. Builder: put the horses in view."
+      },
+      "contact": {
+       "verdict": "PASS",
+       "evidence": "s30_a and s30_b: the ball hangs on lines tied through both ring handles; nothing passes through anything."
+      },
+      "motion": {
+       "verdict": "FAIL",
+       "evidence": "s30_a to s30_b: the arrows slam inward, but the plan says fast pull back. The ball gets bigger (about 32% to 39% of the width) and the town does not widen, so no pull back is visible. Builder."
+      },
+      "no_cropping": {
+       "verdict": "FAIL",
+       "evidence": "s30_a: all four diagonal arrows are cut by the left and right edges. Builder."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s30_a and s30_b: inked ball before barrels, fence, grass, wall and town at separate depths."
+      },
+      "props_readable": {
+       "verdict": "FAIL",
+       "evidence": "s30_a and s30_b: the 'ropes' are flat, straight, plain tan bars running off both edges and read as a wooden pole skewering the ball, not ropes under tension. Builder: draw twisted rope leading to the horses."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s30_a and s30_b against s30_before (ball section close-up) and s30_after (the child): distinct neighbours; no characters."
+      }
+     },
+     "review": "j04"
+    }
+   },
+   "tries": [
+    "95d720ed99d8fdbc97876b8e04da7bbf6d9952a85d931048c81e414c9b4f7cf4"
+   ],
+   "unclear": 0,
+   "status": "FAIL",
+   "checks": {
+    "framing": "s30_a and s30_b: the ball is centred and symmetrical, but the planned picture has horses behind pulling on the ropes, and no horse is visible in either still; the ropes just run off both edges. Builder: put the horses in view.",
+    "motion": "s30_a to s30_b: the arrows slam inward, but the plan says fast pull back. The ball gets bigger (about 32% to 39% of the width) and the town does not widen, so no pull back is visible. Builder.",
+    "no_cropping": "s30_a: all four diagonal arrows are cut by the left and right edges. Builder.",
+    "props_readable": "s30_a and s30_b: the 'ropes' are flat, straight, plain tan bars running off both edges and read as a wooden pole skewering the ball, not ropes under tension. Builder: draw twisted rope leading to the horses."
+   }
+  },
+  "s31": {
+   "judged": {
+    "37ec19859b37c512665687bfe307b691caf64c93c171b01d8f6df3ff52cb735b": {
+     "verdict": "FAIL",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "FAIL",
+       "evidence": "The Dialogue Line 'Can I try?' is spoken here, but the child's mouth is a closed smile in both s31_a and s31_b; no open mouth is seen. The planned trestle is also missing. Builder: open the mouth for the line."
+      },
+      "framing": {
+       "verdict": "FAIL",
+       "evidence": "s31_a and s31_b: the plan asks for a close-up with her face in the upper half; both show the child down to her shoes (s31_a) or ankles (s31_b), a full-length shot. Builder."
+      },
+      "contact": {
+       "verdict": "FAIL",
+       "evidence": "s31_a and s31_b: the ball floats in mid-air at the left with only grass below it; there is no trestle or support, though the plan says it rests on one. Builder."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "s31_a to s31_b: she raises her arm to the ball and her eyes change from open to a happy closed shape; the view shifts slightly. The planned upward tilt is not evident."
+      },
+      "no_cropping": {
+       "verdict": "FAIL",
+       "evidence": "s31_a: ball cut at the left edge, her other arm and hair cut at the right edge. s31_b: her pointing hand and the valve tap run off the left edge and her shoes are cut at the bottom. Builder."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s31_a and s31_b beside reference_01.jpg: inked flat character before a blurred wall and town with grass and ground in depth."
+      },
+      "props_readable": {
+       "verdict": "PASS",
+       "evidence": "s31_a: the copper ball, brass ring handle and brass valve with cream knob read, although the valve is at the very edge."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s31_a and s31_b against s31_before (whole ball with arrows) and s31_after (s32 side view): distinct neighbours; face features in place, head on a neck, eyes open or happily closed. Note for continuity: no cap here or in s31, but s32 shows her wearing one."
+      }
+     },
+     "review": "j04"
+    }
+   },
+   "tries": [
+    "37ec19859b37c512665687bfe307b691caf64c93c171b01d8f6df3ff52cb735b"
+   ],
+   "unclear": 0,
+   "status": "FAIL",
+   "checks": {
+    "shows_the_words": "The Dialogue Line 'Can I try?' is spoken here, but the child's mouth is a closed smile in both s31_a and s31_b; no open mouth is seen. The planned trestle is also missing. Builder: open the mouth for the line.",
+    "framing": "s31_a and s31_b: the plan asks for a close-up with her face in the upper half; both show the child down to her shoes (s31_a) or ankles (s31_b), a full-length shot. Builder.",
+    "contact": "s31_a and s31_b: the ball floats in mid-air at the left with only grass below it; there is no trestle or support, though the plan says it rests on one. Builder.",
+    "no_cropping": "s31_a: ball cut at the left edge, her other arm and hair cut at the right edge. s31_b: her pointing hand and the valve tap run off the left edge and her shoes are cut at the bottom. Builder."
+   }
+  },
+  "s32": {
+   "judged": {
+    "152d74cc002d80da6098a0c7c4b3d26e0f367086a765ac77136b0cd7b3404c05": {
+     "verdict": "FAIL",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s32_a: her two gloved hands at the valve with her tongue out; s32_b: air dots and arrows stream to the opening and her hair blows toward the ball. She wears a cap here although she was bareheaded in s31."
+      },
+      "framing": {
+       "verdict": "FAIL",
+       "evidence": "s32_a and s32_b: the plan asks for a close-up of the two hands on the tap with her face just above. Both show her down to the shoes, with her face beside and left of the hands, not above them; the ball is on the opposite side from s31 as planned. Builder."
+      },
+      "contact": {
+       "verdict": "FAIL",
+       "evidence": "s32_a and s32_b: the ball floats in mid-air with only grass below it, and in s32_a the lower glove rests on the ball's surface below the tap instead of gripping it. Builder."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "s32_a to s32_b: eyes and mouth change, hair swings out, air dots and arrows appear and the view moves in."
+      },
+      "no_cropping": {
+       "verdict": "FAIL",
+       "evidence": "s32_a and s32_b: her cap and dress are cut by the left edge (0% margin); in s32_b the large arrow at the right is cut too. Builder."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s32_a and s32_b beside reference_01.jpg: inked flat character in a layered field with wall and town. The blown hair in s32_b is a large jagged ochre shape and is a weak drawing."
+      },
+      "props_readable": {
+       "verdict": "FAIL",
+       "evidence": "s32_a and s32_b: the tap, the subject of the Shot, is a tiny brass stub almost wholly hidden by her fingers and does not read at once as a tap or valve. Builder: larger tap with a handle that visibly turns."
+      },
+      "human_review": {
+       "verdict": "FAIL",
+       "evidence": "s32_a: half-lidded dead eyes; flat black lids cut both irises in half and she looks bored or sleepy rather than straining at the tap. Builder."
+      }
+     },
+     "review": "j04"
+    }
+   },
+   "tries": [
+    "152d74cc002d80da6098a0c7c4b3d26e0f367086a765ac77136b0cd7b3404c05"
+   ],
+   "unclear": 0,
+   "status": "FAIL",
+   "checks": {
+    "framing": "s32_a and s32_b: the plan asks for a close-up of the two hands on the tap with her face just above. Both show her down to the shoes, with her face beside and left of the hands, not above them; the ball is on the opposite side from s31 as planned. Builder.",
+    "contact": "s32_a and s32_b: the ball floats in mid-air with only grass below it, and in s32_a the lower glove rests on the ball's surface below the tap instead of gripping it. Builder.",
+    "no_cropping": "s32_a and s32_b: her cap and dress are cut by the left edge (0% margin); in s32_b the large arrow at the right is cut too. Builder.",
+    "props_readable": "s32_a and s32_b: the tap, the subject of the Shot, is a tiny brass stub almost wholly hidden by her fingers and does not read at once as a tap or valve. Builder: larger tap with a handle that visibly turns.",
+    "human_review": "s32_a: half-lidded dead eyes; flat black lids cut both irises in half and she looks bored or sleepy rather than straining at the tap. Builder."
+   }
+  },
+  "s33": {
+   "judged": {
+    "2086b669c799a8f10ec7fe8fa041688e97463e628e23546f3d43edcecb886f81": {
+     "verdict": "FAIL",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "FAIL",
+       "evidence": "s33_a and s33_b: the words are 'What sixteen horses could not pull', but no horse can be recognised in either frame. There are two men, the girl and the ball on its stool; the small gold and brown shapes behind the ball do not read as horses. No seam opening is visible: the ball in s33_b shows closed seam bands. Fix: Builder (put the tired horses in view behind the group and show the crack); Director if the framing cannot hold them."
+      },
+      "framing": {
+       "verdict": "FAIL",
+       "evidence": "s33_a and s33_b: the plan asks for a wide, low angle with child and ball in front of big horses. Both frames are a near eye-level group shot with no horses, the upper third or more is bare sky, and the two men are cut by the side edges. Fix: Director for the angle and composition, Builder for the missing horses."
+      },
+      "contact": {
+       "verdict": "FAIL",
+       "evidence": "s33_a: a string of blue spheres floats in the air and passes across the girl's face and over one eye. A jagged gold shape (apparently her hair) is plastered across the face of the ball. The girl's red arms are thin curved tubes that bend like ribbons. Fix: Builder."
+      },
+      "motion": {
+       "verdict": "FAIL",
+       "evidence": "s33_a to s33_b: expressions change (girl closes her eyes, Otto laughs, scholar opens his mouth, the spheres vanish). The planned camera sweep from the horses down to the child is absent, since neither frame contains horses and the viewpoint barely changes. No seam opens. The book in s33_a is simply gone in s33_b, not seen slipping, and Otto's arms do not clearly fold. Fix: Director for the sweep, Builder for the actions."
+      },
+      "no_cropping": {
+       "verdict": "FAIL",
+       "evidence": "s33_a: Otto's body and hat brim run off the left edge (0 to 1% of width) and the scholar's hand runs off the right edge. s33_b: Otto's body is cut at the left edge (hat about 3% from it) and the scholar's robe is cut at the right edge. The girl is well inside the frame. Fix: Director for framing, Builder for placement."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "Compared s33_a and s33_b with reference_01: ink-outlined flat drawn characters standing on a 3D ground, with foreground grass, the stool in the middle distance and masonry and barrels behind. The set has depth and nothing is a placeholder box, though the large bare sky is weaker than the reference compositions."
+      },
+      "props_readable": {
+       "verdict": "FAIL",
+       "evidence": "s33_a: the blue spheres read as soap bubbles or a glitch, the gold jagged shape on the ball reads as a spill or torn cloth and hides the ball, and the brown and red shapes behind the group cannot be identified in either frame. The ball reads as a copper sphere only in s33_b. Fix: Builder."
+      },
+      "human_review": {
+       "verdict": "FAIL",
+       "evidence": "s33_a: the girl has one half-lidded eye with a sphere over the other side of her face, and Otto's eyes are half-lidded. s33_a and s33_b: the girl's mouth sits on the lower outline of her face, so it looks slid down onto the chin. Fix: Builder."
+      }
+     },
+     "review": "j05"
+    }
+   },
+   "tries": [
+    "2086b669c799a8f10ec7fe8fa041688e97463e628e23546f3d43edcecb886f81"
+   ],
+   "unclear": 0,
+   "status": "FAIL",
+   "checks": {
+    "shows_the_words": "s33_a and s33_b: the words are 'What sixteen horses could not pull', but no horse can be recognised in either frame. There are two men, the girl and the ball on its stool; the small gold and brown shapes behind the ball do not read as horses. No seam opening is visible: the ball in s33_b shows closed seam bands. Fix: Builder (put the tired horses in view behind the group and show the crack); Director if the framing cannot hold them.",
+    "framing": "s33_a and s33_b: the plan asks for a wide, low angle with child and ball in front of big horses. Both frames are a near eye-level group shot with no horses, the upper third or more is bare sky, and the two men are cut by the side edges. Fix: Director for the angle and composition, Builder for the missing horses.",
+    "contact": "s33_a: a string of blue spheres floats in the air and passes across the girl's face and over one eye. A jagged gold shape (apparently her hair) is plastered across the face of the ball. The girl's red arms are thin curved tubes that bend like ribbons. Fix: Builder.",
+    "motion": "s33_a to s33_b: expressions change (girl closes her eyes, Otto laughs, scholar opens his mouth, the spheres vanish). The planned camera sweep from the horses down to the child is absent, since neither frame contains horses and the viewpoint barely changes. No seam opens. The book in s33_a is simply gone in s33_b, not seen slipping, and Otto's arms do not clearly fold. Fix: Director for the sweep, Builder for the actions.",
+    "no_cropping": "s33_a: Otto's body and hat brim run off the left edge (0 to 1% of width) and the scholar's hand runs off the right edge. s33_b: Otto's body is cut at the left edge (hat about 3% from it) and the scholar's robe is cut at the right edge. The girl is well inside the frame. Fix: Director for framing, Builder for placement.",
+    "props_readable": "s33_a: the blue spheres read as soap bubbles or a glitch, the gold jagged shape on the ball reads as a spill or torn cloth and hides the ball, and the brown and red shapes behind the group cannot be identified in either frame. The ball reads as a copper sphere only in s33_b. Fix: Builder.",
+    "human_review": "s33_a: the girl has one half-lidded eye with a sphere over the other side of her face, and Otto's eyes are half-lidded. s33_a and s33_b: the girl's mouth sits on the lower outline of her face, so it looks slid down onto the chin. Fix: Builder."
+   }
+  },
+  "s34": {
+   "judged": {
+    "8aeb148a29e6f4193bf0826d5af713b7f12b6293c03d3a3aafabb0ecc84baf02": {
+     "verdict": "FAIL",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s34_a and s34_b: the girl has the two separated copper halves, one on each side, with both hollow insides facing the viewer, and in s34_a she beams as if it were easy."
+      },
+      "framing": {
+       "verdict": "FAIL",
+       "evidence": "s34_a and s34_b: the plan asks for a medium close-up. Both frames show the girl head to shoes with much ground, town and sky; s34_a is a full shot and s34_b is wider still, so the pull back ends on the whole set rather than on the two halves. Whether it mirrors the first Shot could not be checked, as that frame is not among the files. Fix: Director for the framing, Builder for the camera."
+      },
+      "contact": {
+       "verdict": "FAIL",
+       "evidence": "s34_a and s34_b: neither hand grips a half. The fingers are spread open and merely overlap the discs (in s34_a the hands are open in front of the lower outer parts), so both halves appear to float. The arms are long thin red curves that read as ribbons, especially in s34_b. Fix: Builder."
+      },
+      "motion": {
+       "verdict": "FAIL",
+       "evidence": "s34_a to s34_b: the camera pulls back, the arms lower, the eyes open and the head tilts. The planned peek into one empty bowl is not shown: in s34_b she looks up and to the right of frame, above the right bowl, with her face turned to neither bowl's inside. Fix: Builder (Director if the peek does not fit the Shot's length)."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "Nothing important is cut. Head, hands, both halves and shoes are inside the frame. In s34_a the halves are about 3% of the width from each side edge (a concern, under 7%) and the left hand about 8%. In s34_b the halves are about 6% from each edge (a concern) and the hands about 13%."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "Compared s34_a and s34_b with reference_01: ink-outlined flat girl in a set with grass, path, barrels, wall, towers and houses at clearly different depths; comparable to the reference."
+      },
+      "props_readable": {
+       "verdict": "PASS",
+       "evidence": "s34_a and s34_b: the two copper hemispheres with shaded hollow insides read as the opened halves of the ball; barrels, wall, towers, houses and flag read at once. The small tan cones on the ground are vague but minor."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "Looked at s34_a, s34_b and s34_before: eyes are either happily closed or wide open, both arms join the girl's body, the head sits on the collar, there is only one face, and s34 does not look nearly the same as the Shot before it (s33's ball and group). The mouth sits very low, close to the chin outline, in both frames."
+      }
+     },
+     "review": "j05"
+    }
+   },
+   "tries": [
+    "8aeb148a29e6f4193bf0826d5af713b7f12b6293c03d3a3aafabb0ecc84baf02"
+   ],
+   "unclear": 0,
+   "status": "FAIL",
+   "checks": {
+    "framing": "s34_a and s34_b: the plan asks for a medium close-up. Both frames show the girl head to shoes with much ground, town and sky; s34_a is a full shot and s34_b is wider still, so the pull back ends on the whole set rather than on the two halves. Whether it mirrors the first Shot could not be checked, as that frame is not among the files. Fix: Director for the framing, Builder for the camera.",
+    "contact": "s34_a and s34_b: neither hand grips a half. The fingers are spread open and merely overlap the discs (in s34_a the hands are open in front of the lower outer parts), so both halves appear to float. The arms are long thin red curves that read as ribbons, especially in s34_b. Fix: Builder.",
+    "motion": "s34_a to s34_b: the camera pulls back, the arms lower, the eyes open and the head tilts. The planned peek into one empty bowl is not shown: in s34_b she looks up and to the right of frame, above the right bowl, with her face turned to neither bowl's inside. Fix: Builder (Director if the peek does not fit the Shot's length)."
+   }
+  }
+ },
+ "open": {},
+ "human": []
+}
