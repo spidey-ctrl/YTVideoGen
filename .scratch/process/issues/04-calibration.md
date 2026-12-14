@@ -1,6 +1,6 @@
 # Calibrate the Critic and the Builder model
 
-Status: ready-for-human
+Status: done
 Blocked by: 02
 
 ## What to do
@@ -13,7 +13,7 @@ The human has the results and has chosen the checklist and the Builder model.
 
 2026-12-14. Builder model, the human's words: "lets stay on sonnet for short 03, if its not working well, then we can try to change model". The Opus Builder was stopped before it finished, so there is no comparison.
 
-Waiting on the human: the checklist.
+Checklist: the human answered "yes, make those two changes to the checklist" to loosening `framing` (a different shot size from the plan's is fine) and `no_cropping` (FAIL only for a face, hand or key prop actually cut off; the 7% margin is gone). The other six checks are unchanged. The figures below are from before this change.
 
 **Short 1 (approved by the human) under the current checklist.** No Shot of 34 passes. Shots failed per check, Sonnet Critic / Opus Critic (both passed the sight test):
 framing 29/27, no_cropping 24/24, contact 21/8, props_readable 21/13, shows_the_words 15/8, human_review 13/9, motion 8/7, look 6/4.
