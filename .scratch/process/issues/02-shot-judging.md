@@ -1,6 +1,6 @@
 # Shot judging by script
 
-Status: ready-for-human
+Status: done
 Blocked by: 01
 
 ## What to do
@@ -10,4 +10,4 @@ Add studio/judge.py. It writes request.md from the Shot plan and one tracked che
 Unit tests cover each rule. The human has approved the checklist.
 
 ## Comments
-Built and unit-tested. Waiting for the human to approve `studio/shot_checks.md`; ticket 03 stays blocked until then.
+Built and unit-tested. The human approved `studio/shot_checks.md` with the 7% margin on 2026-12-14: "yes, approve it with the 7% margin".
