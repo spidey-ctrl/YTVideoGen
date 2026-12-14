@@ -671,7 +671,8 @@ def main() -> int:
     waiting = approval_stop(short)
     if not waiting and args.scale == 1.0 and (short / "shots.json").is_file():
         waiting = animatic_stop(short, out)
-    to_director = f"give the director the approved script and {out / 'words.json'}; it writes {short / 'shots.json'}"
+    to_director = (f"run the director on {short}; it writes {short / 'shot_plan.json'}. "
+                   f"Then the builder writes {short / 'shots.json'}")
     no_shots = "" if (short / "shots.json").is_file() else (
         f"Shot list: {to_director}" if (out / "words.json").is_file() else "Shot list: first run with --voice")
     if args.status and (waiting or no_shots):

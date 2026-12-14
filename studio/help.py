@@ -17,7 +17,7 @@ PY = ".venv/bin/python -m"
 
 STEPS = f"""\
 HOW A SHORT IS MADE
- [you] = a human step    [agent] = a subagent, given exact input and output files
+ [you] = a human step    [agent] = a subagent, given only its role and the Short's folder
  [script] = a command that runs by itself
 
  STORY

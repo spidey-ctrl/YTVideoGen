@@ -136,7 +136,7 @@ def writer_request(entry: dict, short: Path) -> str:
     return f"""# Write the script for: {entry['title']}
 
 You are the Writer. Read `CONTEXT.md`, the "Script" section of `.scratch/studio/spec.md` and your role in
-`.agents/agents/writer.md`. This Story was chosen by the human from the Channel Plan (entry `{entry['id']}`,
+`.claude/agents/writer.md`. This Story was chosen by the human from the Channel Plan (entry `{entry['id']}`,
 niche: {entry['niche']}). Do not propose other Stories.
 
 - Protagonist: {entry.get('protagonist', '(find one person to follow)')}
@@ -149,7 +149,7 @@ Sources. {checked}
 {sources}
 
 Write `{short / 'script.json'}` and `{short / 'claims.json'}` in the formats in your role file. Then stop: the
-Critic judges them and the human approves them (Approval Stop 1). Check with
+Critic judges them and the human approves them (Approval Stop 1), after
 `.venv/bin/python -m studio.script {short}`. You don't approve your own script.
 """
 
