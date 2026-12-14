@@ -44,7 +44,7 @@ Rules for every Shot:
 - Explain the Mechanism with pictures, not signs.
 - Reuse existing assets before asking for new ones.
 
-On a retry or Revision, change only the affected Shots and keep every other id and entry as it was.
+On a retry or Revision, change only the affected Shots and keep every other id and entry as it was. On a Revision or a retry, write `shot_plan.json` even when no Shot changes: its age shows that you have had your turn. The Shots' `words`, in order, are the script's words.
 
 ## Never
 

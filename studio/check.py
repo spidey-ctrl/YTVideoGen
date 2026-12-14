@@ -59,6 +59,11 @@ def stop_message(short: Path) -> str:
     return STOPPED.format(count=len(failed), short=short) if len(failed) >= TRIES else ""
 
 
+def roles_named(text: str) -> list:
+    """The subagents a failure's words name, to fix it."""
+    return [role for role in ("writer", "director", "builder") if re.search(rf"(?i)\b{role}\b", text)]
+
+
 def next_step(short: Path, video: Path) -> str:
     """What follows a made video. A video is not finished until checked: an unrun check is a FAIL."""
     stopped = stop_message(short)
@@ -66,11 +71,17 @@ def next_step(short: Path, video: Path) -> str:
         return stopped
     record = short / "checks.json"
     checked = json.loads(record.read_text(encoding="utf-8")) if record.is_file() else {}
-    if checked.get("video") != digest(video) or checked["verdict"] == "PENDING":
+    if checked.get("video") != digest(video):
         return f"check: python -m studio.check {short}"
+    if checked["verdict"] == "PENDING":
+        answer = Path(checked["review"]) / "verdict.json"
+        if answer.is_file() and answer.stat().st_mtime_ns > record.stat().st_mtime_ns:
+            return f"check: python -m studio.check {short}"
+        return f"critic on {short}: judge {answer.with_name('request.md')}"
     if checked["verdict"] == "FAIL":
-        return "fix " + " | ".join(checked["problems"])
-    return f"show the human {video}"
+        problems = " | ".join(checked["problems"])
+        return f"{', then '.join(roles_named(problems)) or 'builder'} on {short}: fix {problems}"
+    return f"Approval Stop 3: show the human {video}"
 
 
 def stale(short: Path, out: Path) -> list:

@@ -69,15 +69,19 @@ def animatic_stop(short: Path, out: Path) -> str:
             f"python -m studio.short {short} --scale 0.35, show them, and wait")
 
 
+def animatic_made(short: Path, full_out: Path) -> bool:
+    """Whether there is a finished animatic of this exact script and Shot list."""
+    made = full_out / "preview" / "made"
+    return all((made / name).is_file() and (made / name).read_bytes() == (short / name).read_bytes()
+               for name in ("script.json", "shots.json")) and (made / "state.json").is_file()
+
+
 def approve_animatic(short: Path, full_out: Path, words: str) -> str:
     """Record the human's approval of the animatic made from the current script and Shot list.
 
     Returns why not, or nothing if it was recorded.
     """
-    made = full_out / "preview" / "made"
-    shown = all((made / name).is_file() and (made / name).read_bytes() == (short / name).read_bytes()
-                for name in ("script.json", "shots.json")) and (made / "state.json").is_file()
-    if not shown:
+    if not animatic_made(short, full_out):
         return "There is no animatic of this script and Shot list to approve. Make it with --scale 0.35"
     replace_file(short / "animatic_approval.json",
                  json.dumps({"version": animatic_version(short), "words": words}, indent=1).encode())
@@ -152,7 +156,8 @@ class Run:
         previous = short / "state.json"
         # The speed adjustment is kept, so that editing one line does not re-speak the others.
         speed_scale = read_json(previous).get("speed_scale", 1.0) if previous.is_file() else 1.0
-        self.state = {"short": self.name, "inputs": self.inputs(), "out": str(out), "speed_scale": speed_scale,
+        self.state = {"short": self.name, "inputs": self.inputs(), "out": str(out), "scale": scale,
+                      "speed_scale": speed_scale,
                       "stages": {}, "outputs": [], "next_step": "run"}
 
     def inputs(self) -> str:
@@ -667,14 +672,22 @@ def main() -> int:
         problem = approve_animatic(short, full_out, args.approve_animatic) if (short / "shots.json").is_file()             else "There is no Shot list yet"
         print(problem or f"Approved: {args.approve_animatic}")
         return 1 if problem else 0
+    full_out = (args.out or OUT_DIR / short.name).resolve()
+
+    def story_next() -> str:
+        from studio import status  # it imports this module
+        return status.next_step(short, full_out)
+
+    story = not (short / "script.json").is_file() or not is_test(short)
+    if args.status and story:
+        print(f"Next: {story_next()}")
+        return 0
     # Asked before the Shot list is read: a Story has none until its script is approved.
     waiting = approval_stop(short)
     if not waiting and args.scale == 1.0 and (short / "shots.json").is_file():
         waiting = animatic_stop(short, out)
-    to_director = (f"run the director on {short}; it writes {short / 'shot_plan.json'}. "
-                   f"Then the builder writes {short / 'shots.json'}")
     no_shots = "" if (short / "shots.json").is_file() else (
-        f"Shot list: {to_director}" if (out / "words.json").is_file() else "Shot list: first run with --voice")
+        "Shot list: there is none yet" if (out / "words.json").is_file() else "Shot list: first run with --voice")
     if args.status and (waiting or no_shots):
         print(f"Next: {waiting or no_shots}")
         return 0
@@ -682,6 +695,8 @@ def main() -> int:
         # --plan only lists, so it needs nothing but the Shot list.
         refusal = "" if args.plan else check.stop_message(short) or waiting
         refusal = refusal or (f"FAIL: no {no_shots}" if no_shots and not args.voice else "")
+        if refusal and no_shots and story and not waiting:
+            refusal = f"{refusal}. Next: {story_next()}"
         if refusal:
             print(refusal)
             return 1
@@ -696,7 +711,8 @@ def main() -> int:
             print(failure)
             return 1
         print(f"Voiceover: {run.seconds:.1f} s, {out / 'voiceover.wav'}")
-        print(f"Next: Shot list: {to_director}")
+        to_director = f"Shot list: run the director on {short}, then the builder"
+        print(f"Next: {story_next() if story else to_director if no_shots else 'run'}")
         return 0
     if args.status:
         print(f"Next: {run.next_step()}")
@@ -718,7 +734,7 @@ def main() -> int:
         run.record_failure(run.stage, [f"{type(error).__name__}: {error}"])
         raise
     print(f"Made: {summary(run.made)}")
-    print(f"Next: {run.next_step()}")
+    print(f"Next: {story_next() if story else run.next_step()}")
     return 0
 
 

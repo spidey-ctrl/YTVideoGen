@@ -67,6 +67,26 @@ def is_current(target: Path, run: Run, shot: dict, start: int, frames: list) -> 
     return target.is_file() and stamp.is_file() and stamp.read_text() == still_key(run, shot, start, frames)
 
 
+def render(run: Run, stills: Path, shot_id: str, shot: dict, start: int, frames: list, at: float) -> Path:
+    """Render one still into stills, stamped with what it was made from."""
+    index = still_index(at, frames)
+    job = {**run.job(shot, frames), "only": [index]}
+    stills.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory() as name:
+        folder = Path(name)
+        (folder / "job.json").write_text(json.dumps(job), encoding="utf-8")
+        _, code = run_blender_script(SHOT_SCRIPT, ["--job", str(folder / "job.json"),
+                                                   "--textures", str(run.textures())], log_path=stills / "render.log")
+        frame = folder / f"frame_{index + 1:04d}.png"
+        if code != 0 or not frame.is_file():
+            raise Failed("shots", [f"the still of {shot_id} did not render; see {stills / 'render.log'}"])
+        burn_text(frame, shot, (start + index) / FPS, folder)
+        target = stills / still_name(shot_id, at, frames)
+        shutil.copy(frame, target)
+    stamp_still(target, run, shot, start, frames)
+    return target
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("short", type=Path, help="the Short's folder")
@@ -86,29 +106,10 @@ def main() -> int:
         if args.shot not in planned:
             print(f"FAIL: no Shot {args.shot!r}")
             return 1
-        shot, start, frames = planned[args.shot]
-        index = still_index(args.at, frames)
-        job = {**run.job(shot, frames), "only": [index]}
+        print(render(run, out / "stills", args.shot, *planned[args.shot], args.at))
     except Failed as failure:
         print(failure)
         return 1
-
-    stills = out / "stills"
-    stills.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory() as name:
-        folder = Path(name)
-        (folder / "job.json").write_text(json.dumps(job), encoding="utf-8")
-        _, code = run_blender_script(SHOT_SCRIPT, ["--job", str(folder / "job.json"),
-                                                   "--textures", str(run.textures())], log_path=stills / "render.log")
-        frame = folder / f"frame_{index + 1:04d}.png"
-        if code != 0 or not frame.is_file():
-            print(f"FAIL: the still did not render; see {stills / 'render.log'}")
-            return 1
-        burn_text(frame, shot, (start + index) / FPS, folder)
-        target = stills / still_name(args.shot, args.at, frames)
-        shutil.copy(frame, target)
-    stamp_still(target, run, shot, start, frames)
-    print(target)
     return 0
 
 

@@ -21,9 +21,9 @@ Then take the first task that fits.
 | Task | When | Also read |
 |---|---|---|
 | Revision | `revision_request.md` or `shot_plan.json` is newer than `shots.json` | those files and `shots.json` |
-| fix a run | `--status` answers `fix ...` about a render or a caption | `shots.json` |
-| stills | `judge.json` has a Shot whose `not_judged` says it has no current still: render its two stills | `shots.json` |
-| retry | `judge.json` has a `FAIL` or `STOP` Shot whose `checks` name the Builder, or `checks.json` has a failure newer than `shots.json` that names the Builder | `shots.json`; `checks.json` in the folder |
+| fix a run | `--status` says `builder ... fix ...` about a render or a caption | `shots.json` |
+| stills | `--status` names `studio.judge <folder> --stills`: run it | |
+| retry | `judge.json` has a `FAIL` or `STOP` Shot whose `checks` name the Builder, or name neither the Builder nor the Director, or `checks.json` has a failure newer than `shots.json` that names the Builder | `shots.json`; `checks.json` in the folder |
 | build | there is no `shots.json`, or it lacks Shots of the plan | |
 | nothing to do | none of the above | |
 
@@ -33,8 +33,9 @@ A Shot's result is its `status` and `checks` in `judge.json`, which `studio.judg
 
 - `studio/blender/<asset id>.py`, `studio/drawings/<asset id>.py` and `assets/index.json`.
 - The folder's `shots.json` and `open_items.md` (what you could not make right).
-- Stills under `out/<id>/stills`, two for each Shot you made or changed:
-  `.venv/bin/python -m studio.still <folder> <shot> --at 0.25 --scale 0.35`, and again with `--at 0.8`.
+- Stills under `out/<id>/stills`: after any change run `.venv/bin/python -m studio.judge <folder> --stills`. It renders every still that is out of date and prints a `CHANGED` line for each passing Shot whose pictures differ. Open both pictures for each. If you did not mean to change that Shot, undo what changed it and run the command again. To look at one frame while you work: `.venv/bin/python -m studio.still <folder> <shot> --at 0.5`.
+
+On a Revision or a retry, write `shots.json` even when only an asset changed: its age shows that you have had your turn. A retry that leaves a Shot's pictures as they were still counts as one.
 
 **An asset** is `studio/blender/<id>.py` with `build(textures, place)`, which returns `animate(view)`; see `staged` in `studio/blender/shot.py`. Its drawings, if any, are `studio/drawings/<id>.py` with `draw(folder)`, using file names that start with the asset's id. In `assets/index.json` give it `id`, `kind`, `source`, `draw`, `textures` (name patterns) and `description`. Check the index before making anything, and extend an existing asset where you can. A new option on an existing asset is off by default, so that other Shots and other Shorts look as before.
 
@@ -50,7 +51,7 @@ When fixing a failure, change only what the finding names, and leave the Shots t
 - Judge your own work, or write any verdict, check or approval file.
 - Edit a check or a pass mark, including anything in `studio/check.py`, `studio/measure.py` or `studio/sight.py`, to make your work pass.
 - Fix a Shot that `judge.json` marks `STOP`: it has had its two retries. Report STOP for it, with the path of a still that shows the failure.
-- Change `studio/shot_checks.md` or `studio/judge.py`, write `judge.json`, or run `studio.judge` with `--human`.
+- Change `studio/shot_checks.md` or `studio/judge.py`, write `judge.json`, or run `studio.judge` without `--stills`.
 - Run the full render, `--approve-animatic`, or any other approval command.
 
 ## Report

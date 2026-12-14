@@ -1,12 +1,16 @@
 """Studio command: have the Critic judge each Shot's two stills, and keep count.
 
     .venv/bin/python -m studio.judge shorts/<id>
+    .venv/bin/python -m studio.judge shorts/<id> --stills   only render the stills that are out of date
 
 It writes request.md from the Shot plan and studio/shot_checks.md for the Shots that need a
 verdict; after the Critic has written verdict.json beside it, running again records the result in
 the Short's judge.json. A Shot keeps its pass while its stills, its plan and the checklist stay the
 same. A Shot gets two retries; after the third failed one it stops until the human says what to do
 (--human "..."). A missing still, verdict or check is a FAIL.
+
+Both forms name each passing Shot whose pictures are no longer the ones that passed, so that a build
+that changed a Shot it should have left alone is seen.
 """
 
 import argparse
@@ -74,11 +78,7 @@ def current_stills(short: Path, out: Path, plan: list) -> tuple:
 
 def shot_key(planned: dict, stills: list, checks: dict) -> str:
     """The same while the Critic would see the same pictures and be asked the same things."""
-    pictures = []
-    for path in stills:
-        with Image.open(path) as picture:
-            pictures.append(picture.convert("RGB").tobytes())
-    return digest(asked(planned), checks, *pictures)
+    return digest(asked(planned), checks, *_pixels(stills))
 
 
 def read_answers(folder: Path, shots: dict, checks: dict) -> dict:
@@ -165,11 +165,124 @@ def stopped(entry: dict) -> bool:
     return len(entry["tries"]) >= TRIES or entry["unclear"] >= TRIES
 
 
+def retry_roles(checks: dict) -> list:
+    """Who fixes a failed Shot: the Director, the Builder or both. The Builder, if the Critic named neither."""
+    said = " ".join(c["evidence"] for c in checks.values() if c["verdict"] == "FAIL")
+    return [role for role in check.roles_named(said) if role != "writer"] or ["builder"]
+
+
+def retried_in_vain(short: Path, checks: dict) -> bool:
+    """Whether the role that fixes this failed Shot has written its file since the last judging.
+
+    Asked of a Shot whose pictures and plan are still the ones that failed: that retry changed nothing,
+    and it counts as one all the same.
+    """
+    record, plan = short / "judge.json", short / "shot_plan.json"
+    if "director" in retry_roles(checks):
+        return newer(plan, record)
+    # A newer plan means the Builder was working from the plan, not retrying this Shot.
+    return newer(short / "shots.json", record) and not newer(plan, record)
+
+
+def newer(path: Path, than: Path) -> bool:
+    return path.is_file() and than.is_file() and path.stat().st_mtime_ns > than.stat().st_mtime_ns
+
+
+def read_record(short: Path) -> dict:
+    path = short / "judge.json"
+    return read_json(path) if path.is_file() else {"shots": {}, "open": {}, "human": []}
+
+
+def new_entry() -> dict:
+    return {"judged": {}, "tries": [], "unclear": 0}
+
+
+def changed_passes(out: Path, record: dict, plan: dict, stills: dict) -> list:
+    """A line for each Shot that passed and whose pictures now differ from the ones that passed."""
+    changed = []
+    for shot_id, paths in stills.items():
+        passed = record["shots"].get(shot_id, {}).get("passed")
+        if not passed:
+            continue
+        before = [out / "stills_review" / passed["review"] / f"{shot_id}_{letter}.png" for letter in "ab"]
+        if all(path.is_file() for path in before) and _pixels(before) == _pixels(paths):
+            continue
+        cause = "though its plan did not change" if passed["asked"] == digest(asked(plan[shot_id])) \
+            else "its plan changed too"
+        changed.append(f"CHANGED  {shot_id}: it passed, and its pictures now differ ({cause}). "
+                       f"Before: {', '.join(map(str, before))}. Now: {', '.join(map(str, paths))}")
+    return changed
+
+
+def progress(short: Path, out: Path, plan: dict) -> dict:
+    """What the Shots of the plan are waiting for, going by their stills as they are now.
+
+    "stop", "render": Shot ids. "judge": whether studio.judge has something to do. "critic": the
+    requests not yet answered. "failed": {Shot id: the roles that fix it}.
+    """
+    stills, _ = current_stills(short, out, list(plan.values()))
+    checks, record = checklist(), read_record(short)
+    waits = {"stop": [], "render": [], "judge": False, "critic": [], "failed": {}}
+    for shot_id in plan:
+        entry = record["shots"].get(shot_id, new_entry())
+        key = shot_key(plan[shot_id], stills[shot_id], checks) if shot_id in stills else None
+        result = entry["judged"].get(key)
+        if result and result["verdict"] == "PASS":
+            continue
+        if stopped(entry):
+            waits["stop"].append(shot_id)
+        elif key is None:
+            waits["render"].append(shot_id)
+        elif result and retried_in_vain(short, result["checks"]):
+            waits["judge"] = True
+        elif result:
+            waits["failed"][shot_id] = retry_roles(result["checks"])
+        else:
+            folders = [out / "stills_review" / name for name, shots in record["open"].items()
+                       if shots.get(shot_id) == key]
+            unanswered = [folder / "request.md" for folder in folders
+                          if (folder / "request.md").is_file() and not (folder / "verdict.json").is_file()]
+            if not unanswered:
+                waits["judge"] = True
+            elif unanswered[0] not in waits["critic"]:
+                waits["critic"].append(unanswered[0])
+    return waits
+
+
+def _pixels(paths: list) -> list:
+    pictures = []
+    for path in paths:
+        with Image.open(path) as picture:
+            pictures.append(picture.convert("RGB").tobytes())
+    return pictures
+
+
+def render_stills(short: Path, out: Path, plan: dict) -> int:
+    """Render each still of the plan's Shots that is missing or out of date. Writes no verdict."""
+    run, built = still.planned_shots(short, out, SCALE)
+    code = 0
+    for shot_id in (shot_id for shot_id in plan if shot_id in built):
+        for at in STILL_AT:
+            target = out / "stills" / still.still_name(shot_id, at, built[shot_id][2])
+            if still.is_current(target, run, *built[shot_id]):
+                continue
+            try:
+                print(still.render(run, out / "stills", shot_id, *built[shot_id], at), flush=True)
+            except Failed as failure:
+                print(failure)
+                code = 1
+    stills, _ = current_stills(short, out, list(plan.values()))
+    for line in changed_passes(out, read_record(short), plan, stills):
+        print(line)
+    return code
+
+
 def main(argv: list = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("short", type=Path, help="the Short's folder")
     parser.add_argument("--out", type=Path, help="where the stills are; default: out/<name>")
     parser.add_argument("--human", help="the human's words, to resume stopped Shots")
+    parser.add_argument("--stills", action="store_true", help="only render the stills that are out of date")
     args = parser.parse_args(argv)
     short = args.short.resolve()
     out = (args.out or OUT_DIR / short.name).resolve()
@@ -180,10 +293,14 @@ def main(argv: list = None) -> int:
 
     checks = checklist()
     plan = {entry["id"]: entry for entry in read_json(short / "shot_plan.json")["shots"]}
-    path = short / "judge.json"
-    record = read_json(path) if path.is_file() else {"shots": {}, "open": {}, "human": []}
-    entries = {shot_id: record["shots"].get(shot_id, {"judged": {}, "tries": [], "unclear": 0})
-               for shot_id in plan}
+    if args.stills:
+        try:
+            return render_stills(short, out, plan)
+        except Failed as failure:
+            print(failure)
+            return 1
+    record = read_record(short)
+    entries = {shot_id: record["shots"].get(shot_id, new_entry()) for shot_id in plan}
     if args.human:
         for entry in entries.values():
             if stopped(entry):
@@ -196,6 +313,13 @@ def main(argv: list = None) -> int:
         print(failure)
         return 1
     keys = {shot_id: shot_key(plan[shot_id], paths, checks) for shot_id, paths in stills.items()}
+    # Before anything is taken from the Critic: only a verdict already on record can have been retried.
+    for shot_id, entry in entries.items():
+        result = entry["judged"].get(keys.get(shot_id))
+        if result and result["verdict"] == "FAIL" and not stopped(entry) and retried_in_vain(short, result["checks"]):
+            entry["tries"] = entry["tries"] + [keys[shot_id]]
+    for line in changed_passes(out, record, plan, stills):
+        print(line)
 
     # Take what the Critic has answered; withdraw what it has not and is no longer the picture.
     reviews = out / "stills_review"
@@ -236,8 +360,11 @@ def main(argv: list = None) -> int:
         entry.pop("checks", None)
         if result and result["verdict"] == "PASS":
             entry["status"], why = "PASS", {}
+            entry["passed"] = {"review": result["review"], "asked": digest(asked(plan[shot_id]))}
             passed += 1
         else:
+            if result:  # the changed pictures have been judged: the old pass is no longer the measure
+                entry.pop("passed", None)
             entry["status"] = "STOP" if stopped(entry) else "FAIL"
             shown = result["checks"] if result else unusable.get(shot_id, {})
             if not shown and entry["tries"] and entry["status"] == "STOP":
@@ -261,7 +388,7 @@ def main(argv: list = None) -> int:
 
     # A Shot taken out of the plan keeps its count, should it come back.
     record = {"shots": {**record["shots"], **entries}, "open": unanswered, "human": record["human"]}
-    replace_file(path, json.dumps(record, indent=1).encode())
+    replace_file(short / "judge.json", json.dumps(record, indent=1).encode())
     for name in unanswered:
         print(f"Critic: judge {reviews / name / 'request.md'}")
     print(f"{passed} of {len(plan)} Shots pass")
