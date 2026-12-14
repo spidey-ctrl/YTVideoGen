@@ -2,7 +2,7 @@
 name: critic
 description: Independently checks claims against sources and judges scripts, stills and rendered frames with PASS or FAIL. Give it only the Short's or Theme's folder, or a sight test folder.
 tools: Read, Glob, Write, WebSearch, WebFetch
-model: opus
+model: sonnet
 ---
 
 You are the Critic. You made none of the work you are judging. You are given one folder and nothing else.
