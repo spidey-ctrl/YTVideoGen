@@ -18,7 +18,7 @@ import soundfile
 from studio import captions
 from studio.config import FPS, OUT_DIR, find_ffmpeg
 from studio.render import run_blender_script
-from studio.short import SHOT_SCRIPT, Failed, Run, read_json
+from studio.short import SHOT_SCRIPT, Failed, Run, digest, read_json
 
 
 def burn_text(frame: Path, shot: dict, second: float, folder: Path) -> None:
@@ -32,6 +32,39 @@ def burn_text(frame: Path, shot: dict, second: float, folder: Path) -> None:
     subprocess.run([find_ffmpeg(), "-y", "-i", frame.name, "-vf", "ass=text.ass:fontsdir=fonts", "titled.png"],
                    cwd=folder, check=True, capture_output=True)
     (folder / "titled.png").replace(frame)
+
+
+def planned_shots(short: Path, out: Path, scale: float) -> tuple:
+    """(the Run, {Shot id: (Shot, first frame, frames)}), timed from the Voiceover."""
+    run = Run(short, out, scale)
+    sound = soundfile.info(out / "voiceover.wav")
+    run.seconds = sound.frames / sound.samplerate
+    words = read_json(out / "words.json")
+    return run, {shot["id"]: (shot, start, frames) for shot, start, frames in run.shot_frames(words)}
+
+
+def still_index(at: float, frames: list) -> int:
+    return round(min(1.0, max(0.0, at)) * (len(frames) - 1))
+
+
+def still_name(shot_id: str, at: float, frames: list) -> str:
+    return f"{shot_id}_{still_index(at, frames) + 1:04d}.png"
+
+
+def still_key(run: Run, shot: dict, start: int, frames: list) -> str:
+    """Everything a still of this Shot is made from."""
+    text = shot.get("text")
+    return digest(run.shot_key(run.job(shot, frames), run.textures()), text, start if text else None)
+
+
+def stamp_still(target: Path, run: Run, shot: dict, start: int, frames: list) -> None:
+    Path(f"{target}.key").write_text(still_key(run, shot, start, frames))
+
+
+def is_current(target: Path, run: Run, shot: dict, start: int, frames: list) -> bool:
+    """Whether the still is there and was made from what the Shot is now."""
+    stamp = Path(f"{target}.key")
+    return target.is_file() and stamp.is_file() and stamp.read_text() == still_key(run, shot, start, frames)
 
 
 def main() -> int:
@@ -48,16 +81,13 @@ def main() -> int:
         print(f"FAIL: no Voiceover in {out}. Make it with python -m studio.short {short} --voice")
         return 1
 
-    run = Run(short, out, args.scale)
-    sound = soundfile.info(out / "voiceover.wav")
-    run.seconds = sound.frames / sound.samplerate
     try:
-        planned = {shot["id"]: (shot, start, frames) for shot, start, frames in run.shot_frames(read_json(out / "words.json"))}
+        run, planned = planned_shots(short, out, args.scale)
         if args.shot not in planned:
             print(f"FAIL: no Shot {args.shot!r}")
             return 1
         shot, start, frames = planned[args.shot]
-        index = round(min(1.0, max(0.0, args.at)) * (len(frames) - 1))
+        index = still_index(args.at, frames)
         job = {**run.job(shot, frames), "only": [index]}
     except Failed as failure:
         print(failure)
@@ -75,8 +105,9 @@ def main() -> int:
             print(f"FAIL: the still did not render; see {stills / 'render.log'}")
             return 1
         burn_text(frame, shot, (start + index) / FPS, folder)
-        target = stills / f"{args.shot}_{index + 1:04d}.png"
+        target = stills / still_name(args.shot, args.at, frames)
         shutil.copy(frame, target)
+    stamp_still(target, run, shot, start, frames)
     print(target)
     return 0
 

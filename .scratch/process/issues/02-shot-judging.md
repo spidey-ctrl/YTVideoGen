@@ -1,6 +1,6 @@
 # Shot judging by script
 
-Status: needs-triage
+Status: ready-for-human
 Blocked by: 01
 
 ## What to do
@@ -8,3 +8,6 @@ Add studio/judge.py. It writes request.md from the Shot plan and one tracked che
 
 ## Done when
 Unit tests cover each rule. The human has approved the checklist.
+
+## Comments
+Built and unit-tested. Waiting for the human to approve `studio/shot_checks.md`; ticket 03 stays blocked until then.

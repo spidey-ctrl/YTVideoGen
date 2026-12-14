@@ -115,13 +115,18 @@ def sample_times(seconds: float) -> list:
     return [round(i * step, 2) for i in range(int(last / step) + 1) if i * step < last - step / 4] + [round(last, 2)]
 
 
+def reference_frames(folder: Path) -> list:
+    """Contact sheets of the Reference Video, to compare with."""
+    length = probe(CART_REFERENCE_VIDEO)["picture_seconds"]
+    return sheets(CART_REFERENCE_VIDEO, [round(length * (i + 0.5) / 12, 2) for i in range(12)],
+                  folder, "reference")
+
+
 def write_request(review: Path, video: Path, video_id: str, hero: str, words: list) -> None:
     """Everything the Critic needs, and a probe frame that shows whether it looked."""
     review.mkdir(parents=True, exist_ok=True)
     ours = sheets(video, sample_times(probe(video)["picture_seconds"]), review, "sheet")
-    length = probe(CART_REFERENCE_VIDEO)["picture_seconds"]
-    theirs = sheets(CART_REFERENCE_VIDEO, [round(length * (i + 0.5) / 12, 2) for i in range(12)],
-                    review, "reference")
+    theirs = reference_frames(review)
     seed = sight.new_seed() + "probe"
     sight.draw(seed, review / "probe.png")
 

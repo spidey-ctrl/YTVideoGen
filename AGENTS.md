@@ -40,6 +40,8 @@ After approval, `python -m studio.short shorts/<id> --voice` makes the Voiceover
 
 The `director` writes the Shot plan to `shot_plan.json`. The `builder` makes the assets and turns the plan into the renderable `shots.json`, and looks at a frame with `python -m studio.still shorts/<id> <shot> --at 0.5`.
 
+To judge the Shots, render each at `--at 0.25` and `--at 0.8` with `--scale 0.35`, run `python -m studio.judge shorts/<id>`, run the `critic`, and run the judge again. It keeps every Shot's result and tries in `judge.json`; a Shot marked `STOP` has had its two retries, so show the human and wait (`--human "<words>"` resumes). The checks are in `studio/shot_checks.md`, and only the human changes them.
+
 Before trusting a Critic on a new model, test its sight: `python -m studio.sight make out/sight_test`, run the `critic` on that folder, then `python -m studio.sight grade out/sight_test`. If it fails, stop and tell the human.
 
 After a run, check the video: `python -m studio.check shorts/<id>`, run the `critic`, then run the check again. The Short's `script.json` names its `hero_object`.

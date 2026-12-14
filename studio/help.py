@@ -40,6 +40,8 @@ HOW A SHORT IS MADE
                          Each Shot lists its assets, so one asset change remakes only its Shots.
   9. [agent] builder     makes the assets and animation, turns the plan into shots.json.
                          Look at one frame: {PY} studio.still shorts/<id> <shot> --at 0.5
+     Judge the Shots: render each with --scale 0.35 at --at 0.25 and 0.8, then
+     [script] {PY} studio.judge shorts/<id>, [agent] critic, and the judge again.
 
  APPROVAL STOP 2 - the animatic
  10. [script] {PY} studio.short shorts/<id> --scale 0.35

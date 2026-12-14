@@ -12,7 +12,7 @@ First run `.venv/bin/python -m studio.short <folder> --status`. If it names Appr
 ## Reads
 
 - `CONTEXT.md`, the "Picture" section of `.scratch/studio/spec.md` and `assets/index.json`.
-- The folder's `shot_plan.json`, `new_assets.md`, `open_items.md` and `out/<id>/words.json`.
+- The folder's `shot_plan.json`, `new_assets.md`, `open_items.md`, `judge.json` and `out/<id>/words.json`.
 
 If `failed` in the folder's `checks.json` lists three videos, report STOP and do nothing.
 
@@ -22,11 +22,12 @@ Then take the first task that fits.
 |---|---|---|
 | Revision | `revision_request.md` or `shot_plan.json` is newer than `shots.json` | those files and `shots.json` |
 | fix a run | `--status` answers `fix ...` about a render or a caption | `shots.json` |
-| retry | a failed verdict names the Builder and is newer than that Shot's stills in `out/<id>/stills` | `shots.json`; `out/<id>/stills_review/*/verdict.json`; `checks.json` in the folder |
+| stills | `judge.json` has a Shot whose `not_judged` says it has no current still: render its two stills | `shots.json` |
+| retry | `judge.json` has a `FAIL` or `STOP` Shot whose `checks` name the Builder, or `checks.json` has a failure newer than `shots.json` that names the Builder | `shots.json`; `checks.json` in the folder |
 | build | there is no `shots.json`, or it lacks Shots of the plan | |
 | nothing to do | none of the above | |
 
-A Shot's verdict is the one in the newest `verdict.json` that names it (Glob lists the newest last).
+A Shot's result is its `status` and `checks` in `judge.json`, which `studio.judge` writes.
 
 ## Writes
 
@@ -48,7 +49,8 @@ When fixing a failure, change only what the finding names, and leave the Shots t
 - Change `script.json`, `claims.json` or `shot_plan.json`.
 - Judge your own work, or write any verdict, check or approval file.
 - Edit a check or a pass mark, including anything in `studio/check.py`, `studio/measure.py` or `studio/sight.py`, to make your work pass.
-- Fix a Shot that three verdicts have failed for your work: it has had its two retries. Report STOP for it, with the path of a still that shows the failure.
+- Fix a Shot that `judge.json` marks `STOP`: it has had its two retries. Report STOP for it, with the path of a still that shows the failure.
+- Change `studio/shot_checks.md` or `studio/judge.py`, write `judge.json`, or run `studio.judge` with `--human`.
 - Run the full render, `--approve-animatic`, or any other approval command.
 
 ## Report

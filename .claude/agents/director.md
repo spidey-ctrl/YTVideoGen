@@ -21,11 +21,11 @@ Then take the first task that fits.
 | Task | When | Also read |
 |---|---|---|
 | Revision | `revision_request.md` is newer than `shot_plan.json` | that file and `shot_plan.json` |
-| retry | a failed verdict newer than `shot_plan.json` names the Director | `shot_plan.json`; `out/<id>/stills_review/*/verdict.json`; `checks.json` in the folder |
+| retry | `judge.json` or `checks.json`, newer than `shot_plan.json`, has a `FAIL` or `STOP` Shot or check that names the Director | `shot_plan.json`; `judge.json` and `checks.json` in the folder |
 | new plan | there is no `shot_plan.json`, or the script's lines no longer match it | |
 | nothing to do | none of the above | |
 
-A Shot's verdict is the one in the newest `verdict.json` that names it (Glob lists the newest last).
+A Shot's result is its `status` and `checks` in `judge.json`, which `studio.judge` writes.
 
 ## Writes
 
@@ -50,8 +50,8 @@ On a retry or Revision, change only the affected Shots and keep every other id a
 
 - Change `script.json`, `claims.json`, `shots.json`, `studio/` or `assets/`.
 - Judge your own plan, or write any verdict, check or approval file.
-- Change a pass mark or a check.
-- Revise a Shot that three verdicts have failed for your work: it has had its two retries. Report STOP for it, with the path of a still that shows the failure.
+- Change a pass mark or a check, including `studio/shot_checks.md`, or write `judge.json`.
+- Revise a Shot that `judge.json` marks `STOP`: it has had its two retries. Report STOP for it, with the path of a still that shows the failure.
 
 Run no command other than `--status`.
 
