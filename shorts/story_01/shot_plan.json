@@ -52,9 +52,9 @@
    "end": 5.03,
    "words": "then had sixteen horses try to",
    "set": "magdeburg_field",
-   "on_screen": "The copper ball hangs on its rope in the lower left foreground. From its ring one rope runs away to the right into depth, along ONE team of eight horses standing in a line in side view, town wall behind. Only this team is shown; both teams are shown in s18 and s19.",
+   "on_screen": "The copper ball hangs at the left edge on a thick rope. The rope runs to the right along ONE team of four horses in side view, town wall behind. Sixteen horses are shown in s18 and s19.",
    "action": "The rope starts slack, sagging. The horses step into harness one after another down the line (stagger), then lean hard into it; the rope lifts and snaps taut on 'try to' and the ball jerks a little. The nearest horses toss heads and stamp, dust puffs at their hooves.",
-   "framing": "Low, raked three-quarter side view, camera about 1.3 m up and only slightly down, looking along the team from just beside the ball. Ball fills the lower-left third at 55-70% height, rope crossing the middle, the eight horses shrinking into depth on the right. No horse cropped at the frame edge.",
+   "framing": "Low side view from about 1 m up; ball at the left edge at 55-65% height, four horses in a line to its right, none cropped at the frame edge.",
    "camera": "Slow push along the rope toward the team, about 1 m, with a small shake as the rope snaps taut.",
    "assets": [
     "magdeburg_field",
@@ -62,7 +62,7 @@
     "copper_hemispheres"
    ],
    "speaker_face_visible": null,
-   "revision_note": "Revised after three Critic fails: the old plan asked for both teams of eight in one tall frame, which the Builder could not draw. Now one team of eight plus the ball and rope say 'horses try to tear it apart'; the slack-to-taut rope and staggered stepping into harness give the change inside 1.7 s. Sixteen horses are shown in s18 and s19."
+   "revision_note": "Revised after three Critic fails: the old plan asked for both teams of eight in one tall frame, which the Builder could not draw. Now one team of eight plus the ball and rope say 'horses try to tear it apart'; the slack-to-taut rope and staggered stepping into harness give the change inside 1.7 s. Sixteen horses are shown in s18 and s19. Human decision 2026-12-09: four horses and a thick rope instead of eight, because eight do not fit a 9:16 frame."
   },
   {
    "id": "s04",
@@ -423,9 +423,9 @@
    "end": 39.59,
    "words": "Now, pull! Hooves dug into the",
    "set": "magdeburg_field",
-   "on_screen": "Otto in the left foreground, face in the top third, facing right and calling toward the team. The copper ball sits at the far left edge, its rope running past him to the first horses, whose front legs and hooves fill the lower right.",
-   "action": "On 'Now' his mouth is already moving (talking, d3) with his arm raised (@chop_up); on 'pull' he chops it down (@chop_down) and his expression goes eager to effort. The first two horses lunge from stand into strain/dig; their fore hooves paw and bite the ground and dust puffs rise at the lower right on 'Hooves dug'.",
-   "framing": "Medium shot, Otto's face centre at about 25% from the top throughout (well above the caption line at 62-70%); chopping arm in the middle height; horses' front legs, hooves and dust in the bottom-right quarter below the caption line.",
+   "on_screen": "Otto at the left, face in the top third, facing right and calling to the team. The ball hangs beside him on a thick rope that runs to the lead horse at the right, hooves digging with dust.",
+   "action": "On 'Now' his mouth is already moving (talking, d3) with his arm raised (@chop_up); on 'pull' he chops it down (@chop_down) and his expression goes eager to effort. The lead horse lunges from stand into strain/dig; their fore hooves paw and bite the ground and dust puffs rise at the lower right on 'Hooves dug'.",
+   "framing": "Medium-wide shot; Otto's face at about 25-30% from the top; the lead horse at the right, hooves and dust visible, no head cropped.",
    "camera": "Start a little higher on Otto's face and arm; on 'pull' a short jolt back, then a slow drop and push of about 0.5 m toward the hooves at the right, keeping his face in the top third.",
    "assets": [
     "magdeburg_field",
@@ -434,7 +434,7 @@
     "copper_hemispheres"
    ],
    "speaker_face_visible": "mayor",
-   "revision_note": "Revised after three Critic fails: the old plan wanted legs past his shoulder and a chop in a Shot the Builder could not stage. Now Otto's raised-to-down chop (presets) is the first beat and the hooves digging with dust (act dig/strain, horses at the right edge) the second, reached by the camera drop. Face stays visible and talking above the captions line; the ball is in view at the left edge."
+   "revision_note": "Revised after three Critic fails: the old plan wanted legs past his shoulder and a chop in a Shot the Builder could not stage. Now Otto's raised-to-down chop (presets) is the first beat and the hooves digging with dust (act dig/strain, horses at the right edge) the second, reached by the camera drop. Face stays visible and talking above the captions line; the ball is in view at the left edge. Human decision 2026-12-09: two horses and a thick rope in this Shot. Human decision 2026-12-09: one horse in this Shot (two do not fit beside Otto in 9:16); the whole team is shown in s18 and s19."
   },
   {
    "id": "s21",

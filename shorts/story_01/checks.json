@@ -1,0 +1,1677 @@
+{
+ "video": "732193060a5d468a27acd53cf6acc431fe716829b83bae220850cdfee329d86d",
+ "verdict": "PASS",
+ "review": "/Users/bm/work/YTVideoGen/out/story_01/review/ef934306eec3",
+ "measured": {
+  "format": {
+   "verdict": "PASS",
+   "found": "1080x1920 at 30/1",
+   "wanted": "1080x1920 at 30 fps"
+  },
+  "length": {
+   "verdict": "PASS",
+   "found": "64.1 s",
+   "wanted": "60-75 s"
+  },
+  "pace": {
+   "verdict": "PASS",
+   "found": "3.56 words/s",
+   "wanted": "3.3-3.7 words/s"
+  },
+  "loudness": {
+   "verdict": "PASS",
+   "found": "-14.1 LUFS",
+   "wanted": "-14 LUFS"
+  },
+  "stereo": {
+   "verdict": "PASS",
+   "found": "2 channels",
+   "wanted": "stereo"
+  },
+  "movement": {
+   "verdict": "PASS",
+   "found": "1.0% near-still frames",
+   "wanted": "under 5%"
+  },
+  "shot_length": {
+   "verdict": "PASS",
+   "found": "all within range",
+   "wanted": "1.5-2.5 s each"
+  }
+ },
+ "critic": {
+  "placeholder_text": {
+   "verdict": "PASS",
+   "evidence": "Opened sheet_01 to sheet_11 (0 to 64 s). The only on-screen text is the white-on-black caption. No bracketed, TODO or placeholder text anywhere."
+  },
+  "text_inside_frame": {
+   "verdict": "PASS",
+   "evidence": "Every caption in sheet_01 to sheet_11 sits fully inside the frame with a margin on both sides, at about 70% down. No other signs or labels carry text."
+  },
+  "hero_object": {
+   "verdict": "PASS",
+   "evidence": "Copper hemispheres or the joined ball are visible in the first frame (0.0 s, held by Otto) and the last (64.0 s, child holding the two halves). They are also visible from 0 to 11 s, 13 to 16 s, 25 to 37.5 s, 38 to 39.5 s and 41 to 64 s. The ball is absent only in the pump close-ups (about 20.5 to 24.5 s), the horse close-up (40 to 40.5 s) and the weakly visible bowls in the background at 17 to 19 s. Clearly more than half of the frames."
+  },
+  "shows_what_is_said": {
+   "verdict": "PASS",
+   "evidence": "Each sentence has its subject and action on screen. 0 to 1.5 s: joins two bowls. 3.5 to 5 s: horses in a row. 9 to 10.5 s: mayor facing a scholar with the bowls behind. 14.5 to 16 s: pumps water out of a barrel. 16.5 to 18 s: drops seep through the wood. 20.5 to 24.5 s: piston and flaps in a cutaway. 26 to 29.5 s: designs and measures the ball. 30 to 33 s: waxed rims, pump, valve. 35 to 37.5 s: eight horses each side. 38 to 41 s: pull, hooves, harness. 44.5 to 48 s: air arrows from every side. 48.5 to 53.5 s: air particles inside the ball and the pump removing them. 54 to 56.5 s: few particles inside, arrows squeeze the halves. 58.5 to 60.5 s: child twists the valve, air rushes in. 62.5 to 64 s: child holds the open halves. Minor: at 3.5 to 5 s only about 6 to 8 horses are visible, not sixteen; it still reads as a team of horses."
+  },
+  "captions_clear_of_face": {
+   "verdict": "PASS",
+   "evidence": "Checked every caption position in all 11 sheets. Captions sit below chins, over the ball or over the body or ground. Closest cases: 28.0 s, 53.0 to 53.5 s and 58.0 s, where the caption is below the mouth. No caption covers eyes or mouth."
+  },
+  "acting_changes": {
+   "verdict": "PASS",
+   "evidence": "Poses or expressions change at least every 1.5 s across the video (for example 1.0 to 1.5 s, 2.0 to 3.0 s, 7.5 s, 12.0 to 12.5 s, 13.5 s, 33.0 s, 47.0 to 47.5 s). Weakest stretches, judged tolerable at normal speed: 4.0 to 5.0 s (far horses, mostly camera drift), 6.0 to 6.5 s (same smile and pointing pose) and 58.5 to 59.5 s (child's face almost unchanged while the hands work the valve). The builder may want to add a blink or head tilt there."
+  },
+  "contact": {
+   "verdict": "PASS",
+   "evidence": "Hands touch the bowls and ball rings at 0 to 1.5 s and 48.5 to 51 s, the compass at 25 to 27 s, the pump lever at 20 to 22.5 s and 31.5 to 33 s, and the valve at 58.5 to 60 s. The child's hands meet the copper halves at 62.5 to 64 s. Otto sits behind the ball on a stool at 2.0 to 3.0 s with the stool legs visible beneath. The ball hangs on the rod with its ring at 36 to 38 s and 41 to 43 s, and the rod passes behind Otto's shoulder with his hand at it at 5.5 to 6.5 s. Nothing floats at normal viewing."
+  },
+  "reference_quality": {
+   "verdict": "PASS",
+   "evidence": "Beside reference_01.jpg (3D sets, ink-outlined round-headed characters, bold captions), the Short has the same style of characters in 3D sets, clear lighting, depth of field and a free camera. Sets are somewhat simpler and less crowded than the reference, but not clearly worse."
+  }
+ },
+ "problems": [],
+ "failed": [],
+ "human": [],
+ "words": [
+  {
+   "word": "He",
+   "start": 0.0,
+   "end": 0.09366666666666668,
+   "line": "n1",
+   "speaker": "narrator"
+  },
+  {
+   "word": "joined",
+   "start": 0.09366666666666668,
+   "end": 0.41866666666666663,
+   "line": "n1",
+   "speaker": "narrator"
+  },
+  {
+   "word": "two",
+   "start": 0.41866666666666663,
+   "end": 0.6436666666666667,
+   "line": "n1",
+   "speaker": "narrator"
+  },
+  {
+   "word": "copper",
+   "start": 0.6436666666666667,
+   "end": 1.0561666666666665,
+   "line": "n1",
+   "speaker": "narrator"
+  },
+  {
+   "word": "bowls",
+   "start": 1.0561666666666665,
+   "end": 1.4561666666666668,
+   "line": "n1",
+   "speaker": "narrator"
+  },
+  {
+   "word": "with",
+   "start": 1.4561666666666668,
+   "end": 1.6311666666666667,
+   "line": "n1",
+   "speaker": "narrator"
+  },
+  {
+   "word": "no",
+   "start": 1.6311666666666667,
+   "end": 1.8436666666666666,
+   "line": "n1",
+   "speaker": "narrator"
+  },
+  {
+   "word": "glue",
+   "start": 1.8436666666666666,
+   "end": 2.2061666666666664,
+   "line": "n1",
+   "speaker": "narrator"
+  },
+  {
+   "word": "and",
+   "start": 2.2061666666666664,
+   "end": 2.3311666666666664,
+   "line": "n1",
+   "speaker": "narrator"
+  },
+  {
+   "word": "no",
+   "start": 2.3311666666666664,
+   "end": 2.5436666666666667,
+   "line": "n1",
+   "speaker": "narrator"
+  },
+  {
+   "word": "screws,",
+   "start": 2.5436666666666667,
+   "end": 3.1811666666666665,
+   "line": "n1",
+   "speaker": "narrator"
+  },
+  {
+   "word": "then",
+   "start": 3.2561666666666667,
+   "end": 3.4061666666666666,
+   "line": "n1",
+   "speaker": "narrator"
+  },
+  {
+   "word": "had",
+   "start": 3.4061666666666666,
+   "end": 3.6186666666666665,
+   "line": "n1",
+   "speaker": "narrator"
+  },
+  {
+   "word": "sixteen",
+   "start": 3.6186666666666665,
+   "end": 4.106166666666667,
+   "line": "n1",
+   "speaker": "narrator"
+  },
+  {
+   "word": "horses",
+   "start": 4.106166666666667,
+   "end": 4.568666666666666,
+   "line": "n1",
+   "speaker": "narrator"
+  },
+  {
+   "word": "try",
+   "start": 4.568666666666666,
+   "end": 4.906166666666667,
+   "line": "n1",
+   "speaker": "narrator"
+  },
+  {
+   "word": "to",
+   "start": 4.906166666666667,
+   "end": 5.031166666666667,
+   "line": "n1",
+   "speaker": "narrator"
+  },
+  {
+   "word": "tear",
+   "start": 5.031166666666667,
+   "end": 5.268666666666666,
+   "line": "n1",
+   "speaker": "narrator"
+  },
+  {
+   "word": "them",
+   "start": 5.268666666666666,
+   "end": 5.406166666666667,
+   "line": "n1",
+   "speaker": "narrator"
+  },
+  {
+   "word": "apart.",
+   "start": 5.406166666666667,
+   "end": 5.811708333333334,
+   "line": "n1",
+   "speaker": "narrator"
+  },
+  {
+   "word": "This",
+   "start": 5.933333333333334,
+   "end": 6.081833333333334,
+   "line": "n2",
+   "speaker": "narrator"
+  },
+  {
+   "word": "was",
+   "start": 6.081833333333334,
+   "end": 6.256833333333334,
+   "line": "n2",
+   "speaker": "narrator"
+  },
+  {
+   "word": "Otto,",
+   "start": 6.256833333333334,
+   "end": 6.606833333333333,
+   "line": "n2",
+   "speaker": "narrator"
+  },
+  {
+   "word": "a",
+   "start": 6.6818333333333335,
+   "end": 6.794333333333333,
+   "line": "n2",
+   "speaker": "narrator"
+  },
+  {
+   "word": "German",
+   "start": 6.794333333333333,
+   "end": 7.1818333333333335,
+   "line": "n2",
+   "speaker": "narrator"
+  },
+  {
+   "word": "mayor",
+   "start": 7.1818333333333335,
+   "end": 7.519333333333334,
+   "line": "n2",
+   "speaker": "narrator"
+  },
+  {
+   "word": "chasing",
+   "start": 7.519333333333334,
+   "end": 7.956833333333334,
+   "line": "n2",
+   "speaker": "narrator"
+  },
+  {
+   "word": "something",
+   "start": 7.956833333333334,
+   "end": 8.331833333333334,
+   "line": "n2",
+   "speaker": "narrator"
+  },
+  {
+   "word": "most",
+   "start": 8.331833333333334,
+   "end": 8.581833333333334,
+   "line": "n2",
+   "speaker": "narrator"
+  },
+  {
+   "word": "scholars",
+   "start": 8.581833333333334,
+   "end": 9.056833333333334,
+   "line": "n2",
+   "speaker": "narrator"
+  },
+  {
+   "word": "rejected:",
+   "start": 9.056833333333334,
+   "end": 9.681833333333334,
+   "line": "n2",
+   "speaker": "narrator"
+  },
+  {
+   "word": "empty",
+   "start": 9.781833333333333,
+   "end": 10.106833333333334,
+   "line": "n2",
+   "speaker": "narrator"
+  },
+  {
+   "word": "space.",
+   "start": 10.106833333333334,
+   "end": 10.682958333333334,
+   "line": "n2",
+   "speaker": "narrator"
+  },
+  {
+   "word": "Nature",
+   "start": 10.87575,
+   "end": 11.27575,
+   "line": "d1",
+   "speaker": "scholar"
+  },
+  {
+   "word": "will",
+   "start": 11.27575,
+   "end": 11.46325,
+   "line": "d1",
+   "speaker": "scholar"
+  },
+  {
+   "word": "never",
+   "start": 11.46325,
+   "end": 11.825750000000001,
+   "line": "d1",
+   "speaker": "scholar"
+  },
+  {
+   "word": "allow",
+   "start": 11.825750000000001,
+   "end": 12.18825,
+   "line": "d1",
+   "speaker": "scholar"
+  },
+  {
+   "word": "it!",
+   "start": 12.18825,
+   "end": 12.434583333333334,
+   "line": "d1",
+   "speaker": "scholar"
+  },
+  {
+   "word": "Then",
+   "start": 12.566666666666666,
+   "end": 12.74575,
+   "line": "d2",
+   "speaker": "mayor"
+  },
+  {
+   "word": "let",
+   "start": 12.74575,
+   "end": 12.88325,
+   "line": "d2",
+   "speaker": "mayor"
+  },
+  {
+   "word": "us",
+   "start": 12.88325,
+   "end": 13.05825,
+   "line": "d2",
+   "speaker": "mayor"
+  },
+  {
+   "word": "ask",
+   "start": 13.05825,
+   "end": 13.45825,
+   "line": "d2",
+   "speaker": "mayor"
+  },
+  {
+   "word": "nature.",
+   "start": 13.45825,
+   "end": 14.0395,
+   "line": "d2",
+   "speaker": "mayor"
+  },
+  {
+   "word": "First,",
+   "start": 14.166666666666666,
+   "end": 14.386291666666667,
+   "line": "n3",
+   "speaker": "narrator"
+  },
+  {
+   "word": "he",
+   "start": 14.423791666666666,
+   "end": 14.536291666666665,
+   "line": "n3",
+   "speaker": "narrator"
+  },
+  {
+   "word": "pumped",
+   "start": 14.536291666666665,
+   "end": 14.786291666666665,
+   "line": "n3",
+   "speaker": "narrator"
+  },
+  {
+   "word": "water",
+   "start": 14.786291666666665,
+   "end": 15.161291666666665,
+   "line": "n3",
+   "speaker": "narrator"
+  },
+  {
+   "word": "out",
+   "start": 15.161291666666665,
+   "end": 15.298791666666666,
+   "line": "n3",
+   "speaker": "narrator"
+  },
+  {
+   "word": "of",
+   "start": 15.298791666666666,
+   "end": 15.373791666666666,
+   "line": "n3",
+   "speaker": "narrator"
+  },
+  {
+   "word": "a",
+   "start": 15.373791666666666,
+   "end": 15.436291666666666,
+   "line": "n3",
+   "speaker": "narrator"
+  },
+  {
+   "word": "wooden",
+   "start": 15.436291666666666,
+   "end": 15.711291666666666,
+   "line": "n3",
+   "speaker": "narrator"
+  },
+  {
+   "word": "barrel.",
+   "start": 15.711291666666666,
+   "end": 16.16075,
+   "line": "n3",
+   "speaker": "narrator"
+  },
+  {
+   "word": "But",
+   "start": 16.3,
+   "end": 16.380666666666666,
+   "line": "n4",
+   "speaker": "narrator"
+  },
+  {
+   "word": "water",
+   "start": 16.380666666666666,
+   "end": 16.71816666666667,
+   "line": "n4",
+   "speaker": "narrator"
+  },
+  {
+   "word": "and",
+   "start": 16.71816666666667,
+   "end": 16.830666666666666,
+   "line": "n4",
+   "speaker": "narrator"
+  },
+  {
+   "word": "air",
+   "start": 16.830666666666666,
+   "end": 17.080666666666666,
+   "line": "n4",
+   "speaker": "narrator"
+  },
+  {
+   "word": "crept",
+   "start": 17.080666666666666,
+   "end": 17.34316666666667,
+   "line": "n4",
+   "speaker": "narrator"
+  },
+  {
+   "word": "in",
+   "start": 17.34316666666667,
+   "end": 17.480666666666668,
+   "line": "n4",
+   "speaker": "narrator"
+  },
+  {
+   "word": "through",
+   "start": 17.480666666666668,
+   "end": 17.668166666666668,
+   "line": "n4",
+   "speaker": "narrator"
+  },
+  {
+   "word": "the",
+   "start": 17.668166666666668,
+   "end": 17.755666666666666,
+   "line": "n4",
+   "speaker": "narrator"
+  },
+  {
+   "word": "wood.",
+   "start": 17.755666666666666,
+   "end": 18.153291666666668,
+   "line": "n4",
+   "speaker": "narrator"
+  },
+  {
+   "word": "So",
+   "start": 18.3,
+   "end": 18.373416666666667,
+   "line": "n6",
+   "speaker": "narrator"
+  },
+  {
+   "word": "he",
+   "start": 18.373416666666667,
+   "end": 18.460916666666666,
+   "line": "n6",
+   "speaker": "narrator"
+  },
+  {
+   "word": "started",
+   "start": 18.460916666666666,
+   "end": 18.78591666666667,
+   "line": "n6",
+   "speaker": "narrator"
+  },
+  {
+   "word": "pumping",
+   "start": 18.78591666666667,
+   "end": 19.123416666666667,
+   "line": "n6",
+   "speaker": "narrator"
+  },
+  {
+   "word": "out",
+   "start": 19.123416666666667,
+   "end": 19.248416666666667,
+   "line": "n6",
+   "speaker": "narrator"
+  },
+  {
+   "word": "the",
+   "start": 19.248416666666667,
+   "end": 19.360916666666668,
+   "line": "n6",
+   "speaker": "narrator"
+  },
+  {
+   "word": "air",
+   "start": 19.360916666666668,
+   "end": 19.523416666666666,
+   "line": "n6",
+   "speaker": "narrator"
+  },
+  {
+   "word": "itself.",
+   "start": 19.523416666666666,
+   "end": 20.080916666666667,
+   "line": "n6",
+   "speaker": "narrator"
+  },
+  {
+   "word": "His",
+   "start": 20.233333333333334,
+   "end": 20.376291666666667,
+   "line": "n7",
+   "speaker": "narrator"
+  },
+  {
+   "word": "new",
+   "start": 20.376291666666667,
+   "end": 20.563791666666667,
+   "line": "n7",
+   "speaker": "narrator"
+  },
+  {
+   "word": "pump",
+   "start": 20.563791666666667,
+   "end": 20.876291666666667,
+   "line": "n7",
+   "speaker": "narrator"
+  },
+  {
+   "word": "used",
+   "start": 20.876291666666667,
+   "end": 21.113791666666668,
+   "line": "n7",
+   "speaker": "narrator"
+  },
+  {
+   "word": "a",
+   "start": 21.113791666666668,
+   "end": 21.176291666666668,
+   "line": "n7",
+   "speaker": "narrator"
+  },
+  {
+   "word": "piston",
+   "start": 21.176291666666668,
+   "end": 21.60129166666667,
+   "line": "n7",
+   "speaker": "narrator"
+  },
+  {
+   "word": "to",
+   "start": 21.60129166666667,
+   "end": 21.72629166666667,
+   "line": "n7",
+   "speaker": "narrator"
+  },
+  {
+   "word": "drag",
+   "start": 21.72629166666667,
+   "end": 22.076291666666666,
+   "line": "n7",
+   "speaker": "narrator"
+  },
+  {
+   "word": "air",
+   "start": 22.076291666666666,
+   "end": 22.301291666666668,
+   "line": "n7",
+   "speaker": "narrator"
+  },
+  {
+   "word": "out,",
+   "start": 22.301291666666668,
+   "end": 22.65129166666667,
+   "line": "n7",
+   "speaker": "narrator"
+  },
+  {
+   "word": "and",
+   "start": 22.72629166666667,
+   "end": 22.83879166666667,
+   "line": "n7",
+   "speaker": "narrator"
+  },
+  {
+   "word": "little",
+   "start": 22.83879166666667,
+   "end": 23.063791666666667,
+   "line": "n7",
+   "speaker": "narrator"
+  },
+  {
+   "word": "flaps",
+   "start": 23.063791666666667,
+   "end": 23.451291666666666,
+   "line": "n7",
+   "speaker": "narrator"
+  },
+  {
+   "word": "to",
+   "start": 23.451291666666666,
+   "end": 23.576291666666666,
+   "line": "n7",
+   "speaker": "narrator"
+  },
+  {
+   "word": "stop",
+   "start": 23.576291666666666,
+   "end": 23.876291666666667,
+   "line": "n7",
+   "speaker": "narrator"
+  },
+  {
+   "word": "it",
+   "start": 23.876291666666667,
+   "end": 24.001291666666667,
+   "line": "n7",
+   "speaker": "narrator"
+  },
+  {
+   "word": "coming",
+   "start": 24.001291666666667,
+   "end": 24.251291666666667,
+   "line": "n7",
+   "speaker": "narrator"
+  },
+  {
+   "word": "back.",
+   "start": 24.251291666666667,
+   "end": 24.672291666666666,
+   "line": "n7",
+   "speaker": "narrator"
+  },
+  {
+   "word": "To",
+   "start": 24.8,
+   "end": 24.895166666666668,
+   "line": "n8",
+   "speaker": "narrator"
+  },
+  {
+   "word": "show",
+   "start": 24.895166666666668,
+   "end": 25.13266666666667,
+   "line": "n8",
+   "speaker": "narrator"
+  },
+  {
+   "word": "off",
+   "start": 25.13266666666667,
+   "end": 25.357666666666667,
+   "line": "n8",
+   "speaker": "narrator"
+  },
+  {
+   "word": "that",
+   "start": 25.357666666666667,
+   "end": 25.607666666666667,
+   "line": "n8",
+   "speaker": "narrator"
+  },
+  {
+   "word": "pump,",
+   "start": 25.607666666666667,
+   "end": 25.88266666666667,
+   "line": "n8",
+   "speaker": "narrator"
+  },
+  {
+   "word": "he",
+   "start": 25.932666666666666,
+   "end": 26.057666666666666,
+   "line": "n8",
+   "speaker": "narrator"
+  },
+  {
+   "word": "designed",
+   "start": 26.057666666666666,
+   "end": 26.44516666666667,
+   "line": "n8",
+   "speaker": "narrator"
+  },
+  {
+   "word": "a",
+   "start": 26.44516666666667,
+   "end": 26.50766666666667,
+   "line": "n8",
+   "speaker": "narrator"
+  },
+  {
+   "word": "ball",
+   "start": 26.50766666666667,
+   "end": 26.832666666666668,
+   "line": "n8",
+   "speaker": "narrator"
+  },
+  {
+   "word": "from",
+   "start": 26.832666666666668,
+   "end": 27.045166666666667,
+   "line": "n8",
+   "speaker": "narrator"
+  },
+  {
+   "word": "two",
+   "start": 27.045166666666667,
+   "end": 27.257666666666665,
+   "line": "n8",
+   "speaker": "narrator"
+  },
+  {
+   "word": "copper",
+   "start": 27.257666666666665,
+   "end": 27.632666666666665,
+   "line": "n8",
+   "speaker": "narrator"
+  },
+  {
+   "word": "halves,",
+   "start": 27.632666666666665,
+   "end": 28.132666666666665,
+   "line": "n8",
+   "speaker": "narrator"
+  },
+  {
+   "word": "about",
+   "start": 28.207666666666668,
+   "end": 28.482666666666667,
+   "line": "n8",
+   "speaker": "narrator"
+  },
+  {
+   "word": "twenty",
+   "start": 28.482666666666667,
+   "end": 28.770166666666668,
+   "line": "n8",
+   "speaker": "narrator"
+  },
+  {
+   "word": "inches",
+   "start": 28.770166666666668,
+   "end": 29.082666666666668,
+   "line": "n8",
+   "speaker": "narrator"
+  },
+  {
+   "word": "wide.",
+   "start": 29.082666666666668,
+   "end": 29.53216666666667,
+   "line": "n8",
+   "speaker": "narrator"
+  },
+  {
+   "word": "He",
+   "start": 29.666666666666668,
+   "end": 29.76429166666667,
+   "line": "n9",
+   "speaker": "narrator"
+  },
+  {
+   "word": "sealed",
+   "start": 29.76429166666667,
+   "end": 30.089291666666668,
+   "line": "n9",
+   "speaker": "narrator"
+  },
+  {
+   "word": "the",
+   "start": 30.089291666666668,
+   "end": 30.176791666666666,
+   "line": "n9",
+   "speaker": "narrator"
+  },
+  {
+   "word": "rims",
+   "start": 30.176791666666666,
+   "end": 30.539291666666667,
+   "line": "n9",
+   "speaker": "narrator"
+  },
+  {
+   "word": "with",
+   "start": 30.539291666666667,
+   "end": 30.714291666666668,
+   "line": "n9",
+   "speaker": "narrator"
+  },
+  {
+   "word": "waxed",
+   "start": 30.714291666666668,
+   "end": 31.07679166666667,
+   "line": "n9",
+   "speaker": "narrator"
+  },
+  {
+   "word": "leather,",
+   "start": 31.07679166666667,
+   "end": 31.426791666666666,
+   "line": "n9",
+   "speaker": "narrator"
+  },
+  {
+   "word": "pumped",
+   "start": 31.50179166666667,
+   "end": 31.81429166666667,
+   "line": "n9",
+   "speaker": "narrator"
+  },
+  {
+   "word": "out",
+   "start": 31.81429166666667,
+   "end": 31.989291666666666,
+   "line": "n9",
+   "speaker": "narrator"
+  },
+  {
+   "word": "the",
+   "start": 31.989291666666666,
+   "end": 32.12679166666667,
+   "line": "n9",
+   "speaker": "narrator"
+  },
+  {
+   "word": "air,",
+   "start": 32.12679166666667,
+   "end": 32.37679166666667,
+   "line": "n9",
+   "speaker": "narrator"
+  },
+  {
+   "word": "and",
+   "start": 32.41429166666667,
+   "end": 32.53929166666667,
+   "line": "n9",
+   "speaker": "narrator"
+  },
+  {
+   "word": "shut",
+   "start": 32.53929166666667,
+   "end": 32.764291666666665,
+   "line": "n9",
+   "speaker": "narrator"
+  },
+  {
+   "word": "the",
+   "start": 32.764291666666665,
+   "end": 32.85179166666667,
+   "line": "n9",
+   "speaker": "narrator"
+  },
+  {
+   "word": "valve.",
+   "start": 32.85179166666667,
+   "end": 33.323708333333336,
+   "line": "n9",
+   "speaker": "narrator"
+  },
+  {
+   "word": "Finally,",
+   "start": 33.46666666666667,
+   "end": 33.857125,
+   "line": "n10",
+   "speaker": "narrator"
+  },
+  {
+   "word": "to",
+   "start": 33.932125,
+   "end": 34.057125,
+   "line": "n10",
+   "speaker": "narrator"
+  },
+  {
+   "word": "test",
+   "start": 34.057125,
+   "end": 34.319625,
+   "line": "n10",
+   "speaker": "narrator"
+  },
+  {
+   "word": "its",
+   "start": 34.319625,
+   "end": 34.519625000000005,
+   "line": "n10",
+   "speaker": "narrator"
+  },
+  {
+   "word": "grip,",
+   "start": 34.519625000000005,
+   "end": 34.832125000000005,
+   "line": "n10",
+   "speaker": "narrator"
+  },
+  {
+   "word": "eight",
+   "start": 34.907125,
+   "end": 35.107125,
+   "line": "n10",
+   "speaker": "narrator"
+  },
+  {
+   "word": "horses",
+   "start": 35.107125,
+   "end": 35.569625,
+   "line": "n10",
+   "speaker": "narrator"
+  },
+  {
+   "word": "lined",
+   "start": 35.569625,
+   "end": 35.869625,
+   "line": "n10",
+   "speaker": "narrator"
+  },
+  {
+   "word": "up",
+   "start": 35.869625,
+   "end": 36.019625000000005,
+   "line": "n10",
+   "speaker": "narrator"
+  },
+  {
+   "word": "on",
+   "start": 36.019625000000005,
+   "end": 36.207125000000005,
+   "line": "n10",
+   "speaker": "narrator"
+  },
+  {
+   "word": "one",
+   "start": 36.207125000000005,
+   "end": 36.444625,
+   "line": "n10",
+   "speaker": "narrator"
+  },
+  {
+   "word": "side,",
+   "start": 36.444625,
+   "end": 36.857125,
+   "line": "n10",
+   "speaker": "narrator"
+  },
+  {
+   "word": "and",
+   "start": 36.932125,
+   "end": 37.069625,
+   "line": "n10",
+   "speaker": "narrator"
+  },
+  {
+   "word": "eight",
+   "start": 37.069625,
+   "end": 37.269625000000005,
+   "line": "n10",
+   "speaker": "narrator"
+  },
+  {
+   "word": "on",
+   "start": 37.269625000000005,
+   "end": 37.369625,
+   "line": "n10",
+   "speaker": "narrator"
+  },
+  {
+   "word": "the",
+   "start": 37.369625,
+   "end": 37.507125,
+   "line": "n10",
+   "speaker": "narrator"
+  },
+  {
+   "word": "other.",
+   "start": 37.507125,
+   "end": 37.864583333333336,
+   "line": "n10",
+   "speaker": "narrator"
+  },
+  {
+   "word": "Now,",
+   "start": 38.0,
+   "end": 38.25841666666667,
+   "line": "d3",
+   "speaker": "mayor"
+  },
+  {
+   "word": "pull!",
+   "start": 38.34591666666667,
+   "end": 38.75545833333334,
+   "line": "d3",
+   "speaker": "mayor"
+  },
+  {
+   "word": "Hooves",
+   "start": 38.9,
+   "end": 39.11866666666666,
+   "line": "n11",
+   "speaker": "narrator"
+  },
+  {
+   "word": "dug",
+   "start": 39.11866666666666,
+   "end": 39.33116666666667,
+   "line": "n11",
+   "speaker": "narrator"
+  },
+  {
+   "word": "into",
+   "start": 39.33116666666667,
+   "end": 39.506166666666665,
+   "line": "n11",
+   "speaker": "narrator"
+  },
+  {
+   "word": "the",
+   "start": 39.506166666666665,
+   "end": 39.593666666666664,
+   "line": "n11",
+   "speaker": "narrator"
+  },
+  {
+   "word": "dirt,",
+   "start": 39.593666666666664,
+   "end": 39.91866666666667,
+   "line": "n11",
+   "speaker": "narrator"
+  },
+  {
+   "word": "and",
+   "start": 39.95616666666667,
+   "end": 40.05616666666666,
+   "line": "n11",
+   "speaker": "narrator"
+  },
+  {
+   "word": "the",
+   "start": 40.05616666666666,
+   "end": 40.14366666666667,
+   "line": "n11",
+   "speaker": "narrator"
+  },
+  {
+   "word": "harnesses",
+   "start": 40.14366666666667,
+   "end": 40.66866666666667,
+   "line": "n11",
+   "speaker": "narrator"
+  },
+  {
+   "word": "creaked.",
+   "start": 40.66866666666667,
+   "end": 41.15475,
+   "line": "n11",
+   "speaker": "narrator"
+  },
+  {
+   "word": "But",
+   "start": 41.3,
+   "end": 41.36945833333333,
+   "line": "n12",
+   "speaker": "narrator"
+  },
+  {
+   "word": "the",
+   "start": 41.36945833333333,
+   "end": 41.45695833333333,
+   "line": "n12",
+   "speaker": "narrator"
+  },
+  {
+   "word": "ball",
+   "start": 41.45695833333333,
+   "end": 41.66945833333333,
+   "line": "n12",
+   "speaker": "narrator"
+  },
+  {
+   "word": "would",
+   "start": 41.66945833333333,
+   "end": 41.76945833333333,
+   "line": "n12",
+   "speaker": "narrator"
+  },
+  {
+   "word": "not",
+   "start": 41.76945833333333,
+   "end": 41.95695833333333,
+   "line": "n12",
+   "speaker": "narrator"
+  },
+  {
+   "word": "open.",
+   "start": 41.95695833333333,
+   "end": 42.466166666666666,
+   "line": "n12",
+   "speaker": "narrator"
+  },
+  {
+   "word": "What",
+   "start": 42.63675,
+   "end": 42.81175,
+   "line": "d4",
+   "speaker": "scholar"
+  },
+  {
+   "word": "is",
+   "start": 42.81175,
+   "end": 42.96175,
+   "line": "d4",
+   "speaker": "scholar"
+  },
+  {
+   "word": "holding",
+   "start": 42.96175,
+   "end": 43.31175,
+   "line": "d4",
+   "speaker": "scholar"
+  },
+  {
+   "word": "it",
+   "start": 43.31175,
+   "end": 43.47425,
+   "line": "d4",
+   "speaker": "scholar"
+  },
+  {
+   "word": "shut?",
+   "start": 43.47425,
+   "end": 43.93225,
+   "line": "d4",
+   "speaker": "scholar"
+  },
+  {
+   "word": "The",
+   "start": 44.06666666666667,
+   "end": 44.168125,
+   "line": "n13",
+   "speaker": "narrator"
+  },
+  {
+   "word": "answer",
+   "start": 44.168125,
+   "end": 44.493125000000006,
+   "line": "n13",
+   "speaker": "narrator"
+  },
+  {
+   "word": "surrounded",
+   "start": 44.493125000000006,
+   "end": 44.980625,
+   "line": "n13",
+   "speaker": "narrator"
+  },
+  {
+   "word": "them.",
+   "start": 44.980625,
+   "end": 45.27441666666667,
+   "line": "n13",
+   "speaker": "narrator"
+  },
+  {
+   "word": "Air",
+   "start": 45.4,
+   "end": 45.55220833333333,
+   "line": "n14",
+   "speaker": "narrator"
+  },
+  {
+   "word": "is",
+   "start": 45.55220833333333,
+   "end": 45.70220833333333,
+   "line": "n14",
+   "speaker": "narrator"
+  },
+  {
+   "word": "always",
+   "start": 45.70220833333333,
+   "end": 46.07720833333333,
+   "line": "n14",
+   "speaker": "narrator"
+  },
+  {
+   "word": "pushing",
+   "start": 46.07720833333333,
+   "end": 46.41470833333333,
+   "line": "n14",
+   "speaker": "narrator"
+  },
+  {
+   "word": "on",
+   "start": 46.41470833333333,
+   "end": 46.55220833333333,
+   "line": "n14",
+   "speaker": "narrator"
+  },
+  {
+   "word": "everything,",
+   "start": 46.55220833333333,
+   "end": 47.05220833333333,
+   "line": "n14",
+   "speaker": "narrator"
+  },
+  {
+   "word": "from",
+   "start": 47.10220833333333,
+   "end": 47.277208333333334,
+   "line": "n14",
+   "speaker": "narrator"
+  },
+  {
+   "word": "every",
+   "start": 47.277208333333334,
+   "end": 47.60220833333333,
+   "line": "n14",
+   "speaker": "narrator"
+  },
+  {
+   "word": "side.",
+   "start": 47.60220833333333,
+   "end": 48.07629166666666,
+   "line": "n14",
+   "speaker": "narrator"
+  },
+  {
+   "word": "Usually,",
+   "start": 48.2,
+   "end": 48.57691666666667,
+   "line": "n15",
+   "speaker": "narrator"
+  },
+  {
+   "word": "air",
+   "start": 48.65191666666667,
+   "end": 48.90191666666667,
+   "line": "n15",
+   "speaker": "narrator"
+  },
+  {
+   "word": "inside",
+   "start": 48.90191666666667,
+   "end": 49.26441666666667,
+   "line": "n15",
+   "speaker": "narrator"
+  },
+  {
+   "word": "a",
+   "start": 49.26441666666667,
+   "end": 49.32691666666667,
+   "line": "n15",
+   "speaker": "narrator"
+  },
+  {
+   "word": "ball",
+   "start": 49.32691666666667,
+   "end": 49.60191666666667,
+   "line": "n15",
+   "speaker": "narrator"
+  },
+  {
+   "word": "pushes",
+   "start": 49.60191666666667,
+   "end": 49.95191666666667,
+   "line": "n15",
+   "speaker": "narrator"
+  },
+  {
+   "word": "back,",
+   "start": 49.95191666666667,
+   "end": 50.251916666666666,
+   "line": "n15",
+   "speaker": "narrator"
+  },
+  {
+   "word": "so",
+   "start": 50.32691666666667,
+   "end": 50.45191666666667,
+   "line": "n15",
+   "speaker": "narrator"
+  },
+  {
+   "word": "you",
+   "start": 50.45191666666667,
+   "end": 50.55191666666667,
+   "line": "n15",
+   "speaker": "narrator"
+  },
+  {
+   "word": "never",
+   "start": 50.55191666666667,
+   "end": 50.80191666666667,
+   "line": "n15",
+   "speaker": "narrator"
+  },
+  {
+   "word": "notice.",
+   "start": 50.80191666666667,
+   "end": 51.31725,
+   "line": "n15",
+   "speaker": "narrator"
+  },
+  {
+   "word": "But",
+   "start": 51.46666666666667,
+   "end": 51.54058333333334,
+   "line": "n16",
+   "speaker": "narrator"
+  },
+  {
+   "word": "Otto",
+   "start": 51.54058333333334,
+   "end": 51.86558333333333,
+   "line": "n16",
+   "speaker": "narrator"
+  },
+  {
+   "word": "had",
+   "start": 51.86558333333333,
+   "end": 51.97808333333334,
+   "line": "n16",
+   "speaker": "narrator"
+  },
+  {
+   "word": "removed",
+   "start": 51.97808333333334,
+   "end": 52.39058333333333,
+   "line": "n16",
+   "speaker": "narrator"
+  },
+  {
+   "word": "most",
+   "start": 52.39058333333333,
+   "end": 52.628083333333336,
+   "line": "n16",
+   "speaker": "narrator"
+  },
+  {
+   "word": "of",
+   "start": 52.628083333333336,
+   "end": 52.70308333333333,
+   "line": "n16",
+   "speaker": "narrator"
+  },
+  {
+   "word": "that",
+   "start": 52.70308333333333,
+   "end": 52.85308333333334,
+   "line": "n16",
+   "speaker": "narrator"
+  },
+  {
+   "word": "inside",
+   "start": 52.85308333333334,
+   "end": 53.29058333333334,
+   "line": "n16",
+   "speaker": "narrator"
+  },
+  {
+   "word": "air.",
+   "start": 53.29058333333334,
+   "end": 53.604375000000005,
+   "line": "n16",
+   "speaker": "narrator"
+  },
+  {
+   "word": "With",
+   "start": 53.733333333333334,
+   "end": 53.86658333333333,
+   "line": "n17",
+   "speaker": "narrator"
+  },
+  {
+   "word": "little",
+   "start": 53.86658333333333,
+   "end": 54.066583333333334,
+   "line": "n17",
+   "speaker": "narrator"
+  },
+  {
+   "word": "left",
+   "start": 54.066583333333334,
+   "end": 54.30408333333333,
+   "line": "n17",
+   "speaker": "narrator"
+  },
+  {
+   "word": "to",
+   "start": 54.30408333333333,
+   "end": 54.39158333333334,
+   "line": "n17",
+   "speaker": "narrator"
+  },
+  {
+   "word": "push",
+   "start": 54.39158333333334,
+   "end": 54.666583333333335,
+   "line": "n17",
+   "speaker": "narrator"
+  },
+  {
+   "word": "back,",
+   "start": 54.666583333333335,
+   "end": 55.01658333333334,
+   "line": "n17",
+   "speaker": "narrator"
+  },
+  {
+   "word": "the",
+   "start": 55.09158333333333,
+   "end": 55.24158333333333,
+   "line": "n17",
+   "speaker": "narrator"
+  },
+  {
+   "word": "outside",
+   "start": 55.24158333333333,
+   "end": 55.691583333333334,
+   "line": "n17",
+   "speaker": "narrator"
+  },
+  {
+   "word": "air",
+   "start": 55.691583333333334,
+   "end": 55.90408333333333,
+   "line": "n17",
+   "speaker": "narrator"
+  },
+  {
+   "word": "squeezed",
+   "start": 55.90408333333333,
+   "end": 56.30408333333334,
+   "line": "n17",
+   "speaker": "narrator"
+  },
+  {
+   "word": "the",
+   "start": 56.30408333333334,
+   "end": 56.39158333333334,
+   "line": "n17",
+   "speaker": "narrator"
+  },
+  {
+   "word": "halves",
+   "start": 56.39158333333334,
+   "end": 56.74158333333334,
+   "line": "n17",
+   "speaker": "narrator"
+  },
+  {
+   "word": "together.",
+   "start": 56.74158333333334,
+   "end": 57.242000000000004,
+   "line": "n17",
+   "speaker": "narrator"
+  },
+  {
+   "word": "Can",
+   "start": 57.36666666666667,
+   "end": 57.494708333333335,
+   "line": "d5",
+   "speaker": "child"
+  },
+  {
+   "word": "I",
+   "start": 57.494708333333335,
+   "end": 57.644708333333334,
+   "line": "d5",
+   "speaker": "child"
+  },
+  {
+   "word": "try?",
+   "start": 57.644708333333334,
+   "end": 58.07383333333333,
+   "line": "d5",
+   "speaker": "child"
+  },
+  {
+   "word": "The",
+   "start": 58.2,
+   "end": 58.239375,
+   "line": "n18",
+   "speaker": "narrator"
+  },
+  {
+   "word": "child",
+   "start": 58.239375,
+   "end": 58.514375,
+   "line": "n18",
+   "speaker": "narrator"
+  },
+  {
+   "word": "twisted",
+   "start": 58.514375,
+   "end": 58.851875,
+   "line": "n18",
+   "speaker": "narrator"
+  },
+  {
+   "word": "the",
+   "start": 58.851875,
+   "end": 58.939375000000005,
+   "line": "n18",
+   "speaker": "narrator"
+  },
+  {
+   "word": "valve,",
+   "start": 58.939375000000005,
+   "end": 59.314375000000005,
+   "line": "n18",
+   "speaker": "narrator"
+  },
+  {
+   "word": "and",
+   "start": 59.351875,
+   "end": 59.464375000000004,
+   "line": "n18",
+   "speaker": "narrator"
+  },
+  {
+   "word": "air",
+   "start": 59.464375000000004,
+   "end": 59.664375,
+   "line": "n18",
+   "speaker": "narrator"
+  },
+  {
+   "word": "rushed",
+   "start": 59.664375,
+   "end": 59.939375000000005,
+   "line": "n18",
+   "speaker": "narrator"
+  },
+  {
+   "word": "back",
+   "start": 59.939375000000005,
+   "end": 60.214375000000004,
+   "line": "n18",
+   "speaker": "narrator"
+  },
+  {
+   "word": "in.",
+   "start": 60.214375000000004,
+   "end": 60.54216666666667,
+   "line": "n18",
+   "speaker": "narrator"
+  },
+  {
+   "word": "What",
+   "start": 60.666666666666664,
+   "end": 60.748916666666666,
+   "line": "n19",
+   "speaker": "narrator"
+  },
+  {
+   "word": "sixteen",
+   "start": 60.748916666666666,
+   "end": 61.17391666666666,
+   "line": "n19",
+   "speaker": "narrator"
+  },
+  {
+   "word": "horses",
+   "start": 61.17391666666666,
+   "end": 61.59891666666667,
+   "line": "n19",
+   "speaker": "narrator"
+  },
+  {
+   "word": "could",
+   "start": 61.59891666666667,
+   "end": 61.711416666666665,
+   "line": "n19",
+   "speaker": "narrator"
+  },
+  {
+   "word": "not",
+   "start": 61.711416666666665,
+   "end": 61.92391666666666,
+   "line": "n19",
+   "speaker": "narrator"
+  },
+  {
+   "word": "pull",
+   "start": 61.92391666666666,
+   "end": 62.11141666666666,
+   "line": "n19",
+   "speaker": "narrator"
+  },
+  {
+   "word": "apart,",
+   "start": 62.11141666666666,
+   "end": 62.57391666666666,
+   "line": "n19",
+   "speaker": "narrator"
+  },
+  {
+   "word": "a",
+   "start": 62.648916666666665,
+   "end": 62.76141666666666,
+   "line": "n19",
+   "speaker": "narrator"
+  },
+  {
+   "word": "child",
+   "start": 62.76141666666666,
+   "end": 63.148916666666665,
+   "line": "n19",
+   "speaker": "narrator"
+  },
+  {
+   "word": "opened",
+   "start": 63.148916666666665,
+   "end": 63.51141666666666,
+   "line": "n19",
+   "speaker": "narrator"
+  },
+  {
+   "word": "easily.",
+   "start": 63.51141666666666,
+   "end": 64.051625,
+   "line": "n19",
+   "speaker": "narrator"
+  }
+ ]
+}

@@ -58,6 +58,9 @@ def approval_stop(short: Path) -> str:
     A test Short, marked "test" in its script, has no Story to approve. A Story has a claim list,
     and no mark lets it skip approval.
     """
+    if not (short / "script.json").is_file():
+        return (f"Approval Stop 1: {short} has no script yet. Give the writer {short / 'writer_request.md'}, "
+                f"then check it with python -m studio.script {short}")
     if is_test(short):
         return ""
     if _record(short).get("approval", {}).get("version") == fingerprint(short):

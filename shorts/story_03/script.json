@@ -1,0 +1,74 @@
+{
+ "hero_object": "a bamboo walking cane",
+ "cast": {
+  "franklin": "am_onyx"
+ },
+ "lines": [
+  {
+   "id": "h0",
+   "speaker": "narrator",
+   "text": "Same pond. Same oil. One side failed. One side worked."
+  },
+  {
+   "id": "h1",
+   "speaker": "narrator",
+   "text": "Ben Franklin tried to calm a rough pond with oil, and the wind blew it right back to shore."
+  },
+  {
+   "id": "h2",
+   "speaker": "narrator",
+   "text": "There are three things he didn't do."
+  },
+  {
+   "id": "n1",
+   "speaker": "narrator",
+   "text": "One: he didn't discover it. Sailors had known for over a thousand years."
+  },
+  {
+   "id": "n2",
+   "speaker": "narrator",
+   "text": "In the 7th century, a bishop gave travellers holy oil to calm a storm at sea."
+  },
+  {
+   "id": "n3",
+   "speaker": "narrator",
+   "text": "In Franklin's own day, a Dutch captain poured olive oil into the Indian Ocean to save his ship in a storm."
+  },
+  {
+   "id": "n4",
+   "speaker": "narrator",
+   "text": "What Franklin actually did was test it. On the leeward side of the pond, the side the wind blows toward, the wind pushed the oil back to shore."
+  },
+  {
+   "id": "n5",
+   "speaker": "narrator",
+   "text": "On the windward side, the side the wind blows from, the oil spread across the pond until it reached the far side. One teaspoon calmed it."
+  },
+  {
+   "id": "d1",
+   "speaker": "franklin",
+   "text": "Perhaps half an acre, as smooth as a looking-glass.",
+   "dramatized": true
+  },
+  {
+   "id": "n6",
+   "speaker": "narrator",
+   "text": "Two: he didn't keep it secret. He carried oil in the hollow top of his cane, and showed it to friends at Derwent Water. The Reverend James Farish heard of it, and could not believe it."
+  },
+  {
+   "id": "n7",
+   "speaker": "narrator",
+   "text": "Three: he didn't measure a molecule. He gave only the teaspoon and the half acre, but never worked out how thin the oil was."
+  },
+  {
+   "id": "n8",
+   "speaker": "narrator",
+   "text": "Lord Rayleigh did that, in 1890, more than a century later."
+  },
+  {
+   "id": "n9",
+   "speaker": "narrator",
+   "text": "Franklin didn't invent the trick. He tested what sailors already knew, and wrote down what happened."
+  }
+ ]
+}

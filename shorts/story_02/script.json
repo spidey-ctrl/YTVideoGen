@@ -1,0 +1,80 @@
+{
+ "hero_object": "a bamboo walking cane with oil hidden inside",
+ "cast": {
+  "franklin": "am_onyx"
+ },
+ "lines": [
+  {
+   "id": "n1",
+   "speaker": "narrator",
+   "text": "Benjamin Franklin kept something strange in his walking cane."
+  },
+  {
+   "id": "n2",
+   "speaker": "narrator",
+   "text": "Oil. A little of it, poured on a rough lake."
+  },
+  {
+   "id": "n3",
+   "speaker": "narrator",
+   "text": "A minister didn't believe the story, so Franklin wrote back to prove it."
+  },
+  {
+   "id": "n4",
+   "speaker": "narrator",
+   "text": "The minister had written to a friend who had been there, and the friend passed the letter on to Franklin."
+  },
+  {
+   "id": "n5",
+   "speaker": "narrator",
+   "text": "The lake was Derwent Water, in the summer of 1772. The oil sat in the hollow top joint of Franklin's bamboo cane, and when he used it, the waves went quiet."
+  },
+  {
+   "id": "n6",
+   "speaker": "narrator",
+   "text": "But a doubter needs a reason, so Franklin explained."
+  },
+  {
+   "id": "n7",
+   "speaker": "narrator",
+   "text": "Wind catches on water and raises tiny wrinkles, the seeds of big waves."
+  },
+  {
+   "id": "n8",
+   "speaker": "narrator",
+   "text": "Franklin thought oil spreads wide across water because its particles push each other apart."
+  },
+  {
+   "id": "d1",
+   "speaker": "franklin",
+   "text": "The wind cannot easily catch upon it, but slides over it, and leaves it smooth as it finds it.",
+   "dramatized": true
+  },
+  {
+   "id": "n9",
+   "speaker": "narrator",
+   "text": "Then he told of a second test, on a pond on Clapham Common."
+  },
+  {
+   "id": "n10",
+   "speaker": "narrator",
+   "text": "He first tried the leeward side, where the waves were largest. Then he moved to the windward side, and one teaspoon of oil made an instant calm over a space several yards square."
+  },
+  {
+   "id": "n11",
+   "speaker": "narrator",
+   "text": "In June 1774, the friend read his letter to the Royal Society, and it was later printed in the Philosophical Transactions."
+  },
+  {
+   "id": "d2",
+   "speaker": "franklin",
+   "text": "A small power continually operating will produce a great action.",
+   "dramatized": true
+  },
+  {
+   "id": "n12",
+   "speaker": "narrator",
+   "text": "One spoonful, spread thin, and the wind has nothing to grab."
+  }
+ ]
+}

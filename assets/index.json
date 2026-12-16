@@ -362,6 +362,170 @@
         "workshop_parts"
       ],
       "description": "Inked 2.5D graphic inserts and callouts: 1914 US Patent blueprint board, animated 20-minute brass stopwatch, Lake Erie map + July 24 1916 date plaque, cutaway mechanism callout badges, and 1914 hero museum plaque"
-    }
+    },
+    {
+      "id": "water_surface_cutaway",
+      "kind": "prop",
+      "source": "studio/blender/water_surface_cutaway.py",
+      "description": "Mechanism picture for water and an oil film: a see-through glass slice of water seen from the side, or the same water from straight above. Meshes recomputed every frame: tiny wind ripples growing into rounded waves, a thin gold film that flattens the water under it with gold dots and push arrows, a floating leaf, a gold drop and spreading film from above. Pair with air_marks for wind wisps"
+    },
+    {
+      "id": "derwent_water",
+      "kind": "set",
+      "source": "studio/blender/derwent_water.py",
+      "draw": "studio/drawings/derwent_water.py",
+      "uses": [
+        "water_surface_cutaway"
+      ],
+      "textures": [
+        "derwent_water_*.png"
+      ],
+      "description": "First version of Derwent Water: grey-blue lake under a drawn sky with three ridges of wooded fells, reed clumps, a pebble shore at the left; chop drawn as raised crests that come and go, and a glassy calm patch with a gold film edge that can spread"
+    },
+    {
+      "id": "franklin",
+      "kind": "character",
+      "source": "studio/blender/franklin.py",
+      "draw": "studio/drawings/franklin.py",
+      "uses": [
+        "scholar"
+      ],
+      "textures": [
+        "franklin_*.png"
+      ],
+      "description": "Benjamin Franklin: drawn puppet in a brown 18th-century coat over a cream waistcoat, white neck-cloth, grey shoulder-length hair, small round spectacles, no hat; nine expressions (neutral, wry_smile, raised_brow, thoughtful, satisfied_smile, reading, watching, blink, frustrated), front, three-quarter and profile faces, plus opt-in facings three_quarter_right/left (turned head) and side_right/left (true side view on a side-on coat, near arm only), stockinged legs that walk, posable arms and grip, cup, point, open and fist hands that hold a cane, quill, letter or spoon. Uses the scholar's puppet rig. No talking mouth. His mouth moves during his own Dialogue Line (open-mouth faces for every expression, shown when studio.short sends <expression>_open)."
+    },
+    {
+      "id": "bamboo_cane",
+      "kind": "prop",
+      "source": "studio/blender/bamboo_cane.py",
+      "draw": "studio/drawings/bamboo_cane.py",
+      "uses": [
+        "scholar"
+      ],
+      "textures": [
+        "bamboo_cane_*.png"
+      ],
+      "description": "Hero Object of the Franklin Story: yellow-green bamboo walking cane with bold dark rings, iron foot and a hollow top joint closed by a cork. Whole-cane view (a card facing the camera: upright, tilted, leaning, cork in or out, gold oil stream, falling drop, bead at the rim; publishes grip, tip, mouth and joint for hands to hold) and a cut-away view of the top joint full of gold oil that sloshes, with the cork twisting out and a bead at the rim."
+    },
+    {
+      "id": "gentleman",
+      "kind": "character",
+      "source": "studio/blender/gentleman.py",
+      "draw": "studio/drawings/gentleman.py",
+      "uses": [
+        "franklin",
+        "scholar"
+      ],
+      "textures": [
+        "gentleman_*.png"
+      ],
+      "description": "Generic 18th-century gentleman in franklin's ink-outlined style on the scholar's puppet rig, three costumes chosen per Shot: pringle (brown coat, powdered white wig with side rolls, long face), brownrigg (dark blue coat, round black hat, broad face) and grey (slate coat, grey wig, for seated Royal Society men); can stand, walk or sit (hips lowered, lap hidden by furniture); seven expressions (neutral, listening, intent, surprised, reading, smile, blink), front, three-quarter and profile faces, posable arms and grip, cup, point, open and fist hands that hold a letter, cane or quill. No talking mouth; also silent costumes bishop (plain plum robe, cream stole, small chest cross, plain cap over white side hair, no mitre) and dutch_captain (dark navy coat, red waistcoat, broad flat black hat, weathered ruddy face); also costume rayleigh (Lord Rayleigh in 1890: plain dark suit, high stiff white collar and cuffs, full moustache, short dark hair, no wig)"
+    },
+    {
+      "id": "clapham_pond",
+      "kind": "set",
+      "source": "studio/blender/clapham_pond.py",
+      "draw": "studio/drawings/clapham_pond.py",
+      "uses": [
+        "glass_water", "painted_pond", "water_surface_cutaway"
+      ],
+      "textures": [
+        "clapham_pond_*.png"
+      ],
+      "description": "Clapham Common pond in the 1770s: small round pond with a muddy bank, tiled green grass, a bending dirt path, six bare winter oaks, gorse in flower, a hazy far treeline and terraces of old red-brick houses under a pale overcast sky (no fells, no reeds); the water shows drifting chop, and a calm glassy patch with a gold film edge that can grow. Publishes <name>.patch and <name>.pond. Opt-in mirror: the water under the film turns glassy and pale like a mirror of the sky."
+    },
+    {
+      "id": "study_room",
+      "kind": "set",
+      "source": "studio/blender/study_room.py",
+      "draw": "studio/drawings/study_room.py",
+      "uses": [
+        "workshop_parts"
+      ],
+      "textures": [
+        "study_room_*.png"
+      ],
+      "description": "18th-century interior with three dressings: study (desk with drawers, chair, window with light shaft, shelves of books, candle), society (Royal Society hall: red curtain, tall arched windows, carved lectern, benches down the sides and in two tiers at the back, wall lamps) and print (screw press with a pullable bar, type case, bound volume on a table, ink slab, printed sheets hung to dry, window, lamps)."
+    },
+    {
+      "id": "letter",
+      "kind": "prop",
+      "source": "studio/blender/letter.py",
+      "draw": "studio/drawings/letter.py",
+      "textures": [
+        "letter_*.png"
+      ],
+      "description": "Paper and pen props as big bold cards: a folded sheet with a red wax seal, the same sheet half unfolded and fully open with squiggled unreadable handwriting, a printed page of dark type lines, a goose quill and an ink pot with a quill. Stands, tilts, lies flat or leans on a desk; publishes grip, edge_left, edge_right, top, bottom, centre and seal for one or two hands to hold."
+    },
+    {
+      "id": "teaspoon",
+      "kind": "prop",
+      "source": "studio/blender/teaspoon.py",
+      "draw": "studio/drawings/teaspoon.py",
+      "uses": [
+        "water_surface_cutaway"
+      ],
+      "textures": [
+        "teaspoon_*.png"
+      ],
+      "description": "Small silver spoon drawn big, held by its handle: gold oil in the dish slides to the lip as it tips, bulges into a bead and drips; drops fall with rings spreading where they land. Publishes grip, lip and bowl."
+    },
+    {
+      "id": "oil_vessel",
+      "kind": "prop",
+      "source": "studio/blender/oil_vessel.py",
+      "draw": "studio/drawings/oil_vessel.py",
+      "uses": [
+        "bamboo_cane",
+        "teaspoon",
+        "scholar"
+      ],
+      "textures": [
+        "oil_vessel_*.png"
+      ],
+      "description": "Two vessels of the oil-at-sea Shots, drawn big as cards: a small round glass flask of gold oil with a cork (the oil is a see-through gold mesh that pools at the low side and sloshes after a shake) and a stout terracotta olive-oil jar with two ear handles and a rag stopper. Held at the neck by a fist (publishes grip, mouth, base, left, right), tips over a rail, cork or stopper out, and pours a thin pale-gold stream that falls with a drop and rings; a bead gathers at the rim; can ride on another asset's empty such as ship_at_sea's sailor's fist."
+    },
+    {
+      "id": "ship_at_sea",
+      "kind": "set",
+      "source": "studio/blender/ship_at_sea.py",
+      "draw": "studio/drawings/ship_at_sea.py",
+      "uses": [
+        "glass_water", "sea_looks", "water_surface_cutaway",
+        "bamboo_cane"
+      ],
+      "textures": [
+        "ship_at_sea_*.png"
+      ],
+      "description": "Sea set for the sailors' oil Shots: an old wooden three-masted sailing ship in side view under sail (full or reefed) with small drawn sailors on deck, one leaning at the rail; open sea in daylight or a stormy sea with heavy swell, dark sky and white caps, drawn as one shaded mesh with travelling swells (no wave strokes) and a hazed far horizon; a stone quay with piles and a small boat; a planked deck with a wooden rail and a mast with ropes. A thin pale-gold film opens a smooth glossy patch where the swell flattens (same film as clapham_pond), with a falling gold drop. Publishes ship, hand, film, rail and deck. Opt-in option flat: a flat sea of eight drawn swell cards that scroll (day or storm, white caps), a level flat ship that only bobs, a quay, a deck with rail, barrel and rope, an outer hull side, and a glossy pale-gold oil patch card; nothing pitched or upside down."
+    },
+    {
+      "id": "numeral_board",
+      "kind": "prop",
+      "source": "studio/blender/numeral_board.py",
+      "draw": "studio/drawings/numeral_board.py",
+      "textures": [
+        "numeral_board_*.png"
+      ],
+      "description": "The counter of the three-things Story: an ink-outlined wooden board on a post with a big painted white numeral 1, 2 or 3 on a dark face, or three empty painted squares, or a slate in a frame with a chalked 1890; a red painted cross (the didn't mark) stamps on at given seconds with a thump (the board jolts) and a puff of dust. A card that faces the camera. Publishes board, edge_left, edge_right and foot."
+    },
+    {
+      "id": "lab_bench",
+      "kind": "set",
+      "source": "studio/blender/lab_bench.py",
+      "draw": "studio/drawings/lab_bench.py",
+      "uses": [
+        "numeral_board", "water_surface_cutaway"
+      ],
+      "textures": [
+        "lab_bench_*.png"
+      ],
+      "description": "A plain 1890 laboratory: pale plaster wall with a tall plain window and a brass gas lamp. As a room: a long wooden bench with a shallow white tray of still water that takes a thin gold film, a glass dropper (held by a hand, a drop falls from its tip) and a glass jar. As a backdrop for a chest-up head: wall shelves of glass bottles and flasks, and the gas lamp. As a close insert: the 1890 slate leaning on the wall with a brown dropper bottle and a jar standing on the bench, gas light flickering and a glint on the glass. No candles, no wigs, no bookshelves. Publishes grip, tip, tray and bench. Pair with figure person rayleigh."
+    },
+    {"id": "figure", "kind": "character", "source": "studio/blender/figure.py", "draw": "studio/drawings/figure.py", "uses": ["scholar"], "textures": ["figure_*.png"], "description": "Second character rig, opt-in beside gentleman: captain, minister, bishop, rayleigh, friend_a and friend_b, each with his own face, drawn in true front, three-quarter and side-profile views on a coat with shoulders, with attached posable arms and grip, cup, point, open and fist hands. No talking mouth."},
+    {"id": "glass_water", "kind": "set", "source": "studio/blender/glass_water.py", "textures": [], "description": "Opt-in glassy water for clapham_pond and ship_at_sea: mirrored sky, clouds, trees, leaf or ship painted per pixel at full resolution, with a clean edge, flattened ripples round it and glints."},
+    {"id": "painted_pond", "kind": "library", "source": "studio/blender/painted_pond.py", "textures": [], "uses": ["glass_water", "water_surface_cutaway"], "description": "Opt-in painted picture of the pond for clapham_pond (`painted` setting): sky, far wood, grass, an irregular shore, rough and mirror water, oaks, reeds, leaves and sprites, painted per pixel from the camera's ray"},
+    {"id": "sea_looks", "kind": "library", "source": "studio/blender/sea_looks.py", "textures": [], "uses": ["glass_water"], "description": "Opt-in sharp sea looks for ship_at_sea, painted per pixel on glass_water sheets"}
   ]
 }

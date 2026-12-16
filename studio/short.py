@@ -27,7 +27,7 @@ from pathlib import Path
 import numpy as np
 import soundfile
 
-from studio import art, captions, check, library, versions
+from studio import art, captions, check, library, soundtrack, versions
 from studio.config import (CHARACTER_VOICES, FPS, HEIGHT, NARRATOR_VOICE, OUT_DIR, PACE_MAX, PACE_MIN,
                            REPO_ROOT, VOICE_SPEED, WIDTH, find_ffmpeg)
 from studio.render import encode_frames_to_mp4, run_blender_script
@@ -40,7 +40,7 @@ SHOT_SCRIPT = STUDIO / "blender" / "shot.py"
 SHARED_SOURCES = [SHOT_SCRIPT, STUDIO / "blender" / "common.py", STUDIO / "render.py"]
 # A change to any of these means a made Short is out of date.
 ALL_SOURCES = [STUDIO / f"{name}.py" for name in
-               ("art", "render", "short", "library", "tts", "captions", "config")] \
+               ("art", "render", "short", "library", "tts", "captions", "config", "soundtrack")] \
     + sorted(path for path in (STUDIO / "blender").glob("*.py") if path.name != "look_test.py") \
     + sorted((STUDIO / "drawings").glob("*.py")) \
     + [library.INDEX, captions.FONT_FILE]
@@ -341,7 +341,7 @@ class Run:
 
     def job(self, shot: dict, frames: list) -> dict:
         """Everything that decides how one Shot looks, apart from code and drawings."""
-        return {"shot": {k: v for k, v in shot.items() if k not in ("id", "from", "assets")},
+        return {"shot": {k: v for k, v in shot.items() if k not in ("id", "from", "assets", "text")},
                 "assets": self.assets_of(shot), "stage": self.shots.get("stage", {}), "frames": frames,
                 "scale": self.scale, "fps": FPS, "resolution": [WIDTH, HEIGHT]}
 
@@ -423,7 +423,16 @@ class Run:
                 shot, start, _ = [entry for entry in planned if entry[1] <= covered[0]][-1]
                 frame = self.out / "shots" / shot["id"] / f"frame_{covered[0] - start + 1:04d}.png"
                 problems.append(f"{text!r} covers eyes or mouth at {covered[0] / FPS:.2f}s, see {frame}")
-        self.write("captions.ass", captions.ass(shown).encode())
+        on_screen = captions.titles([shot for shot, _, _ in planned])
+        for start, end, lines in on_screen:
+            if not captions.title_fits(lines):
+                problems.append(f"on-screen text {' '.join(lines)!r} is wider than the margins allow")
+            left, high, right, low = captions.title_box(lines)
+            covered = [n for n in range(math.ceil(start * FPS), math.ceil(end * FPS))
+                       if any(box[1] < low and box[3] > high and box[0] < right and box[2] > left for box in faces.get(n, []))]
+            if covered:
+                problems.append(f"on-screen text {' '.join(lines)!r} covers eyes or mouth at {covered[0] / FPS:.2f}s")
+        self.write("captions.ass", captions.ass(shown, on_screen).encode())
         self.state["outputs"].append("captions.ass")
         self.verdict("captions", problems, count=len(shown))
 
@@ -433,7 +442,7 @@ class Run:
         from . import audio, measure
         length = sum(len(frames) for _, _, frames in planned) / FPS
         sound_file = self.short / "sound.json"
-        if sound_file.is_file():
+        if sound_file.is_file() and "music_sections" in read_json(sound_file):
             acc = 0.0
             spans = []
             for shot, _, frames in planned:
@@ -455,20 +464,35 @@ class Run:
             audio_name = "mix.wav"
             audio_path = mix_path
         else:
-            audio_name = "voiceover.wav"
-            audio_path = self.out / "voiceover.wav"
+            audio_name = "mix.wav" if (self.out / "mix.wav").is_file() else "voiceover.wav"
+            audio_path = self.out / audio_name
 
-        v_lufs = measure.loudness(audio_path)
+        v_lufs = measure.loudness(audio_path) if "music_sections" in (read_json(sound_file) if sound_file.is_file() else {}) else float("nan")
         gain_db = max(-12.0, min(14.0, -14.6 - v_lufs)) if math.isfinite(v_lufs) and v_lufs > -60.0 else 0.0
         command = [find_ffmpeg(), "-y", "-f", "concat", "-safe", "0", "-i", "shots.txt", "-i", audio_name,
-                   "-vf", "ass=captions.ass:fontsdir=fonts",
-                   "-af", f"volume={gain_db:+.2f}dB,alimiter=limit=0.89,apad", "-t", f"{length:.4f}",
+                   "-vf", "ass=captions.ass:fontsdir=fonts", "-af", f"volume={gain_db:+.2f}dB,alimiter=limit=0.89,apad", "-t", f"{length:.4f}",
                    "-c:v", "libx264", "-preset", "medium", "-crf", "16", "-pix_fmt", "yuv420p",
                    "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2", "-movflags", "+faststart",
                    f"{self.name}.part.mp4"]
         key = digest(shot_keys, command[1:], (self.out / "captions.ass").read_bytes(),
                      audio_path.read_bytes(), captions.FONT_FILE.read_bytes())
         return command, key
+
+    def mix_audio(self, planned: list) -> None:
+        """Music, effects and the final loudness, when the Short has a sound.json."""
+        sound_file = self.short / "sound.json"
+        if not sound_file.is_file() or "music_sections" in read_json(sound_file):
+            return  # no sound, or the older format that video_command mixes itself with studio/audio.py
+        self.stage = "audio"
+        starts = {shot["id"]: start / FPS for shot, start, _ in planned}
+        key = digest(starts, (self.short / "sound.json").read_bytes(), (self.out / "voiceover.wav").read_bytes(),
+                     (STUDIO / "soundtrack.py").read_bytes())
+        if not self.current("mix.wav", key):
+            self.unstamp("mix.wav")
+            soundtrack.make_mix(self.short, self.out, starts, self.seconds)
+            self.stamp("mix.wav", key)
+            self.made.append("mix.wav")
+        self.state["outputs"].append("mix.wav")
 
     def join_video(self, planned: list) -> None:
         """Join the Shots, burn in the captions and add the Voiceover."""
@@ -545,7 +569,7 @@ class Run:
                 elif changed:
                     items.append((f"Shot {shot['id']}", "its look or timing changed, or frames are missing"))
 
-        shown = captions.ass(captions.timed(words)).encode()
+        shown = captions.ass(captions.timed(words), captions.titles([shot for shot, _, _ in planned])).encode()
         written = self.out / "captions.ass"
         if stale or not written.is_file() or written.read_bytes() != shown:
             items.append(("captions", "the words or their times changed"))
@@ -569,6 +593,7 @@ class Run:
         planned = self.shot_frames(words)
         faces = self.render_shots(planned)
         self.caption_file(words, planned, faces)
+        self.mix_audio(planned)
         self.join_video(planned)
         self.state["next_step"] = "review"
         self.save_state()

@@ -1,13 +1,13 @@
 {
   "short": "story_01",
-  "inputs": "0d3aee2040c9b0491198f1fd9c58247796c1b180293eab127462b465856e38bc",
-  "out": "C:\\Users\\Pavan\\Documents\\anti meth\\YTVideoGen\\out\\story_01\\preview",
+  "inputs": "a62cc11bb766d129ec8ac5594dcc8756641c2efed70a1cd95e59c7453721e280",
+  "out": "/Users/bm/work/YTVideoGen/out/story_01",
   "speed_scale": 0.935,
   "stages": {
     "voiceover": {
       "verdict": "PASS",
       "words_per_second": 3.56,
-      "seconds": 64.08
+      "seconds": 64.05
     },
     "shots": {
       "verdict": "PASS",
@@ -19,7 +19,7 @@
     },
     "video": {
       "verdict": "PASS",
-      "seconds": 64.1
+      "seconds": 64.07
     }
   },
   "outputs": [
@@ -275,7 +275,6 @@
     "shots/s04/frame_0047.png",
     "shots/s04/frame_0048.png",
     "shots/s04/frame_0049.png",
-    "shots/s04/frame_0050.png",
     "shots/s05.mp4",
     "shots/s05/frame_0001.png",
     "shots/s05/frame_0002.png",
@@ -689,6 +688,7 @@
     "shots/s11/frame_0055.png",
     "shots/s11/frame_0056.png",
     "shots/s11/frame_0057.png",
+    "shots/s11/frame_0058.png",
     "shots/s12.mp4",
     "shots/s12/frame_0001.png",
     "shots/s12/frame_0002.png",
@@ -1857,7 +1857,6 @@
     "shots/s31/frame_0051.png",
     "shots/s31/frame_0052.png",
     "shots/s31/frame_0053.png",
-    "shots/s31/frame_0054.png",
     "shots/s32.mp4",
     "shots/s32/frame_0001.png",
     "shots/s32/frame_0002.png",
@@ -2029,6 +2028,7 @@
     "shots/s34/frame_0058.png",
     "shots/s34/frame_0059.png",
     "captions.ass",
+    "mix.wav",
     "story_01.mp4"
   ],
   "next_step": "review"

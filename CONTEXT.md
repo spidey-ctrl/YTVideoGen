@@ -10,7 +10,16 @@ _Avoid_: Clip, reel
 
 **Story**:
 A true, surprising account from history, science or invention, with one Protagonist, one Hero Object and one Mechanism.
-_Avoid_: Topic, idea
+_Avoid_: Topic
+
+**Story Idea**:
+A candidate Story that has been suggested but not yet vetted or chosen. Once chosen into the Channel Plan it is a Story.
+
+**Theme**:
+A high-level direction the human gives, broader than one Story. The Writer turns a Theme into Story Ideas.
+
+**Channel Plan**:
+The ordered list of chosen Stories to make over coming weeks, with the reason each was chosen. Each entry is what the Writer starts from for one Short.
 
 **Protagonist**:
 The one person whose actions the Story follows.

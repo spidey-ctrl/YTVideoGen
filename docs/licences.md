@@ -28,7 +28,7 @@ The Studio runs these programs and does not distribute them. Our understanding, 
 
 ## Music and effects
 
-None yet.
+**Generated in this repository, no outside source.** `studio/soundtrack.py` synthesises the lute-and-drone score and every sound effect from numpy code (plucked-string model, filtered noise, sine tones). No sample, recording or library is used, so no third-party licence applies and nothing needs attribution. The cues for story_01 are in `shorts/story_01/sound.json`. Added 2026-12-09.
 
 ## Fonts
 

@@ -1,0 +1,165 @@
+{
+ "claims": [
+  {
+   "id": "c1",
+   "claim": "Franklin's first application of oil at the Clapham pond was on the leeward side, where the waves were largest, and the wind drove the oil back upon the shore. It did not work.",
+   "lines": [
+    "h0",
+    "h1",
+    "n4"
+   ],
+   "sources": [
+    "https://jimclifford.ca/philosophical-transactions-ocr-1665-1869/articles/jstor-106023/"
+   ],
+   "support": "OCR of Franklin's 7 Nov 1773 letter (Phil. Trans. vol. 64): 'I had applied it first on the leeward side of the pond, where the waves were largest, and the wind drove my oil back upon the shore.' ONE SOURCE ONLY (Franklin's own letter, the primary source); Physics Today does not mention leeward/windward. The Royal Society teaching sheet (https://edu.rsc.org/resources/franklins-teaspoon-of-oil/574.article) names the pond as Mount Pond on Clapham Common, which fits 'a pond'. FRAMING: 'failed' is the narrator's word; Franklin says the wind drove the oil back and he then moved to the other side. 'Famous oil trick' and 'the story you've heard' are framing."
+  },
+  {
+   "id": "c2",
+   "claim": "Franklin then moved to the windward side of the pond, where a teaspoonful of oil (not more than a teaspoonful) produced an instant calm.",
+   "lines": [
+    "h0",
+    "n5"
+   ],
+   "sources": [
+    "https://jimclifford.ca/philosophical-transactions-ocr-1665-1869/articles/jstor-106023/",
+    "https://edu.rsc.org/resources/franklins-teaspoon-of-oil/574.article",
+    "https://physicstoday.aip.org/features/oil-on-troubled-waters-benjamin-franklin-and-the-honor-of-dutch-seamen"
+   ],
+   "support": "OCR: windward side, 'the oil, though not more than a tea spoonful, produced an instant calm over a space several yards square'. RSC sheet quotes the same passage ('though not more than a teaspoonful, produced...'). PT: 'a tea spoonful of oil produced an instant calm over a space of several yards square.' Wording 'One teaspoon' matches Franklin's 'not more than a teaspoonful'."
+  },
+  {
+   "id": "c3",
+   "claim": "The calm spread until it reached the lee side of the pond; that quarter of the pond, 'perhaps half an acre', was as smooth as a looking-glass (a mirror).",
+   "lines": [
+    "n5",
+    "d1"
+   ],
+   "sources": [
+    "https://jimclifford.ca/philosophical-transactions-ocr-1665-1869/articles/jstor-106023/",
+    "https://edu.rsc.org/resources/franklins-teaspoon-of-oil/574.article"
+   ],
+   "support": "OCR: 'all that quarter of the pond, perhaps half an acre, as smooth as a looking-glass'. RSC sheet: 'pond, perhaps half an acre, as smooth as a looking-glass'. The script's 'maybe half an acre' keeps Franklin's own hedge 'perhaps'. 'Mirror' = 'looking-glass' (modern word)."
+  },
+  {
+   "id": "c4",
+   "claim": "Seafarers' knowledge that oil calms waves was far older than Franklin: Pliny (1st century) wrote that oil smooths sea water, and Bede told of oil calming a storm in the 7th century (more than a millennium before Franklin).",
+   "lines": [
+    "n1",
+    "n9"
+   ],
+   "sources": [
+    "https://physicstoday.aip.org/features/oil-on-troubled-waters-benjamin-franklin-and-the-honor-of-dutch-seamen",
+    "https://en.wikipedia.org/wiki/Storm_oil"
+   ],
+   "support": "PT: Franklin's captain thought the question 'fairly stupid ... since the answer was common knowledge among seamen'; Franklin recalled 'what I had formerly read in Pliny'; 'More than a millennium earlier, the Venerable Bede had related a similar incident'; Pliny: 'everybody is aware that all sea water is made smooth by oil'. Wikipedia Storm oil: 'The practice can be traced back as far as 350 BC with Aristotle and to the early 1st century with Pliny the Elder.' NOTE: Pliny and Bede are written records of the practice; 'sailors had known' is supported by Franklin's own 'common knowledge among seamen' and the Dutch evidence (c6), not by a record that names sailors for each century. 'Franklin discovered it. He didn't.' follows from the same passages. That people tell it as 'Franklin discovered it' is the narrator's framing, not sourced."
+  },
+  {
+   "id": "c5",
+   "claim": "In AD 651 (as dated in the Giles translation of Bede), Bishop Aidan gave holy oil to men about to travel by sea, told them to cast it into the sea in a storm, and the sea became calm.",
+   "lines": [
+    "n2"
+   ],
+   "sources": [
+    "https://sourcebooks.web.fordham.edu/basis/bede-book3.asp",
+    "https://physicstoday.aip.org/features/oil-on-troubled-waters-benjamin-franklin-and-the-honor-of-dutch-seamen"
+   ],
+   "status": "note",
+   "support": "Fordham (Bede, Hist. Eccl. Bk III ch. XV): heading 'HOW BISHOP AIDAN FORETOLD TO CERTAIN SEAMEN A STORM THAT WOULD HAPPEN, AND GAVE THEM SOME HOLY OIL TO LAY IT. [A.D. 651.]'; Aidan: 'do you remember to cast this oil I give you into the sea, and the wind shall cease immediately'; the priest Utta 'cast some of the oil into the sea, which, as had been foretold, became presently calm.' PT prints the same chapter titled '[AD 651]'. CAVEAT: the date 651 is the bracketed date in this translation only; a web-search summary (not fetched here, so not a source) said other editions date it 642-645, so the exact year is edition-dependent. Bede reports it as a miracle that reached him second-hand, and the oil went to a travelling priest (Utta) with the ship's company, so 'gave sailors' is loose. SUGGESTED WORDING if the human wants it exact: 'In the 7th century, a bishop gave a traveller holy oil to calm a storm at sea.'"
+  },
+  {
+   "id": "c6",
+   "claim": "In Franklin's own day (letter written 1770), a Dutch East India Company captain, Thijs Fiereman, poured olive oil into the sea to stop waves breaking over his ship in a storm near the islands of St Paul and Amsterdam, in the Indian Ocean, and the ship was saved.",
+   "lines": [
+    "n3"
+   ],
+   "sources": [
+    "https://physicstoday.aip.org/features/oil-on-troubled-waters-benjamin-franklin-and-the-honor-of-dutch-seamen",
+    "https://jimclifford.ca/philosophical-transactions-ocr-1665-1869/articles/jstor-106023/",
+    "https://en.wikipedia.org/wiki/Saint-Paul_and_Amsterdam_Islands"
+   ],
+   "support": "PT: 'miraculous survival of a Dutch East India Company ship that was saved by her captain, Thijs Fiereman, who poured olive oil into the sea to prevent waves from breaking over his ship'; Tengnagel's letter relates 'his miraculous survival in the middle of the Indian Ocean thanks to the actions of Captain Fiereman'. OCR (Franklin quotes Tengnagel's letter from Batavia, 1770): 'Near the islands Paul and Amsterdam, we met with a storm'; the company 'owes perhaps its ship to only six demi-aumes of oil olive'. Wikipedia: the Saint-Paul and Amsterdam islands are 'in the southern Indian Ocean'. NOTE: the Philosophical Transactions text itself never says 'Indian Ocean'; that comes from PT plus the islands' location. The OCR hedges ('owes perhaps its ship'); the text's 1770 date is 5 or 15 January in different versions, either way within Franklin's lifetime."
+  },
+  {
+   "id": "c7",
+   "claim": "Franklin tested the effect himself: recalling Pliny, he resolved to make experiments on oil on water, which he did on ponds and lakes in England.",
+   "lines": [
+    "n4",
+    "n9"
+   ],
+   "sources": [
+    "https://physicstoday.aip.org/features/oil-on-troubled-waters-benjamin-franklin-and-the-honor-of-dutch-seamen",
+    "https://jimclifford.ca/philosophical-transactions-ocr-1665-1869/articles/jstor-106023/"
+   ],
+   "support": "PT quoting Franklin: 'recollecting what I had formerly read in Pliny, I resolved to make some experiment of the effect of oil on water, when I should have opportunity.' OCR: Franklin's letter describes his Clapham pond trial. FRAMING: 'a scientist, not a wizard' is the narrator's conclusion."
+  },
+  {
+   "id": "c8",
+   "claim": "Franklin did not work out how thin the oil film was (he gave the area and a teaspoon, but no thickness). The thickness was measured later (Lord Rayleigh, 1890, about 1.6 nanometres; Agnes Pockels, about 1.3 nm).",
+   "lines": [
+    "n7",
+    "n8"
+   ],
+   "sources": [
+    "https://jimclifford.ca/philosophical-transactions-ocr-1665-1869/articles/jstor-106023/",
+    "https://edu.rsc.org/resources/franklins-teaspoon-of-oil/574.article",
+    "https://www.damtp.cam.ac.uk/user/gold/pdfs/teaching/old_literature/Rayleigh1890.pdf",
+    "https://en.wikipedia.org/wiki/Storm_oil"
+   ],
+   "status": "unsupported",
+   "support": "NEGATIVE CLAIM: no fetched source states 'Franklin never calculated the thickness'; it rests on its absence from his letter. OCR of Franklin's letter gives no measured thickness, only 'so thin as to produce the prismatic colours'. RSC teaching sheet: Franklin 'estimated that one teaspoonful of olive oil spread to cover half an acre'; the thickness (9.9 x 10^-10 m, about 1 nm) is worked out by the sheet's own authors, not credited to Franklin. Rayleigh, Proc. R. Soc. 1890, vol. 47: 0.81 mg of oil on an 84 cm circle gives 'the thickness of the oil film ... 1.63 micro-millimetres' [text reads '163 micro-millimetres', i.e. 1.63 x 10^-7 cm], with the stated aim of 'determination of molecular magnitudes'; his paper (the part read) does not mention Franklin. Wikipedia Storm oil: Pockels measured 'approximately 1.3 nanometers'; Rayleigh is named as a later investigator. CONTESTED POINT: Franklin's own numbers do allow a thickness estimate of about 1 nm (RSC sheet), and popular accounts present his teaspoon and half acre as an early molecule-size estimate. 'Myth two: he measured a molecule' (that people say this) is not sourced; also Rayleigh used a camphor-and-bowl method, not Franklin's pond. SUGGESTED WORDING: 'Myth two: he measured a molecule. He didn't. He gave the teaspoon and the area, but never worked out the thickness. Lord Rayleigh did that, in 1890.'"
+  },
+  {
+   "id": "c9",
+   "claim": "Franklin carried a little oil in the hollow upper joint of his bamboo walking cane.",
+   "lines": [
+    "n6"
+   ],
+   "sources": [
+    "https://physicstoday.aip.org/features/oil-on-troubled-waters-benjamin-franklin-and-the-honor-of-dutch-seamen",
+    "https://jimclifford.ca/philosophical-transactions-ocr-1665-1869/articles/jstor-106023/"
+   ],
+   "support": "PT: 'a little oil he kept in the hollow upper joint of his bamboo cane'. OCR (Franklin): 'a little oil in the upper hollow joint of my bamboo cane, with which I might repeat the experiment'."
+  },
+  {
+   "id": "c10",
+   "claim": "In summer 1772 Franklin demonstrated the oil effect with the oil from his cane at Derwent Water, in the company of his friend John Pringle and William Brownrigg. He was not hiding it.",
+   "lines": [
+    "n6"
+   ],
+   "sources": [
+    "https://physicstoday.aip.org/features/oil-on-troubled-waters-benjamin-franklin-and-the-honor-of-dutch-seamen",
+    "https://jimclifford.ca/philosophical-transactions-ocr-1665-1869/articles/jstor-106023/"
+   ],
+   "status": "note",
+   "support": "PT: 'in the summer of 1772 when he and his close friend John Pringle paid a visit to Brownrigg ... The three of them went to nearby Derwent Water, where Franklin demonstrated the wave-stilling effect of a little oil he kept in the hollow upper joint of his bamboo cane.' OCR: Farish heard of 'an experiment you had tried upon the Derwent water, in company with Sir John Pringle'; Farish: the water 'was instantly calmed, upon pouring in only a very small quantity of oil'. NOTE: sources support 'demonstrated to friends'. No source we read says the cane was ever called secret, and that people tell it as a 'secret cane' story is not sourced; 'openly' is the narrator's inference from the demonstration. Franklin also describes the cane in a letter to Brownrigg that discusses it freely. SUGGESTED WORDING if the human wants it tighter: 'Myth three: the secret cane. He did keep oil in its hollow top, but he showed it to friends at Derwent Water.'"
+  },
+  {
+   "id": "c11",
+   "claim": "The Reverend James Farish could not believe it when he heard an account of the Derwent Water experiment; he suspected 'a little exaggeration'.",
+   "lines": [
+    "n6"
+   ],
+   "sources": [
+    "https://physicstoday.aip.org/features/oil-on-troubled-waters-benjamin-franklin-and-the-honor-of-dutch-seamen",
+    "https://jimclifford.ca/philosophical-transactions-ocr-1665-1869/articles/jstor-106023/"
+   ],
+   "support": "PT: 'the Reverend James Farish could not believe it when he heard an account of the event.' OCR: Rev. Mr. Farish to Dr. Brownrigg: 'I have since had the same accounts from others, but I suspect all of a little exaggeration.' Farish, not Brownrigg, is the doubter; Brownrigg was 'Dr.' and forwarded the letter. Farish had the story second-hand (from a Mr. Dun). 'Minister' = clergyman; the sources say 'Reverend'."
+  },
+  {
+   "id": "c12",
+   "claim": "Framing only: three things Franklin didn't do. No belief asserted.",
+   "lines": [
+    "h2",
+    "n1",
+    "n6",
+    "n7",
+    "n9"
+   ],
+   "sources": [
+    "https://physicstoday.aip.org/features/oil-on-troubled-waters-benjamin-franklin-and-the-honor-of-dutch-seamen"
+   ],
+   "status": "note",
+   "support": "Framing only: h2 counts three things Franklin did not do (discover the trick, measure a molecule, hide the cane). It asserts no belief by anyone; the facts behind each are claims c4, c8 and c10."
+  }
+ ]
+}

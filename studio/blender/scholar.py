@@ -24,12 +24,20 @@ Shot; "keys" means one value or [[seconds, value], ...]):
                 "tilt": keys degrees its top leans away from the camera (the cover looks upward),
                 "drop": second at which he lets go; it falls, bounces and lies on the ground}
 
+Opt-in, for any puppet on this rig (a Shot without them is unchanged):
+    wrists      true: the hand goes on from the arm (a given "angle" is held within 26 degrees of the arm's line) and
+                the rig's own cuff band is left off, so the hand's drawn cuff is the only one and faces the arm
+    no_arms     true: no arms or hands (they are below the crop); hide_arms: ["left"] or ["right"]
+    no_legs     true: no legs or shoes (below the crop)
+    sleeve_wide multiplies the sleeve's width
+
 Expressions: neutral, scoff, indignant, astonished, baffled, peering (spectacles pushed up).
 """
 
 import math
 
 import bpy
+import numpy as np
 from mathutils import Matrix, Vector
 
 import common as c
@@ -91,6 +99,7 @@ def rig(textures, place, spec, extras=None):
     any. extras(ctx) may return (before, after) functions run every frame, for book, cap or hair."""
     name, prefix = place["name"], spec["prefix"]
     pixel = spec["pixel"]
+    grow = float(place.get("scale", 1.0))  # a smaller man for a far figure: everything about him scales with this
     head_size = (800 * pixel, 900 * pixel)
     materials = {}
 
@@ -101,6 +110,7 @@ def rig(textures, place, spec, extras=None):
 
     ink = c.flat_material(f"{name}_ink", "171114")
     cloth = c.flat_material(f"{name}_sleeve", spec["sleeve_color"])
+    cuff_cloth = c.flat_material(f"{name}_cuff", spec.get("cuff_color", "ece4d0"))
     root = c.empty(name, Vector(c.track(place.get("at", (0, 0, 0)), 0.0)))
     torso_w, torso_h = (v * spec["torso_m"] for v in spec["torso_px"])
     torso = c.card(f"{name}_torso", torso_w, torso_h, drawn(f"{prefix}_{spec['torso_file']}"), root)
@@ -116,6 +126,8 @@ def rig(textures, place, spec, extras=None):
         arms.append({
             "sleeve": limb(f"sleeve_{side}", cloth),
             "sleeve_ink": limb(f"sleeve_ink_{side}", ink),
+            "cuff": limb(f"cuff_{side}", cuff_cloth),
+            "cuff_ink": limb(f"cuff_ink_{side}", ink),
             "hand": c.mesh_object(f"{name}_hand_{side}", [(0, 0, 0), (1, 0, 0), (1, 0, 1), (0, 0, 1)],
                                   [(0, 1, 2, 3)], drawn(f"{prefix}_hand_fist"), uvs=[(0, 0), (1, 0), (1, 1), (0, 1)]),
         })
@@ -135,13 +147,16 @@ def rig(textures, place, spec, extras=None):
     def shape_hand(obj, pose, flip):
         """The card's origin is where the hand touches; it reaches along +x from the wrist."""
         ax, ay = ANCHORS[pose]
-        unit = spec["hand"] / 320
+        unit = spec["hand"] / 320 * grow
         for vertex, (u, v) in zip(obj.data.vertices, ((0, 320), (320, 320), (320, 0), (0, 0))):
             vertex.co = ((u - ax) * unit, 0, (ay - v) * unit * flip)
         obj.data.materials[0] = drawn(f"{prefix}_hand_{pose}")
         obj.data.update()
         return (ax - 55) * unit
 
+    if place.get("body") is False:  # arms and hands only: a fist at the edge of the picture, no one behind it
+        for obj in (torso, head, shadow, *shoes, *[o for pair in (legs or []) for o in pair]):
+            obj.hide_render = True
     ctx = {"name": name, "root": root, "head": head, "torso": torso, "drawn": drawn, "spec": spec, "ink": ink,
            "place": place, "pixel": pixel}
     before = after = None
@@ -156,6 +171,7 @@ def rig(textures, place, spec, extras=None):
         yaw = math.atan2(toward.x, -toward.y)
         turn = Matrix.Rotation(yaw, 3, "Z")
         root.rotation_euler = (0, 0, yaw)
+        root.scale = (grow, grow, grow)
 
         expression, mouth = (view["face"] or "neutral_closed").rsplit("_", 1)
         cue = None
@@ -183,7 +199,7 @@ def rig(textures, place, spec, extras=None):
         head.data.materials[0] = drawn(f"{prefix}_head_{facing}_{expression}_{mouth}")
 
         def world(local):
-            return position + turn @ local
+            return position + turn @ (local * grow)
 
         view_axes = bpy.context.scene.camera.rotation_euler.to_matrix()
         right, above, ahead = view_axes.col[0].copy(), view_axes.col[1].copy(), -view_axes.col[2]
@@ -200,15 +216,19 @@ def rig(textures, place, spec, extras=None):
             return [p0 * (1 - u) ** 3 + p1 * 3 * u * (1 - u) ** 2 + p2 * 3 * u * u * (1 - u) + p3 * u ** 3
                     for u in (i / count for i in range(count + 1))]
 
-        def paint(fill, edge, path, width, taper, depth, close=False):
+        def paint(fill, edge, path, width, taper, depth, close=False, widths=None):
             """The limb and, just behind it, its wider ink line."""
             size = depth / own
             radii = [width * size * (1 - taper * i / (len(path) - 1)) for i in range(len(path))]
+            if widths:  # opt-in: the limb's own width along its length, [(share of the way, radius), ...]
+                radii = [size * float(np.interp(i / (len(path) - 1), *zip(*widths))) for i in range(len(path))]
             _ribbon(fill, path, radii, right, above)
             behind = [at_depth(p, depth + 0.004) for p in path]
             last = len(path) - 1
             # An arm's ink line closes up over its last stretch, so that no square end shows beside the hand.
-            rim = [INK_EDGE * size * (min(1.0, (last - i) / (last * 0.3)) if close else 1.0) for i in range(len(path))]
+            rim = [INK_EDGE * grow * size * (min(1.0, (last - i) / (last * 0.3)) if close else 1.0) for i in range(len(path))]
+            if close and spec.get("soft_shoulder"):  # opt-in: no ink across the shoulder, so the sleeve grows out of the coat
+                rim = [k * min(1.0, i / (last * 0.35)) - (0.004 if i < last * 0.1 else 0.0) for i, k in enumerate(rim)]
             _ribbon(edge, behind, [r + k for r, k in zip(radii, rim)], right, above)
 
         points = {}
@@ -217,12 +237,12 @@ def rig(textures, place, spec, extras=None):
             to = spec_.get("to", "@rest")
             if "body" in spec_:
                 x, z = spec_["body"]
-                return position + turn @ Vector((x * mirror, -0.12, z + bob))
+                return position + turn @ (Vector((x * mirror, -0.12, z + bob)) * grow)
             if isinstance(to, str) and to in points:
                 return points[to]
             if isinstance(to, str) and to.startswith("@"):
                 x, z = spec["presets"][to]
-                return position + turn @ Vector((x * mirror, -0.12, z + bob))
+                return position + turn @ (Vector((x * mirror, -0.12, z + bob)) * grow)
             if isinstance(to, str):
                 return bpy.data.objects[to].location.copy()
             return Vector(to)
@@ -266,6 +286,10 @@ def rig(textures, place, spec, extras=None):
             reach = touch - shoulder
             angle = spec_.get("angle")
             angle = math.atan2(reach.dot(above), reach.dot(right)) if angle is None else math.radians(angle)
+            if place.get("wrists") and reach.length > 1e-6:  # the hand goes on from the arm: sleeve, cuff, fingers
+                line = math.atan2(reach.dot(above), reach.dot(right))
+                off = (angle - line + math.pi) % math.tau - math.pi
+                angle = line + max(-0.45, min(0.45, off))
             along = right * math.cos(angle) + above * math.sin(angle)
             across = -right * math.sin(angle) + above * math.cos(angle)
             # The thumb is the drawing's upper side: keep it uppermost, or toward the body when upright.
@@ -277,10 +301,31 @@ def rig(textures, place, spec, extras=None):
                                         @ Matrix.Scale(size, 4))
 
             end = at_depth(wrist, layer + 0.012)
-            elbow = shoulder.lerp(end, 0.5) + (right * out * mirror + above * rise) * scale
+            elbow = shoulder.lerp(end, 0.5) + (right * out * mirror + above * rise) * scale * grow
             elbow = at_depth(elbow, layer + 0.012)
-            path = bezier(shoulder, elbow, at_depth(end - along * 0.13 * scale, layer + 0.012), end)
-            paint(arm["sleeve"], arm["sleeve_ink"], path, spec["sleeve"] * 1.18, spec["sleeve_taper"], layer + 0.012, close=True)
+            path = bezier(shoulder, elbow, at_depth(end - along * 0.13 * scale * grow, layer + 0.012), end)
+            wider = float(place.get("sleeve_wide", 1.0))
+            widths = None
+            if spec.get("shaped") and "elbow_at" in spec_:
+                # opt-in: a shaped arm, thick at the shoulder, down to the elbow and forward to the wrist
+                ex, ez = spec_["elbow_at"]
+                elbow = at_depth(shoulder + (right * ex + above * ez) * scale * grow, layer + 0.012)
+                turn_at = (elbow - (shoulder + end) * 0.125) / 0.75
+                path = bezier(shoulder, turn_at, turn_at, end)
+                widths = [(0.0, 0.082 * grow), (0.18, 0.078 * grow), (0.55, 0.062 * grow), (1.0, 0.043 * grow)]
+            paint(arm["sleeve"], arm["sleeve_ink"], path, spec["sleeve"] * 1.18 * grow * wider, spec["sleeve_taper"], layer + 0.012,
+                  close=True, widths=widths)
+            if place.get("cuffs") and not place.get("wrists"):
+                # A cuff at the wrist: a lighter band, a little wider than the sleeve, so the sleeve ends in the hand.
+                last = len(path) - 1
+                first_cuff = int(last * 0.80)
+                cuff_path = [at_depth(p, layer + 0.008) for p in path[first_cuff:]]
+                size_c = (layer + 0.008) / own
+                cuff_r = [spec["sleeve"] * 1.18 * grow * wider * (layer + 0.012) / own * (1 - spec["sleeve_taper"] * (first_cuff + i) / last) * 1.28
+                          for i in range(len(cuff_path))]
+                _ribbon(arm["cuff"], cuff_path, cuff_r, right, above)
+                _ribbon(arm["cuff_ink"], [at_depth(p, layer + 0.0095) for p in path[first_cuff:]],
+                        [r + INK_EDGE * grow * size_c for r in cuff_r], right, above)
 
         lift = [max(0.0, math.sin(step + k * math.pi)) * march * 0.05 for k in (0, 1)]
         if spec["legs"]:
@@ -291,7 +336,7 @@ def rig(textures, place, spec, extras=None):
                 knee = top.lerp(foot, 0.5) + Vector((0.02 * mirror, 0, 0))
                 depth = depth_of(world(knee))
                 path = [at_depth(p, depth) for p in bezier(world(top), world(knee), world(knee), world(foot), 24)]
-                paint(*legs[i], path, leg["width"], 0.2, depth)
+                paint(*legs[i], path, leg["width"] * grow, 0.2, depth)
                 shoes[i].location = foot + Vector((0.02 * mirror, -0.05, leg["shoe_drop"]))
                 shoes[i].scale = (mirror, 1, 1)
         else:
@@ -302,6 +347,16 @@ def rig(textures, place, spec, extras=None):
         if after:
             after({**state, "targets": targets})
 
+        gone = ["left", "right"] if place.get("no_arms") else place.get("hide_arms", [])
+        for side in gone:
+            for part in ("sleeve", "sleeve_ink", "cuff", "cuff_ink", "hand"):
+                bpy.data.objects[f"{name}_{part}_{side}"].hide_render = True
+        if place.get("no_legs"):
+            for obj in (*shoes, *[o for pair in (legs or []) for o in pair]):
+                obj.hide_render = True
+
+        if place.get("no_face"):  # opt-in: his face is out of the picture, so it is not a face to keep captions off
+            return None
         (x0, x1), (z0, z1) = spec["face_box"]
         look = Matrix.Rotation(tilt, 3, "Y")
         shift = FACINGS[facing]
