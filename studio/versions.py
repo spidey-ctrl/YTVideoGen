@@ -27,7 +27,17 @@ def _files(root: Path, name: str):
 
 def _link(source: Path, target: Path) -> None:
     target.parent.mkdir(parents=True, exist_ok=True)
-    os.link(source, target)
+    try:
+        os.link(source, target)
+    except OSError:
+        shutil.copy2(source, target)
+
+
+def _same_copy(a: Path, b: Path) -> bool:
+    if os.path.samefile(a, b):
+        return True
+    sa, sb = a.stat(), b.stat()
+    return sa.st_size == sb.st_size and sa.st_mtime_ns == sb.st_mtime_ns
 
 
 def complete(out: Path) -> bool:
@@ -51,7 +61,7 @@ def keep(out: Path, name: str) -> int:
     video = out / f"{name}.mp4"
     for number in numbers(out):
         kept = folder(out, number)
-        if all((kept / file).is_file() and os.path.samefile(kept / file, out / file)
+        if all((kept / file).is_file() and _same_copy(kept / file, out / file)
                for file in _files(out, name)):
             return number
     number = (numbers(out) or [0])[-1] + 1

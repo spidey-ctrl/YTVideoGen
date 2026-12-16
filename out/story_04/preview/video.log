@@ -1,0 +1,239 @@
+ffmpeg version 9.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers
+  built with gcc 16.2.0 (Rev6, Built by MSYS2 project)
+  configuration: --enable-gpl --enable-version3 --enable-static --disable-w32threads --disable-autodetect --enable-cairo --enable-fontconfig --enable-iconv --enable-gnutls --enable-lcms2 --enable-libxml2 --enable-gmp --enable-bzlib --enable-lzma --enable-libsnappy --enable-zlib --enable-libcurl --enable-librabbitmq --enable-librist --enable-libsrt --enable-libssh --enable-libzmq --enable-avisynth --enable-libbluray --enable-libcaca --enable-libdvdnav --enable-libdvdread --enable-sdl2 --enable-vapoursynth --enable-libaribb24 --enable-libaribcaption --enable-libdav1d --enable-libdavs2 --enable-liblcevc-dec --enable-libopenjpeg --enable-libquirc --enable-libuavs3d --enable-libxevd --enable-libzvbi --enable-libastcenc --enable-liboapv --enable-libqrencode --enable-librav1e --enable-libsvtav1 --enable-libvvenc --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxavs2 --enable-libxeve --enable-libxvid --enable-libaom --enable-libjxl --enable-libsvtjpegxs --enable-libvpx --enable-mediafoundation --enable-libass --enable-frei0r --enable-libfreetype --enable-libfribidi --enable-libharfbuzz --enable-liblensfun --enable-libopencolorio --enable-libvidstab --enable-libvmaf --enable-libzimg --enable-amf --enable-cuda-llvm --enable-cuvid --enable-dxva2 --enable-d3d11va --enable-d3d12va --enable-ffnvcodec --enable-libvpl --enable-nvdec --enable-nvenc --enable-vaapi --enable-vulkan --enable-libplacebo --enable-opencl --enable-libcdio --enable-openal --enable-libgme --enable-libmodplug --enable-libopenmpt --enable-libopencore-amrwb --enable-libmp3lame --enable-libshine --enable-libtheora --enable-libtwolame --enable-libvo-amrwbenc --enable-libcodec2 --enable-libilbc --enable-libgsm --enable-liblc3 --enable-libopencore-amrnb --enable-libopus --enable-libspeex --enable-libvorbis --enable-ladspa --enable-libbs2b --enable-libflite --enable-libmysofa --enable-librubberband --enable-libsoxr --enable-chromaprint --enable-whisper
+  libavutil      61. 19.100 / 61. 19.100
+  libavcodec     63. 24.100 / 63. 24.100
+  libavformat    63. 16.100 / 63. 16.100
+  libavdevice    63.  5.100 / 63.  5.100
+  libavfilter    12.  8.100 / 12.  8.100
+  libswscale     10.  5.100 / 10.  5.100
+  libswresample   7.  6.100 /  7.  6.100
+[mov,mp4,m4a,3gp,3g2,mj2 @ 00000187067cc0c0] Auto-inserting h264_mp4toannexb bitstream filter
+Input #0, concat, from 'shots.txt':
+  Duration: N/A, start: 0.000000, bitrate: 7414 kb/s
+  Stream #0:0(und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, unknown/bt709/iec61966-2-1, progressive), 1080x1920 [SAR 1:1 DAR 9:16], 7414 kb/s, 30 fps, 30 tbr, 15360 tbn
+    Metadata:
+      handler_name    : VideoHandler
+      encoder         : Lavc63.24.100 libx264
+[aist#1:0/pcm_s16le @ 0000018708807a40] Guessed Channel Layout: stereo
+Input #1, wav, from 'mix.wav':
+  Duration: 00:01:09.87, bitrate: 1536 kb/s
+  Stream #1:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, stereo, s16, 1536 kb/s
+[Parsed_ass_0 @ 00000187067e3f40] libass API version: 0x1705000
+[Parsed_ass_0 @ 00000187067e3f40] libass source: commit: 0.17.5-25-g21b5a54fceff49c126c201d4b51c6445287a5072
+[Parsed_ass_0 @ 00000187067e3f40] Shaper: FriBidi 1.0.18 (SIMPLE) HarfBuzz-ng 15.1.0 (COMPLEX)
+[Parsed_ass_0 @ 00000187067e3f40] Loading font file 'fonts\Poppins-ExtraBold.ttf'
+[Parsed_ass_0 @ 00000187067e3f40] Using font provider directwrite (with GDI)
+[Parsed_ass_0 @ 00000187067e3f40] Added subtitle file: 'captions.ass' (2 styles, 140 events)
+Stream mapping:
+  Stream #0:0 -> #0:0 (h264 (native) -> h264 (libx264))
+  Stream #1:0 -> #0:1 (pcm_s16le (native) -> aac (native))
+Press [q] to stop, [?] for help
+[Parsed_ass_0 @ 000001870912e100] libass API version: 0x1705000
+[Parsed_ass_0 @ 000001870912e100] libass source: commit: 0.17.5-25-g21b5a54fceff49c126c201d4b51c6445287a5072
+[Parsed_ass_0 @ 000001870912e100] Shaper: FriBidi 1.0.18 (SIMPLE) HarfBuzz-ng 15.1.0 (COMPLEX)
+[Parsed_ass_0 @ 000001870912e100] Loading font file 'fonts\Poppins-ExtraBold.ttf'
+[Parsed_ass_0 @ 000001870912e100] Using font provider directwrite (with GDI)
+[Parsed_ass_0 @ 000001870912e100] Added subtitle file: 'captions.ass' (2 styles, 140 events)
+[Parsed_ass_0 @ 000001870912e100] fontselect: (Poppins ExtraBold, 400, 0) -> Poppins-ExtraBold, 0, Poppins-ExtraBold
+[libx264 @ 0000018708900300] using SAR=1/1
+[libx264 @ 0000018708900300] using cpu capabilities: MMX2 SSE2Fast SSSE3 SSE4.2 AVX FMA3 BMI2 AVX2
+[libx264 @ 0000018708900300] profile High, level 4.0, 4:2:0, 8-bit
+[libx264 @ 0000018708900300] 264 - core 165 r3223 0480cb0 - H.264/MPEG-4 AVC codec - Copyleft 2003-2025 - http://www.videolan.org/x264.html - options: cabac=1 ref=3 deblock=1:0:0 analyse=0x3:0x113 me=hex subme=7 psy=1 psy_rd=1.00:0.00 mixed_ref=1 me_range=16 chroma_me=1 trellis=1 8x8dct=1 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=-2 threads=27 lookahead_threads=4 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=3 b_pyramid=2 b_adapt=1 b_bias=0 direct=1 weightb=1 open_gop=0 weightp=2 keyint=250 keyint_min=25 scenecut=40 intra_refresh=0 rc_lookahead=40 rc=crf mbtree=1 crf=16.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=1:1.00
+Output #0, mp4, to 'story_02.part.mp4':
+  Metadata:
+    encoder         : Lavf63.16.100
+  Stream #0:0(und): Video: h264 (avc1 / 0x31637661), yuv420p(tv, unknown/bt709/iec61966-2-1, progressive), 1080x1920 [SAR 1:1 DAR 9:16], q=2-31, 30 fps, 15360 tbn
+    Metadata:
+      encoder         : Lavc63.24.100 libx264
+      handler_name    : VideoHandler
+    Side data:
+      CPB properties: bitrate max/min/avg: 0/0/0 buffer size: 0 vbv_delay: N/A
+  Stream #0:1: Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 192 kb/s
+    Metadata:
+      encoder         : Lavc63.24.100 aac
+frame=    0 fps=0.0 q=0.0 size=       0KiB time=00:00:00.38 bitrate=   1.0kbits/s speed=0.749x elapsed=0:00:00.51    
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0000018708807c00] Auto-inserting h264_mp4toannexb bitstream filter
+frame=    1 fps=1.0 q=22.0 size=       0KiB time=00:00:00.38 bitrate=   1.0kbits/s speed=0.374x elapsed=0:00:01.02    
+frame=   19 fps= 12 q=22.0 size=     512KiB time=00:00:00.72 bitrate=5783.1kbits/s speed=0.47x elapsed=0:00:01.54    
+frame=   40 fps= 19 q=22.0 size=    1280KiB time=00:00:01.49 bitrate=7022.0kbits/s speed=0.726x elapsed=0:00:02.05    
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0000018708844f80] Auto-inserting h264_mp4toannexb bitstream filter
+frame=   56 fps= 22 q=22.0 size=    1792KiB time=00:00:02.09 bitrate=7021.9kbits/s speed=0.813x elapsed=0:00:02.57    
+frame=   72 fps= 23 q=22.0 size=    2304KiB time=00:00:02.60 bitrate=7252.1kbits/s speed=0.843x elapsed=0:00:03.08    
+frame=   90 fps= 25 q=22.0 size=    3072KiB time=00:00:03.05 bitrate=8249.4kbits/s speed=0.847x elapsed=0:00:03.60    
+frame=   98 fps= 24 q=22.0 size=    3328KiB time=00:00:03.37 bitrate=8088.4kbits/s speed=0.819x elapsed=0:00:04.11    
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0000018708844f80] Auto-inserting h264_mp4toannexb bitstream filter
+frame=  114 fps= 25 q=22.0 size=    4096KiB time=00:00:04.13 bitrate=8107.6kbits/s speed=0.893x elapsed=0:00:04.63    
+frame=  123 fps= 24 q=22.0 size=    4352KiB time=00:00:04.13 bitrate=8614.4kbits/s speed=0.804x elapsed=0:00:05.14    
+frame=  143 fps= 25 q=22.0 size=    5376KiB time=00:00:04.90 bitrate=8975.7kbits/s speed=0.867x elapsed=0:00:05.65    
+frame=  155 fps= 25 q=22.0 size=    5632KiB time=00:00:05.33 bitrate=8650.8kbits/s speed=0.864x elapsed=0:00:06.17    
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0000018708844f80] Auto-inserting h264_mp4toannexb bitstream filter
+frame=  173 fps= 26 q=22.0 size=    6144KiB time=00:00:05.84 bitrate=8610.6kbits/s speed=0.874x elapsed=0:00:06.68    
+frame=  187 fps= 26 q=22.0 size=    6656KiB time=00:00:06.35 bitrate=8576.9kbits/s speed=0.882x elapsed=0:00:07.20    
+frame=  202 fps= 26 q=22.0 size=    6912KiB time=00:00:07.04 bitrate=8043.1kbits/s speed=0.912x elapsed=0:00:07.71    
+frame=  215 fps= 26 q=22.0 size=    7424KiB time=00:00:07.46 bitrate=8145.2kbits/s speed=0.907x elapsed=0:00:08.23    
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0000018708844f80] Auto-inserting h264_mp4toannexb bitstream filter
+frame=  231 fps= 26 q=22.0 size=    7936KiB time=00:00:07.89 bitrate=8236.3kbits/s speed=0.902x elapsed=0:00:08.75    
+frame=  243 fps= 26 q=22.0 size=    8448KiB time=00:00:08.23 bitrate=8404.3kbits/s speed=0.889x elapsed=0:00:09.26    
+frame=  264 fps= 27 q=22.0 size=    9216KiB time=00:00:09.00 bitrate=8386.2kbits/s speed=0.92x elapsed=0:00:09.78    
+frame=  274 fps= 27 q=22.0 size=    9728KiB time=00:00:09.42 bitrate=8451.5kbits/s speed=0.917x elapsed=0:00:10.28    
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0000018708844f80] Auto-inserting h264_mp4toannexb bitstream filter
+frame=  289 fps= 27 q=22.0 size=   10240KiB time=00:00:09.77 bitrate=8585.5kbits/s speed=0.905x elapsed=0:00:10.79    
+frame=  302 fps= 27 q=22.0 size=   10752KiB time=00:00:10.19 bitrate=8637.6kbits/s speed=0.901x elapsed=0:00:11.31    
+frame=  322 fps= 27 q=22.0 size=   11776KiB time=00:00:10.96 bitrate=8797.7kbits/s speed=0.927x elapsed=0:00:11.82    
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0000018708844f80] Auto-inserting h264_mp4toannexb bitstream filter
+frame=  333 fps= 27 q=22.0 size=   12288KiB time=00:00:11.30 bitrate=8903.0kbits/s speed=0.916x elapsed=0:00:12.34    
+frame=  347 fps= 27 q=22.0 size=   13056KiB time=00:00:11.73 bitrate=9115.5kbits/s speed=0.912x elapsed=0:00:12.86    
+frame=  361 fps= 27 q=22.0 size=   13568KiB time=00:00:12.16 bitrate=9140.6kbits/s speed=0.909x elapsed=0:00:13.37    
+frame=  378 fps= 27 q=22.0 size=   14336KiB time=00:00:12.86 bitrate=9129.4kbits/s speed=0.926x elapsed=0:00:13.88    
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0000018708844f80] Auto-inserting h264_mp4toannexb bitstream filter
+frame=  391 fps= 27 q=22.0 size=   14848KiB time=00:00:13.26 bitrate=9166.6kbits/s speed=0.922x elapsed=0:00:14.39    
+frame=  411 fps= 28 q=22.0 size=   15360KiB time=00:00:13.80 bitrate=9116.3kbits/s speed=0.926x elapsed=0:00:14.90    
+frame=  422 fps= 27 q=22.0 size=   15872KiB time=00:00:14.12 bitrate=9206.7kbits/s speed=0.916x elapsed=0:00:15.42    
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0000018708844f80] Auto-inserting h264_mp4toannexb bitstream filter
+frame=  439 fps= 28 q=22.0 size=   16896KiB time=00:00:14.97 bitrate=9242.3kbits/s speed=0.94x elapsed=0:00:15.93    
+frame=  447 fps= 27 q=22.0 size=   17152KiB time=00:00:14.97 bitrate=9382.3kbits/s speed=0.91x elapsed=0:00:16.44    
+frame=  467 fps= 28 q=22.0 size=   18176KiB time=00:00:15.82 bitrate=9406.5kbits/s speed=0.933x elapsed=0:00:16.96    
+frame=  483 fps= 28 q=22.0 size=   18688KiB time=00:00:16.25 bitrate=9417.6kbits/s speed=0.93x elapsed=0:00:17.48    
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0000018708844f80] Auto-inserting h264_mp4toannexb bitstream filter
+frame=  499 fps= 28 q=22.0 size=   19200KiB time=00:00:16.93 bitrate=9285.7kbits/s speed=0.942x elapsed=0:00:17.99    
+frame=  517 fps= 28 q=22.0 size=   19712KiB time=00:00:17.36 bitrate=9299.0kbits/s speed=0.938x elapsed=0:00:18.50    
+frame=  527 fps= 28 q=22.0 size=   20224KiB time=00:00:17.70 bitrate=9356.7kbits/s speed=0.931x elapsed=0:00:19.02    
+frame=  547 fps= 28 q=22.0 size=   20992KiB time=00:00:18.47 bitrate=9308.3kbits/s speed=0.946x elapsed=0:00:19.53    
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0000018708844f80] Auto-inserting h264_mp4toannexb bitstream filter
+frame=  561 fps= 28 q=22.0 size=   21504KiB time=00:00:18.98 bitrate=9278.2kbits/s speed=0.947x elapsed=0:00:20.05    
+frame=  573 fps= 28 q=22.0 size=   21760KiB time=00:00:19.41 bitrate=9182.3kbits/s speed=0.944x elapsed=0:00:20.56    
+frame=  589 fps= 28 q=22.0 size=   22272KiB time=00:00:19.75 bitrate=9235.9kbits/s speed=0.937x elapsed=0:00:21.08    
+frame=  609 fps= 28 q=22.0 size=   23296KiB time=00:00:20.52 bitrate=9299.0kbits/s speed=0.951x elapsed=0:00:21.58    
+frame=  619 fps= 28 q=22.0 size=   23808KiB time=00:00:20.86 bitrate=9347.9kbits/s speed=0.944x elapsed=0:00:22.09    
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0000018708844f80] Auto-inserting h264_mp4toannexb bitstream filter
+frame=  633 fps= 28 q=22.0 size=   24320KiB time=00:00:21.20 bitrate=9395.3kbits/s speed=0.938x elapsed=0:00:22.61    
+frame=  655 fps= 28 q=22.0 size=   25088KiB time=00:00:22.05 bitrate=9317.0kbits/s speed=0.954x elapsed=0:00:23.11    
+frame=  670 fps= 28 q=22.0 size=   25600KiB time=00:00:22.40 bitrate=9362.3kbits/s speed=0.948x elapsed=0:00:23.62    
+frame=  683 fps= 28 q=22.0 size=   26112KiB time=00:00:22.82 bitrate=9371.1kbits/s speed=0.946x elapsed=0:00:24.14    
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0000018708844f80] Auto-inserting h264_mp4toannexb bitstream filter
+frame=  699 fps= 28 q=22.0 size=   27136KiB time=00:00:23.59 bitrate=9421.6kbits/s speed=0.957x elapsed=0:00:24.65    
+frame=  719 fps= 29 q=22.0 size=   27904KiB time=00:00:24.19 bitrate=9449.0kbits/s speed=0.961x elapsed=0:00:25.17    
+frame=  737 fps= 29 q=22.0 size=   28416KiB time=00:00:24.70 bitrate=9422.9kbits/s speed=0.962x elapsed=0:00:25.69    
+frame=  747 fps= 29 q=22.0 size=   28928KiB time=00:00:25.13 bitrate=9429.9kbits/s speed=0.959x elapsed=0:00:26.20    
+frame=  762 fps= 29 q=22.0 size=   29440KiB time=00:00:25.47 bitrate=9468.2kbits/s speed=0.953x elapsed=0:00:26.71    
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0000018708844f80] Auto-inserting h264_mp4toannexb bitstream filter
+frame=  774 fps= 28 q=22.0 size=   29696KiB time=00:00:25.89 bitrate=9393.1kbits/s speed=0.951x elapsed=0:00:27.23    
+frame=  790 fps= 28 q=22.0 size=   30464KiB time=00:00:26.66 bitrate=9358.6kbits/s speed=0.961x elapsed=0:00:27.74    
+frame=  798 fps= 28 q=22.0 size=   30976KiB time=00:00:26.66 bitrate=9515.8kbits/s speed=0.944x elapsed=0:00:28.26    
+frame=  811 fps= 28 q=22.0 size=   32000KiB time=00:00:27.09 bitrate=9675.6kbits/s speed=0.942x elapsed=0:00:28.77    
+frame=  824 fps= 28 q=22.0 size=   32512KiB time=00:00:27.52 bitrate=9678.0kbits/s speed=0.94x elapsed=0:00:29.28    
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0000018708844f80] Auto-inserting h264_mp4toannexb bitstream filter
+frame=  837 fps= 28 q=22.0 size=   33280KiB time=00:00:28.05 bitrate=9718.3kbits/s speed=0.942x elapsed=0:00:29.79    
+frame=  853 fps= 28 q=22.0 size=   33792KiB time=00:00:28.62 bitrate=9669.3kbits/s speed=0.945x elapsed=0:00:30.29    
+frame=  868 fps= 28 q=22.0 size=   34304KiB time=00:00:28.97 bitrate=9700.1kbits/s speed=0.94x elapsed=0:00:30.81    
+frame=  885 fps= 28 q=22.0 size=   34816KiB time=00:00:29.65 bitrate=9618.2kbits/s speed=0.947x elapsed=0:00:31.32    
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0000018708844f80] Auto-inserting h264_mp4toannexb bitstream filter
+frame=  899 fps= 28 q=22.0 size=   35328KiB time=00:00:30.16 bitrate=9594.0kbits/s speed=0.947x elapsed=0:00:31.84    
+frame=  916 fps= 28 q=22.0 size=   35840KiB time=00:00:30.76 bitrate=9544.1kbits/s speed=0.951x elapsed=0:00:32.35    
+frame=  932 fps= 28 q=22.0 size=   36352KiB time=00:00:31.36 bitrate=9496.0kbits/s speed=0.954x elapsed=0:00:32.87    
+frame=  943 fps= 28 q=22.0 size=   36608KiB time=00:00:31.70 bitrate=9460.0kbits/s speed=0.95x elapsed=0:00:33.38    
+frame=  954 fps= 28 q=22.0 size=   37120KiB time=00:00:32.12 bitrate=9464.9kbits/s speed=0.948x elapsed=0:00:33.88    
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0000018708844f80] Auto-inserting h264_mp4toannexb bitstream filter
+frame=  973 fps= 28 q=22.0 size=   37632KiB time=00:00:32.55 bitrate=9469.7kbits/s speed=0.946x elapsed=0:00:34.40    
+frame=  989 fps= 28 q=22.0 size=   38144KiB time=00:00:33.15 bitrate=9425.6kbits/s speed=0.95x elapsed=0:00:34.90    
+frame= 1004 fps= 28 q=22.0 size=   38656KiB time=00:00:33.66 bitrate=9406.8kbits/s speed=0.95x elapsed=0:00:35.42    
+frame= 1022 fps= 28 q=22.0 size=   39424KiB time=00:00:34.34 bitrate=9403.0kbits/s speed=0.956x elapsed=0:00:35.93    
+frame= 1029 fps= 28 q=22.0 size=   39680KiB time=00:00:34.43 bitrate=9440.6kbits/s speed=0.945x elapsed=0:00:36.43    
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0000018708844f80] Auto-inserting h264_mp4toannexb bitstream filter
+frame= 1051 fps= 28 q=22.0 size=   40192KiB time=00:00:35.28 bitrate=9331.2kbits/s speed=0.955x elapsed=0:00:36.94    
+frame= 1070 fps= 29 q=22.0 size=   40704KiB time=00:00:35.71 bitrate=9337.1kbits/s speed=0.953x elapsed=0:00:37.46    
+frame= 1083 fps= 29 q=22.0 size=   41216KiB time=00:00:36.48 bitrate=9255.5kbits/s speed=0.961x elapsed=0:00:37.96    
+frame= 1097 fps= 29 q=22.0 size=   41728KiB time=00:00:36.86 bitrate=9272.9kbits/s speed=0.958x elapsed=0:00:38.48    
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0000018708844f80] Auto-inserting h264_mp4toannexb bitstream filter
+frame= 1109 fps= 28 q=22.0 size=   41984KiB time=00:00:37.33 bitrate=9212.5kbits/s speed=0.957x elapsed=0:00:38.99    
+frame= 1129 fps= 29 q=22.0 size=   42752KiB time=00:00:37.84 bitrate=9254.1kbits/s speed=0.958x elapsed=0:00:39.50    
+frame= 1145 fps= 29 q=22.0 size=   43264KiB time=00:00:38.27 bitrate=9260.5kbits/s speed=0.956x elapsed=0:00:40.02    
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0000018708844f80] Auto-inserting h264_mp4toannexb bitstream filter
+frame= 1160 fps= 29 q=22.0 size=   44032KiB time=00:00:38.86 bitrate=9280.1kbits/s speed=0.959x elapsed=0:00:40.54    
+frame= 1174 fps= 29 q=22.0 size=   44288KiB time=00:00:39.42 bitrate=9202.7kbits/s speed=0.96x elapsed=0:00:41.05    
+frame= 1196 fps= 29 q=22.0 size=   45056KiB time=00:00:39.91 bitrate=9247.2kbits/s speed=0.96x elapsed=0:00:41.56    
+frame= 1210 fps= 29 q=22.0 size=   45568KiB time=00:00:40.66 bitrate=9180.6kbits/s speed=0.966x elapsed=0:00:42.08    
+frame= 1223 fps= 29 q=22.0 size=   45824KiB time=00:00:41.00 bitrate=9155.3kbits/s speed=0.963x elapsed=0:00:42.59    
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0000018708844f80] Auto-inserting h264_mp4toannexb bitstream filter
+frame= 1243 fps= 29 q=22.0 size=   46592KiB time=00:00:41.68 bitrate=9156.3kbits/s speed=0.967x elapsed=0:00:43.11    
+frame= 1250 fps= 29 q=22.0 size=   46848KiB time=00:00:41.85 bitrate=9169.0kbits/s speed=0.959x elapsed=0:00:43.62    
+frame= 1271 fps= 29 q=22.0 size=   47616KiB time=00:00:42.53 bitrate=9169.8kbits/s speed=0.964x elapsed=0:00:44.14    
+frame= 1283 fps= 29 q=22.0 size=   47872KiB time=00:00:42.96 bitrate=9127.5kbits/s speed=0.962x elapsed=0:00:44.65    
+frame= 1298 fps= 29 q=22.0 size=   48384KiB time=00:00:43.30 bitrate=9152.5kbits/s speed=0.959x elapsed=0:00:45.15    
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0000018708844f80] Auto-inserting h264_mp4toannexb bitstream filter
+frame= 1319 fps= 29 q=22.0 size=   49152KiB time=00:00:44.16 bitrate=9118.1kbits/s speed=0.967x elapsed=0:00:45.65    
+frame= 1336 fps= 29 q=22.0 size=   49664KiB time=00:00:44.84 bitrate=9072.8kbits/s speed=0.971x elapsed=0:00:46.16    
+frame= 1349 fps= 29 q=22.0 size=   50176KiB time=00:00:45.20 bitrate=9092.8kbits/s speed=0.968x elapsed=0:00:46.67    
+frame= 1366 fps= 29 q=22.0 size=   50688KiB time=00:00:45.69 bitrate=9086.9kbits/s speed=0.968x elapsed=0:00:47.19    
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0000018708844f80] Auto-inserting h264_mp4toannexb bitstream filter
+frame= 1388 fps= 29 q=22.0 size=   51456KiB time=00:00:46.54 bitrate=9055.5kbits/s speed=0.976x elapsed=0:00:47.69    
+frame= 1417 fps= 29 q=22.0 size=   51968KiB time=00:00:47.40 bitrate=8981.0kbits/s speed=0.983x elapsed=0:00:48.21    
+frame= 1443 fps= 30 q=22.0 size=   52480KiB time=00:00:48.17 bitrate=8924.9kbits/s speed=0.989x elapsed=0:00:48.72    
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0000018708844f80] Auto-inserting h264_mp4toannexb bitstream filter
+frame= 1465 fps= 30 q=22.0 size=   52736KiB time=00:00:49.02 bitrate=8812.3kbits/s speed=0.996x elapsed=0:00:49.23    
+frame= 1493 fps= 30 q=22.0 size=   53248KiB time=00:00:50.13 bitrate=8701.0kbits/s speed=1.01x elapsed=0:00:49.75    
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0000018708844f80] Auto-inserting h264_mp4toannexb bitstream filter
+frame= 1516 fps= 30 q=22.0 size=   53504KiB time=00:00:50.64 bitrate=8654.4kbits/s speed=1.01x elapsed=0:00:50.26    
+frame= 1543 fps= 30 q=22.0 size=   53760KiB time=00:00:51.66 bitrate=8523.5kbits/s speed=1.02x elapsed=0:00:50.77    
+frame= 1554 fps= 30 q=22.0 size=   54016KiB time=00:00:52.18 bitrate=8480.0kbits/s speed=1.02x elapsed=0:00:51.29    
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0000018708844f80] Auto-inserting h264_mp4toannexb bitstream filter
+frame= 1576 fps= 30 q=22.0 size=   54528KiB time=00:00:52.60 bitrate=8491.0kbits/s speed=1.02x elapsed=0:00:51.79    
+frame= 1603 fps= 31 q=22.0 size=   55040KiB time=00:00:53.48 bitrate=8430.5kbits/s speed=1.02x elapsed=0:00:52.31    
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0000018708844f80] Auto-inserting h264_mp4toannexb bitstream filter
+frame= 1637 fps= 31 q=22.0 size=   55296KiB time=00:00:54.72 bitrate=8278.2kbits/s speed=1.04x elapsed=0:00:52.82    
+frame= 1657 fps= 31 q=22.0 size=   55552KiB time=00:00:55.33 bitrate=8223.6kbits/s speed=1.04x elapsed=0:00:53.34    
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0000018708844f80] Auto-inserting h264_mp4toannexb bitstream filter
+frame= 1683 fps= 31 q=22.0 size=   55808KiB time=00:00:56.14 bitrate=8142.2kbits/s speed=1.04x elapsed=0:00:53.85    
+frame= 1711 fps= 31 q=22.0 size=   56320KiB time=00:00:57.25 bitrate=8057.7kbits/s speed=1.05x elapsed=0:00:54.36    
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0000018708844f80] Auto-inserting h264_mp4toannexb bitstream filter
+frame= 1737 fps= 32 q=22.0 size=   56576KiB time=00:00:58.15 bitrate=7969.6kbits/s speed=1.06x elapsed=0:00:54.87    
+frame= 1752 fps= 32 q=22.0 size=   56832KiB time=00:00:58.49 bitrate=7959.0kbits/s speed=1.06x elapsed=0:00:55.38    
+frame= 1772 fps= 32 q=22.0 size=   57344KiB time=00:00:59.26 bitrate=7926.6kbits/s speed=1.06x elapsed=0:00:55.88    
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0000018708844f80] Auto-inserting h264_mp4toannexb bitstream filter
+frame= 1788 fps= 32 q=22.0 size=   57344KiB time=00:00:59.86 bitrate=7847.5kbits/s speed=1.06x elapsed=0:00:56.39    
+frame= 1803 fps= 32 q=22.0 size=   57600KiB time=00:01:00.37 bitrate=7815.7kbits/s speed=1.06x elapsed=0:00:56.89    
+frame= 1816 fps= 32 q=22.0 size=   57856KiB time=00:01:00.80 bitrate=7795.3kbits/s speed=1.06x elapsed=0:00:57.40    
+frame= 1827 fps= 32 q=22.0 size=   58112KiB time=00:01:01.22 bitrate=7775.3kbits/s speed=1.06x elapsed=0:00:57.90    
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0000018708844f80] Auto-inserting h264_mp4toannexb bitstream filter
+frame= 1841 fps= 32 q=22.0 size=   58880KiB time=00:01:01.56 bitrate=7834.4kbits/s speed=1.05x elapsed=0:00:58.41    
+frame= 1850 fps= 31 q=22.0 size=   59136KiB time=00:01:01.99 bitrate=7814.3kbits/s speed=1.05x elapsed=0:00:58.92    
+frame= 1860 fps= 31 q=22.0 size=   59648KiB time=00:01:02.08 bitrate=7871.1kbits/s speed=1.04x elapsed=0:00:59.44    
+frame= 1880 fps= 31 q=22.0 size=   60416KiB time=00:01:02.76 bitrate=7885.7kbits/s speed=1.05x elapsed=0:00:59.95    
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0000018708844f80] Auto-inserting h264_mp4toannexb bitstream filter
+frame= 1896 fps= 31 q=22.0 size=   61184KiB time=00:01:03.50 bitrate=7892.1kbits/s speed=1.05x elapsed=0:01:00.47    
+frame= 1902 fps= 31 q=22.0 size=   61440KiB time=00:01:03.53 bitrate=7922.4kbits/s speed=1.04x elapsed=0:01:00.98    
+frame= 1924 fps= 31 q=22.0 size=   61952KiB time=00:01:04.29 bitrate=7893.0kbits/s speed=1.05x elapsed=0:01:01.49    
+frame= 1943 fps= 31 q=22.0 size=   62720KiB time=00:01:05.06 bitrate=7896.6kbits/s speed=1.05x elapsed=0:01:02.01    
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0000018708844f80] Auto-inserting h264_mp4toannexb bitstream filter
+frame= 1957 fps= 31 q=22.0 size=   63232KiB time=00:01:05.49 bitrate=7909.2kbits/s speed=1.05x elapsed=0:01:02.51    
+frame= 1977 fps= 31 q=22.0 size=   64000KiB time=00:01:06.17 bitrate=7922.6kbits/s speed=1.05x elapsed=0:01:03.01    
+frame= 1989 fps= 31 q=22.0 size=   64512KiB time=00:01:06.60 bitrate=7934.9kbits/s speed=1.05x elapsed=0:01:03.53    
+frame= 2005 fps= 31 q=22.0 size=   65024KiB time=00:01:07.02 bitrate=7946.9kbits/s speed=1.05x elapsed=0:01:04.04    
+frame= 2019 fps= 31 q=22.0 size=   65280KiB time=00:01:07.37 bitrate=7937.8kbits/s speed=1.04x elapsed=0:01:04.55    
+frame= 2025 fps= 31 q=22.0 size=   65536KiB time=00:01:08.07 bitrate=7886.5kbits/s speed=1.05x elapsed=0:01:05.07    
+frame= 2053 fps= 31 q=22.0 size=   66816KiB time=N/A bitrate=N/A speed=N/A elapsed=0:01:05.58    
+frame= 2058 fps= 31 q=22.0 size=   66816KiB time=N/A bitrate=N/A speed=N/A elapsed=0:01:06.10    
+frame= 2081 fps= 31 q=-1.0 size=   67584KiB time=N/A bitrate=N/A speed=N/A elapsed=0:01:06.61    
+[mp4 @ 0000018708e31980] Starting second pass: moving the moov atom to the beginning of the file
+[out#0/mp4 @ 0000018708802780] video:66630KiB audio:1629KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.111618%
+frame= 2096 fps= 31 q=-1.0 Lsize=   68335KiB time=00:01:09.86 bitrate=8012.4kbits/s speed=1.04x elapsed=0:01:06.96    
+[libx264 @ 0000018708900300] frame I:29    Avg QP:11.55  size:163423
+[libx264 @ 0000018708900300] frame P:637   Avg QP:15.50  size: 57236
+[libx264 @ 0000018708900300] frame B:1430  Avg QP:19.46  size: 18902
+[libx264 @ 0000018708900300] consecutive B-frames:  4.4% 12.9%  3.1% 79.6%
+[libx264 @ 0000018708900300] mb I  I16..4: 11.5% 70.7% 17.8%
+[libx264 @ 0000018708900300] mb P  I16..4:  3.6% 15.2%  3.0%  P16..4: 31.6% 18.0%  7.1%  0.0%  0.0%    skip:21.5%
+[libx264 @ 0000018708900300] mb B  I16..4:  0.6%  0.9%  0.1%  B16..8: 37.8%  9.6%  1.5%  direct: 4.1%  skip:45.4%  L0:43.4% L1:43.7% BI:12.9%
+[libx264 @ 0000018708900300] 8x8 transform intra:67.9% inter:78.2%
+[libx264 @ 0000018708900300] coded y,uvDC,uvAC intra: 61.5% 64.4% 43.0% inter: 18.2% 18.2% 2.3%
+[libx264 @ 0000018708900300] i16 v,h,dc,p: 36% 41%  9% 14%
+[libx264 @ 0000018708900300] i8 v,h,dc,ddl,ddr,vr,hd,vl,hu: 22% 32% 22%  3%  4%  4%  5%  3%  5%
+[libx264 @ 0000018708900300] i4 v,h,dc,ddl,ddr,vr,hd,vl,hu: 28% 37% 12%  3%  6%  4%  5%  2%  2%
+[libx264 @ 0000018708900300] i8c dc,h,v,p: 39% 35% 21%  5%
+[libx264 @ 0000018708900300] Weighted P-Frames: Y:1.6% UV:1.1%
+[libx264 @ 0000018708900300] ref P L0: 60.8% 14.3% 17.2%  7.6%  0.1%
+[libx264 @ 0000018708900300] ref B L0: 85.6% 12.0%  2.4%
+[libx264 @ 0000018708900300] ref B L1: 94.8%  5.2%
+[libx264 @ 0000018708900300] kb/s:7812.38
+[aac @ 0000018708a21a80] Qavg: 0.190  Tr: 18.0%  TNS(L): 22.3%  TNS(S): 2.0%  M/S: 77.0%  I/S: 17.5%  PNS: 0.0%

@@ -1,0 +1,83 @@
+test_a_placed_asset_is_drawn_rendered_and_kept_clear_of_captions (tests.test_staged.Staged.test_a_placed_asset_is_drawn_rendered_and_kept_clear_of_captions) ... FAIL
+test_one_frame_of_a_shot_can_be_rendered_as_a_still (tests.test_staged.Staged.test_one_frame_of_a_shot_can_be_rendered_as_a_still) ... ok
+test_the_speaker_of_a_dialogue_line_has_to_be_placed (tests.test_staged.Staged.test_the_speaker_of_a_dialogue_line_has_to_be_placed) ... ok
+
+======================================================================
+FAIL: test_a_placed_asset_is_drawn_rendered_and_kept_clear_of_captions (tests.test_staged.Staged.test_a_placed_asset_is_drawn_rendered_and_kept_clear_of_captions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Pavan\Documents\anti meth\YTVideoGen\tests\test_staged.py", line 83, in test_a_placed_asset_is_drawn_rendered_and_kept_clear_of_captions
+    self.assertEqual(made.returncode, 0, made.stdout + made.stderr)
+AssertionError: 1 != 0 : Will remake:
+  line n1: its audio
+  line d1: its audio
+  Shot s01: timed once the new lines are spoken
+  Shot s02: timed once the new lines are spoken
+  captions: new lines
+  video: new lines
+If the new audio puts the pace outside 3.3-3.7 words per second, every line is spoken again and more Shots may be remade.
+4.11 words per second: speaking every line again at a corrected speed
+3.73 words per second: speaking every line again at a corrected speed
+Rendering s01: 70 of 70 frames
+Rendering s01: 47 of 70 frames
+Rendering s01: 47 of 70 frames
+FAIL shots: s01 did not render in 3 tries; see C:\Users\Pavan\AppData\Local\Temp\tmpkitzg_gk\out\shots\s01\render.log
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+C:\Users\Pavan\Documents\anti meth\YTVideoGen\.venv\Lib\site-packages\torch\nn\modules\rnn.py:1012: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+  super().__init__("LSTM", *args, **kwargs)
+C:\Users\Pavan\Documents\anti meth\YTVideoGen\.venv\Lib\site-packages\torch\nn\utils\weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+C:\Users\Pavan\Documents\anti meth\YTVideoGen\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+al\Temp\tmpkitzg_gk\out\shots\s01\partial.png'
+00:22.125  render           | Saved: 'C:\Users\Pavan\AppData\Local\Temp\tmpkitzg_gk\out\shots\s01\partial.png'
+00:23.078  render           | Saved: 'C:\Users\Pavan\AppData\Local\Temp\tmpkitzg_gk\out\shots\s01\partial.png'
+00:23.906  render           | Saved: 'C:\Users\Pavan\AppData\Local\Temp\tmpkitzg_gk\out\shots\s01\partial.png'
+00:24.984  render           | Saved: 'C:\Users\Pavan\AppData\Local\Temp\tmpkitzg_gk\out\shots\s01\partial.png'
+00:25.781  render           | Saved: 'C:\Users\Pavan\AppData\Local\Temp\tmpkitzg_gk\out\shots\s01\partial.png'
+00:26.891  render           | Saved: 'C:\Users\Pavan\AppData\Local\Temp\tmpkitzg_gk\out\shots\s01\partial.png'
+00:28.156  render           | Saved: 'C:\Users\Pavan\AppData\Local\Temp\tmpkitzg_gk\out\shots\s01\partial.png'
+00:28.906  render           | Saved: 'C:\Users\Pavan\AppData\Local\Temp\tmpkitzg_gk\out\shots\s01\partial.png'
+00:29.719  render           | Saved: 'C:\Users\Pavan\AppData\Local\Temp\tmpkitzg_gk\out\shots\s01\partial.png'
+00:30.281  render           | Saved: 'C:\Users\Pavan\AppData\Local\Temp\tmpkitzg_gk\out\shots\s01\partial.png'
+00:30.938  render           | Saved: 'C:\Users\Pavan\AppData\Local\Temp\tmpkitzg_gk\out\shots\s01\partial.png'
+00:31.641  render           | Saved: 'C:\Users\Pavan\AppData\Local\Temp\tmpkitzg_gk\out\shots\s01\partial.png'
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+Writing: C:\Users\Pavan\AppData\Local\Temp\blender.crash.txt
+
+Error   : EXCEPTION_ACCESS_VIOLATION
+Address : 0x00007FF66C47A8C0
+Module  : blender.exe
+Thread  : 000093e8
+
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+Writing: C:\Users\Pavan\AppData\Local\Temp\blender.crash.txt
+
+Error   : EXCEPTION_ACCESS_VIOLATION
+Address : 0x00007FF66C47AA90
+Module  : blender.exe
+Thread  : 00005834
+Error loading symbols C:\Program Files\Blender Foundation\Blender 5.3\blender.pdb
+	error:0x00000002
+	size = 96628736
+	base=0x00007FF66B480000
+
+00:13.984  render           | Saved: 'C:\Users\Pavan\AppData\Local\Temp\tmpkitzg_gk\out\shots\s01\partial.png'
+00:15.781  render           | Saved: 'C:\Users\Pavan\AppData\Local\Temp\tmpkitzg_gk\out\shots\s01\partial.png'
+00:18.281  render           | Saved: 'C:\Users\Pavan\AppData\Local\Temp\tmpkitzg_gk\out\shots\s01\partial.png'
+00:19.359  render           | Saved: 'C:\Users\Pavan\AppData\Local\Temp\tmpkitzg_gk\out\shots\s01\partial.png'
+00:20.359  render           | Saved: 'C:\Users\Pavan\AppData\Local\Temp\tmpkitzg_gk\out\shots\s01\partial.png'
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+Writing: C:\Users\Pavan\AppData\Local\Temp\blender.crash.txt
+
+Error   : EXCEPTION_ACCESS_VIOLATION
+Address : 0x00007FF66C47A8C0
+Module  : blender.exe
+Thread  : 0000623c
+
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 559.961s
+
+FAILED (failures=1)

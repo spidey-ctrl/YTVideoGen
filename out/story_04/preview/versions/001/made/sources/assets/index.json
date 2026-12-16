@@ -1,0 +1,354 @@
+{
+  "assets": [
+    {
+      "id": "fort_courtyard",
+      "kind": "set",
+      "source": "studio/blender/fort_courtyard.py",
+      "description": "Stone fort courtyard with arch gate, watchtower, crane banner, grass, hand cart and sky",
+      "uses": [
+        "valley"
+      ],
+      "textures": [
+        "gate_view.png",
+        "banner.png",
+        "wood_dark.png"
+      ]
+    },
+    {
+      "id": "valley",
+      "kind": "set",
+      "source": "studio/blender/valley.py",
+      "description": "Valley beyond the fort wall with fields, road, trees, mountains, a marching army and dust",
+      "textures": [
+        "soldier_*.png",
+        "commander.png",
+        "tree_*.png",
+        "mountains.png",
+        "hills.png",
+        "dust.png"
+      ]
+    },
+    {
+      "id": "craftsman",
+      "kind": "character",
+      "source": "studio/blender/craftsman.py",
+      "description": "Drawn puppet in a teal tunic with five expressions, side and front faces, posable limbs",
+      "textures": [
+        "head_*.png",
+        "torso.png",
+        "shadow.png"
+      ]
+    },
+    {
+      "id": "drill_board",
+      "kind": "prop",
+      "source": "studio/blender/drill_board.py",
+      "description": "Perforated board on a stand with a turning hand brace and wood chips",
+      "textures": [
+        "wood.png",
+        "board_face.png",
+        "spark.png"
+      ]
+    },
+    {
+      "id": "magdeburg_field",
+      "kind": "set",
+      "source": "studio/blender/magdeburg_field.py",
+      "draw": "studio/drawings/magdeburg_field.py",
+      "textures": [
+        "magdeburg_field_*.png"
+      ],
+      "description": "Open field outside 1650s Magdeburg: trodden earth and grass, town wall and towers, gabled houses, cathedral spires, trees, hills, flag, clouds, motes; optional wooden trestle for the ball and dust puffs"
+    },
+    {
+      "id": "otto",
+      "kind": "character",
+      "source": "studio/blender/otto.py",
+      "draw": "studio/drawings/otto.py",
+      "textures": [
+        "otto_*.png"
+      ],
+      "description": "Otto, mayor of Magdeburg: drawn puppet with plumed hat, dark coat, white collar and chain; ten expressions, front/right/left faces, posable arms with grip, cup, point, open and fist hands"
+    },
+    {
+      "id": "copper_hemispheres",
+      "kind": "prop",
+      "source": "studio/blender/copper_hemispheres.py",
+      "draw": "studio/drawings/copper_hemispheres.py",
+      "textures": [
+        "copper_hemispheres_*.png"
+      ],
+      "description": "Hero Object: two copper hemispheres, 50 cm across, joined at one thin seam, with pull rings and valve tap (or bare); apart, joined, cracked, sealed with leather, cut-away or slung on ropes"
+    },
+    {
+      "id": "scholar",
+      "kind": "character",
+      "source": "studio/blender/scholar.py",
+      "draw": "studio/drawings/scholar.py",
+      "textures": [
+        "scholar_*.png"
+      ],
+      "description": "Scholar: older drawn puppet, long black gown to the ground, white ruff, skull cap, round spectacles, thick book (held, opened, shut, dropped); six expressions plus blink, talking mouths, posable arms and hands. Also holds the puppet rig the child uses."
+    },
+    {
+      "id": "child",
+      "kind": "character",
+      "source": "studio/blender/child.py",
+      "draw": "studio/drawings/child.py",
+      "uses": [
+        "scholar"
+      ],
+      "textures": [
+        "child_*.png"
+      ],
+      "description": "Child: small drawn puppet in a 17th-century red dress, apron and linen cap, long loose hair that swaps to a blown card, cap that comes off, four expressions plus blink, talking mouths, posable arms and hands."
+    },
+    {
+      "id": "workshop_parts",
+      "kind": "library",
+      "source": "studio/blender/workshop_parts.py",
+      "description": "Shared helpers of the workshop assets: lit painted materials, upright turned solids (whole or cut away), inked boxes and tubes"
+    },
+    {
+      "id": "air_marks",
+      "kind": "effect",
+      "source": "studio/blender/air_marks.py",
+      "draw": "studio/drawings/air_marks.py",
+      "textures": [
+        "air_marks_*.png"
+      ],
+      "uses": [
+        "workshop_parts"
+      ],
+      "description": "Flat drawn pale-blue air and water marks: wisps, dots, streams of dots, push arrows, drops and bubbles; keyframed cards that face the camera, usable inside the cut-away ball and pump and round characters"
+    },
+    {
+      "id": "vacuum_pump",
+      "kind": "prop",
+      "source": "studio/blender/vacuum_pump.py",
+      "draw": "studio/drawings/vacuum_pump.py",
+      "textures": [
+        "vacuum_pump_*.png"
+      ],
+      "uses": [
+        "workshop_parts"
+      ],
+      "description": "Otto's air pump: brass cylinder cut away to show the piston, two leather flap valves in cut-away side pipes, wooden stand, lever that rocks with the stroke, hose to the ball"
+    },
+    {
+      "id": "water_barrel",
+      "kind": "prop",
+      "source": "studio/blender/water_barrel.py",
+      "draw": "studio/drawings/water_barrel.py",
+      "textures": [
+        "water_barrel_*.png"
+      ],
+      "uses": [
+        "workshop_parts"
+      ],
+      "description": "Wooden water barrel with iron hoops, a brass hand pump and spout that pours on each downstroke, and a framed cut-away window showing the cracked wall and the water inside"
+    },
+    {
+      "id": "otto_workshop",
+      "kind": "set",
+      "source": "studio/blender/otto_workshop.py",
+      "draw": "studio/drawings/otto_workshop.py",
+      "textures": [
+        "otto_workshop_*.png"
+      ],
+      "uses": [
+        "workshop_parts"
+      ],
+      "description": "Otto's workshop: plank floor, plastered timber walls, window with light shaft, shelves of jars and books, chart, rug, crates, workbench with glass flask, drawing sheet and compass, knotted cord, candle and wax pot, bucket"
+    },
+    {
+      "id": "horse",
+      "kind": "character",
+      "source": "studio/blender/horse.py",
+      "draw": "studio/drawings/horse.py",
+      "textures": [
+        "horse_*.png"
+      ],
+      "description": "Draught horse: drawn puppet with jointed legs, leather collar, trace strap and rope, in bay, chestnut and grey coats; side and rear views; stand, walk, strain, stamp, skid, toss, tired; hoof dust; one entry can place a whole team of eight with a rope to the ball"
+    },
+    {
+      "id": "safety_hood",
+      "kind": "prop",
+      "source": "studio/blender/safety_hood.py",
+      "draw": "studio/drawings/safety_hood.py",
+      "textures": [
+        "safety_hood_*.png"
+      ],
+      "uses": [
+        "workshop_parts"
+      ],
+      "description": "Garrett Morgan two-tubed canvas safety hood: olive-canvas dome with brass rivets, arched brass-framed clear mica viewport, long corrugated side intake tubes joining at a Y-junction into a flared sponge cup (dry/wet), cutaway cross-section with top buoyant check-valve ball, carried or face-following worn mode"
+    },
+    {
+      "id": "smoke_gas",
+      "kind": "effect",
+      "source": "studio/blender/smoke_gas.py",
+      "draw": "studio/drawings/smoke_gas.py",
+      "textures": [
+        "smoke_gas_*.png"
+      ],
+      "description": "Drawn 2.5D atmosphere effect cards: heavy billowing charcoal-brown smoke plumes, swirling yellow-grey natural gas wisps, dark soot/dust flecks, streams anchored to empties or paths, and orange-gold spark/explosion flash cards"
+    },
+    {
+      "id": "morgan_workshop",
+      "kind": "set",
+      "source": "studio/blender/morgan_workshop.py",
+      "draw": "studio/drawings/morgan_workshop.py",
+      "textures": [
+        "morgan_workshop_*.png"
+      ],
+      "uses": [
+        "workshop_parts"
+      ],
+      "description": "Garrett Morgan 1914 tailoring/invention workshop: plank floor, plastered timber walls, arched sunlight window and beam, tailoring table with folded canvas and shears, workbench with hood sketches/tubes/sponges/tools, brass sewing machine, oil lamp, canvas bolts, schematic wall chart, patent sheet"
+    },
+    {
+      "id": "demo_ground",
+      "kind": "set",
+      "source": "studio/blender/demo_ground.py",
+      "draw": "studio/drawings/demo_ground.py",
+      "textures": [
+        "demo_ground_*.png"
+      ],
+      "uses": [
+        "workshop_parts"
+      ],
+      "description": "1914 fairground booth and enclosed heavy-smoke demonstration tent interior: trampled dirt ground, striped sales booth with folding wooden table and demo kettle, canvas tent walls/ridge pole, glowing tar-and-sulfur brazier, background fairground halls and trees"
+    },
+    {
+      "id": "tunnel_lake_erie",
+      "kind": "set",
+      "source": "studio/blender/tunnel_lake_erie.py",
+      "draw": "studio/drawings/tunnel_lake_erie.py",
+      "textures": [
+        "tunnel_lake_erie_*.png"
+      ],
+      "uses": [
+        "workshop_parts"
+      ],
+      "description": "1916 Lake Erie waterworks disaster set: moonlit night lake surface and intake crib cutaway, portal staging platform with rails and crates, brick-arched intact clay tunnel with cracking fissure, post-blast scorched rubble tunnel, and open-front architectural cross-section with clean floor air band"
+    },
+    {
+      "id": "morgan_home_door",
+      "kind": "set",
+      "source": "studio/blender/morgan_home_door.py",
+      "draw": "studio/drawings/morgan_home_door.py",
+      "textures": [
+        "morgan_home_door_*.png"
+      ],
+      "uses": [
+        "workshop_parts"
+      ],
+      "description": "Garrett Morgan 1916 moonlit Cleveland front porch: residential brick and clapboard facade, stone steps, amber wall lantern, glowing transom, animated opening front door spilling warm hallway light"
+    },
+    {
+      "id": "person_1910s",
+      "kind": "library",
+      "source": "studio/blender/person_1910s.py",
+      "draw": "studio/drawings/characters_1910s.py",
+      "textures": [
+        "person_1910s_*.png"
+      ],
+      "uses": [
+        "workshop_parts"
+      ],
+      "description": "Shared 2.5D 1910s character rig & handheld props (pocket watch, storm lantern, tunnel pickaxe, shipping crate): aligned cleanly with safety_hood follow, crouch/kneel/slump/walk animation, rear-view facings, and 8-mood expression aliasing"
+    },
+    {
+      "id": "morgan",
+      "kind": "character",
+      "source": "studio/blender/morgan.py",
+      "draw": "studio/drawings/morgan.py",
+      "textures": [
+        "morgan_*.png"
+      ],
+      "uses": [
+        "person_1910s"
+      ],
+      "description": "Garrett Morgan (protagonist): 2.5D character with tailored suit, disguise demo coat, nightshirt open coat, and rescue overcoat; neutral, proud, determined, alert, skeptical, somber, anxious, blink; aligns cleanly inside safety_hood mica viewport"
+    },
+    {
+      "id": "frank",
+      "kind": "character",
+      "source": "studio/blender/frank.py",
+      "draw": "studio/drawings/frank.py",
+      "textures": [
+        "frank_*.png"
+      ],
+      "uses": [
+        "person_1910s"
+      ],
+      "description": "Frank Morgan: Garrett's brother in distinct olive-brown rescue coat or charcoal suit; parted hair, pencil mustache, expressive front/side/back facings and moods"
+    },
+    {
+      "id": "buyer",
+      "kind": "character",
+      "source": "studio/blender/buyer.py",
+      "draw": "studio/drawings/buyer.py",
+      "textures": [
+        "buyer_*.png"
+      ],
+      "uses": [
+        "person_1910s"
+      ],
+      "description": "1914 fairground businessman/buyer: dark bowler hat, walrus mustache, grey or tan tweed suit; front/side/back facings and skeptical/eager expressions"
+    },
+    {
+      "id": "actor",
+      "kind": "character",
+      "source": "studio/blender/actor.py",
+      "draw": "studio/drawings/actor.py",
+      "textures": [
+        "actor_*.png"
+      ],
+      "uses": [
+        "person_1910s"
+      ],
+      "description": "Hired white 1914 fairground salesman actor: straw boater hat, pencil mustache, slate-blue vest over crisp shirt sleeves"
+    },
+    {
+      "id": "policeman",
+      "kind": "character",
+      "source": "studio/blender/policeman.py",
+      "draw": "studio/drawings/policeman.py",
+      "textures": [
+        "policeman_*.png"
+      ],
+      "uses": [
+        "person_1910s"
+      ],
+      "description": "1916 Cleveland police patrolman: peaked navy cap with gold badge, double-breasted brass-buttoned navy uniform tunic, patrol star, walrus mustache"
+    },
+    {
+      "id": "tunnel_crew",
+      "kind": "character",
+      "source": "studio/blender/tunnel_crew.py",
+      "draw": "studio/drawings/tunnel_crew.py",
+      "textures": [
+        "tunnel_crew_*.png"
+      ],
+      "uses": [
+        "person_1910s"
+      ],
+      "description": "1916 Lake Erie tunnel miners, volunteers, earlier rescuers, and survivors: distinct miner/rescuer/survivor heads (flat cap, watch cap, soot-smudged hair) and matching bib overalls, work coats, slickers, and shirts"
+    },
+    {
+      "id": "bystander",
+      "kind": "character",
+      "source": "studio/blender/bystander.py",
+      "draw": "studio/drawings/bystander.py",
+      "textures": [
+        "bystander_*.png"
+      ],
+      "uses": [
+        "person_1910s"
+      ],
+      "description": "1916 Cleveland woman onlooker: upswept chestnut Gibson bun hair, warm wool teal coat over pleated burgundy skirt and knit shoulder shawl"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "checks": {
+    "shows_what_is_said": {
+      "verdict": "PASS",
+      "evidence": "s01_0006.png shows two copper halves held apart, one with its hollow inside visible; s01_0035.png and s01_0047.png show them closed into one ball: 'joined two copper bowls'. In s02_0006.png and s02_0018.png Otto runs a finger down the seam, and in s02_0035.png and s02_0047.png he lifts both open hands while the ball stays shut: nothing is fastening it."
+    },
+    "hero_object": {
+      "verdict": "FAIL",
+      "evidence": "s01 reads well (open bowl plus dome in s01_0006.png, closed ball with seam in s01_0035.png and s01_0047.png). In s02_0006.png, s02_0018.png, s02_0035.png and s02_0047.png it is visibly a different object: both gold ring handles and the brass valve on top, the most prominent details in s01, are gone. What is left is a plain glossy orange ball with one thin black line and no rim at the join, which on a phone reads like a toy ball rather than two copper bowls. Fix: Builder."
+    },
+    "contact": {
+      "verdict": "PASS",
+      "evidence": "In s01_0006.png, s01_0035.png and s01_0047.png both gloves wrap the ring handles and the boots stand on the ground with a shadow. In s02_0006.png and s02_0018.png one hand rests on the side of the ball and the other has its fingertip on the seam. In all s02 frames the ball sits in the wooden cradle. In s02_0035.png and s02_0047.png the raised hands stay joined to the cuffs."
+    },
+    "captions_clear_of_face": {
+      "verdict": "PASS",
+      "evidence": "In all seven frames the eyes and mouth lie between about 23% and 47% down, well above the caption band at about 70% (y about 1344). The band will cross the Hero Object, not the face."
+    },
+    "reference_quality": {
+      "verdict": "PASS",
+      "evidence": "Line work, costume detail, faces and the lit set with depth blur are as finished as reference_2.png and reference_3.png; no text or placeholder is present. Weaker than the references in staging: both Shots are a centred, dead-front view, while reference_2.png, reference_3.png and reference_4.png use angled views that show the 3D set. The wooden stand in s02 is also plainer than the rest and cut off by the bottom edge. Not clearly worse overall."
+    }
+  },
+  "fixes": [
+    "Builder: make the s02 ball the same Hero Object as in s01, with both gold ring handles, the brass valve and a visible rim/flange at the seam (s02_0006.png, s02_0018.png, s02_0035.png, s02_0047.png).",
+    "Builder: make the s02 stand read as a simple rest under the ball. It appears from nowhere after s01, its two angled blocks can look like clamps holding the halves (against 'no glue and no screws'), and its base is cut off by the frame. Show it whole, or low and clearly only underneath.",
+    "Director: give at least one of the two Shots an angled or off-centre view so the 3D set and free camera are felt; both are currently straight-on and centred.",
+    "Builder (minor): the gold tower finial behind Otto's hat in s01_0006.png and s01_0035.png reads as a stick or candle growing out of his hat; shift the tower or the framing."
+  ]
+}

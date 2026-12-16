@@ -1,0 +1,28 @@
+{"hero_object": "the two copper hemispheres",
+ "cast": {"mayor": "am_onyx", "scholar": "am_eric", "child": "af_bella"},
+ "lines": [
+  {"id": "n1", "speaker": "narrator", "text": "He joined two copper bowls with no glue and no screws, then had sixteen horses try to tear them apart."},
+  {"id": "n2", "speaker": "narrator", "text": "This was Otto, a German mayor chasing something most scholars rejected: empty space."},
+  {"id": "d1", "speaker": "scholar", "text": "Nature will never allow it!", "dramatized": true},
+  {"id": "d2", "speaker": "mayor", "text": "Then let us ask nature.", "dramatized": true},
+  {"id": "n3", "speaker": "narrator", "text": "First, he pumped water out of a wooden barrel."},
+  {"id": "n4", "speaker": "narrator", "text": "But water and air crept in through the wood."},
+  {"id": "n6", "speaker": "narrator", "text": "So he started pumping out the air itself."},
+  {"id": "n7", "speaker": "narrator", "text": "His new pump used a piston to drag air out, and little flaps to stop it coming back."},
+  {"id": "n8", "speaker": "narrator", "text": "To show off that pump, he designed a ball from two copper halves, about twenty inches wide."},
+  {"id": "n9", "speaker": "narrator", "text": "He sealed the rims with waxed leather, pumped out the air, and shut the valve."},
+  {"id": "n10", "speaker": "narrator", "text": "Finally, to test its grip, eight horses lined up on one side, and eight on the other."},
+  {"id": "d3", "speaker": "mayor", "text": "Now, pull!", "dramatized": true},
+  {"id": "n11", "speaker": "narrator", "text": "Hooves dug into the dirt, and the harnesses creaked.", "dramatized": true},
+  {"id": "n12", "speaker": "narrator", "text": "But the ball would not open."},
+  {"id": "d4", "speaker": "scholar", "text": "What is holding it shut?", "dramatized": true},
+  {"id": "n13", "speaker": "narrator", "text": "The answer surrounded them."},
+  {"id": "n14", "speaker": "narrator", "text": "Air is always pushing on everything, from every side."},
+  {"id": "n15", "speaker": "narrator", "text": "Usually, air inside a ball pushes back, so you never notice."},
+  {"id": "n16", "speaker": "narrator", "text": "But Otto had removed most of that inside air."},
+  {"id": "n17", "speaker": "narrator", "text": "With little left to push back, the outside air squeezed the halves together."},
+  {"id": "d5", "speaker": "child", "text": "Can I try?", "dramatized": true},
+  {"id": "n18", "speaker": "narrator", "text": "The child twisted the valve, and air rushed back in."},
+  {"id": "n19", "speaker": "narrator", "text": "What sixteen horses could not pull apart, a child opened easily."}
+ ]
+}

@@ -1,0 +1,46 @@
+{
+  "reviewed": "animatic_review3 (retry 2): s03, s09, s10, s11, s12, s13, s30, s32, s33 plus reference_1..6",
+  "overall": "FAIL",
+  "shots": {
+    "s03": {
+      "shows_what_is_said": {"verdict": "PASS", "evidence": "Copper ball with rope running right along one team of horses in side view, town wall behind, in all 4 frames. Minor: ball is small at mid-left, not the big lower-left foreground element, and the rope already looks taut at 3.31 s rather than slack."},
+      "acting_changes": {"verdict": "PASS", "evidence": "Horses step in, lean and drop their heads from 3.31 to 4.31; dust at hooves at 4.31; lead horse rears head at 4.81. Every half-second frame differs."}
+    },
+    "s09": {
+      "shows_what_is_said": {"verdict": "PASS", "evidence": "Otto pumps a wooden barrel with a brass pump on top, water arcs into the bucket, copper halves on the shelf behind."},
+      "acting_changes": {"verdict": "PASS", "evidence": "Handle rises and falls between frames and the water stream appears at 14.75 s; Otto's face squints and strains."}
+    },
+    "s10": {
+      "shows_what_is_said": {"verdict": "PASS", "evidence": "Close on staves with the cut-away window; drops bead and trickle at 17.38 s, bubbles rise at 17.88 s; Otto's frowning face upper right."},
+      "acting_changes": {"verdict": "PASS", "evidence": "16.38 to 16.88 is nearly still (small push-in), but drops appear by 17.38 and bubbles by 17.88, and Otto's eyes and brow shift. No stretch over 1.5 s is still."}
+    },
+    "s11": {
+      "shows_what_is_said": {"verdict": "PASS", "evidence": "Barrel shoved to the left, iron-and-brass pump with its lever centre, copper halves on the shelf behind, Otto face set on the lever; air wisps leave the nozzle at 19.88 s."},
+      "acting_changes": {"verdict": "PASS", "evidence": "Camera and layout change every frame: barrel slides aside, pump comes to centre, lever pulled, Otto strains with eyes shut."}
+    },
+    "s12": {
+      "shows_what_is_said": {"verdict": "FAIL", "evidence": "Cut-away cylinder, piston and air dots are shown and the dots stream out to the exhaust (21.78, 22.28). But 'Otto's hands on the lever above' is missing: no hands or Otto in any of the 5 frames, only a bare lever. Fix: builder/director to show Otto's hands on the lever."},
+      "acting_changes": {"verdict": "PASS", "evidence": "Piston slides down 20.28 to 22.28, lever angle changes, dots move through the pipe."}
+    },
+    "s13": {
+      "shows_what_is_said": {"verdict": "PASS", "evidence": "Two small orange flaps in the cut-away pipe with air dots on both sides; the left one lifts at 23.78 and 24.28 while the right one sits against the pipe. The flaps are small, not the extreme close-up the Shot asks for."},
+      "acting_changes": {"verdict": "PASS", "evidence": "Camera drifts, dots shift position and the left flap opens wider between 23.28 and 24.28; the piston rises. Change is modest but visible at least every 1 s."}
+    },
+    "s30": {
+      "shows_what_is_said": {"verdict": "PASS", "evidence": "Ball centred, ropes both ways, horses on both sides; arrows converge on the ball at 55.79 s and 56.29 s, and a ring of dust shows at the seam on the last frame."},
+      "acting_changes": {"verdict": "PASS", "evidence": "55.29 s the arrows are spread out, 55.79 s they point in, 56.29 s they clamp with dust and the horses pull back. Every frame is different."}
+    },
+    "s32": {
+      "shows_what_is_said": {"verdict": "PASS", "evidence": "The child's two hands on the tap, her face above with tongue out; at 60.06 s air bubbles and arrows rush into the opening and her hair or straw blows toward it."},
+      "acting_changes": {"verdict": "PASS", "evidence": "Face goes from tongue-out strain to wide-eyed, back to strain, then wide-eyed again; camera pushes in; air effect appears at 60.06 s."}
+    },
+    "s33": {
+      "shows_what_is_said": {"verdict": "FAIL", "evidence": "Ball on trestle with the child, Otto folding his arms and smiling, scholar with book that is gone and hands raised by 61.26 s. But the 'tired horses' hanging their heads are not readable: the horses behind are cropped by the characters and no heads show in any of the 4 frames. The ball is also fully open from 60.76 s on, not a seam 'a finger's width'. Fix: builder to show the horses' hanging heads and a narrower crack."},
+      "acting_changes": {"verdict": "PASS", "evidence": "Ball closed at 60.26 then open at 60.76; Otto's smile and folded arms, the scholar's book and hands, and the child's face all change across frames."}
+    }
+  },
+  "variety_s09_s13": {
+    "verdict": "FAIL",
+    "evidence": "s09 (full shot, Otto left), s10 (barrel close-up, Otto right) and s11 (medium-wide low angle) are clearly different. s12 and s13 are the same pump, centred and vertical against the same shelf and window, with s13 only a slight rotation and not the straight-on extreme close-up of the flaps asked for; they read as one framing. Fix: director/builder to tighten s13 to the flaps, straight on."
+  }
+}

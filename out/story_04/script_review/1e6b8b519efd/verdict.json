@@ -1,0 +1,91 @@
+{
+  "script": "1e6b8b519efdc935fe2fc6ca28290aa46013e896017ff5565458398ccf41dacb",
+  "checks": {
+    "mystery_clear": {
+      "verdict": "PASS",
+      "evidence": "Line n1 ('He pulled a two-tubed canvas safety hood over his head and stepped into a tunnel of deadly gas.') immediately establishes the central puzzle: a new viewer wants to know who he is, why he is entering deadly gas, and how a two-tubed canvas hood could keep him alive."
+    },
+    "easy_to_follow": {
+      "verdict": "FAIL",
+      "evidence": "Lines n13 -> n14 -> n15 break causal progression ('each sentence causes the next'): n13 finishes explaining the hood's exhaust valve inside the tunnel, then n14 abruptly jumps post-rescue to nationwide fire department orders and southern cancellations (not caused by n13), forcing n15 ('Yet inside that tunnel, the two-tubed canvas safety hood buyers had doubted had already saved lives.') to use 'Yet' to contrast racial order cancellations with 'buyers had doubted' and jump backward in past perfect. Also, n3 says Morgan hired a white actor to sell the hood, then d1-d2 jump into a buyer-Morgan exchange ('Test it inside thick smoke.') without showing the actor or test result before n4 jumps 'Nearly two years later' (from n2, skipping d2); and n11 ('twin tubes joining near the ground') contradicts c1's rear merge. Agent to fix: writer."
+    },
+    "no_filler": {
+      "verdict": "PASS",
+      "evidence": "Every line carries a distinct story beat: hook (n1), protagonist/patent/racism context (n2-n3), sales doubt and confidence (d1-d2), 1916 explosion and rescue escalation (n4-n7, d3), rescue payoff events (n8-n9), mechanism prompt and four physical steps (d4, n10-n13), post-rescue commercial backlash (n14), and closing payoff (n15). Line n14's defect is misplacement after the Mechanism rather than lacking substantive content."
+    },
+    "story_shape": {
+      "verdict": "FAIL",
+      "evidence": "The script follows Hook (n1), Doubt (n2-n3, d1-d2), Escalation in time steps (n4-n7), Consequence (d3, n8-n9), and drawable Mechanism (d4, n10-n13), with no call to action on n15. However, n14 ('Fire departments soon ordered the hood, though some southern cities canceled upon learning Morgan was Black.') inserts a post-rescue aftermath beat after the Mechanism (n10-n13) instead of progressing directly from Mechanism to Payoff (n15). Additionally, Mechanism line n11 instructs drawing 'twin tubes joining near the ground', which is factually wrong per U.S. Patent 1,113,675 (tubes unite behind the hips/waist into one tube). Agent to fix: writer."
+    },
+    "one_protagonist": {
+      "verdict": "PASS",
+      "evidence": "Written in third person throughout, following one Protagonist (Garrett Morgan) whose invention and actions drive the story (n1-n3, d2, n6-n9, d3, n11), with Frank and volunteers acting as supporting helpers and four short Dialogue Lines (d1: 5 words, d2: 5 words, d3: 5 words, d4: 6 words)."
+    },
+    "claims_complete": {
+      "verdict": "FAIL",
+      "evidence": "Line n15 states as unmarked historical fact that 'buyers had doubted' the two-tubed canvas safety hood, which is missing from the claim list (only c1 and c9 are mapped to n15; c3 cites racism against Morgan rather than buyers doubting the hood's design, c7 cites skepticism by rescuers on scene rather than buyers, and d1 is marked [DRAMATIZED]). Additionally, n11 states 'with twin tubes joining near the ground', which is unsupported and contradicted by U.S. Patent 1,113,675 (see c11). Agent to fix: writer."
+    },
+    "dramatized_marked": {
+      "verdict": "PASS",
+      "evidence": "All four invented dialogue lines (d1, d2, d3, d4) are marked [DRAMATIZED], and none conceals a false claim behind that mark (d1 refers to two dangling tubes; d2 reflects Morgan's smoke demonstrations; d3 reflects staying low in the tunnel; d4 frames the breathing Mechanism question)."
+    }
+  },
+  "claims": {
+    "c1": {
+      "verdict": "PASS",
+      "evidence": "Confirmed by https://lemelson.mit.edu/resources/garrett-morgan ('In 1914, Morgan obtained a patent for a breathing device that consisted of a canvas hood placed over the head. A double tube extended from the hood and merged into a single tube at the back.') and https://patents.google.com/patent/US1113675A/en ('At the front of the hood and communicating with the space in front of the face are the tubes D, D, which pass downwardly around the waist, on both sides of the body, so as to rest upon the hips—and there unite behind the body to form a single tube')."
+    },
+    "c2": {
+      "verdict": "PASS",
+      "evidence": "Confirmed by https://patents.google.com/patent/US1113675A/en (U.S. Patent No. 1,113,675, 'Breathing Device', issued October 13, 1914 to Garrett A. Morgan of Cleveland, Ohio), https://case.edu/ech/articles/m/morgan-garrett-a (identifies Cleveland African American inventor Garrett A. Morgan, U.S. Patent No. 1,113,675 in 1914), and https://case.edu/ech/articles/w/waterworks-tunnel-disasters ('Black Clevelander Garrett A. Morgan')."
+    },
+    "c3": {
+      "verdict": "PASS",
+      "evidence": "Confirmed by https://en.wikipedia.org/wiki/Garrett_Morgan ('He was able to sell his invention around the country, sometimes using the tactic of hiring a white actor, who would take credit rather than revealing himself as its inventor.'), https://www.uspto.gov/learning-and-resources/journeys-innovation/historical-stories/courage-and-caution ('For public appearances, he hired a white man to act as the primary salesman while he conducted the actual demonstration of its effectiveness', marketing to prospective white buyers such as fire chiefs), and https://www.britannica.com/biography/Garrett-Morgan (confirms racism hindered sales of his safety hood and he hired white actors to demonstrate and sell it)."
+    },
+    "c4": {
+      "verdict": "PASS",
+      "evidence": "Confirmed by https://case.edu/ech/articles/w/waterworks-tunnel-disasters ('On 24 July 1916, workers digging a 10-foot-wide waterworks tunnel under Lake Erie hit a pocket of natural gas'), https://patents.google.com/patent/US1113675A/en (patent granted October 13, 1914, nearly two years prior), and https://lemelson.mit.edu/resources/garrett-morgan (confirms 1914 patent and 1916 tunnel explosion under Lake Erie)."
+    },
+    "c5": {
+      "verdict": "PASS",
+      "evidence": "Confirmed by https://case.edu/ech/articles/w/waterworks-tunnel-disasters (workers hit natural gas and a spark triggered an explosion, killing 11 men, followed by 10 would-be rescuers overcome by gas in the pressurized tunnel) and https://www.uspto.gov/learning-and-resources/journeys-innovation/historical-stories/courage-and-caution ('Natural gas vented up from the lakebed and somehow caught fire, trapping a work crew under hundreds of feet of detritus, miles from shore.')."
+    },
+    "c6": {
+      "verdict": "PASS",
+      "evidence": "Confirmed by https://case.edu/ech/articles/w/waterworks-tunnel-disasters (Cleveland police requested Morgan's help; Garrett A. Morgan and his brother Frank entered the tunnel) and https://en.wikipedia.org/wiki/Garrett_Morgan ('Morgan was roused in the middle of the night... He and his brother Frank, arrived on the scene still wearing their pajamas and bringing four Smoke Hoods')."
+    },
+    "c7": {
+      "verdict": "PASS",
+      "evidence": "Confirmed by https://en.wikipedia.org/wiki/Garrett_Morgan ('Most of the rescuers on the scene were initially skeptical of his device, so he and his brother went into the tunnel along with two other volunteers, and pulled out two men from the previous rescue attempts.'), https://case.edu/ech/articles/w/waterworks-tunnel-disasters (Morgan, brother Frank, and two other men entered the gas-filled tunnel), and https://lemelson.mit.edu/resources/garrett-morgan (Morgan, his brother, and two volunteers put on the hoods and went in)."
+    },
+    "c8": {
+      "verdict": "PASS",
+      "evidence": "Confirmed by https://en.wikipedia.org/wiki/Garrett_Morgan ('He emerged carrying a victim on his back, and his brother followed just behind with another.') and https://case.edu/ech/articles/w/waterworks-tunnel-disasters (confirms they 'rescued 2 men')."
+    },
+    "c9": {
+      "verdict": "PASS",
+      "evidence": "Confirmed by https://en.wikipedia.org/wiki/Garrett_Morgan ('Morgan personally made four trips into the tunnel during the rescue, and his health was affected for years afterward from the fumes he encountered there.'), https://case.edu/ech/articles/w/waterworks-tunnel-disasters (10 would-be rescuers killed by gas; Morgan's team 'rescued 2 men and recovered 4 bodies'), and https://lemelson.mit.edu/resources/garrett-morgan (confirms pulling survivors and rescuers to safety)."
+    },
+    "c10": {
+      "verdict": "PASS",
+      "evidence": "Confirmed by https://patents.google.com/patent/US1113675A/en ('will enter a zone or layer of comparatively pure air, since when the upper part of the room is filled with fumes or gas to the point of asphyxiation the lower portion of the room will be comparatively free from smoke for some time') and https://en.wikipedia.org/wiki/Garrett_Morgan (confirms smoke and fumes rise, leaving a layer of cleaner air closer to the ground)."
+    },
+    "c11": {
+      "verdict": "FAIL",
+      "evidence": "Source https://patents.google.com/patent/US1113675A/en confirms the hood's material ('A. is a hood formed of flexible material impervious to water and gas such as rubber cloth') and rear flap ('The hood is provided with a downwardly and rearwardly extending flap B which can be inserted underneath the coat to prevent gases or dust from entering the hood.'), but contradicts the claim's statement 'and its tubes extended down the sides to join near the floor' (and script line n11: 'with twin tubes joining near the ground'). The patent explicitly states: 'the tubes D, D, which pass downwardly around the waist, on both sides of the body, so as to rest upon the hips—and there unite behind the body to form a single tube [D], which depends behind the wearer... and at the lower extremity it is provided with the opening D² which will fall with the tube to a lower level than the body'. The tubes unite behind the body at the hips/waist, not near the floor. Agent to fix: writer."
+    },
+    "c12": {
+      "verdict": "PASS",
+      "evidence": "Confirmed by https://patents.google.com/patent/US1113675A/en ('The lower end of the tube is lined for some distance with an absorbent material, such as sponge, S., which is moistened with water before using the appliance. This serves to keep the air moist at the entrance to the tube and checks the ascent of smoke and dust up the tube and also tends to freshen the air entering the tube by adding a cooler temperature to the air') and https://lemelson.mit.edu/resources/garrett-morgan ('The open end held a sponge soaked with water to filter out smoke and to cool incoming air.')."
+    },
+    "c13": {
+      "verdict": "PASS",
+      "evidence": "Confirmed by https://patents.google.com/patent/US1113675A/en Claim 1 ('said hood provided with an outlet opening in its upper end, a gravity valve in said opening, an exhaling tube having an inlet opening within said hood into which the wearer can exhale his breath') and specification ('At G is shown a tube placed inside the hood and provided with a mouthpiece G. This tube extends to the upper end of the hood and when the used air from the lungs is discharged into this tube it will act upon a light ball H in an opening H at the top of the hood and raise it. This ball closes the opening H and when raised the draft from the mouth will produce a current through this opening which will draw all the foul air from the upper end of the hood and will increase the draft through the air inlet tube by suction.')."
+    },
+    "c14": {
+      "verdict": "PASS",
+      "evidence": "Confirmed by https://en.wikipedia.org/wiki/Garrett_Morgan ('However, the national news contained photographs of him, and officials a number of southern cities canceled their existing orders when they discovered he was black.') and https://www.uspto.gov/learning-and-resources/journeys-innovation/historical-stories/courage-and-caution ('A number of fire departments placed new orders for the safety hood, while some Southern cities canceled theirs after learning the inventor was Black—a fact that Morgan purposefully hid from the public prior to the disaster.')."
+    }
+  }
+}

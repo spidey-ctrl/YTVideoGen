@@ -1,0 +1,23 @@
+CMD: C:\Program Files\Blender Foundation\Blender 5.3\blender.exe -b --python-exit-code 1 -P C:\Users\Pavan\Documents\anti meth\YTVideoGen\studio\blender\look_test.py -- --shots C:\Users\Pavan\Documents\anti meth\YTVideoGen\shorts\look_test\shots.json --textures C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\look_test\preview\textures --frames C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\look_test\preview\frames --scale 0.5 --stills 1,15,60,110,132,155,186,226,258
+RETURN: 0
+ELAPSED_SEC: 100.14
+
+--- STDOUT ---
+01:22.047  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\look_test\preview\frames\frame_0001.png'
+01:24.828  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\look_test\preview\frames\frame_0015.png'
+01:27.031  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\look_test\preview\frames\frame_0060.png'
+01:28.953  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\look_test\preview\frames\frame_0110.png'
+01:30.922  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\look_test\preview\frames\frame_0132.png'
+01:32.609  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\look_test\preview\frames\frame_0155.png'
+01:34.656  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\look_test\preview\frames\frame_0186.png'
+01:36.656  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\look_test\preview\frames\frame_0226.png'
+01:38.875  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\look_test\preview\frames\frame_0258.png'
+Extensions: reading cache failed ([Errno 13] Permission denied: 'C:\\Users\\Pavan\\AppData\\Roaming\\Blender Foundation\\Blender\\5.3\\extensions\\.cache\\compat.dat'), creating...
+Extensions: writing cache failed ([WinError 5] Access is denied: 'C:\\Users\\Pavan\\AppData\\Roaming\\Blender Foundation\\Blender').
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit
+
+
+--- STDERR ---
+

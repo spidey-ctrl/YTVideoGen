@@ -1,0 +1,38 @@
+{
+  "video": "44e209cca699da2bb8901624b487df24b6a18f4507af47d03f801484d0d0c9f5",
+  "probe": {"code": "6HWH7", "shape": "circle", "colour": "blue", "position": "bottom", "dots": "4"},
+  "checks": {
+    "placeholder_text": {
+      "verdict": "PASS",
+      "evidence": "Looked at all 11 sheets. The readable text (NEW GUY, CAPCOM, GUIDO, FLUSH WINDOW, GO, NO GO, NO FLUSHING TONIGHT, HEAD, COMM INCOMING, OFF COURSE, LODESTAR, WASTE VENT, the phone map screens, LOCK and the captions) is all real wording. No bracketed text or TODO seen."
+    },
+    "text_inside_frame": {
+      "verdict": "PASS",
+      "evidence": "Checked the signs, wall boards, hull name, vent label, phone banners, LOCK and the captions; they are whole while they are the subject. At 30.0 s the L of LODESTAR is clipped at the left edge, but the camera is pulling back and the whole name is in frame by 30.5 s. The cut-off mission clocks and desk label at 5.0-5.5 s are background dressing."
+    },
+    "hero_object": {
+      "verdict": "PASS",
+      "evidence": "The ship's exterior, hull or cockpit shell is recognisable at about 1.5-4.0, 18.0-23.5, 30.0-33.0, 41.0-55.5 and 60.5-61.13 s, and many other frames are plainly aboard it, so well over half. The last frame shows the whole ship. The first frame (0.00 s) shows it from inside only: its toilet room with a porthole looking down on Earth."
+    },
+    "shows_what_is_said": {
+      "verdict": "PASS",
+      "evidence": "Followed the word list against the frames: toilet and ship; Mission Control countdown, GO and NO GO; new guy glancing sideways at 11.0 s; sleepers, float aft and hand on the toilet lever at 17.0-17.5 s (no water is seen moving); navigator and glittering specks; star chart; radio; OFF COURSE; ship drifting with Earth small; toilet coming apart, hose, vent and spray; ship kicked; droplet boiling and freezing into crystals; sunlit glitter; crew unable to tell; phone with no GPS; sextant and star line-up."
+    },
+    "captions_clear_of_face": {
+      "verdict": "PASS",
+      "evidence": "Checked every frame with a face near the caption line. The closest is 10.0 s, where 'flushing,' crosses the new guy's hair and forehead but stays above his eyes and mouth. No caption covers eyes or a mouth."
+    },
+    "acting_changes": {
+      "verdict": "PASS",
+      "evidence": "Compared consecutive half-second frames in the toilet, Mission Control, mess, sleeping, cockpit and sextant shots. Pose or expression of at least one character changes within every 1.5 s. The weakest stretch is 22.0-23.5 s, where the navigator is small but her limbs and head still shift."
+    },
+    "contact": {
+      "verdict": "PASS",
+      "evidence": "Hand on the toilet lever (0.5, 17.0, 17.5 s), drink pouches in hand (10.5-13.5 s), navigator's cup (18.0-19.5 s), hands on both sides of the phone (56.0-57.0 s) and hand on the sextant (59.0 s) all touch. Floating bodies and the released phone at 57.5 s read as weightlessness."
+    },
+    "reference_quality": {
+      "verdict": "PASS",
+      "evidence": "Beside reference_01.jpg the sets, lighting, character drawing, camera angles and effects are of a comparable level of detail and finish. The pictures are not clearly worse; the dark space shots are plainer than the reference landscapes but still read well."
+    }
+  }
+}

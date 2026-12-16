@@ -1,0 +1,1102 @@
+{
+ "video": "44e209cca699da2bb8901624b487df24b6a18f4507af47d03f801484d0d0c9f5",
+ "verdict": "FAIL",
+ "review": "C:\\Users\\Pavan\\Documents\\anti meth\\YTVideoGen\\out\\checks\\video_b\\review\\44e209cca699",
+ "measured": {
+  "format": {
+   "verdict": "PASS",
+   "found": "1080x1920 at 30/1",
+   "wanted": "1080x1920 at 30 fps"
+  },
+  "length": {
+   "verdict": "PASS",
+   "found": "61.2 s",
+   "wanted": "60-75 s"
+  },
+  "pace": {
+   "verdict": "PASS",
+   "found": "3.33 words/s",
+   "wanted": "3.3-3.7 words/s"
+  },
+  "loudness": {
+   "verdict": "PASS",
+   "found": "-14.2 LUFS",
+   "wanted": "-14 LUFS"
+  },
+  "stereo": {
+   "verdict": "PASS",
+   "found": "2 channels",
+   "wanted": "stereo"
+  },
+  "movement": {
+   "verdict": "PASS",
+   "found": "2.6% near-still frames",
+   "wanted": "under 5%"
+  }
+ },
+ "critic": {
+  "placeholder_text": {
+   "verdict": "PASS",
+   "evidence": "Looked at all frames on sheet_01 to sheet_07: captions, name tag NEW GUY, mission control boards, HEAD and WASTE VENT signs, radio, star chart, phone screen and ship name. No bracketed, TODO or placeholder text seen."
+  },
+  "text_inside_frame": {
+   "verdict": "FAIL",
+   "evidence": "At 29.84 s the large glowing ship name is cut by the left edge and reads ODESTAR instead of LODESTAR. Smaller console labels are also cut by the frame edge: GUIDO at the right edge at 4.59 s and CAPCOM (reads APCOM) at the left edge at 5.36 s."
+  },
+  "hero_object": {
+   "verdict": "FAIL",
+   "evidence": "The toilet is clearly on screen only around 0.00-0.77 s, 16.83-17.59 s and 33.66-36.72 s (with a sliver at 16.07 s), far fewer than half of the frames. The last frame at 61.13 s shows the ship, two stars and Earth, with no toilet."
+  },
+  "shows_what_is_said": {
+   "verdict": "FAIL",
+   "evidence": "At 16.83 s, as the voice says 'flushes' (the story's key action), the new guy floats beside the toilet with eyes shut, his hands not on any handle or button, and no water or flush is visible. At 17.59 s he is still just floating there. Judged from sampled frames. Most other lines (eye roll, radio, off course, hose, ice crystals, no GPS, sextant) are shown."
+  },
+  "captions_clear_of_face": {
+   "verdict": "PASS",
+   "evidence": "Checked every captioned frame with a face, including 4.59 s, 9.95 s, 26.78 s, 27.54 s, 28.30 s, 29.07 s and 52.02-55.08 s. Captions touch hair, chin or body but none covers eyes or a mouth."
+  },
+  "acting_changes": {
+   "verdict": "FAIL",
+   "evidence": "From 10.71 s to 13.01 s the navigator (purple, right) holds the same seated pose, paper, pencil and smirk in every frame, and the captain (red, left) barely changes, while only the new guy acts. Other scenes do change pose and expression."
+  },
+  "contact": {
+   "verdict": "FAIL",
+   "evidence": "At 57.38 s the phone shot shows three arms and hand dots: two at the lower sides of the phone and a third reaching in from the left to the upper left of the phone, reading as a loose extra limb."
+  },
+  "reference_quality": {
+   "verdict": "PASS",
+   "evidence": "Compared sheet_01 to sheet_07 with reference_01: the same flat outlined characters in lit 3D sets, with comparable detail, depth and effects. A few shots are plainer (39.78 s concentric rings, 59.67 s sight view) but overall the pictures are not clearly worse."
+  }
+ },
+ "problems": [
+  "FAIL text_inside_frame: At 29.84 s the large glowing ship name is cut by the left edge and reads ODESTAR instead of LODESTAR. Smaller console labels are also cut by the frame edge: GUIDO at the right edge at 4.59 s and CAPCOM (reads APCOM) at the left edge at 5.36 s.",
+  "FAIL hero_object: The toilet is clearly on screen only around 0.00-0.77 s, 16.83-17.59 s and 33.66-36.72 s (with a sliver at 16.07 s), far fewer than half of the frames. The last frame at 61.13 s shows the ship, two stars and Earth, with no toilet.",
+  "FAIL shows_what_is_said: At 16.83 s, as the voice says 'flushes' (the story's key action), the new guy floats beside the toilet with eyes shut, his hands not on any handle or button, and no water or flush is visible. At 17.59 s he is still just floating there. Judged from sampled frames. Most other lines (eye roll, radio, off course, hose, ice crystals, no GPS, sextant) are shown.",
+  "FAIL acting_changes: From 10.71 s to 13.01 s the navigator (purple, right) holds the same seated pose, paper, pencil and smirk in every frame, and the captain (red, left) barely changes, while only the new guy acts. Other scenes do change pose and expression.",
+  "FAIL contact: At 57.38 s the phone shot shows three arms and hand dots: two at the lower sides of the phone and a third reaching in from the left to the upper left of the phone, reading as a loose extra limb."
+ ],
+ "failed": [],
+ "human": [],
+ "words": [
+  {
+   "word": "If",
+   "start": 0.0,
+   "end": 0.24
+  },
+  {
+   "word": "you",
+   "start": 0.24,
+   "end": 0.42
+  },
+  {
+   "word": "flush",
+   "start": 0.42,
+   "end": 0.64
+  },
+  {
+   "word": "the",
+   "start": 0.64,
+   "end": 0.84
+  },
+  {
+   "word": "toilet",
+   "start": 0.84,
+   "end": 1.14
+  },
+  {
+   "word": "on",
+   "start": 1.14,
+   "end": 1.34
+  },
+  {
+   "word": "a",
+   "start": 1.34,
+   "end": 1.48
+  },
+  {
+   "word": "spaceship,",
+   "start": 1.48,
+   "end": 1.94
+  },
+  {
+   "word": "you'll",
+   "start": 2.26,
+   "end": 2.48
+  },
+  {
+   "word": "never",
+   "start": 2.48,
+   "end": 2.7
+  },
+  {
+   "word": "make",
+   "start": 2.7,
+   "end": 2.96
+  },
+  {
+   "word": "it",
+   "start": 2.96,
+   "end": 3.1
+  },
+  {
+   "word": "back",
+   "start": 3.1,
+   "end": 3.28
+  },
+  {
+   "word": "to",
+   "start": 3.28,
+   "end": 3.44
+  },
+  {
+   "word": "Earth.",
+   "start": 3.44,
+   "end": 3.68
+  },
+  {
+   "word": "You",
+   "start": 4.0,
+   "end": 4.04
+  },
+  {
+   "word": "see,",
+   "start": 4.04,
+   "end": 4.24
+  },
+  {
+   "word": "Mission",
+   "start": 4.66,
+   "end": 4.68
+  },
+  {
+   "word": "Control",
+   "start": 4.68,
+   "end": 5.08
+  },
+  {
+   "word": "tells",
+   "start": 5.08,
+   "end": 5.38
+  },
+  {
+   "word": "astronauts",
+   "start": 5.38,
+   "end": 5.9
+  },
+  {
+   "word": "exactly",
+   "start": 5.9,
+   "end": 6.58
+  },
+  {
+   "word": "when",
+   "start": 6.58,
+   "end": 6.98
+  },
+  {
+   "word": "they're",
+   "start": 6.98,
+   "end": 7.16
+  },
+  {
+   "word": "allowed",
+   "start": 7.16,
+   "end": 7.34
+  },
+  {
+   "word": "to",
+   "start": 7.34,
+   "end": 7.54
+  },
+  {
+   "word": "flush.",
+   "start": 7.54,
+   "end": 7.82
+  },
+  {
+   "word": "So",
+   "start": 8.04,
+   "end": 8.2
+  },
+  {
+   "word": "when",
+   "start": 8.2,
+   "end": 8.44
+  },
+  {
+   "word": "tonight's",
+   "start": 8.44,
+   "end": 8.9
+  },
+  {
+   "word": "order",
+   "start": 8.9,
+   "end": 9.02
+  },
+  {
+   "word": "is",
+   "start": 9.02,
+   "end": 9.28
+  },
+  {
+   "word": "no",
+   "start": 9.28,
+   "end": 9.56
+  },
+  {
+   "word": "flushing,",
+   "start": 9.56,
+   "end": 9.98
+  },
+  {
+   "word": "the",
+   "start": 10.24,
+   "end": 10.3
+  },
+  {
+   "word": "new",
+   "start": 10.3,
+   "end": 10.44
+  },
+  {
+   "word": "guy",
+   "start": 10.44,
+   "end": 10.64
+  },
+  {
+   "word": "rolls",
+   "start": 10.64,
+   "end": 10.98
+  },
+  {
+   "word": "his",
+   "start": 10.98,
+   "end": 11.2
+  },
+  {
+   "word": "eyes.",
+   "start": 11.2,
+   "end": 11.5
+  },
+  {
+   "word": "It's",
+   "start": 11.76,
+   "end": 11.92
+  },
+  {
+   "word": "a",
+   "start": 11.92,
+   "end": 12.06
+  },
+  {
+   "word": "toilet.",
+   "start": 12.06,
+   "end": 12.48
+  },
+  {
+   "word": "What's",
+   "start": 12.74,
+   "end": 12.88
+  },
+  {
+   "word": "it",
+   "start": 12.88,
+   "end": 12.96
+  },
+  {
+   "word": "gonna",
+   "start": 12.96,
+   "end": 13.08
+  },
+  {
+   "word": "do?",
+   "start": 13.08,
+   "end": 13.46
+  },
+  {
+   "word": "That",
+   "start": 13.72,
+   "end": 13.9
+  },
+  {
+   "word": "night,",
+   "start": 13.9,
+   "end": 14.16
+  },
+  {
+   "word": "while",
+   "start": 14.34,
+   "end": 14.46
+  },
+  {
+   "word": "everyone's",
+   "start": 14.46,
+   "end": 14.96
+  },
+  {
+   "word": "asleep,",
+   "start": 14.96,
+   "end": 15.3
+  },
+  {
+   "word": "he",
+   "start": 15.54,
+   "end": 15.64
+  },
+  {
+   "word": "floats",
+   "start": 15.64,
+   "end": 15.92
+  },
+  {
+   "word": "to",
+   "start": 15.92,
+   "end": 16.18
+  },
+  {
+   "word": "the",
+   "start": 16.18,
+   "end": 16.28
+  },
+  {
+   "word": "back",
+   "start": 16.28,
+   "end": 16.54
+  },
+  {
+   "word": "and",
+   "start": 16.54,
+   "end": 16.82
+  },
+  {
+   "word": "flushes.",
+   "start": 16.82,
+   "end": 17.2
+  },
+  {
+   "word": "The",
+   "start": 17.54,
+   "end": 17.64
+  },
+  {
+   "word": "next",
+   "start": 17.64,
+   "end": 17.82
+  },
+  {
+   "word": "morning,",
+   "start": 17.82,
+   "end": 18.16
+  },
+  {
+   "word": "the",
+   "start": 18.34,
+   "end": 18.42
+  },
+  {
+   "word": "navigator",
+   "start": 18.42,
+   "end": 18.9
+  },
+  {
+   "word": "looks",
+   "start": 18.9,
+   "end": 19.08
+  },
+  {
+   "word": "out",
+   "start": 19.08,
+   "end": 19.3
+  },
+  {
+   "word": "the",
+   "start": 19.3,
+   "end": 19.44
+  },
+  {
+   "word": "window,",
+   "start": 19.44,
+   "end": 19.72
+  },
+  {
+   "word": "and",
+   "start": 19.9,
+   "end": 19.98
+  },
+  {
+   "word": "there",
+   "start": 19.98,
+   "end": 20.1
+  },
+  {
+   "word": "are",
+   "start": 20.1,
+   "end": 20.44
+  },
+  {
+   "word": "hundreds",
+   "start": 20.44,
+   "end": 20.64
+  },
+  {
+   "word": "of",
+   "start": 20.64,
+   "end": 21.0
+  },
+  {
+   "word": "new",
+   "start": 21.0,
+   "end": 21.2
+  },
+  {
+   "word": "stars",
+   "start": 21.2,
+   "end": 21.6
+  },
+  {
+   "word": "glittering",
+   "start": 21.6,
+   "end": 22.24
+  },
+  {
+   "word": "right",
+   "start": 22.24,
+   "end": 22.48
+  },
+  {
+   "word": "beside",
+   "start": 22.48,
+   "end": 22.84
+  },
+  {
+   "word": "the",
+   "start": 22.84,
+   "end": 23.04
+  },
+  {
+   "word": "ship.",
+   "start": 23.04,
+   "end": 23.28
+  },
+  {
+   "word": "Stars",
+   "start": 23.78,
+   "end": 23.78
+  },
+  {
+   "word": "that",
+   "start": 23.78,
+   "end": 24.06
+  },
+  {
+   "word": "aren't",
+   "start": 24.06,
+   "end": 24.36
+  },
+  {
+   "word": "on",
+   "start": 24.36,
+   "end": 24.54
+  },
+  {
+   "word": "any",
+   "start": 24.54,
+   "end": 24.84
+  },
+  {
+   "word": "map.",
+   "start": 24.84,
+   "end": 25.16
+  },
+  {
+   "word": "Then",
+   "start": 25.5,
+   "end": 25.66
+  },
+  {
+   "word": "the",
+   "start": 25.66,
+   "end": 25.9
+  },
+  {
+   "word": "radio",
+   "start": 25.9,
+   "end": 26.26
+  },
+  {
+   "word": "crackles.",
+   "start": 26.26,
+   "end": 26.76
+  },
+  {
+   "word": "You're",
+   "start": 26.96,
+   "end": 27.08
+  },
+  {
+   "word": "drifting",
+   "start": 27.08,
+   "end": 27.34
+  },
+  {
+   "word": "off",
+   "start": 27.34,
+   "end": 27.58
+  },
+  {
+   "word": "course.",
+   "start": 27.58,
+   "end": 27.86
+  },
+  {
+   "word": "Who",
+   "start": 28.14,
+   "end": 28.24
+  },
+  {
+   "word": "flushed?",
+   "start": 28.24,
+   "end": 28.64
+  },
+  {
+   "word": "And",
+   "start": 28.64,
+   "end": 29.06
+  },
+  {
+   "word": "every",
+   "start": 29.06,
+   "end": 29.46
+  },
+  {
+   "word": "hour",
+   "start": 29.46,
+   "end": 29.7
+  },
+  {
+   "word": "they",
+   "start": 29.7,
+   "end": 30.0
+  },
+  {
+   "word": "drift,",
+   "start": 30.0,
+   "end": 30.32
+  },
+  {
+   "word": "they're",
+   "start": 30.56,
+   "end": 30.64
+  },
+  {
+   "word": "another",
+   "start": 30.64,
+   "end": 30.88
+  },
+  {
+   "word": "few",
+   "start": 30.88,
+   "end": 31.3
+  },
+  {
+   "word": "thousand",
+   "start": 31.3,
+   "end": 31.86
+  },
+  {
+   "word": "miles",
+   "start": 31.86,
+   "end": 32.22
+  },
+  {
+   "word": "from",
+   "start": 32.22,
+   "end": 32.5
+  },
+  {
+   "word": "home.",
+   "start": 32.5,
+   "end": 32.82
+  },
+  {
+   "word": "But",
+   "start": 33.0,
+   "end": 33.1
+  },
+  {
+   "word": "how",
+   "start": 33.1,
+   "end": 33.46
+  },
+  {
+   "word": "do",
+   "start": 33.46,
+   "end": 33.56
+  },
+  {
+   "word": "you",
+   "start": 33.56,
+   "end": 33.66
+  },
+  {
+   "word": "get",
+   "start": 33.66,
+   "end": 33.8
+  },
+  {
+   "word": "lost",
+   "start": 33.8,
+   "end": 34.14
+  },
+  {
+   "word": "from",
+   "start": 34.14,
+   "end": 34.4
+  },
+  {
+   "word": "one",
+   "start": 34.4,
+   "end": 34.76
+  },
+  {
+   "word": "flush?",
+   "start": 34.76,
+   "end": 35.1
+  },
+  {
+   "word": "Well,",
+   "start": 35.4,
+   "end": 35.6
+  },
+  {
+   "word": "a",
+   "start": 35.86,
+   "end": 35.94
+  },
+  {
+   "word": "spaceship",
+   "start": 35.94,
+   "end": 36.3
+  },
+  {
+   "word": "toilet",
+   "start": 36.3,
+   "end": 36.68
+  },
+  {
+   "word": "doesn't",
+   "start": 36.68,
+   "end": 37.1
+  },
+  {
+   "word": "have",
+   "start": 37.1,
+   "end": 37.3
+  },
+  {
+   "word": "pipes.",
+   "start": 37.3,
+   "end": 37.6
+  },
+  {
+   "word": "It's",
+   "start": 37.9,
+   "end": 38.08
+  },
+  {
+   "word": "just",
+   "start": 38.08,
+   "end": 38.24
+  },
+  {
+   "word": "a",
+   "start": 38.24,
+   "end": 38.42
+  },
+  {
+   "word": "hose",
+   "start": 38.42,
+   "end": 38.7
+  },
+  {
+   "word": "that",
+   "start": 38.7,
+   "end": 38.94
+  },
+  {
+   "word": "sprays",
+   "start": 38.94,
+   "end": 39.28
+  },
+  {
+   "word": "straight",
+   "start": 39.28,
+   "end": 39.68
+  },
+  {
+   "word": "out",
+   "start": 39.68,
+   "end": 39.88
+  },
+  {
+   "word": "into",
+   "start": 39.88,
+   "end": 40.1
+  },
+  {
+   "word": "space,",
+   "start": 40.1,
+   "end": 40.44
+  },
+  {
+   "word": "and",
+   "start": 40.76,
+   "end": 40.82
+  },
+  {
+   "word": "every",
+   "start": 40.82,
+   "end": 41.24
+  },
+  {
+   "word": "flush",
+   "start": 41.24,
+   "end": 41.54
+  },
+  {
+   "word": "kicks",
+   "start": 41.54,
+   "end": 41.88
+  },
+  {
+   "word": "the",
+   "start": 41.88,
+   "end": 42.1
+  },
+  {
+   "word": "ship",
+   "start": 42.1,
+   "end": 42.26
+  },
+  {
+   "word": "sideways",
+   "start": 42.26,
+   "end": 42.72
+  },
+  {
+   "word": "like",
+   "start": 42.72,
+   "end": 43.02
+  },
+  {
+   "word": "a",
+   "start": 43.02,
+   "end": 43.18
+  },
+  {
+   "word": "tiny",
+   "start": 43.18,
+   "end": 43.44
+  },
+  {
+   "word": "rocket.",
+   "start": 43.44,
+   "end": 43.86
+  },
+  {
+   "word": "The",
+   "start": 44.06,
+   "end": 44.16
+  },
+  {
+   "word": "second",
+   "start": 44.16,
+   "end": 44.52
+  },
+  {
+   "word": "that",
+   "start": 44.52,
+   "end": 44.78
+  },
+  {
+   "word": "spray",
+   "start": 44.78,
+   "end": 45.08
+  },
+  {
+   "word": "hits",
+   "start": 45.08,
+   "end": 45.28
+  },
+  {
+   "word": "space,",
+   "start": 45.28,
+   "end": 45.66
+  },
+  {
+   "word": "it",
+   "start": 45.84,
+   "end": 45.96
+  },
+  {
+   "word": "boils",
+   "start": 45.96,
+   "end": 46.32
+  },
+  {
+   "word": "and",
+   "start": 46.32,
+   "end": 46.64
+  },
+  {
+   "word": "freezes",
+   "start": 46.64,
+   "end": 47.08
+  },
+  {
+   "word": "into",
+   "start": 47.08,
+   "end": 47.38
+  },
+  {
+   "word": "millions",
+   "start": 47.38,
+   "end": 47.78
+  },
+  {
+   "word": "of",
+   "start": 47.78,
+   "end": 48.14
+  },
+  {
+   "word": "tiny",
+   "start": 48.14,
+   "end": 48.5
+  },
+  {
+   "word": "ice",
+   "start": 48.5,
+   "end": 48.78
+  },
+  {
+   "word": "crystals",
+   "start": 48.78,
+   "end": 49.12
+  },
+  {
+   "word": "that",
+   "start": 49.12,
+   "end": 49.4
+  },
+  {
+   "word": "catch",
+   "start": 49.4,
+   "end": 49.6
+  },
+  {
+   "word": "the",
+   "start": 49.6,
+   "end": 49.86
+  },
+  {
+   "word": "sun",
+   "start": 49.86,
+   "end": 50.08
+  },
+  {
+   "word": "and",
+   "start": 50.08,
+   "end": 50.3
+  },
+  {
+   "word": "glitter",
+   "start": 50.3,
+   "end": 50.68
+  },
+  {
+   "word": "right",
+   "start": 50.68,
+   "end": 51.06
+  },
+  {
+   "word": "beside",
+   "start": 51.06,
+   "end": 51.4
+  },
+  {
+   "word": "the",
+   "start": 51.4,
+   "end": 51.62
+  },
+  {
+   "word": "ship.",
+   "start": 51.62,
+   "end": 51.82
+  },
+  {
+   "word": "So",
+   "start": 52.0,
+   "end": 52.28
+  },
+  {
+   "word": "much",
+   "start": 52.28,
+   "end": 52.46
+  },
+  {
+   "word": "like",
+   "start": 52.46,
+   "end": 52.74
+  },
+  {
+   "word": "stars",
+   "start": 52.74,
+   "end": 53.04
+  },
+  {
+   "word": "that",
+   "start": 53.04,
+   "end": 53.36
+  },
+  {
+   "word": "even",
+   "start": 53.36,
+   "end": 53.62
+  },
+  {
+   "word": "astronauts",
+   "start": 53.62,
+   "end": 54.12
+  },
+  {
+   "word": "can't",
+   "start": 54.12,
+   "end": 54.54
+  },
+  {
+   "word": "tell",
+   "start": 54.54,
+   "end": 54.68
+  },
+  {
+   "word": "which",
+   "start": 54.68,
+   "end": 54.86
+  },
+  {
+   "word": "ones",
+   "start": 54.86,
+   "end": 55.08
+  },
+  {
+   "word": "are",
+   "start": 55.08,
+   "end": 55.26
+  },
+  {
+   "word": "real.",
+   "start": 55.26,
+   "end": 55.52
+  },
+  {
+   "word": "And",
+   "start": 55.52,
+   "end": 55.88
+  },
+  {
+   "word": "because",
+   "start": 55.88,
+   "end": 56.18
+  },
+  {
+   "word": "there's",
+   "start": 56.18,
+   "end": 56.44
+  },
+  {
+   "word": "no",
+   "start": 56.44,
+   "end": 56.64
+  },
+  {
+   "word": "GPS",
+   "start": 56.64,
+   "end": 57.02
+  },
+  {
+   "word": "out",
+   "start": 57.02,
+   "end": 57.38
+  },
+  {
+   "word": "here,",
+   "start": 57.38,
+   "end": 57.66
+  },
+  {
+   "word": "the",
+   "start": 57.82,
+   "end": 57.9
+  },
+  {
+   "word": "only",
+   "start": 57.9,
+   "end": 58.1
+  },
+  {
+   "word": "way",
+   "start": 58.1,
+   "end": 58.34
+  },
+  {
+   "word": "to",
+   "start": 58.34,
+   "end": 58.48
+  },
+  {
+   "word": "find",
+   "start": 58.48,
+   "end": 58.68
+  },
+  {
+   "word": "home",
+   "start": 58.68,
+   "end": 58.96
+  },
+  {
+   "word": "is",
+   "start": 58.96,
+   "end": 59.22
+  },
+  {
+   "word": "by",
+   "start": 59.22,
+   "end": 59.4
+  },
+  {
+   "word": "lining",
+   "start": 59.4,
+   "end": 59.72
+  },
+  {
+   "word": "up",
+   "start": 59.72,
+   "end": 59.98
+  },
+  {
+   "word": "the",
+   "start": 59.98,
+   "end": 60.14
+  },
+  {
+   "word": "real",
+   "start": 60.14,
+   "end": 60.46
+  },
+  {
+   "word": "stars.",
+   "start": 60.46,
+   "end": 60.84
+  }
+ ]
+}

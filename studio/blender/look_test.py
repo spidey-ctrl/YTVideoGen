@@ -25,6 +25,7 @@ def options():
     parser.add_argument("--frames", type=Path, required=True)
     parser.add_argument("--scale", type=float, default=1.0)
     parser.add_argument("--stills")
+    parser.add_argument("--resume", action="store_true")
     return parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
 
 
@@ -35,24 +36,26 @@ def expression_at(shot, frame):
     start, end = shot.get("blink_frames", [0, -1])
     if start <= frame <= end:
         return "blink"
-    # A held face still changes at least every 1.5 s.
     beat = (frame - shot["frame_start"]) % 40
     other = {"focused_squint": "effort_grit", "effort_grit": "focused_squint"}
     return other.get(shot["expression"], shot["expression"]) if 26 <= beat < 36 else shot["expression"]
 
 
-def drilling_at(shot, frame):
-    """(hole number, depth) from the Shot's drilling plan, sliding between holes."""
+def drilling_at(shot, frame, work_frac=None):
+    """(hole number, depth, pull) sliding smoothly between holes without discrete jumps."""
     plan = shot["holes"]
     index = max(i for i, key in enumerate(plan) if key["from"] <= frame)
     key = plan[index]
     since = frame - key["from"]
-    if index and since < 6:
+    if index and since < 7:
         before = plan[index - 1]["spot"]
-        return before + (key["spot"] - before) * ease((since + 1) / 7), 0.0
+        u = (since + 1) / 8
+        return before + (key["spot"] - before) * ease(u), 0.0, math.sin(math.pi * u)
     until = plan[index + 1]["from"] if index + 1 < len(plan) else shot["frame_end"]
     start = key.get("depth", 0.0)
-    return key["spot"], start + (1 - start) * min(1.0, since / max(1, until - key["from"] - 4))
+    span = max(1, until - key["from"] - 4)
+    prog = work_frac if work_frac is not None else min(1.0, since / span)
+    return key["spot"], start + (1.0 - start) * min(1.0, max(0.0, prog)), 0.0
 
 
 def ramp(frame, start, length):
@@ -75,53 +78,70 @@ def main():
     wanted = {int(f) for f in args.stills.split(",")} if args.stills else None
     angle = 0.0
     for shot in plan["shots"]:
+        # Precompute active cranking progress per frame so brow wipes & breakthroughs freeze bit depth.
+        wipe = shot.get("wipe_frames")
+        stop = shot.get("breakthrough_frame")
+        total_work = max(1, sum(
+            1 for f in range(shot["frame_start"], shot["frame_end"] + 1)
+            if shot["drill_cranking"]
+            and not (stop and f >= stop)
+            and not (wipe and wipe[0] <= f <= wipe[1])
+        ))
+        done_work = 0
         for frame in range(shot["frame_start"], shot["frame_end"] + 1):
             t = (frame - 1) / fps
-            stop = shot.get("breakthrough_frame")
-            wipe = shot.get("wipe_frames")
             wiping = ramp(frame, wipe[0], 6) - ramp(frame, wipe[1] - 6, 6) if wipe else 0.0
             working = shot["drill_cranking"] and not (stop and frame >= stop) and wiping == 0.0
             if working:
                 angle += math.tau * CRANK_TURNS_PER_SECOND / fps
+                done_work += 1
             if wanted is not None and frame not in wanted:
+                continue
+            frame_path = args.frames / f"frame_{frame:04d}.png"
+            if args.resume and wanted is None and frame_path.exists() and frame_path.stat().st_size > 0:
                 continue
 
             p = (frame - shot["frame_start"]) / (shot["frame_end"] - shot["frame_start"])
             position = aim(camera, shot, p)
 
-            spot, depth = drilling_at(shot, frame)
+            # Freeze bit penetration during brow wipe or after breakthrough.
+            work_frac = done_work / total_work if (wipe or stop) else None
+            spot, depth, pull = drilling_at(shot, frame, work_frac)
             burst = (frame - stop) / fps if stop and frame >= stop else None
-            grip, knob = drill_animate(t, angle, working, spot, depth, burst, position)
+            grip, knob = drill_animate(t, angle, working, spot, depth, burst, position, pull=pull)
             expression = expression_at(shot, frame)
             show = {"visible": not shot.get("hide_character", False),
                     "hands_only": shot.get("hands_only", False)}
             if burst is None:
                 effort = math.sin(angle)
-                # Wiping the brow takes the front hand off the crank.
+                # Wiping the brow raises the near/left (knob) arm cleanly out-left to temple.
                 man_animate(position, "side", expression, (knob, grip),
-                            lean=0.2 + 0.07 * effort - 0.18 * wiping, bob=0.028 * math.cos(angle),
-                            tilt=0.07 * effort - 0.16 * wiping,
-                            gesture=[(0.0, 0.9), (-0.02, 1.27 + 0.02 * math.sin(frame * 1.1))],
-                            weights=(0.0, wiping), **show)
+                            lean=0.2 + 0.06 * effort - 0.16 * wiping,
+                            bob=0.025 * math.cos(angle),
+                            tilt=0.06 * effort - 0.12 * wiping,
+                            gesture=[(-0.07, 1.24 + 0.015 * math.sin(frame * 1.1)), (0.0, 0.9)],
+                            weights=(wiping, 0.0), **show)
             else:
-                # The bit breaks through: a recoil with hands up, then jumps with alternating fists.
-                letting_go = ramp(frame, stop, 7)
+                # Breakthrough: recoil in surprise keeping clean side grip first, then open front to cheer.
+                letting_go = ramp(frame, stop + 3, 7)
                 proud = ramp(frame, shot["cheer_frame"], 8)
-                jolt = math.sin(min(1.0, burst / 0.45) * math.pi)
+                jolt = math.sin(min(1.0, (burst + 0.08) / 0.45) * math.pi)
                 beat = max(0, frame - shot["cheer_frame"] - 3) / fps * math.pi * 2.4
                 swing = math.sin(beat) * proud
-                raised = ((0.36, 1.08), (-0.36, 1.08))
-                cheering = ((0.3, 1.16 + 0.2 * swing), (-0.3, 1.16 - 0.2 * swing))
+                raised = ((-0.33, 1.07), (0.33, 1.07))
+                cheering = ((-0.34, 1.10 + 0.16 * swing), (0.34, 1.10 - 0.16 * swing))
                 gesture = [(a + (x - a) * proud, b + (y - b) * proud)
                            for (a, b), (x, y) in zip(raised, cheering)]
-                man_animate(position, "front", expression, (knob, grip),
-                            lean=0.2 * (1 - letting_go) - 0.18 * jolt + 0.1 * swing,
-                            bob=0.12 * jolt, tilt=-0.14 * swing + 0.03 * math.sin(burst * 7.0),
+                face_dir = "front" if letting_go >= 0.45 else "side"
+                man_animate(position, face_dir, expression, (knob, grip),
+                            lean=0.18 * (1 - letting_go) - 0.14 * jolt + 0.08 * swing,
+                            bob=0.10 * jolt,
+                            tilt=-0.11 * swing + 0.03 * math.sin(burst * 7.0),
                             gesture=gesture, weights=(letting_go, letting_go),
-                            lift=0.13 * abs(swing), **show)
+                            lift=0.11 * abs(swing), **show)
             set_animate(t)
 
-            scene.render.filepath = str(args.frames / f"frame_{frame:04d}.png")
+            scene.render.filepath = str(frame_path)
             bpy.ops.render.render(write_still=True)
 
 

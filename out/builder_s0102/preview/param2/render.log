@@ -1,0 +1,15 @@
+CMD: C:\Program Files\Blender Foundation\Blender 5.3\blender.exe -b --python-exit-code 1 -P C:\Users\Pavan\Documents\anti meth\YTVideoGen\studio\blender\shot.py -- --job C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\builder_s0102\preview\param2\job.json --textures C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\builder_s0102\run\textures
+RETURN: 0
+ELAPSED_SEC: 15.14
+
+--- STDOUT ---
+00:13.813  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\builder_s0102\preview\param2\partial.png'
+BlenderMCP addon registered
+BlenderMCP addon unregistered
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit
+
+
+--- STDERR ---
+

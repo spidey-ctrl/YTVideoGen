@@ -443,21 +443,51 @@ class Run:
 
     def video_command(self, planned: list, shot_keys: list) -> tuple:
         """The ffmpeg command that joins the Short, and the key of what it would make."""
+        import math
+        from . import audio, measure
         length = sum(len(frames) for _, _, frames in planned) / FPS
-        sound = "mix.wav" if (self.out / "mix.wav").is_file() else "voiceover.wav"
-        command = [find_ffmpeg(), "-y", "-f", "concat", "-safe", "0", "-i", "shots.txt", "-i", sound,
-                   "-vf", "ass=captions.ass:fontsdir=fonts", "-af", "apad", "-t", f"{length:.4f}",
+        sound_file = self.short / "sound.json"
+        if sound_file.is_file() and "music_sections" in read_json(sound_file):
+            acc = 0.0
+            spans = []
+            for shot, _, frames in planned:
+                d = len(frames) / FPS
+                spans.append((shot["id"], acc, acc + d))
+                acc += d
+            sound_cfg = {**read_json(sound_file), "length_s": length}
+            mix_key = digest(
+                (self.out / "voiceover.wav").read_bytes(),
+                sound_file.read_bytes(),
+                Path(audio.__file__).read_bytes(),
+                [(sid, round(a, 4), round(b, 4)) for sid, a, b in spans],
+            )
+            mix_path = self.out / "mix.wav"
+            key_path = self.out / "mix.key"
+            if not (mix_path.is_file() and key_path.is_file() and key_path.read_text(encoding="utf-8") == mix_key):
+                audio.mix(self.out / "voiceover.wav", spans, sound_cfg, mix_path)
+                key_path.write_text(mix_key, encoding="utf-8")
+            audio_name = "mix.wav"
+            audio_path = mix_path
+        else:
+            audio_name = "mix.wav" if (self.out / "mix.wav").is_file() else "voiceover.wav"
+            audio_path = self.out / audio_name
+
+        v_lufs = measure.loudness(audio_path) if "music_sections" in (read_json(sound_file) if sound_file.is_file() else {}) else float("nan")
+        gain_db = max(-12.0, min(14.0, -14.6 - v_lufs)) if math.isfinite(v_lufs) and v_lufs > -60.0 else 0.0
+        command = [find_ffmpeg(), "-y", "-f", "concat", "-safe", "0", "-i", "shots.txt", "-i", audio_name,
+                   "-vf", "ass=captions.ass:fontsdir=fonts", "-af", f"volume={gain_db:+.2f}dB,alimiter=limit=0.89,apad", "-t", f"{length:.4f}",
                    "-c:v", "libx264", "-preset", "medium", "-crf", "16", "-pix_fmt", "yuv420p",
                    "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2", "-movflags", "+faststart",
                    f"{self.name}.part.mp4"]
         key = digest(shot_keys, command[1:], (self.out / "captions.ass").read_bytes(),
-                     (self.out / sound).read_bytes(), captions.FONT_FILE.read_bytes())
+                     audio_path.read_bytes(), captions.FONT_FILE.read_bytes())
         return command, key
 
     def mix_audio(self, planned: list) -> None:
         """Music, effects and the final loudness, when the Short has a sound.json."""
-        if not (self.short / "sound.json").is_file():
-            return
+        sound_file = self.short / "sound.json"
+        if not sound_file.is_file() or "music_sections" in read_json(sound_file):
+            return  # no sound, or the older format that video_command mixes itself with studio/audio.py
         self.stage = "audio"
         starts = {shot["id"]: start / FPS for shot, start, _ in planned}
         key = digest(starts, (self.short / "sound.json").read_bytes(), (self.out / "voiceover.wav").read_bytes(),

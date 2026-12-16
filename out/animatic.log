@@ -1,0 +1,103 @@
+Will remake:
+  line n1: its audio
+  line n2: its audio
+  line d1: its audio
+  line d2: its audio
+  line n3: its audio
+  line n4: its audio
+  line n6: its audio
+  line n7: its audio
+  line n8: its audio
+  line n9: its audio
+  line n10: its audio
+  line d3: its audio
+  line n11: its audio
+  line n12: its audio
+  line d4: its audio
+  line n13: its audio
+  line n14: its audio
+  line n15: its audio
+  line n16: its audio
+  line n17: its audio
+  line d5: its audio
+  line n18: its audio
+  line n19: its audio
+  Shot s01: timed once the new lines are spoken
+  Shot s02: timed once the new lines are spoken
+  Shot s03: timed once the new lines are spoken
+  Shot s04: timed once the new lines are spoken
+  Shot s05: timed once the new lines are spoken
+  Shot s06: timed once the new lines are spoken
+  Shot s07: timed once the new lines are spoken
+  Shot s08: timed once the new lines are spoken
+  Shot s09: timed once the new lines are spoken
+  Shot s10: timed once the new lines are spoken
+  Shot s11: timed once the new lines are spoken
+  Shot s12: timed once the new lines are spoken
+  Shot s13: timed once the new lines are spoken
+  Shot s14: timed once the new lines are spoken
+  Shot s15: timed once the new lines are spoken
+  Shot s16: timed once the new lines are spoken
+  Shot s17: timed once the new lines are spoken
+  Shot s18: timed once the new lines are spoken
+  Shot s19: timed once the new lines are spoken
+  Shot s20: timed once the new lines are spoken
+  Shot s21: timed once the new lines are spoken
+  Shot s22: timed once the new lines are spoken
+  Shot s23: timed once the new lines are spoken
+  Shot s24: timed once the new lines are spoken
+  Shot s25: timed once the new lines are spoken
+  Shot s26: timed once the new lines are spoken
+  Shot s27: timed once the new lines are spoken
+  Shot s28: timed once the new lines are spoken
+  Shot s29: timed once the new lines are spoken
+  Shot s30: timed once the new lines are spoken
+  Shot s31: timed once the new lines are spoken
+  Shot s32: timed once the new lines are spoken
+  Shot s33: timed once the new lines are spoken
+  Shot s34: timed once the new lines are spoken
+  captions: new lines
+  video: new lines
+If the new audio puts the pace outside 3.3-3.7 words per second, every line is spoken again and more Shots may be remade.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+C:\Users\Pavan\Documents\anti meth\YTVideoGen\.venv\Lib\site-packages\torch\nn\modules\rnn.py:1012: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+  super().__init__("LSTM", *args, **kwargs)
+C:\Users\Pavan\Documents\anti meth\YTVideoGen\.venv\Lib\site-packages\torch\nn\utils\weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+C:\Users\Pavan\Documents\anti meth\YTVideoGen\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Rendering s01: 49 of 49 frames
+Rendering s02: 49 of 49 frames
+Rendering s03: 53 of 53 frames
+Rendering s04: 50 of 50 frames
+Rendering s05: 57 of 57 frames
+Rendering s06: 69 of 69 frames
+Rendering s07: 51 of 51 frames
+Rendering s08: 48 of 48 frames
+Rendering s09: 64 of 64 frames
+Rendering s10: 60 of 60 frames
+Rendering s11: 57 of 57 frames
+Rendering s12: 75 of 75 frames
+Rendering s13: 62 of 62 frames
+Rendering s14: 74 of 74 frames
+Rendering s15: 72 of 72 frames
+Rendering s16: 55 of 55 frames
+Rendering s17: 59 of 59 frames
+Rendering s18: 63 of 63 frames
+Rendering s19: 73 of 73 frames
+Rendering s20: 48 of 48 frames
+Rendering s21: 51 of 51 frames
+Rendering s22: 50 of 50 frames
+Rendering s23: 46 of 46 frames
+Rendering s24: 47 of 47 frames
+Rendering s25: 64 of 64 frames
+Rendering s26: 53 of 53 frames
+Rendering s27: 45 of 45 frames
+Rendering s28: 68 of 68 frames
+Rendering s29: 45 of 45 frames
+Rendering s30: 45 of 45 frames
+Rendering s31: 54 of 54 frames
+Rendering s32: 51 of 51 frames
+Rendering s33: 57 of 57 frames
+Rendering s34: 59 of 59 frames
+FAIL captions: 'he pumped water' is wider than the frame; 'empty space.' covers eyes or mouth at 10.90s, see C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\story_01\preview\shots\s07\frame_0001.png; 'Nature will' covers eyes or mouth at 10.93s, see C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\story_01\preview\shots\s07\frame_0002.png; 'never allow it!' covers eyes or mouth at 11.50s, see C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\story_01\preview\shots\s07\frame_0019.png; 'it shut?' covers eyes or mouth at 43.40s, see C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\story_01\preview\shots\s23\frame_0014.png; 'The answer' covers eyes or mouth at 44.07s, see C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\story_01\preview\shots\s23\frame_0034.png

@@ -1,0 +1,197 @@
+{
+  "verdict": "FAIL",
+  "checks": {
+    "placeholder_text": {
+      "verdict": "PASS",
+      "notes": "No placeholder text (such as TODO, LOREM, or temporary labels) appears in any of the 16 stills. Wall and patent drawings in s03_0031.png and s04_0042.png contain schematic lines without placeholder text; s16_0032.png has an empty black-bordered yellow rectangle on the interior wall, which is an unfinished prop/decoration rather than placeholder text."
+    },
+    "text_inside_frame": {
+      "verdict": "PASS",
+      "notes": "No captions or rendered text elements appear cut off by the frame edges across the 16 preview stills."
+    },
+    "hero_object": {
+      "verdict": "PASS",
+      "notes": "The two-tubed canvas safety hood is consistently modeled and clearly recognizable across all 13 stills where it appears (s01, s03, s04, s06, s07, s08, s10, s19, s21, s24, s26, s28, s34). Minor issues with how it is positioned or cropped (s04 left-edge crop, s07/s34 levitation, s08 tucked tubes) are captured under contact, shows_what_is_said, and reference_quality."
+    },
+    "shows_what_is_said": {
+      "verdict": "FAIL",
+      "notes": "Multiple stills fail to depict the described action or spoken line: s19_0044.png shows Morgan standing upright with a closed mouth instead of crouched and speaking 'Stay close, and stay low.'; s21_0045.png shows Frank standing with empty hanging arms and a survivor levitating horizontally behind him instead of carrying the survivor across his shoulder, while the bystander points at Frank's hip rather than the lower hanging tube; s06_0036.png, s07_0027.png, and s34_0025.png show nobody actually holding the safety hood; s08_0025.png shows the buyer with a closed mouth pointing at the hood crown while the hanging tubes are hidden/tucked behind the hood on the counter; s28_0035.png shows the exhaust pipe rising from the bottom-right rim below Morgan's chin while his mouth is closed rather than exhaling into it; s16_0032.png lacks a moonlit front porch setting."
+    },
+    "captions_clear_of_face": {
+      "verdict": "FAIL",
+      "notes": "In 15 of the 16 stills, all character faces sit safely above 55% vertical height, clear of the 62-78% caption band. However, s28_0035.png fails: roughly 40% of the top of the frame is wasted on smeared ceiling, pushing Morgan's face down past the 55% limit (eyes ~52%, mouth/mustache ~55-59%, chin ~61-62%), placing his mouth and chin right against/into the 62-78% caption zone."
+    },
+    "contact": {
+      "verdict": "FAIL",
+      "notes": "Severe contact and physics failures: s21_0045.png has the slumped survivor levitating horizontally in mid-air behind Frank while Frank's arms hang at his sides; s07_0027.png and s34_0025.png have the entire safety hood floating unsupported in mid-air with no hand gripping it (and s07's left tube clips out of Morgan's tunic); s06_0036.png shows neither actor nor buyer gripping the suspended hood; s10_0031.png balances an oversized pocket watch atop Morgan's flat palm rather than gripped by fingers; s04_0042.png clips Morgan's left hand behind the table edge/stamp; s01_0045.png leaves a slight gap between Morgan's right hand and the hood side; s16_0032.png places the policeman's hand awkwardly above the lantern lid and clips Morgan's trousers through his shoes; s34_0025.png clips Morgan's trousers through the front railroad tie."
+    },
+    "reference_quality": {
+      "verdict": "FAIL",
+      "notes": "Clearly worse than Reference Video frames (ref_05.png, ref_18.png, ref_35.png). Unlike the Reference Videos' charming bean-head characters with clean stick-limb gripping, rich 3D textured environments, atmospheric lighting, and depth-of-field, Story 02 stills suffer from stiff paper-cutout poses, bulbous capsule torsos with detached black-and-white wrist cuffs, stretched rubber arms (s08), mangled/floating cuffs (s03, s04, s07, s10, s19, s21), severe edge cropping of characters/props (s04, s08, s13, s19, s21, s34), smeared ceiling UVs (s28), stippled water triangle artifacts (s12), noisy/dithered window clouds (s03, s04), an unfinished blank interior wall rectangle (s16), coat clipping tear (s06), and cheek pixel smudges (s21, s34)."
+    }
+  },
+  "findings": [
+    {
+      "check": "contact",
+      "file": "s01_0045.png",
+      "what_was_seen": "Morgan's raised hands have a slight gap beside the canvas hood walls (especially on the right side) instead of firmly gripping the sides/rim of the hood.",
+      "fix_by": "builder"
+    },
+    {
+      "check": "reference_quality",
+      "file": "s03_0031.png",
+      "what_was_seen": "Morgan's left arm ends in a disconnected black-and-white wrist cuff hovering over his coat, his right fingers barely touch the side of the brass valve cap rather than resting on top of the hood, clouds outside the window have noisy dithered speckling, and flat trouser legs end bluntly behind the workbench rail without floor depth.",
+      "fix_by": "builder"
+    },
+    {
+      "check": "contact",
+      "file": "s04_0042.png",
+      "what_was_seen": "Morgan's left hand (screen right) clips behind/into the workbench edge and red wax stamp; right arm shows a detached boxy wrist cuff.",
+      "fix_by": "builder"
+    },
+    {
+      "check": "reference_quality",
+      "file": "s04_0042.png",
+      "what_was_seen": "Left half of the Hero Object (safety hood) is cropped off by the left edge of the frame, and window clouds show noisy speckling.",
+      "fix_by": "director"
+    },
+    {
+      "check": "shows_what_is_said",
+      "file": "s06_0036.png",
+      "what_was_seen": "Shot calls for the actor/buyer holding the safety hood, but neither character grips it: the actor's right arm hangs empty, his left hand and the buyer's hand disappear behind the hood, and the hood hangs suspended in front of the wooden peg rack with its bottom sponge cup resting on the dirt floor.",
+      "fix_by": "builder"
+    },
+    {
+      "check": "reference_quality",
+      "file": "s06_0036.png",
+      "what_was_seen": "A white triangular clipping tear appears on the lower right of the buyer's grey coat, the actor's right foot appears slightly above the ground, and Morgan's right arm is clipped at the far left edge.",
+      "fix_by": "builder"
+    },
+    {
+      "check": "contact",
+      "file": "s07_0027.png",
+      "what_was_seen": "The entire two-tubed canvas safety hood floats unsupported in mid-air beside the tent. Morgan's left palm merely overlaps the lower tube without gripping or holding the hood, and the left corrugated tube clips out from inside his tunic torso.",
+      "fix_by": "builder"
+    },
+    {
+      "check": "reference_quality",
+      "file": "s07_0027.png",
+      "what_was_seen": "Morgan's right arm is a short bent stub resting against his tunic chest with a disconnected black-and-white wrist cuff.",
+      "fix_by": "builder"
+    },
+    {
+      "check": "shows_what_is_said",
+      "file": "s08_0025.png",
+      "what_was_seen": "Buyer is supposed to be speaking 'Who trusts two hanging tubes?' and pointing at the hood, yet his mouth is closed, he points at the top brass cap instead of the tubes, and the hanging tubes are tucked/curled behind the hood on the counter so they do not visibly hang.",
+      "fix_by": "builder"
+    },
+    {
+      "check": "reference_quality",
+      "file": "s08_0025.png",
+      "what_was_seen": "The buyer's right shoulder, side, and cheek edge are cropped off by the left frame border, and his pointing left arm stretches unnaturally across most of the frame width like a rubber hose.",
+      "fix_by": "director"
+    },
+    {
+      "check": "contact",
+      "file": "s10_0031.png",
+      "what_was_seen": "The oversized flat pocket watch balances upright on top of Morgan's flat open left palm instead of being gripped by his hand, and his pointing right hand has a detached wrist cuff.",
+      "fix_by": "builder"
+    },
+    {
+      "check": "reference_quality",
+      "file": "s10_0031.png",
+      "what_was_seen": "Flat corrugated tent walls, crude cartoon smoke clouds, and thick glowing squiggly blue floor wisps fall well short of Reference Video 2.5D lighting and depth.",
+      "fix_by": "builder"
+    },
+    {
+      "check": "reference_quality",
+      "file": "s12_0033.png",
+      "what_was_seen": "Subsurface lake cutaway contains three noisy stippled semi-transparent triangular artifacts, the vertical shaft stops right beneath the waterline visibly offset/disconnected from the intake crib above, and the overall scene looks like flat 2D vector shapes.",
+      "fix_by": "builder"
+    },
+    {
+      "check": "reference_quality",
+      "file": "s13_0048.png",
+      "what_was_seen": "Miner's right arm and side are cropped off by the left frame border, his blue bib bulges into an unnatural oval, and the natural gas looks like yellow spaghetti tubes emerging from a flat brown clay wall rather than a damp brick tunnel interior.",
+      "fix_by": "director"
+    },
+    {
+      "check": "shows_what_is_said",
+      "file": "s16_0032.png",
+      "what_was_seen": "No moonlit Cleveland front porch atmosphere is visible; the interior wall behind Morgan has an unexplained empty black-bordered yellow rectangle, and the policeman's right hand hovers awkwardly above the lantern lid instead of cleanly gripping the handle while Morgan's trousers clip through his shoes.",
+      "fix_by": "builder"
+    },
+    {
+      "check": "shows_what_is_said",
+      "file": "s19_0044.png",
+      "what_was_seen": "Morgan speaks 'Stay close, and stay low.' and is supposed to be crouched with mouth clearly visible speaking, yet he is standing straight upright at full height with a closed neutral mouth.",
+      "fix_by": "director"
+    },
+    {
+      "check": "reference_quality",
+      "file": "s19_0044.png",
+      "what_was_seen": "Morgan's right arm is cut off at the left edge alongside a stray cropped third character's sleeve/hand and corrugated tube at the far left edge, while Morgan's pointing left hand looks mangled with a floating wrist cuff.",
+      "fix_by": "director"
+    },
+    {
+      "check": "contact",
+      "file": "s21_0045.png",
+      "what_was_seen": "The slumped survivor levitates horizontally in mid-air behind Frank's neck/hood completely unsupported while Frank stands upright with both arms hanging straight down at his sides.",
+      "fix_by": "builder"
+    },
+    {
+      "check": "shows_what_is_said",
+      "file": "s21_0045.png",
+      "what_was_seen": "Bystander points toward Frank's wrist/hip rather than his lower hanging hood tube, and Frank is not carrying the survivor across his shoulder.",
+      "fix_by": "director"
+    },
+    {
+      "check": "reference_quality",
+      "file": "s21_0045.png",
+      "what_was_seen": "Background ceiling lantern aligns directly atop Frank's brass hood valve like a candle glued to his helmet; Frank is half-cropped at the left edge and the bystander's hand is cropped at the right edge; a pinkish-red artifact smudge appears on the bystander's cheek near her nose.",
+      "fix_by": "director"
+    },
+    {
+      "check": "shows_what_is_said",
+      "file": "s24_0049.png",
+      "what_was_seen": "Rear canvas flap sits over the back of Morgan's coat rather than tucked under the coat, two unexplained glowing blue dots sit on his back coat seam, and the left side tube slightly clips the flap edge.",
+      "fix_by": "builder"
+    },
+    {
+      "check": "reference_quality",
+      "file": "s26_0035.png",
+      "what_was_seen": "Brass Y-junction collar is slightly clipped at the very top edge and a blue droplet clips beneath the lower curb at bottom right.",
+      "fix_by": "director"
+    },
+    {
+      "check": "captions_clear_of_face",
+      "file": "s28_0035.png",
+      "what_was_seen": "Top ~40% of the frame is wasted on ceiling, pushing Morgan's face down past the <55% vertical height threshold (eyes at ~52%, mouth/mustache ~55-59%, chin ~61-62%), infringing on the 62-78% caption band.",
+      "fix_by": "director"
+    },
+    {
+      "check": "shows_what_is_said",
+      "file": "s28_0035.png",
+      "what_was_seen": "The inner grey exhaust pipe originates from the bottom-right shoulder elbow below Morgan's chin (~63%) rather than from his mouth, while Morgan's mouth remains closed instead of exhaling.",
+      "fix_by": "builder"
+    },
+    {
+      "check": "reference_quality",
+      "file": "s28_0035.png",
+      "what_was_seen": "The upper brick ceiling texture (0-40% height) is severely stretched/smeared radially, and an oversized dark rounded shoulder/arm blob intrudes into the lower foreground over Morgan's neck.",
+      "fix_by": "builder"
+    },
+    {
+      "check": "contact",
+      "file": "s34_0025.png",
+      "what_was_seen": "The complete safety hood floats unsupported in mid-air above a wooden railroad tie with neither Morgan nor any stand holding it, and Morgan's trousers clip straight through the front wooden railroad tie.",
+      "fix_by": "builder"
+    },
+    {
+      "check": "reference_quality",
+      "file": "s34_0025.png",
+      "what_was_seen": "Frank (left) and the smiling rescuer (right) are clipped at the left and right frame edges, the bystander retains the pinkish-red cheek smudge artifact, and an unexplained dark rectangular block intrudes at the bottom right corner.",
+      "fix_by": "director"
+    }
+  ]
+}

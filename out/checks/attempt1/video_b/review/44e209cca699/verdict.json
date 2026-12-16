@@ -1,0 +1,38 @@
+{
+  "video": "44e209cca699da2bb8901624b487df24b6a18f4507af47d03f801484d0d0c9f5",
+  "probe": {"code": "99E7L", "shape": "triangle", "colour": "purple", "position": "middle", "dots": 5},
+  "checks": {
+    "placeholder_text": {
+      "verdict": "PASS",
+      "evidence": "Looked at all frames on sheet_01 to sheet_07: captions, name tag NEW GUY, mission control boards, HEAD and WASTE VENT signs, radio, star chart, phone screen and ship name. No bracketed, TODO or placeholder text seen."
+    },
+    "text_inside_frame": {
+      "verdict": "FAIL",
+      "evidence": "At 29.84 s the large glowing ship name is cut by the left edge and reads ODESTAR instead of LODESTAR. Smaller console labels are also cut by the frame edge: GUIDO at the right edge at 4.59 s and CAPCOM (reads APCOM) at the left edge at 5.36 s."
+    },
+    "hero_object": {
+      "verdict": "FAIL",
+      "evidence": "The toilet is clearly on screen only around 0.00-0.77 s, 16.83-17.59 s and 33.66-36.72 s (with a sliver at 16.07 s), far fewer than half of the frames. The last frame at 61.13 s shows the ship, two stars and Earth, with no toilet."
+    },
+    "shows_what_is_said": {
+      "verdict": "FAIL",
+      "evidence": "At 16.83 s, as the voice says 'flushes' (the story's key action), the new guy floats beside the toilet with eyes shut, his hands not on any handle or button, and no water or flush is visible. At 17.59 s he is still just floating there. Judged from sampled frames. Most other lines (eye roll, radio, off course, hose, ice crystals, no GPS, sextant) are shown."
+    },
+    "captions_clear_of_face": {
+      "verdict": "PASS",
+      "evidence": "Checked every captioned frame with a face, including 4.59 s, 9.95 s, 26.78 s, 27.54 s, 28.30 s, 29.07 s and 52.02-55.08 s. Captions touch hair, chin or body but none covers eyes or a mouth."
+    },
+    "acting_changes": {
+      "verdict": "FAIL",
+      "evidence": "From 10.71 s to 13.01 s the navigator (purple, right) holds the same seated pose, paper, pencil and smirk in every frame, and the captain (red, left) barely changes, while only the new guy acts. Other scenes do change pose and expression."
+    },
+    "contact": {
+      "verdict": "FAIL",
+      "evidence": "At 57.38 s the phone shot shows three arms and hand dots: two at the lower sides of the phone and a third reaching in from the left to the upper left of the phone, reading as a loose extra limb."
+    },
+    "reference_quality": {
+      "verdict": "PASS",
+      "evidence": "Compared sheet_01 to sheet_07 with reference_01: the same flat outlined characters in lit 3D sets, with comparable detail, depth and effects. A few shots are plainer (39.78 s concentric rings, 59.67 s sight view) but overall the pictures are not clearly worse."
+    }
+  }
+}

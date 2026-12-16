@@ -17,6 +17,10 @@
 
 2026-12-08: the human approved attempt 3. The Critic had failed it; the faults are listed in `docs/adr/0002-blender-for-the-2-5d-look.md`.
 
+2026-12-13: redone look test rendered at 1080x1920 (`1002.4 s`, `3.71 s/frame`, `out/look_test/render_report.json`); fresh Critic review in `out/look_test/critic_verdict.md` passed deliverables, contacts/framing, and 2.5D visual quality with one cross-cut hole-index jump (Shot 4 -> Shot 5). Waiting for human approval of the updated side-by-side comparison.
+
+2026-12-13: the human approved the redone 1080x1920 look test. Ticket marked done.
+
 Code review findings left open, so that the committed code still renders the approved video:
 
 - The drill bit keeps sinking during the brow wipe (Shot 4) and after the breakthrough (Shot 5).

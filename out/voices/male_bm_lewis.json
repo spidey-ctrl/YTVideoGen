@@ -1,0 +1,444 @@
+{
+ "words": [
+  {
+   "word": "Everyone",
+   "start": 0.0,
+   "end": 0.379,
+   "line": "n1",
+   "speaker": "narrator",
+   "voice": "am_michael"
+  },
+  {
+   "word": "in",
+   "start": 0.379,
+   "end": 0.454,
+   "line": "n1",
+   "speaker": "narrator",
+   "voice": "am_michael"
+  },
+  {
+   "word": "the",
+   "start": 0.454,
+   "end": 0.542,
+   "line": "n1",
+   "speaker": "narrator",
+   "voice": "am_michael"
+  },
+  {
+   "word": "village",
+   "start": 0.542,
+   "end": 1.079,
+   "line": "n1",
+   "speaker": "narrator",
+   "voice": "am_michael"
+  },
+  {
+   "word": "said",
+   "start": 1.079,
+   "end": 1.254,
+   "line": "n1",
+   "speaker": "narrator",
+   "voice": "am_michael"
+  },
+  {
+   "word": "the",
+   "start": 1.254,
+   "end": 1.367,
+   "line": "n1",
+   "speaker": "narrator",
+   "voice": "am_michael"
+  },
+  {
+   "word": "old",
+   "start": 1.367,
+   "end": 1.642,
+   "line": "n1",
+   "speaker": "narrator",
+   "voice": "am_michael"
+  },
+  {
+   "word": "bridge",
+   "start": 1.642,
+   "end": 2.167,
+   "line": "n1",
+   "speaker": "narrator",
+   "voice": "am_michael"
+  },
+  {
+   "word": "would",
+   "start": 2.167,
+   "end": 2.317,
+   "line": "n1",
+   "speaker": "narrator",
+   "voice": "am_michael"
+  },
+  {
+   "word": "never",
+   "start": 2.317,
+   "end": 2.592,
+   "line": "n1",
+   "speaker": "narrator",
+   "voice": "am_michael"
+  },
+  {
+   "word": "hold",
+   "start": 2.592,
+   "end": 2.829,
+   "line": "n1",
+   "speaker": "narrator",
+   "voice": "am_michael"
+  },
+  {
+   "word": "a",
+   "start": 2.829,
+   "end": 2.917,
+   "line": "n1",
+   "speaker": "narrator",
+   "voice": "am_michael"
+  },
+  {
+   "word": "loaded",
+   "start": 2.917,
+   "end": 3.267,
+   "line": "n1",
+   "speaker": "narrator",
+   "voice": "am_michael"
+  },
+  {
+   "word": "cart.",
+   "start": 3.267,
+   "end": 3.504,
+   "line": "n1",
+   "speaker": "narrator",
+   "voice": "am_michael"
+  },
+  {
+   "word": "Stop!",
+   "start": 3.624,
+   "end": 4.09,
+   "line": "d1",
+   "speaker": "man",
+   "voice": "bm_lewis"
+  },
+  {
+   "word": "You'll",
+   "start": 4.215,
+   "end": 4.39,
+   "line": "d1",
+   "speaker": "man",
+   "voice": "bm_lewis"
+  },
+  {
+   "word": "drown!",
+   "start": 4.39,
+   "end": 4.752,
+   "line": "d1",
+   "speaker": "man",
+   "voice": "bm_lewis"
+  },
+  {
+   "word": "But",
+   "start": 4.872,
+   "end": 4.94,
+   "line": "n2",
+   "speaker": "narrator",
+   "voice": "am_michael"
+  },
+  {
+   "word": "the",
+   "start": 4.94,
+   "end": 5.027,
+   "line": "n2",
+   "speaker": "narrator",
+   "voice": "am_michael"
+  },
+  {
+   "word": "baker's",
+   "start": 5.027,
+   "end": 5.452,
+   "line": "n2",
+   "speaker": "narrator",
+   "voice": "am_michael"
+  },
+  {
+   "word": "daughter",
+   "start": 5.452,
+   "end": 5.827,
+   "line": "n2",
+   "speaker": "narrator",
+   "voice": "am_michael"
+  },
+  {
+   "word": "kept",
+   "start": 5.827,
+   "end": 6.102,
+   "line": "n2",
+   "speaker": "narrator",
+   "voice": "am_michael"
+  },
+  {
+   "word": "walking,",
+   "start": 6.102,
+   "end": 6.752,
+   "line": "n2",
+   "speaker": "narrator",
+   "voice": "am_michael"
+  },
+  {
+   "word": "because",
+   "start": 6.852,
+   "end": 7.077,
+   "line": "n2",
+   "speaker": "narrator",
+   "voice": "am_michael"
+  },
+  {
+   "word": "she",
+   "start": 7.077,
+   "end": 7.19,
+   "line": "n2",
+   "speaker": "narrator",
+   "voice": "am_michael"
+  },
+  {
+   "word": "had",
+   "start": 7.19,
+   "end": 7.327,
+   "line": "n2",
+   "speaker": "narrator",
+   "voice": "am_michael"
+  },
+  {
+   "word": "counted",
+   "start": 7.327,
+   "end": 7.727,
+   "line": "n2",
+   "speaker": "narrator",
+   "voice": "am_michael"
+  },
+  {
+   "word": "every",
+   "start": 7.727,
+   "end": 8.065,
+   "line": "n2",
+   "speaker": "narrator",
+   "voice": "am_michael"
+  },
+  {
+   "word": "stone,",
+   "start": 8.065,
+   "end": 8.702,
+   "line": "n2",
+   "speaker": "narrator",
+   "voice": "am_michael"
+  },
+  {
+   "word": "and",
+   "start": 8.802,
+   "end": 8.927,
+   "line": "n2",
+   "speaker": "narrator",
+   "voice": "am_michael"
+  },
+  {
+   "word": "she",
+   "start": 8.927,
+   "end": 9.077,
+   "line": "n2",
+   "speaker": "narrator",
+   "voice": "am_michael"
+  },
+  {
+   "word": "knew",
+   "start": 9.077,
+   "end": 9.265,
+   "line": "n2",
+   "speaker": "narrator",
+   "voice": "am_michael"
+  },
+  {
+   "word": "something",
+   "start": 9.265,
+   "end": 9.69,
+   "line": "n2",
+   "speaker": "narrator",
+   "voice": "am_michael"
+  },
+  {
+   "word": "that",
+   "start": 9.69,
+   "end": 9.79,
+   "line": "n2",
+   "speaker": "narrator",
+   "voice": "am_michael"
+  },
+  {
+   "word": "the",
+   "start": 9.79,
+   "end": 9.877,
+   "line": "n2",
+   "speaker": "narrator",
+   "voice": "am_michael"
+  },
+  {
+   "word": "builders",
+   "start": 9.877,
+   "end": 10.265,
+   "line": "n2",
+   "speaker": "narrator",
+   "voice": "am_michael"
+  },
+  {
+   "word": "had",
+   "start": 10.265,
+   "end": 10.402,
+   "line": "n2",
+   "speaker": "narrator",
+   "voice": "am_michael"
+  },
+  {
+   "word": "forgotten.",
+   "start": 10.402,
+   "end": 10.789,
+   "line": "n2",
+   "speaker": "narrator",
+   "voice": "am_michael"
+  },
+  {
+   "word": "Watch",
+   "start": 10.908,
+   "end": 11.17,
+   "line": "d2",
+   "speaker": "woman",
+   "voice": "af_heart"
+  },
+  {
+   "word": "the",
+   "start": 11.17,
+   "end": 11.258,
+   "line": "d2",
+   "speaker": "woman",
+   "voice": "af_heart"
+  },
+  {
+   "word": "middle.",
+   "start": 11.258,
+   "end": 11.57,
+   "line": "d2",
+   "speaker": "woman",
+   "voice": "af_heart"
+  },
+  {
+   "word": "It",
+   "start": 11.645,
+   "end": 11.758,
+   "line": "d2",
+   "speaker": "woman",
+   "voice": "af_heart"
+  },
+  {
+   "word": "gets",
+   "start": 11.758,
+   "end": 11.945,
+   "line": "d2",
+   "speaker": "woman",
+   "voice": "af_heart"
+  },
+  {
+   "word": "stronger.",
+   "start": 11.945,
+   "end": 12.476,
+   "line": "d2",
+   "speaker": "woman",
+   "voice": "af_heart"
+  },
+  {
+   "word": "The",
+   "start": 12.596,
+   "end": 12.625,
+   "line": "n3",
+   "speaker": "narrator",
+   "voice": "am_michael"
+  },
+  {
+   "word": "heavier",
+   "start": 12.625,
+   "end": 12.963,
+   "line": "n3",
+   "speaker": "narrator",
+   "voice": "am_michael"
+  },
+  {
+   "word": "the",
+   "start": 12.963,
+   "end": 13.05,
+   "line": "n3",
+   "speaker": "narrator",
+   "voice": "am_michael"
+  },
+  {
+   "word": "cart",
+   "start": 13.05,
+   "end": 13.313,
+   "line": "n3",
+   "speaker": "narrator",
+   "voice": "am_michael"
+  },
+  {
+   "word": "became,",
+   "start": 13.313,
+   "end": 13.925,
+   "line": "n3",
+   "speaker": "narrator",
+   "voice": "am_michael"
+  },
+  {
+   "word": "the",
+   "start": 14.025,
+   "end": 14.125,
+   "line": "n3",
+   "speaker": "narrator",
+   "voice": "am_michael"
+  },
+  {
+   "word": "tighter",
+   "start": 14.125,
+   "end": 14.438,
+   "line": "n3",
+   "speaker": "narrator",
+   "voice": "am_michael"
+  },
+  {
+   "word": "the",
+   "start": 14.438,
+   "end": 14.525,
+   "line": "n3",
+   "speaker": "narrator",
+   "voice": "am_michael"
+  },
+  {
+   "word": "stones",
+   "start": 14.525,
+   "end": 14.925,
+   "line": "n3",
+   "speaker": "narrator",
+   "voice": "am_michael"
+  },
+  {
+   "word": "squeezed",
+   "start": 14.925,
+   "end": 15.325,
+   "line": "n3",
+   "speaker": "narrator",
+   "voice": "am_michael"
+  },
+  {
+   "word": "together.",
+   "start": 15.325,
+   "end": 15.728,
+   "line": "n3",
+   "speaker": "narrator",
+   "voice": "am_michael"
+  }
+ ]
+}

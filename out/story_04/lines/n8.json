@@ -1,0 +1,70 @@
+{
+ "voice": "am_puck",
+ "words": [
+  {
+   "word": "Rescuers",
+   "start": 0.0,
+   "end": 0.48675
+  },
+  {
+   "word": "doubted",
+   "start": 0.48675,
+   "end": 0.74925
+  },
+  {
+   "word": "the",
+   "start": 0.74925,
+   "end": 0.8367499999999999
+  },
+  {
+   "word": "hoods,",
+   "start": 0.8367499999999999,
+   "end": 1.13675
+  },
+  {
+   "word": "so",
+   "start": 1.18675,
+   "end": 1.36175
+  },
+  {
+   "word": "Morgan,",
+   "start": 1.36175,
+   "end": 1.73675
+  },
+  {
+   "word": "Frank,",
+   "start": 1.78675,
+   "end": 2.06175
+  },
+  {
+   "word": "and",
+   "start": 2.09925,
+   "end": 2.21175
+  },
+  {
+   "word": "two",
+   "start": 2.21175,
+   "end": 2.41175
+  },
+  {
+   "word": "volunteers",
+   "start": 2.41175,
+   "end": 2.96175
+  },
+  {
+   "word": "put",
+   "start": 2.96175,
+   "end": 3.09925
+  },
+  {
+   "word": "them",
+   "start": 3.09925,
+   "end": 3.23675
+  },
+  {
+   "word": "on.",
+   "start": 3.23675,
+   "end": 3.518875
+  }
+ ]
+}

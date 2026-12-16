@@ -1,0 +1,22 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Caption,Poppins ExtraBold,112,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,9,0,5,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.62,Caption,,0,0,0,,{\pos(540,1344)}The enemy was
+Dialogue: 0,0:00:00.62,0:00:01.54,Caption,,0,0,0,,{\pos(540,1344)}one day away,
+Dialogue: 0,0:00:01.54,0:00:01.84,Caption,,0,0,0,,{\pos(540,1344)}and he was
+Dialogue: 0,0:00:01.84,0:00:02.49,Caption,,0,0,0,,{\pos(540,1344)}still drilling
+Dialogue: 0,0:00:02.49,0:00:03.20,Caption,,0,0,0,,{\pos(540,1344)}holes.
+Dialogue: 0,0:00:03.20,0:00:03.73,Caption,,0,0,0,,{\pos(540,1344)}Just three
+Dialogue: 0,0:00:03.73,0:00:04.24,Caption,,0,0,0,,{\pos(540,1344)}more.
+Dialogue: 0,0:00:04.24,0:00:04.74,Caption,,0,0,0,,{\pos(540,1344)}Nobody in the
+Dialogue: 0,0:00:04.74,0:00:05.44,Caption,,0,0,0,,{\pos(540,1344)}fort understood
+Dialogue: 0,0:00:05.44,0:00:05.97,Caption,,0,0,0,,{\pos(540,1344)}why.

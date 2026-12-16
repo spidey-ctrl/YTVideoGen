@@ -95,7 +95,8 @@ class _Mark:
 
 def _point(value):
     if isinstance(value, str):
-        return bpy.data.objects[value].location.copy()
+        obj = bpy.data.objects.get(value)
+        return obj.matrix_world.translation.copy() if obj is not None else Vector((0, 0, 0))
     return Vector(value)
 
 

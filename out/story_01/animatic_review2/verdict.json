@@ -1,0 +1,66 @@
+{
+  "judge": "critic",
+  "round": "animatic_review2",
+  "shots": {
+    "s01": {
+      "shows_what_is_said": {"verdict": "PASS", "evidence": "0.05-1.05 s two copper halves held rims-facing close, then joined into one ball by 1.05 s; face above, field/town wall and horses behind."},
+      "acting_changes": {"verdict": "PASS", "evidence": "Halves swing together, brows jump, mouth goes from closed smile to open grin by 1.55 s; change in every frame."}
+    },
+    "s03": {
+      "shows_what_is_said": {"verdict": "FAIL", "evidence": "Only one or two horses are in frame and the lead horse is cropped by the right frame edge in all four frames (3.31-4.81 s); no line of eight shrinking into depth, so 'sixteen horses try to' is not shown and the 'no horse cropped' framing rule is broken. Ball and rope are fine. Fix: builder, pull camera back/shift so the whole team of eight is in view."},
+      "acting_changes": {"verdict": "PASS", "evidence": "Rope slack to taut, horse steps and tosses head, dust puffs at hooves at 4.31 s, ball shifts left."}
+    },
+    "s09": {
+      "shows_what_is_said": {"verdict": "PASS", "evidence": "Wooden barrel with water gauge and brass hand pump, Otto working the lever, copper halves on shelf, water stream into bucket (14.75-15.75 s)."},
+      "acting_changes": {"verdict": "PASS", "evidence": "Lever rises and falls, Otto's face goes from frown to squint, water stream appears and stops, camera drifts."}
+    },
+    "s11": {
+      "shows_what_is_said": {"verdict": "FAIL", "evidence": "'He started pumping out the air' is not shown: at 18.38 s Otto stands idle with hands clasped and the air pump is hidden behind him; later frames show him pointing at the copper halves (19.38 s) or with an arm out (19.88 s) but never seizing or pulling the pump lever. No low angle, no wisps clearly leaving the nozzle. Pump is small and partly hidden. Fix: builder/director, put Otto at the pump lever in view, pull it on 'air'."},
+      "acting_changes": {"verdict": "PASS", "evidence": "Camera moves and Otto's pose and expression change in every frame (idle, arm swept out, arm raised, squint pull)."}
+    },
+    "s12": {
+      "shows_what_is_said": {"verdict": "PASS", "evidence": "Cut-away cylinder with piston rod and white air dots moving along the side pipe to the exhaust (21.28-22.28 s), Otto's hand on the lever. Weak: the cylinder is small and low-left in a wide frame, not the requested close vertical view, and dots in front of the piston are hard to see."},
+      "acting_changes": {"verdict": "PASS", "evidence": "Lever lowers and raises, Otto's face goes from stern to squint, dots appear and travel; changes every frame."}
+    },
+    "s19": {
+      "shows_what_is_said": {"verdict": "PASS", "evidence": "Left team of horses in line (35.62-36.12 s), camera whips across to ball slung on the rope and the right team in line (37.12-37.62 s), town wall behind. Both teams are never in one frame and the left team is already lined up rather than walking in, but the two sides read clearly."},
+      "acting_changes": {"verdict": "PASS", "evidence": "Continuous camera move from the left team past the empty field to the ball and right team; the framing differs in every frame."}
+    },
+    "s20": {
+      "shows_what_is_said": {"verdict": "PASS", "evidence": "Otto left, arm raised on 'Now' (38.05 s), chopped down with eyes shut and teeth gritted on 'pull' (38.55 s), horse strains with dust at hooves at lower right (39.05-39.55 s), ball and taut rope between them. Otto's face is about 40-45% from the top, above the caption line; he is smaller than the brief asked."},
+      "acting_changes": {"verdict": "PASS", "evidence": "Arm up to down, expression open to strained, horse leans in, dust puffs, Otto drifts left across frames."}
+    },
+    "s21": {
+      "shows_what_is_said": {"verdict": "PASS", "evidence": "Close ground-level view along the rope of a straining horse: buckle and trace strap at 40.14 s, hooves skidding with dust at 40.64-41.14 s, rope running to the ball in the distance at 41.14 s. Weak: the collar is mostly out of frame and the horse's lowered head and blow are not seen."},
+      "acting_changes": {"verdict": "PASS", "evidence": "Camera and horse move in every frame (flank, buckle, hooves skidding, wide pull-back to the ball)."}
+    },
+    "s25": {
+      "shows_what_is_said": {"verdict": "PASS", "evidence": "Otto, scholar and ball on trestle; blue arrows come down on Otto's hat (46.63 s), the scholar and Otto from above (47.13 s) and from every side onto the ball (47.63-48.13 s). Gown flattening is not visible."},
+      "acting_changes": {"verdict": "PASS", "evidence": "Arrows appear one after another, Otto's face goes from bored to wide-eyed, scholar's mouth opens."}
+    },
+    "s30": {
+      "shows_what_is_said": {"verdict": "FAIL", "evidence": "Whole ball with big blue arrows all round and ropes both ways is shown (55.29-56.29 s) and the seam closes, but no horses are visible behind and no dust ring is clearly seen on 'squeezed' (only a faint haze at 56.29 s). Brief required horses behind. Fix: builder, add the teams behind and a visible dust ring."},
+      "acting_changes": {"verdict": "PASS", "evidence": "Arrows grow and slam inward from 55.29 to 56.29 s, halves close from a gap to a tight seam, camera pushes in."}
+    },
+    "s32": {
+      "shows_what_is_said": {"verdict": "PASS", "evidence": "Child's hands on the ball's valve stem with her face above, tongue out (58.56-59.56 s); air bubbles and arrows rush at the opening and her hair flares at 60.06 s. The hands rest on the top stem and the valve on the side is not clearly twisted."},
+      "acting_changes": {"verdict": "FAIL", "evidence": "58.56, 59.06 and 59.56 s show the same pose, the same face and the same grip, with only a slow camera push, so about 1.5 s is a near-still before the air arrives at 60.06 s. Fix: builder, animate the twist (hands turning, tongue or brow change) on 'twisted the valve'."}
+    },
+    "s33": {
+      "shows_what_is_said": {"verdict": "FAIL", "evidence": "Ball on trestle with the child, Otto grinning and the scholar watching are in frame, and a split in the ball is visible at 61.26-61.76 s, but there are no tired horses (only an orange shape behind the scholar at 61.26 s), Otto does not fold his arms, and the scholar's book is held steadily and never slips (60.26-61.26 s). Fix: builder, add horses hanging heads and the book slip."},
+      "acting_changes": {"verdict": "PASS", "evidence": "Child goes from squint to happy-closed eyes with arms spread, camera pushes in, Otto's face changes to a laugh, scholar's mouth opens."}
+    }
+  },
+  "variety": {
+    "s09-s13": {
+      "verdict": "FAIL",
+      "evidence": "Only s09, s11, s12 were given (no frames of s10 or s13, so they could not be judged). Of those, s09 and s12 are near the same composition: Otto standing at one side of the frame with an arm straight out to a lever, squinting, in the same room, camera at the same height. s12 was meant to be a close vertical cylinder view and is a wide shot like s09. s11 differs but is mostly a slow wide move. Fix: director/builder, make s12 the close cylinder shot and give s09 or s11 a different camera angle."
+    },
+    "s19-s21": {
+      "verdict": "PASS",
+      "evidence": "s19 is a wide low horse-team whip pan with no characters, s20 is a medium shot with Otto and the lunging horse, s21 is a ground-level close-up of the harness. Three clearly different framings and subjects."
+    }
+  },
+  "overall": "FAIL",
+  "failing": ["s03.shows_what_is_said", "s11.shows_what_is_said", "s30.shows_what_is_said", "s32.acting_changes", "s33.shows_what_is_said", "variety s09-s13"]
+}

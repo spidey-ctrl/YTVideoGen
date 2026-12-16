@@ -1,0 +1,126 @@
+{
+  "verdict": "FAIL",
+  "checks": {
+    "placeholder_text": {
+      "verdict": "PASS",
+      "notes": "No placeholder, lorem ipsum, TODO, or gibberish text appears in any of the 16 preview stills. Wall posters (s03, s04) and the patent sheet (s04) use clean geometric diagrams and simple blank line strokes with no dummy text."
+    },
+    "text_inside_frame": {
+      "verdict": "PASS",
+      "notes": "No captions or graphic text are rendered or cut off by frame edges in any of the 16 preview stills."
+    },
+    "hero_object": {
+      "verdict": "FAIL",
+      "notes": "The two-tubed canvas safety hood design is clear and consistent across most shots (s01, s06, s10, s19, s21, s24, s26, s28, s34), but fails physical scale and integrity in s07_0027.png (scaled ~2.5-3x larger than Morgan's head at the same depth plane) and s08_0027.png (sitting too low on the rack so both hanging tubes clip straight into and terminate inside the solid wooden counter surface)."
+    },
+    "shows_what_is_said": {
+      "verdict": "FAIL",
+      "notes": "Several shots contradict or fail to sell their lines/descriptions: in s19_0037.png (Morgan speaking 'Stay close, and stay low.'), Morgan's mouth is completely closed inside the viewport and all three rescuers stand upright instead of crouching low; in s24_0049.png, Morgan's torso faces frontward (shirt, tie, coat buttons visible) with the rear flap hanging outside over his collar instead of a rear waist view tucked under his coat; in s08_0027.png ('Who trusts two hanging tubes?'), the hanging tubes clip into the tabletop rather than visibly dangling; in s34_0025.png, Morgan is unsmiling and not holding the floating hood."
+    },
+    "captions_clear_of_face": {
+      "verdict": "PASS",
+      "notes": "All character and speaker faces sit comfortably above the ~62-78% lower-third caption band (<55% vertical height): s08 buyer ~36-43%, s19 Morgan/companions ~38-47%, s21 bystander/Frank ~37-45%, s28 Morgan ~38-50%, and all remaining character shots between ~28% and ~50%."
+    },
+    "contact": {
+      "verdict": "FAIL",
+      "notes": "Severe contact, clipping, floating prop, and anatomical rigging failures across multiple stills: chopped floating leg stumps above the workbench shelf (s04_0034.png), forked/hyper-stretched arm and floating oversized hood (s07_0027.png), rubber-hose stretched arm and hood tubes clipping into the booth counter (s08_0027.png), floating shoulder caps and un-gripped pickaxe (s13_0048.png), floating belt-clipped lantern with overlapping hands (s16_0032.png), floating unsupported survivor whose head clips into the bystander's shoulder/shawl plus foot-sponge clipping (s21_0040.png), front-facing torso wearing a backward hood with un-tucked flap (s24_0049.png), right fist clipping out through a front coat slit and exhaust tube occluding Morgan's left eye (s28_0035.png), and unsupported floating safety hood in the finale (s34_0025.png)."
+    },
+    "reference_quality": {
+      "verdict": "FAIL",
+      "notes": "While several frames (s01, s10, s26) hit strong 2.5D Look texture and lighting, the set as a whole is clearly below the Reference Video baseline (ref_05.png, ref_18.png, ref_35.png) due to: (1) flat 2D diagram rendering in s12_0033.png (flat water/strata bars, featureless grey tunnel rectangle, pipe stamped over crib windows), (2) deformed/stretched arms (s07, s08), detached shoulder caps and stiff copy-pasted mannequin twins (s13), (3) rigid front-facing blank-eyed lineup (s34), and (4) widespread prop clipping and floating props (s04, s16, s21, s24, s28, s34). Zero ceiling UV smearing was observed."
+    }
+  },
+  "findings": [
+    {
+      "still": "s04_0034.png",
+      "check": "contact",
+      "owner": "builder",
+      "what_i_saw": "Morgan's trouser legs behind the workbench terminate abruptly in flat horizontal stumps floating in midair at ~72.5% frame height, well above the workbench lower shelf (~76%), leaving bright sunlit floorboards visible beneath the cut-off legs with no feet.",
+      "fix": "Extend Morgan's legs cleanly down behind the workbench lower shelf to the floor (matching s03_0031.png) so no cut-off leg stumps float above the shelf."
+    },
+    {
+      "still": "s07_0027.png",
+      "check": "hero_object",
+      "owner": "builder",
+      "what_i_saw": "The safety hood beside Morgan is scaled ~2.5-3x larger than his head at the same depth plane and floats midair while both of Morgan's arms fork from a single chest spot—the lower arm stretching ~2x torso length down to hang loosely across/clip the orange sponge cup rim without gripping it, and the upper fingers clipping behind the left tube joint.",
+      "fix": "Rescale the safety hood to accurate wearable head proportion, separate Morgan's left and right shoulder joints cleanly, restore normal arm length, and pose his hands genuinely supporting/holding the hood."
+    },
+    {
+      "still": "s08_0027.png",
+      "check": "contact",
+      "owner": "builder",
+      "what_i_saw": "The buyer's pointing left arm is rubber-hose stretched across nearly half the frame width, and the safety hood sits so low on the wooden display rack that its rear flap and both corrugated hanging tubes clip directly into and terminate inside the solid wooden counter surface right on the line 'Who trusts two hanging tubes?'.",
+      "fix": "Give the buyer normal proportional arm length (bringing buyer/rack framing closer if needed via director) and raise the display rack or suspend the hood higher so both hanging tubes, the Y-junction, and the lower sponge cup hang visibly clear above the counter."
+    },
+    {
+      "still": "s12_0033.png",
+      "check": "reference_quality",
+      "owner": "builder",
+      "what_i_saw": "The Lake Erie subsurface cutaway looks like a flat 2D vector diagram—flat water/earth bands, a featureless grey horizontal tunnel rectangle, and a vertical shaft pillar stamped bluntly over the intake crib's glowing windows—far below the 3D environment depth, lighting, and texture of ref_05.png, ref_18.png, and ref_35.png.",
+      "fix": "Rebuild the Lake Erie cutaway as a textured 3D subsurface environment with brick/timber tunnel depth, layered rock/clay relief, clean crib-to-shaft integration, and atmospheric moonlight/water lighting."
+    },
+    {
+      "still": "s13_0048.png",
+      "check": "contact",
+      "owner": "builder",
+      "what_i_saw": "The left miner holds the horizontal pickaxe handle with a single un-gripped hand resting behind its bottom tip while facing straight forward; both miners have detached circular shoulder caps floating over their bib overall straps and are identical copy-pasted front-facing twins.",
+      "fix": "Pose the left miner dynamically swinging/striking with both hands wrapped around the pickaxe shaft, attach arm shoulders cleanly behind/into the torso, and vary the second miner's face, soot, and pose."
+    },
+    {
+      "still": "s16_0032.png",
+      "check": "contact",
+      "owner": "builder",
+      "what_i_saw": "The policeman's glowing lantern floats/clips directly onto his front coat belt/hip with neither hand holding it (right fist clenched empty on chest, left pointing finger overlapping Morgan's raised hand), and the flat warm top-lit brick wall/blank grey door backing lacks moonlit front-porch atmosphere.",
+      "fix": "Place the lantern handle cleanly in the policeman's hand, separate his pointing hand from Morgan's hand, and light the exterior as a moonlit night porch."
+    },
+    {
+      "still": "s19_0037.png",
+      "check": "shows_what_is_said",
+      "owner": "director",
+      "what_i_saw": "On Morgan's Dialogue Line 'Stay close, and stay low.', Morgan's mouth inside the transparent mica viewport is completely closed, and Morgan plus both hooded companions are standing straight up at full height rather than crouched low in the tunnel.",
+      "fix": "Director should stage all three rescuers crouched low in the tunnel while keeping Morgan's head <55% vertical height above the caption zone, and Builder must animate Morgan's mouth open inside the viewport on the Dialogue Line."
+    },
+    {
+      "still": "s19_0037.png",
+      "check": "shows_what_is_said",
+      "owner": "builder",
+      "what_i_saw": "Morgan's mouth is a closed horizontal line inside the hood viewport during his spoken Dialogue Line ('Stay close, and stay low.'), and the characters lack crouching limb/torso poses.",
+      "fix": "Render open-mouth lip movement inside Morgan's viewport for s19 Dialogue Line frames and build crouched leg/torso poses for all three rescuers."
+    },
+    {
+      "still": "s21_0040.png",
+      "check": "contact",
+      "owner": "builder",
+      "what_i_saw": "Frank's hands are raised empty beside his own hood without touching the slumped survivor; the survivor floats horizontally midair behind Frank's shoulders; the survivor's head and collar clip straight into the woman bystander's brown shawl/neck; and Frank's right shoe clips/overlaps the orange sponge cup while hovering slightly above its floor shadow.",
+      "fix": "Have Frank's arms physically wrap/hold the survivor across his shoulders, move the survivor clear of the woman bystander with zero head/shoulder intersection, adjust the sponge cup/feet clearance, and ground Frank's shoes onto the floor."
+    },
+    {
+      "still": "s24_0049.png",
+      "check": "contact",
+      "owner": "builder",
+      "what_i_saw": "In this rear waist cutaway view, Morgan's body is front-facing (showing his white shirt collar, dark tie, and four front coat buttons behind the rear Y-junction) while wearing a backward hood, and the rear canvas flap hangs outside over his front collar instead of tucked under his coat.",
+      "fix": "Replace Morgan's torso with a true back-facing coat rig (no shirt V-neck, tie, or front buttons) and tuck the rear canvas flap cleanly underneath the back of the coat."
+    },
+    {
+      "still": "s26_0035.png",
+      "check": "contact",
+      "owner": "builder",
+      "what_i_saw": "A small blue air-wisp sliver clips below the dark horizontal floor border beam onto the brick floor at bottom right (~65% x, ~76% y), and the cutaway lower flared opening renders pale chalky grey rather than matching the copper/brass cup rim.",
+      "fix": "Clip floor air-wisp sprites cleanly inside the pale-blue air band above the floor beam and give the cutaway cup a crisp brass/copper rim consistent with the rest of the Short."
+    },
+    {
+      "still": "s28_0035.png",
+      "check": "contact",
+      "owner": "builder",
+      "what_i_saw": "Morgan's right fist clips straight out through a vertical tear inside the front fabric of his coat (~41% x, ~91% y), and the inner grey exhaust pipe crosses directly over and occludes his left eye (~56% x, ~43% y).",
+      "fix": "Keep Morgan's right arm and hand cleanly outside the coat mesh with no clipping, and angle Morgan/the exhaust tube (e.g., three-quarter profile or lower mouthpiece routing) so both eyes remain unobstructed."
+    },
+    {
+      "still": "s34_0025.png",
+      "check": "contact",
+      "owner": "builder",
+      "what_i_saw": "The complete safety hood floats upright in midair at center with no stand, no ground shadow under its sponge cup, and no hand holding it (Morgan's left fist sits behind/near the rim without gripping it, and the woman's arm passes behind it); all four characters stand stiffly front-facing with identical neutral straight-line mouths even though Morgan is described as smiling.",
+      "fix": "Have Morgan genuinely hold the safety hood by its frame/rim (or place it on a physical stand on the floor), give Morgan a clear smile, and vary poses/expressions across all four characters to match the 2.5D Look reference baseline."
+    }
+  ]
+}

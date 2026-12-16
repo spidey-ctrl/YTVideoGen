@@ -1,0 +1,67 @@
+{
+  "shots": {
+    "s19": {"checks": {
+      "shows_what_is_said": {"verdict": "PASS", "evidence": "a: team of horses on the left of the ball, harness and rope to the ball at right, town wall behind. b: other team on the right, ball at left. Reads as two teams either side of the ball across a pan. Only one team is in each still and the planned pull-back to show both is not in either frame."},
+      "hero_object": {"verdict": "PASS", "evidence": "Copper ball is in both frames, slung on the rope (a: x~930,y~945; b: x~150,y~945). It is small, about 60 px, but readable as the copper ball."},
+      "contact": {"verdict": "PASS", "evidence": "Rope runs from the harness of the near horse to the ball in both frames. Hooves sit on the ground. Nothing floats."},
+      "captions_clear_of_face": {"verdict": "PASS", "evidence": "Horse heads are at about 45% down. The lower 50% is empty dirt, so the caption has room."},
+      "acting_changes": {"verdict": "PASS", "evidence": "The two frames differ by camera move and a different team. Horses are in near-identical stiff poses, but the whip pan carries the change."},
+      "reference_quality": {"verdict": "PASS", "evidence": "Set is rich and in the same family as the references. Horses are stiff and the left and right edges cut horses off, but not clearly worse than the reference."}
+    }},
+    "s20": {"checks": {
+      "shows_what_is_said": {"verdict": "FAIL", "evidence": "Words are 'Now, pull! Hooves dug into the'. The plan asks for horses' legs past his shoulder, hooves biting the ground and dust puffs. Neither frame shows any horse, hoof or dust. Only Otto shouting with the ball and rope far behind him. 'Hooves dug into the' has no picture."},
+      "hero_object": {"verdict": "PASS", "evidence": "Ball is visible on the rope behind Otto in a (x~310,y~930, partly hidden by hair) and clearer in b (x~350,y~900)."},
+      "contact": {"verdict": "PASS", "evidence": "Ball hangs on the rope with brass rings at both ends. Otto is standing on grass. His hand is a free gesture, not holding anything."},
+      "captions_clear_of_face": {"verdict": "PASS", "evidence": "Face centre is at about 42% in a and 40% in b."},
+      "acting_changes": {"verdict": "PASS", "evidence": "a: mouth open shouting, eyes squeezed, arm out. b: teeth gritted, scowl, arm swept out of frame, ball tilted. Clear change."},
+      "reference_quality": {"verdict": "PASS", "evidence": "Big readable character, strong expression, set well lit. Right arm is cropped by the frame in b, which is acceptable for a close-up."}
+    }},
+    "s25": {"checks": {
+      "shows_what_is_said": {"verdict": "PASS", "evidence": "a: Otto, scholar and ball on trestle, a single clear arrow over Otto's hat and a faint one in the sky. b: arrows from above, below and both sides on Otto, scholar and ball. 'Pushing on everything from every side' reads."},
+      "hero_object": {"verdict": "PASS", "evidence": "Copper ball on its trestle between the two men in both frames, centred."},
+      "contact": {"verdict": "PASS", "evidence": "Ball sits on the trestle top. Men stand on the grass. Arrows are overlays and are meant to float."},
+      "captions_clear_of_face": {"verdict": "PASS", "evidence": "Faces are at about 40-43% down."},
+      "acting_changes": {"verdict": "PASS", "evidence": "a: Otto bored, half-lidded, scholar frowning. b: both wide-eyed and startled, more arrows. Different poses and expressions."},
+      "reference_quality": {"verdict": "PASS", "evidence": "Clean staging, characters and set in the 2.5D Look. Arrow at right edge is cut off, which is acceptable for an overlay."}
+    }},
+    "s26": {"checks": {
+      "shows_what_is_said": {"verdict": "PASS", "evidence": "Ball opened face on with blue air dots inside. In a the dots carry small arrows and outside arrows at the sides. In b big arrows grow inside, matching 'air inside pushes'. Otto's face is above."},
+      "hero_object": {"verdict": "PASS", "evidence": "Ball is the largest thing in both frames."},
+      "contact": {"verdict": "PASS", "evidence": "Both hands grip the brass ring handles on the ball sides. Feet are on the ground."},
+      "captions_clear_of_face": {"verdict": "PASS", "evidence": "Face centre is at about 36% in a and 34% in b. The ball sits at 45-70%, which is the caption zone but not a face."},
+      "acting_changes": {"verdict": "PASS", "evidence": "a: smiling, looking down at the ball, dots drifting. b: furrowed brows, glaring, arrows large."},
+      "reference_quality": {"verdict": "PASS", "evidence": "Readable and well lit. Not clearly worse than the reference."}
+    }},
+    "s27": {"checks": {
+      "shows_what_is_said": {"verdict": "PASS", "evidence": "a: Otto holds the ball closed with arrows pressing in and dots and arrows inside, balanced. b: he lifts the halves apart, smug, with arrows still on. Matches 'so you never notice'."},
+      "hero_object": {"verdict": "PASS", "evidence": "Ball is large and central in both frames."},
+      "contact": {"verdict": "PASS", "evidence": "a: both hands in the rings. b: left hand in the left ring, right hand sits against the lower edge of the right ring rather than through it, which is slightly loose but touching. Nothing floats."},
+      "captions_clear_of_face": {"verdict": "PASS", "evidence": "Face centre is at about 40% in both frames."},
+      "acting_changes": {"verdict": "PASS", "evidence": "Ball closed then split in two, expression changes from sleepy to a slight smirk, arrows change."},
+      "reference_quality": {"verdict": "PASS", "evidence": "Clean frames, consistent with the look of the references."}
+    }},
+    "s33": {"checks": {
+      "shows_what_is_said": {"verdict": "PASS", "evidence": "a: child touching the ball, seam showing, Otto arms folded and smug, scholar holding his book. b: seam open, Otto laughing, scholar shocked and book gone. Reads as the child opening it while horses stand behind. Horse heads are not in view, so 'tired, heads hung' is not shown, which is minor."},
+      "hero_object": {"verdict": "PASS", "evidence": "Ball is on the trestle at the centre of both frames."},
+      "contact": {"verdict": "PASS", "evidence": "Ball is on the trestle, the child's hand is on the ball in a and at its side in b, the book is held in a. Nothing floats."},
+      "captions_clear_of_face": {"verdict": "PASS", "evidence": "Faces are at 37-42% down."},
+      "acting_changes": {"verdict": "PASS", "evidence": "a: smug Otto, child smirking with tongue out, scholar stern. b: Otto laughing eyes shut, child beaming, scholar mouth open, hand waving."},
+      "reference_quality": {"verdict": "PASS", "evidence": "Characters are small in the middle band and half the frame is blurred foreground, but the caption zone is the empty area, as in the references. Acceptable."}
+    }},
+    "s34": {"checks": {
+      "shows_what_is_said": {"verdict": "PASS", "evidence": "Child holding a copper half to each side of her face, hollow insides facing the viewer, beaming. Matches 'a child opened easily'."},
+      "hero_object": {"verdict": "PASS", "evidence": "Both copper halves are large and show their hollow insides in both frames."},
+      "contact": {"verdict": "PASS", "evidence": "Hands overlap the rims of the halves (a: y~900 at the rim, b: y~1100 on the lower rim). They read as held, but there is no visible grip or ring, so the halves look a little like big ears behind her. Marginal but not floating."},
+      "captions_clear_of_face": {"verdict": "PASS", "evidence": "Face centre is at about 46% in a and 44% in b."},
+      "acting_changes": {"verdict": "PASS", "evidence": "a: arms raised high, eyes shut, big smile. b: arms lowered, eyes looking up, head and body turned. Clear change."},
+      "reference_quality": {"verdict": "PASS", "evidence": "Strong centred composition and a readable expression. Close to the reference."}
+    }}
+  },
+  "fixes": [
+    {"shot": "s20", "fix": "Add what the plan asks for. Horses' front legs and hooves past Otto's shoulder, hooves digging in, dust cards puffing. The line 'Hooves dug into the' has no picture now. Lower the camera or move Otto to one side so the horses fit in the frame."},
+    {"shot": "s34", "fix": "Optional polish. Make the grip on the copper halves clearer, for example by turning the half so a ring handle is in each hand or putting the fingers over the rim, so they do not look like ears behind her head."},
+    {"shot": "s27", "fix": "Optional polish. In b put the right hand through the ring of the right half."},
+    {"shot": "s33", "fix": "Optional polish. Show at least one tired horse head hanging if the framing allows."},
+    {"shot": "s19", "fix": "Optional polish. The planned pull-back that shows both teams is not in either still. Check that the render ends wide enough to count both teams, and make the ball larger."}
+  ]
+}

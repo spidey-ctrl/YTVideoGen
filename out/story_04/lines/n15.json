@@ -1,0 +1,65 @@
+{
+ "voice": "am_puck",
+ "words": [
+  {
+   "word": "Inside",
+   "start": 0.0,
+   "end": 0.27625
+  },
+  {
+   "word": "that",
+   "start": 0.27625,
+   "end": 0.43875
+  },
+  {
+   "word": "tunnel,",
+   "start": 0.43875,
+   "end": 0.78875
+  },
+  {
+   "word": "the",
+   "start": 0.8262499999999999,
+   "end": 0.9137500000000001
+  },
+  {
+   "word": "two-tubed",
+   "start": 0.9137500000000001,
+   "end": 1.38875
+  },
+  {
+   "word": "canvas",
+   "start": 1.38875,
+   "end": 1.76375
+  },
+  {
+   "word": "safety",
+   "start": 1.76375,
+   "end": 2.11375
+  },
+  {
+   "word": "hood",
+   "start": 2.11375,
+   "end": 2.33875
+  },
+  {
+   "word": "rescuers",
+   "start": 2.33875,
+   "end": 2.83875
+  },
+  {
+   "word": "doubted",
+   "start": 2.83875,
+   "end": 3.18875
+  },
+  {
+   "word": "saved",
+   "start": 3.18875,
+   "end": 3.48875
+  },
+  {
+   "word": "lives.",
+   "start": 3.48875,
+   "end": 3.928125
+  }
+ ]
+}

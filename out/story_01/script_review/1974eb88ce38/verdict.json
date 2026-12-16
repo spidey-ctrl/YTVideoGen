@@ -1,0 +1,107 @@
+{
+  "script": "1974eb88ce385af64a8f8db983ce022ef682a1ad8aeeef50513ce8c56b4b7f9b",
+  "checks": {
+    "mystery_clear": {
+      "verdict": "PASS",
+      "evidence": "n1 sets up the puzzle in one sentence: two copper bowls with no glue and no screws, and sixteen horses trying to tear them apart. A viewer can ask what could be holding them."
+    },
+    "easy_to_follow": {
+      "verdict": "PASS",
+      "evidence": "Otto's actions run in order: barrel (n3), leak (n4), pump out air (n6, n7), ball (n8, n9), horses (n10, n12), explanation (n13-n17), child (n18). Minor weakness, not failed: n3 does not say that pumping the barrel out was meant to leave empty space."
+    },
+    "no_filler": {
+      "verdict": "FAIL",
+      "evidence": "Line n5 'So he gave up on water.' is filler. n6 'Instead, he started pumping out the air itself.' already says he dropped water for air, and n4 to n6 reads completely without n5. Fix: Writer."
+    },
+    "story_shape": {
+      "verdict": "PASS",
+      "evidence": "Hook n1; doubt n2 and d1; escalation in steps n3-n10 ('First', 'Instead', 'Finally'); consequence n12; drawable Mechanism n14-n17 (arrows of air pushing outside, little pushing inside); payoff n19 is last, with no call to action."
+    },
+    "one_protagonist": {
+      "verdict": "PASS",
+      "evidence": "Third-person narration following Otto; Dialogue Lines are 2 to 5 words. n15 uses a generic 'you' inside the explanation, which does not change the point of view."
+    },
+    "claims_complete": {
+      "verdict": "PASS",
+      "evidence": "Each factual statement in n1-n10 and n12-n19 maps to a listed claim (c1-c6, c8-c19). n11 and the dialogue are marked dramatized."
+    },
+    "dramatized_marked": {
+      "verdict": "PASS",
+      "evidence": "n11 and d1-d5 are marked. They carry no factual assertion that the sources contradict. The child opening the valve (n18) is stated by desy.de Guericke page, so it is not an invented moment."
+    }
+  },
+  "claims": {
+    "c1": {
+      "verdict": "PASS",
+      "evidence": "desy.de Guericke page: 'Two rows of eight horses were not able to separate two copper hemispheres of approx. 50 cm diameter'."
+    },
+    "c2": {
+      "verdict": "PASS",
+      "evidence": "Wikipedia 'Magdeburg hemispheres': 'they were held firmly together by the air pressure of the surrounding atmosphere' and 'Once the valve was opened, air rushed in and the hemispheres were easily separated'. Physics Today: 'the pressure inside of it is lower than the atmospheric pressure outside ... so the halves stay together'. No source uses the words 'glue' or 'screws'; their absence follows from the halves separating easily once air is let in."
+    },
+    "c3": {
+      "verdict": "PASS",
+      "evidence": "Wikipedia 'Otto von Guericke': 'In 1646, he was elected as Magdeburg's Burgomeister ... He held this position until his retirement in 1678'; he 'was a German scientist'. Physics Today: 'then mayor of the city of Magdeburg'. (The same Wikipedia article also says he was permitted to step down in 1677; the script gives no year.)"
+    },
+    "c4": {
+      "verdict": "PASS",
+      "evidence": "Wikipedia 'Otto von Guericke': Aristotle 'had argued against the existence of the void and his views commanded near-universal endorsement by philosophers and scientists up to the 17th century'; 'von Guericke set about replicating this nothing phenomenon on Earth'."
+    },
+    "c5": {
+      "verdict": "PASS",
+      "evidence": "Wikipedia 'Otto von Guericke': 'first started investigating the concept of a vacuum through the use of fire pumps by pumping water out of wooden barrels'. desy.de Guericke page: 'first wooden barrels and later on made of metal'."
+    },
+    "c6": {
+      "verdict": "PASS",
+      "evidence": "Wikipedia 'Otto von Guericke': 'the porosity of wood was allowing unwanted water, filled with dissolved air, to enter ... spoiling the vacuum inside'."
+    },
+    "c8": {
+      "verdict": "PASS",
+      "evidence": "Wikipedia 'Otto von Guericke': 'In 1647 he turned his focus to pumping out enclosed air instead of water to solve this problem.'"
+    },
+    "c9": {
+      "verdict": "PASS",
+      "evidence": "Wikipedia 'Magdeburg hemispheres': 'the world's first vacuum pump, which consisted of a piston and cylinder with one-way flap valves'. Wikipedia 'Otto von Guericke': 'a piston and an air gun cylinder with two-way flaps designed to pull air out'."
+    },
+    "c10": {
+      "verdict": "PASS",
+      "evidence": "Wikipedia 'Magdeburg hemispheres': 'around 50 cm (20 inches) in diameter'. desy.de Guericke page: 'approx. 50 cm diameter'."
+    },
+    "c11": {
+      "verdict": "PASS",
+      "evidence": "desy.de Guericke page: 'sealed with a leather strip soaked with wax and turpentine oil'."
+    },
+    "c12": {
+      "verdict": "PASS",
+      "evidence": "Wikipedia 'Magdeburg hemispheres': 'When the air was sucked out from inside the hemispheres, and the valve was closed, the hose from the pump could be detached'."
+    },
+    "c13": {
+      "verdict": "PASS",
+      "evidence": "Wikipedia 'Otto von Guericke': air 'presses on the soles of the feet from below and simultaneously on all parts of the body from all directions', and a fluid 'exerts pressure equally across all planes'."
+    },
+    "c14": {
+      "verdict": "PASS",
+      "evidence": "Wikipedia 'Magdeburg hemispheres': the horses 'could not separate the hemispheres until the valve was opened to equalize the air pressure'; the holding force is the area times 'the difference in air pressure between the inside and the outside'."
+    },
+    "c15": {
+      "verdict": "PASS",
+      "evidence": "Wikipedia 'Otto von Guericke': 'It is estimated that by pumping the air out of these spheres, he was able to reduce the internal pressure to roughly 1/25 of an atmosphere.'"
+    },
+    "c16": {
+      "verdict": "PASS",
+      "evidence": "Physics Today: 'the pressure inside of it is lower than the atmospheric pressure outside pushing on it from all directions, so the halves stay together'."
+    },
+    "c17": {
+      "verdict": "PASS",
+      "evidence": "desy.de Guericke page, in the same paragraph as the two rows of eight horses: 'A child on the other hand, was easily able to loose the connection of the two \"Magdeburg hemispheres\" by twisting a valve.' Only this source mentions a child."
+    },
+    "c18": {
+      "verdict": "PASS",
+      "evidence": "Wikipedia 'Magdeburg hemispheres': 'Once the valve was opened, air rushed in and the hemispheres were easily separated.'"
+    },
+    "c19": {
+      "verdict": "PASS",
+      "evidence": "Wikipedia 'Magdeburg hemispheres': 'invented by ... Otto von Guericke, to demonstrate the air pump that he had invented and the concept of atmospheric pressure'."
+    }
+  }
+}

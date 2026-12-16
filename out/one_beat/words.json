@@ -1,0 +1,149 @@
+[
+ {
+  "word": "The",
+  "start": 0.0,
+  "end": 0.09245833333333331,
+  "line": "n1",
+  "speaker": "narrator"
+ },
+ {
+  "word": "enemy",
+  "start": 0.09245833333333331,
+  "end": 0.44245833333333334,
+  "line": "n1",
+  "speaker": "narrator"
+ },
+ {
+  "word": "was",
+  "start": 0.44245833333333334,
+  "end": 0.6174583333333332,
+  "line": "n1",
+  "speaker": "narrator"
+ },
+ {
+  "word": "one",
+  "start": 0.6174583333333332,
+  "end": 0.8424583333333333,
+  "line": "n1",
+  "speaker": "narrator"
+ },
+ {
+  "word": "day",
+  "start": 0.8424583333333333,
+  "end": 1.0424583333333333,
+  "line": "n1",
+  "speaker": "narrator"
+ },
+ {
+  "word": "away,",
+  "start": 1.0424583333333333,
+  "end": 1.4674583333333333,
+  "line": "n1",
+  "speaker": "narrator"
+ },
+ {
+  "word": "and",
+  "start": 1.5424583333333333,
+  "end": 1.6549583333333333,
+  "line": "n1",
+  "speaker": "narrator"
+ },
+ {
+  "word": "he",
+  "start": 1.6549583333333333,
+  "end": 1.7299583333333333,
+  "line": "n1",
+  "speaker": "narrator"
+ },
+ {
+  "word": "was",
+  "start": 1.7299583333333333,
+  "end": 1.842458333333333,
+  "line": "n1",
+  "speaker": "narrator"
+ },
+ {
+  "word": "still",
+  "start": 1.842458333333333,
+  "end": 2.1174583333333334,
+  "line": "n1",
+  "speaker": "narrator"
+ },
+ {
+  "word": "drilling",
+  "start": 2.1174583333333334,
+  "end": 2.4924583333333334,
+  "line": "n1",
+  "speaker": "narrator"
+ },
+ {
+  "word": "holes.",
+  "start": 2.4924583333333334,
+  "end": 3.0527083333333334,
+  "line": "n1",
+  "speaker": "narrator"
+ },
+ {
+  "word": "Just",
+  "start": 3.2,
+  "end": 3.467875,
+  "line": "d1",
+  "speaker": "man"
+ },
+ {
+  "word": "three",
+  "start": 3.467875,
+  "end": 3.730375,
+  "line": "d1",
+  "speaker": "man"
+ },
+ {
+  "word": "more.",
+  "start": 3.730375,
+  "end": 4.086125,
+  "line": "d1",
+  "speaker": "man"
+ },
+ {
+  "word": "Nobody",
+  "start": 4.2375,
+  "end": 4.575,
+  "line": "n2",
+  "speaker": "narrator"
+ },
+ {
+  "word": "in",
+  "start": 4.575,
+  "end": 4.65,
+  "line": "n2",
+  "speaker": "narrator"
+ },
+ {
+  "word": "the",
+  "start": 4.65,
+  "end": 4.7375,
+  "line": "n2",
+  "speaker": "narrator"
+ },
+ {
+  "word": "fort",
+  "start": 4.7375,
+  "end": 4.975,
+  "line": "n2",
+  "speaker": "narrator"
+ },
+ {
+  "word": "understood",
+  "start": 4.975,
+  "end": 5.4375,
+  "line": "n2",
+  "speaker": "narrator"
+ },
+ {
+  "word": "why.",
+  "start": 5.4375,
+  "end": 5.816791666666667,
+  "line": "n2",
+  "speaker": "narrator"
+ }
+]

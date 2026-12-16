@@ -172,6 +172,198 @@
       "description": "Draught horse: drawn puppet with jointed legs, leather collar, trace strap and rope, in bay, chestnut and grey coats; side and rear views; stand, walk, strain, stamp, skid, toss, tired; hoof dust; one entry can place a whole team of eight with a rope to the ball"
     },
     {
+      "id": "safety_hood",
+      "kind": "prop",
+      "source": "studio/blender/safety_hood.py",
+      "draw": "studio/drawings/safety_hood.py",
+      "textures": [
+        "safety_hood_*.png"
+      ],
+      "uses": [
+        "workshop_parts"
+      ],
+      "description": "Garrett Morgan two-tubed canvas safety hood: olive-canvas dome with brass rivets, arched brass-framed clear mica viewport, long corrugated side intake tubes joining at a Y-junction into a flared sponge cup (dry/wet), cutaway cross-section with top buoyant check-valve ball, carried or face-following worn mode"
+    },
+    {
+      "id": "smoke_gas",
+      "kind": "effect",
+      "source": "studio/blender/smoke_gas.py",
+      "draw": "studio/drawings/smoke_gas.py",
+      "textures": [
+        "smoke_gas_*.png"
+      ],
+      "description": "Drawn 2.5D atmosphere effect cards: heavy billowing charcoal-brown smoke plumes, swirling yellow-grey natural gas wisps, dark soot/dust flecks, streams anchored to empties or paths, and orange-gold spark/explosion flash cards"
+    },
+    {
+      "id": "morgan_workshop",
+      "kind": "set",
+      "source": "studio/blender/morgan_workshop.py",
+      "draw": "studio/drawings/morgan_workshop.py",
+      "textures": [
+        "morgan_workshop_*.png"
+      ],
+      "uses": [
+        "workshop_parts"
+      ],
+      "description": "Garrett Morgan 1914 tailoring/invention workshop: plank floor, plastered timber walls, arched sunlight window and beam, tailoring table with folded canvas and shears, workbench with hood sketches/tubes/sponges/tools, brass sewing machine, oil lamp, canvas bolts, schematic wall chart, patent sheet"
+    },
+    {
+      "id": "demo_ground",
+      "kind": "set",
+      "source": "studio/blender/demo_ground.py",
+      "draw": "studio/drawings/demo_ground.py",
+      "textures": [
+        "demo_ground_*.png"
+      ],
+      "uses": [
+        "workshop_parts"
+      ],
+      "description": "1914 fairground booth and enclosed heavy-smoke demonstration tent interior: trampled dirt ground, striped sales booth with folding wooden table and demo kettle, canvas tent walls/ridge pole, glowing tar-and-sulfur brazier, background fairground halls and trees"
+    },
+    {
+      "id": "tunnel_lake_erie",
+      "kind": "set",
+      "source": "studio/blender/tunnel_lake_erie.py",
+      "draw": "studio/drawings/tunnel_lake_erie.py",
+      "textures": [
+        "tunnel_lake_erie_*.png"
+      ],
+      "uses": [
+        "workshop_parts"
+      ],
+      "description": "1916 Lake Erie waterworks disaster set: moonlit night lake surface and intake crib cutaway, portal staging platform with rails and crates, brick-arched intact clay tunnel with cracking fissure, post-blast scorched rubble tunnel, and open-front architectural cross-section with clean floor air band"
+    },
+    {
+      "id": "morgan_home_door",
+      "kind": "set",
+      "source": "studio/blender/morgan_home_door.py",
+      "draw": "studio/drawings/morgan_home_door.py",
+      "textures": [
+        "morgan_home_door_*.png"
+      ],
+      "uses": [
+        "workshop_parts"
+      ],
+      "description": "Garrett Morgan 1916 moonlit Cleveland front porch: residential brick and clapboard facade, stone steps, amber wall lantern, glowing transom, animated opening front door spilling warm hallway light"
+    },
+    {
+      "id": "person_1910s",
+      "kind": "library",
+      "source": "studio/blender/person_1910s.py",
+      "draw": "studio/drawings/characters_1910s.py",
+      "textures": [
+        "person_1910s_*.png"
+      ],
+      "uses": [
+        "workshop_parts"
+      ],
+      "description": "Shared 2.5D 1910s character rig & handheld props (pocket watch, storm lantern, tunnel pickaxe, shipping crate): aligned cleanly with safety_hood follow, crouch/kneel/slump/walk animation, rear-view facings, and 8-mood expression aliasing"
+    },
+    {
+      "id": "morgan",
+      "kind": "character",
+      "source": "studio/blender/morgan.py",
+      "draw": "studio/drawings/morgan.py",
+      "textures": [
+        "morgan_*.png"
+      ],
+      "uses": [
+        "person_1910s"
+      ],
+      "description": "Garrett Morgan (protagonist): 2.5D character with tailored suit, disguise demo coat, nightshirt open coat, and rescue overcoat; neutral, proud, determined, alert, skeptical, somber, anxious, blink; aligns cleanly inside safety_hood mica viewport"
+    },
+    {
+      "id": "frank",
+      "kind": "character",
+      "source": "studio/blender/frank.py",
+      "draw": "studio/drawings/frank.py",
+      "textures": [
+        "frank_*.png"
+      ],
+      "uses": [
+        "person_1910s"
+      ],
+      "description": "Frank Morgan: Garrett's brother in distinct olive-brown rescue coat or charcoal suit; parted hair, pencil mustache, expressive front/side/back facings and moods"
+    },
+    {
+      "id": "buyer",
+      "kind": "character",
+      "source": "studio/blender/buyer.py",
+      "draw": "studio/drawings/buyer.py",
+      "textures": [
+        "buyer_*.png"
+      ],
+      "uses": [
+        "person_1910s"
+      ],
+      "description": "1914 fairground businessman/buyer: dark bowler hat, walrus mustache, grey or tan tweed suit; front/side/back facings and skeptical/eager expressions"
+    },
+    {
+      "id": "actor",
+      "kind": "character",
+      "source": "studio/blender/actor.py",
+      "draw": "studio/drawings/actor.py",
+      "textures": [
+        "actor_*.png"
+      ],
+      "uses": [
+        "person_1910s"
+      ],
+      "description": "Hired white 1914 fairground salesman actor: straw boater hat, pencil mustache, slate-blue vest over crisp shirt sleeves"
+    },
+    {
+      "id": "policeman",
+      "kind": "character",
+      "source": "studio/blender/policeman.py",
+      "draw": "studio/drawings/policeman.py",
+      "textures": [
+        "policeman_*.png"
+      ],
+      "uses": [
+        "person_1910s"
+      ],
+      "description": "1916 Cleveland police patrolman: peaked navy cap with gold badge, double-breasted brass-buttoned navy uniform tunic, patrol star, walrus mustache"
+    },
+    {
+      "id": "tunnel_crew",
+      "kind": "character",
+      "source": "studio/blender/tunnel_crew.py",
+      "draw": "studio/drawings/tunnel_crew.py",
+      "textures": [
+        "tunnel_crew_*.png"
+      ],
+      "uses": [
+        "person_1910s"
+      ],
+      "description": "1916 Lake Erie tunnel miners, volunteers, earlier rescuers, and survivors: distinct miner/rescuer/survivor heads (flat cap, watch cap, soot-smudged hair) and matching bib overalls, work coats, slickers, and shirts"
+    },
+    {
+      "id": "bystander",
+      "kind": "character",
+      "source": "studio/blender/bystander.py",
+      "draw": "studio/drawings/bystander.py",
+      "textures": [
+        "bystander_*.png"
+      ],
+      "uses": [
+        "person_1910s"
+      ],
+      "description": "1916 Cleveland woman onlooker: upswept chestnut Gibson bun hair, warm wool teal coat over pleated burgundy skirt and knit shoulder shawl"
+    },
+    {
+      "id": "story_graphics",
+      "kind": "prop",
+      "source": "studio/blender/story_graphics.py",
+      "draw": "studio/drawings/story_graphics.py",
+      "textures": [
+        "story_graphics_*.png"
+      ],
+      "uses": [
+        "workshop_parts"
+      ],
+      "description": "Inked 2.5D graphic inserts and callouts: 1914 US Patent blueprint board, animated 20-minute brass stopwatch, Lake Erie map + July 24 1916 date plaque, cutaway mechanism callout badges, and 1914 hero museum plaque"
+    },
+    {
       "id": "water_surface_cutaway",
       "kind": "prop",
       "source": "studio/blender/water_surface_cutaway.py",

@@ -1,0 +1,149 @@
+{
+  "verdict": "FAIL",
+  "checks": {
+    "placeholder_text": {
+      "verdict": "PASS",
+      "notes": "No placeholder text (such as TODO, LOREM, TITLE, or label placeholders) appears in any of the 16 preview stills. Wall and tabletop patent sheets in s03_0031.png and s04_0034.png contain stylized sketch lines/drawings without placeholder words."
+    },
+    "text_inside_frame": {
+      "verdict": "PASS",
+      "notes": "No captions are burned into these preview stills, and all graphic elements (wall chart in s03_0031.png/s04_0034.png, tabletop patent drawing in s04_0034.png, upward push arrow in s28_0035.png) lie well inside the 1080x1920 frame boundaries."
+    },
+    "hero_object": {
+      "verdict": "FAIL",
+      "notes": "The two-tubed canvas safety hood is recognizable and detailed in most frames (s01_0045.png, s06_0036.png, s08_0027.png, s10_0031.png, s19_0037.png, s21_0040.png, s24_0049.png, s26_0035.png, s28_0035.png), but fails consistency in s03_0031.png (left tube missing from hood while a detached coiled tube and cone lie beside it, contradicting s04_0034.png), s07_0027.png (left brass port and upper tube missing, no Y-junction or sponge cup, flat tunic-colored viewport lacking interior lining, extra grey tab under right rim), and s34_0025.png (wooden floor stand pole intersects/clips through the hood's Y-junction and flared sponge cup)."
+    },
+    "shows_what_is_said": {
+      "verdict": "FAIL",
+      "notes": "Dialogue open mouths on s08_0027.png, s19_0037.png, and s21_0040.png, back-facing coat accuracy on s24_0049.png, and the wet sponge cutaway on s26_0035.png all read well. However, three stills fail to show what is described: s12_0033.png does not show a vertical shaft descending through strata into a 3D brick-arched subterranean tunnel (the dark shaft cylinder stops abruptly at a flat beam above a straight brick wall with no arch, plus a floating water-wave patch in midair and an empty dark-blue bottom quarter); s21_0040.png shows Frank standing with empty hands in front of his chest rather than carrying the slumped survivor across his shoulders (the survivor floats horizontally behind his back); and s28_0035.png shows the exhaled blue breath spheres rising vertically across Morgan's left eye completely outside the curved inner rubber exhaust pipe instead of through the pipe. Minor narration-mouth note: buyer in s06_0036.png and rescuer in s34_0025.png show small circular open mouths during Narrator lines."
+    },
+    "captions_clear_of_face": {
+      "verdict": "PASS",
+      "notes": "Across all 16 stills, every character face (eyes, nose, and mouth, including dialogue speakers in s08_0027.png, s19_0037.png, and s21_0040.png) sits comfortably above 55% vertical height (lowest chin/face bottom reaches ~50-53% in s13_0048.png, s16_0032.png, and s21_0040.png), well clear of the 62-78% caption band."
+    },
+    "contact": {
+      "verdict": "FAIL",
+      "notes": "Grounded feet hold up well in s08_0027.png, s10_0031.png, s19_0037.png, and s24_0049.png, and hand contact works in s01_0045.png, s08_0027.png, and s10_0031.png. Multiple stills fail contact: s03_0031.png (Morgan's right hand hovers behind the brass top valve rather than resting on top of the hood), s04_0034.png (Morgan's left fingers splay behind/beside the stamp handle without gripping it), s07_0027.png (Morgan's left hand hangs beside the tube instead of holding the hood), s13_0048.png (right worker's left arm bends straight up behind his skull with his open hand resting atop his own bowler hat; pickaxe floats horizontally in front of miner's chin), s16_0032.png (policeman's arms tangle across his chest with empty clenched right fist while lantern wire attaches near his wrist/forearm), s21_0040.png (Frank's hands hold empty air while the slumped survivor levitates horizontally behind Frank's back), and s34_0025.png (Morgan's hand hovers behind the brass top valve instead of resting atop the hood; wooden stand post clips through the Y-junction/sponge cup and pedestal base overlaps the steel rail and Morgan's left shoe)."
+    },
+    "reference_quality": {
+      "verdict": "FAIL",
+      "notes": "While shots such as s01_0045.png, s08_0027.png, s10_0031.png, s19_0037.png, s24_0049.png, and s26_0035.png demonstrate appealing 2.5D lighting and ink styling, overall visual quality falls clearly below the Reference Video baseline (ref_05.png, ref_18.png, ref_35.png) due to: (1) un-inked flat 3D geometry, broken cutaway topology, floating wave sprite, and a 23% blank navy void in s12_0033.png; (2) recurring character rigging artifacts across nearly all character frames (boxy exposed wrist blocks protruding from notched sleeve ends, detached/missing upper-arm joints in s07_0027.png, bowed legs and hat-hand pose in s13_0048.png, teal sleeve/torso clipping through the brown shawl in s21_0040.png, and identical puffed white neck-collars on Plains tunic in s07_0027.png, nightshirt in s16_0032.png, and shawl in s21_0040.png); (3) levitating survivor staging in s21_0040.png; (4) misleading vertical breath path outside the exhaust pipe in s28_0035.png; and (5) missing brick portal spandrels leaving open sky triangles under a floating top brick strip in s21_0040.png and s34_0025.png (plus tiny top-right corner gap in s19_0037.png)."
+    }
+  },
+  "findings": [
+    {
+      "check": "hero_object",
+      "still": "s03_0031.png",
+      "what_i_saw": "Safety hood on the workbench is missing its left side brass fitting and side tube; a coiled heap of corrugated tube and brass sponge cone sits detached beside the hood on the table, inconsistent with s04_0034.png.",
+      "fix_by": "builder"
+    },
+    {
+      "check": "contact",
+      "still": "s03_0031.png",
+      "what_i_saw": "Morgan's right hand hovers behind the left side of the hood's brass top valve instead of resting gently on top of the hood.",
+      "fix_by": "builder"
+    },
+    {
+      "check": "contact",
+      "still": "s04_0034.png",
+      "what_i_saw": "Morgan's left hand sits behind/beside the stamp handle with splayed open fingers rather than gripping the handle, and the stamp rests on the table beside the patent paper rather than on the red wax seal.",
+      "fix_by": "builder"
+    },
+    {
+      "check": "reference_quality",
+      "still": "s06_0036.png",
+      "what_i_saw": "White buyer on the right shows a dark open 'o' mouth during a Narrator line, boxy wrist joint blocks protrude from coat sleeves, and his left shoe tilts slightly off the ground shadow.",
+      "fix_by": "builder"
+    },
+    {
+      "check": "hero_object",
+      "still": "s07_0027.png",
+      "what_i_saw": "Hood held by Morgan lacks the left side port and tube (only right tube attaches while a hose loop sticks out behind his left hip), omits the Y-junction and lower sponge cup, shows flat tunic color inside the viewport with no interior hood lining, and has an unexplained grey vertical tab under the right rim.",
+      "fix_by": "builder"
+    },
+    {
+      "check": "contact",
+      "still": "s07_0027.png",
+      "what_i_saw": "Morgan's left upper arm is hidden/missing and his left hand hangs open beside the corrugated tube without holding the hood; his right sleeve starts mid-torso without a shoulder seam.",
+      "fix_by": "builder"
+    },
+    {
+      "check": "shows_what_is_said",
+      "still": "s12_0033.png",
+      "what_i_saw": "Cutaway fails to show a shaft descending through strata into a 3D brick-arched tunnel: the dark opaque shaft stops abruptly at a flat black horizontal band (~63% down) above a flat straight-posted brick wall (no arch or tunnel depth), a white wave patch floats in midair left of the crib (~37% down), and the bottom ~23% of the frame is a blank solid dark-blue void.",
+      "fix_by": "builder"
+    },
+    {
+      "check": "reference_quality",
+      "still": "s12_0033.png",
+      "what_i_saw": "Scene uses flat un-inked 3D primitives with awkward vertical blue strips beside the shaft and an empty lower void, falling clearly below the Reference Video 2.5D Look.",
+      "fix_by": "builder"
+    },
+    {
+      "check": "contact",
+      "still": "s13_0048.png",
+      "what_i_saw": "Right worker's left arm reaches straight up behind his head so his large open hand rests/sprouts directly atop his bowler hat; miner holds pickaxe horizontally across his own chin rather than swinging toward the cracked clay seam.",
+      "fix_by": "builder"
+    },
+    {
+      "check": "reference_quality",
+      "still": "s13_0048.png",
+      "what_i_saw": "Right worker has rubbery bowed legs and a hand sprouting from his hat top, plus boxy wrist joints on both characters.",
+      "fix_by": "builder"
+    },
+    {
+      "check": "contact",
+      "still": "s16_0032.png",
+      "what_i_saw": "Policeman's two arms cross at the exact same spot in front of his chest; his clenched right fist sits empty above/beside the lantern handle while the wire loop connects behind into his wrist/forearm area.",
+      "fix_by": "director"
+    },
+    {
+      "check": "reference_quality",
+      "still": "s19_0037.png",
+      "what_i_saw": "Minor background geometry gap in top-right corner outside the brick tunnel arch and boxy exposed wrist joints on crouched characters (note: Morgan's open dialogue mouth, crouched knees, and grounded feet are good).",
+      "fix_by": "builder"
+    },
+    {
+      "check": "shows_what_is_said",
+      "still": "s21_0040.png",
+      "what_i_saw": "Does not show Frank carrying the slumped survivor across his shoulders: Frank stands upright with empty curled hands raised in front of his own chest while the slumped survivor floats horizontally in midair behind Frank's back.",
+      "fix_by": "director"
+    },
+    {
+      "check": "contact",
+      "still": "s21_0040.png",
+      "what_i_saw": "Severe contact failure between Frank and the slumped survivor (survivor levitates behind Frank's waist with no hand or shoulder support), plus woman bystander's teal torso/sleeve clips straight through her brown shawl (~84% x, ~52% y).",
+      "fix_by": "builder"
+    },
+    {
+      "check": "reference_quality",
+      "still": "s21_0040.png",
+      "what_i_saw": "Levitating survivor pose, shawl clipping, boxy wrist blocks, puffy white collar on shawl, and open night-sky triangles beneath a floating top brick strip above the tunnel arch.",
+      "fix_by": "builder"
+    },
+    {
+      "check": "shows_what_is_said",
+      "still": "s28_0035.png",
+      "what_i_saw": "Cutaway Mechanism is misleading: glowing blue breath spheres rise in a straight vertical column across Morgan's left eye and forehead completely outside the curved grey inner rubber exhaust pipe instead of traveling inside the pipe to lift the valve ball.",
+      "fix_by": "builder"
+    },
+    {
+      "check": "hero_object",
+      "still": "s34_0025.png",
+      "what_i_saw": "Wooden exhibition floor stand post intersects behind/through the mounted safety hood's lower tubing and Y-junction so the copper sponge cup juts sideways out of the wooden pole.",
+      "fix_by": "builder"
+    },
+    {
+      "check": "contact",
+      "still": "s34_0025.png",
+      "what_i_saw": "Morgan's left hand hovers vertically behind the brass top valve instead of resting atop the hood; wooden stand base overlaps the steel railroad rail and Morgan's left shoe; woman bystander's right arm clips behind the hood.",
+      "fix_by": "builder"
+    },
+    {
+      "check": "reference_quality",
+      "still": "s34_0025.png",
+      "what_i_saw": "Stand-to-hood clipping, open sky triangles under floating top brick lintel above the portal arch, rescuer on far right has an open 'o' mouth during narration, and boxy wrist blocks appear on all four characters.",
+      "fix_by": "builder"
+    }
+  ]
+}

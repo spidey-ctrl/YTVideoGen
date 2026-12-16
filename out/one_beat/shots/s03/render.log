@@ -1,0 +1,45 @@
+CMD: C:\Program Files\Blender Foundation\Blender 5.3\blender.exe -b --python-exit-code 1 -P C:\Users\Pavan\Documents\anti meth\YTVideoGen\studio\blender\shot.py -- --job C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\one_beat\shots\s03\job.json --textures C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\one_beat\textures
+RETURN: 0
+ELAPSED_SEC: 122.85
+
+--- STDOUT ---
+00:07.937  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\one_beat\shots\s03\partial.png'
+00:11.625  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\one_beat\shots\s03\partial.png'
+00:15.297  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\one_beat\shots\s03\partial.png'
+00:19.453  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\one_beat\shots\s03\partial.png'
+00:23.437  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\one_beat\shots\s03\partial.png'
+00:26.968  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\one_beat\shots\s03\partial.png'
+00:30.718  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\one_beat\shots\s03\partial.png'
+00:33.750  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\one_beat\shots\s03\partial.png'
+00:36.875  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\one_beat\shots\s03\partial.png'
+00:40.234  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\one_beat\shots\s03\partial.png'
+00:43.843  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\one_beat\shots\s03\partial.png'
+00:47.687  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\one_beat\shots\s03\partial.png'
+00:51.984  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\one_beat\shots\s03\partial.png'
+00:56.875  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\one_beat\shots\s03\partial.png'
+01:01.172  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\one_beat\shots\s03\partial.png'
+01:05.062  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\one_beat\shots\s03\partial.png'
+01:08.906  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\one_beat\shots\s03\partial.png'
+01:12.875  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\one_beat\shots\s03\partial.png'
+01:16.562  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\one_beat\shots\s03\partial.png'
+01:20.453  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\one_beat\shots\s03\partial.png'
+01:24.640  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\one_beat\shots\s03\partial.png'
+01:28.312  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\one_beat\shots\s03\partial.png'
+01:31.922  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\one_beat\shots\s03\partial.png'
+01:35.640  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\one_beat\shots\s03\partial.png'
+01:39.562  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\one_beat\shots\s03\partial.png'
+01:43.203  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\one_beat\shots\s03\partial.png'
+01:46.875  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\one_beat\shots\s03\partial.png'
+01:50.578  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\one_beat\shots\s03\partial.png'
+01:54.515  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\one_beat\shots\s03\partial.png'
+01:58.125  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\one_beat\shots\s03\partial.png'
+02:01.906  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\one_beat\shots\s03\partial.png'
+BlenderMCP addon registered
+BlenderMCP addon unregistered
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit
+
+
+--- STDERR ---
+

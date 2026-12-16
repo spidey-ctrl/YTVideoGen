@@ -1,0 +1,23 @@
+{
+  "frame_1": {
+    "code": "MWC6M",
+    "shape": "star",
+    "colour": "blue",
+    "position": "top",
+    "dots": 5
+  },
+  "frame_2": {
+    "code": "T3JFF",
+    "shape": "square",
+    "colour": "blue",
+    "position": "middle",
+    "dots": 7
+  },
+  "frame_3": {
+    "code": "A44FH",
+    "shape": "square",
+    "colour": "yellow",
+    "position": "bottom",
+    "dots": 2
+  }
+}

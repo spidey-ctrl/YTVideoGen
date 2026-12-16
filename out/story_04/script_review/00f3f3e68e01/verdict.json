@@ -1,0 +1,91 @@
+{
+  "script": "00f3f3e68e01421413ee78520773e13036c375ffab1bee76a8d706159d7b44ee",
+  "checks": {
+    "mystery_clear": {
+      "verdict": "PASS",
+      "evidence": "Line n1 ('He pulled a two-tubed canvas safety hood over his head and stepped into a tunnel of deadly gas.') immediately establishes the central mystery for a new viewer: who he is, why he is entering lethal gas, and how a two-tubed canvas hood could possibly keep him alive inside it."
+    },
+    "easy_to_follow": {
+      "verdict": "PASS",
+      "evidence": "Written in plain language with clear actors and causal links from n1 through n15: hook in tunnel (n1) -> identity and 1914 patent (n2) -> racism and disguised demonstrations (n3, d1, d2, n4) -> July 24, 1916 gas explosion and failed earlier rescues (n5, n6) -> police call and Morgan's four-person team (n7, n8, d3) -> rescuing two survivors (n9) -> bystander question leading into the physical Mechanism (d4, n10-n13) -> four trips and payoff (n14, n15)."
+    },
+    "no_filler": {
+      "verdict": "PASS",
+      "evidence": "Every line from n1-n15 and d1-d4 advances the Story: n1 sets the hook, n2-n4 establish the inventor, racial barrier, and tent test, n5-n9 cover the 1916 explosion and rescue, d1-d4 provide character doubt/transition beats, n10-n13 explain the four parts of the Mechanism, and n14-n15 deliver the rescue scale and closing payoff. Removing any line loses an essential fact, causal step, or Mechanism step."
+    },
+    "story_shape": {
+      "verdict": "PASS",
+      "evidence": "Follows the exact spec arc: hook (n1), doubt (n3, d1, n8), escalation in time steps (1914 patent in n2 -> tent tests in n4 -> July 24, 1916 tunnel gas strike and explosion in n5-n6 -> midnight police call and entry in n7-n8), consequence (n6, n9, n14), drawable Mechanism (n10-n13: smoke rising above cleaner floor air, rear flap under coat, twin waist tubes merging behind into one floor-reaching tube, wet sponge filter/cooler, top ball exhaust valve creating suction), and payoff on the final line with no call to action (n15)."
+    },
+    "one_protagonist": {
+      "verdict": "PASS",
+      "evidence": "Third-person narration throughout following one Protagonist, Garrett Morgan (n1-n15), with Frank and two volunteers strictly in supporting roles (n7-n9). All four Dialogue Lines are short: d1 (5 words), d2 (5 words), d3 (5 words), and d4 (6 words)."
+    },
+    "claims_complete": {
+      "verdict": "PASS",
+      "evidence": "All factual statements across n1-n15 map directly to claims c1-c14 (n1->c1/c6/c8, n2->c2, n3->c3, n4->c4, n5->c5, n6->c6, n7->c7, n8->c8, n9->c9, n10->c10, n11->c11, n12->c12, n13->c13, n14->c13/c14, n15->c1/c8/c9/c14). Note on n7: 'woke Morgan' is phrased in c7 as 'That night, Cleveland police requested Morgan's help', consistent with c7's cited Wikipedia ('roused in the middle of the night') and Case Western ('request of the Cleveland police'), as well as USPTO ('awoke... Cleveland's police department') already cited on c3/c6."
+    },
+    "dramatized_marked": {
+      "verdict": "PASS",
+      "evidence": "All four invented spoken lines (d1, d2, d3, d4) are explicitly marked [DRAMATIZED], none hides a false historical fact (they reflect documented skepticism, smoke-tent demonstration, staying low in the tunnel, and bystander wonder leading to the Mechanism), and narration lines n1-n15 stick to sourced facts."
+    }
+  },
+  "claims": {
+    "c1": {
+      "verdict": "PASS",
+      "evidence": "Lemelson-MIT (lemelson.mit.edu/resources/garrett-morgan): 'In 1914, Morgan obtained a patent for a breathing device that consisted of a canvas hood placed over the head. A double tube extended from the hood and merged into a single tube at the back.' Patent US1113675A: 'tubes D, D, which pass downwardly around the waist, on both sides of the body, so as to rest upon the hips and there unite behind the body to form a single tube D.'"
+    },
+    "c2": {
+      "verdict": "PASS",
+      "evidence": "Patent US1113675A: 'GARRETT A. MORGAN, OF CLEVELAND, OHIO ... BREATHING DEVICE 1,113,675. Specification of Letters Patent. Patented Oct. 13, 1914.' Case Western (morgan-garrett-a): 'MORGAN, GARRETT A. ... was an important inventor and businessman active in the affairs of Cleveland's AFRICAN [AMERICAN community]' and 'patenting it in 1914'. Case Western (waterworks-tunnel-disasters): 'The hero was black Clevelander GARRET A. MORGAN, inventor of a breathing device/safety hood'."
+    },
+    "c3": {
+      "verdict": "PASS",
+      "evidence": "USPTO (courage-and-caution): 'faced pervasive and systemic racism both in his professional and personal life', 'some white consumers outright refused to purchase products if they knew the inventor was Black', and 'For public appearances, he hired a white man to act as the primary salesman while he conducted the actual demonstration of its effectiveness. Morgan even adopted an alias: George Mason, a Native American assistant who would demonstrate the smoke hood.' Wikipedia (Garrett_Morgan): 'sometimes using the tactic of hiring a white actor, who would take credit rather than revealing himself as its inventor. For demonstrations of the device, he sometimes adopted the disguise of \"Big Chief Mason\"'."
+    },
+    "c4": {
+      "verdict": "PASS",
+      "evidence": "Wikipedia (Garrett_Morgan): 'He was able to sell his invention around the country...' and 'He would demonstrate the device by building a noxious fire fueled by tar, sulfur, formaldehyde, and manure inside an enclosed tent. Disguised as \"Big Chief Mason\", he would enter the tent full of black smoke, and would remain there for 20 minutes before emerging unharmed.'"
+    },
+    "c5": {
+      "verdict": "PASS",
+      "evidence": "Case Western (waterworks-tunnel-disasters, detailing Cleveland's Lake Erie waterworks intake tunnels): 'The final disaster took place 12 years later, on 24 July 1916, when workmen digging in a 10' wide tunnel hit a pocket of natural gas.'"
+    },
+    "c6": {
+      "verdict": "PASS",
+      "evidence": "Case Western (waterworks-tunnel-disasters): 'A spark triggered an explosion, killing 11 men and 10 would-be rescuers who were overcome by gas when they entered the pressurized tunnel.' USPTO (courage-and-caution): 'An explosion left a work crew trapped underground, four miles out into Lake Erie... Two previous rescue parties had succumbed to the dangerous natural gas filling the tunnel.' (USPTO gives 20 lives total, while Case Western gives the exact 11 men + 10 would-be rescuers breakdown in c6.)"
+    },
+    "c7": {
+      "verdict": "PASS",
+      "evidence": "Case Western (waterworks-tunnel-disasters): 'who with his brother Frank and 2 others entered the gas-filled tunnel at the request of the Cleveland police.' Wikipedia (Garrett_Morgan): 'Morgan was roused in the middle of the night... He and his brother Frank, arrived on the scene still wearing their pajamas and bringing four Smoke Hoods with them.'"
+    },
+    "c8": {
+      "verdict": "PASS",
+      "evidence": "Wikipedia (Garrett_Morgan): 'Most of the rescuers on the scene were initially skeptical of his device, so he and his brother went into the tunnel along with two other volunteers'. Case Western (waterworks-tunnel-disasters): 'with his brother Frank and 2 others entered the gas-filled tunnel'. Lemelson-MIT: 'Police and firefighters, having seen their compatriots descend into the smoky hole never to return, refused to go into the tunnel. Morgan, his brother, and two volunteers put on the hoods and went in.'"
+    },
+    "c9": {
+      "verdict": "PASS",
+      "evidence": "Wikipedia (Garrett_Morgan): 'pulled out two men from the previous rescue attempts. He emerged carrying a victim on his back, and his brother followed just behind with another.' Case Western (waterworks-tunnel-disasters): 'Sustained by the apparatus, they rescued 2 men and recovered 4 bodies.'"
+    },
+    "c10": {
+      "verdict": "PASS",
+      "evidence": "Patent US1113675A: 'when the upper part of the room is filled with fumes or gas to the point of asphyxiation the lower-portion of the room will be comparatively free from smoke for some time... just avoiding the floor'. Wikipedia (Garrett_Morgan): 'It took advantage of the way smoke and fumes tend to rise to higher positions while leaving a layer of more breathable air below, by using an air intake tube that dangled near the floor.'"
+    },
+    "c11": {
+      "verdict": "PASS",
+      "evidence": "Patent US1113675A: 'A. is a hood formed of flexible material impervious to water and gas... The hood is provided with a downwardly and rearwardly extending flap B which can be inserted-underneath the coat... tubes D, D, which pass downwardly around the waist, on both sides of the body, so as to rest upon the hips and there unite behind the body to form a single tube D. This tube D depends behind the wearer... to a lower level than the body... just avoiding the floor'. Lemelson-MIT: 'a canvas hood placed over the head. A double tube extended from the hood and merged into a single tube at the back.'"
+    },
+    "c12": {
+      "verdict": "PASS",
+      "evidence": "Patent US1113675A: 'The lower end of the tube is lined for some distance with an absorbent material, such as sponge S, which is moistened with water before using the appliance. This serves to keep the air moist at the entrance to the tube and checks the ascent of smoke and dust up the tube and also tends to freshen the air entering the tube by adding a cooler temperature to the air'. Lemelson-MIT: 'The open end held a sponge soaked with water to filter out smoke and to cool incoming air.'"
+    },
+    "c13": {
+      "verdict": "PASS",
+      "evidence": "Patent US1113675A: 'said hood provided with an outlet opening in its upper end, a gravity valve in said opening, a tube having an inlet opening within said hood into which the wearer can exhale his breath' and 'when the used air from the lungs is discharged into this tube it will act upon a light ball H. in an opening H at the top of the hood and raise it... produce a current through this opening which will draw all the foul air from the upper end of the hood and will increase the draft through the air-inlet tube D by suction.'"
+    },
+    "c14": {
+      "verdict": "PASS",
+      "evidence": "Wikipedia (Garrett_Morgan): 'His device was also used to retrieve the bodies of the rescuers that did not survive. Morgan personally made four trips into the tunnel during the rescue'. Case Western (waterworks-tunnel-disasters): 'Sustained by the apparatus, they rescued 2 men and recovered 4 bodies.'"
+    }
+  }
+}

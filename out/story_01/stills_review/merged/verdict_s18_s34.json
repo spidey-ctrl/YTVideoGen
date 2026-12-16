@@ -1,0 +1,517 @@
+{
+ "shots": {
+  "s18": {
+   "checks": {
+    "shows_what_is_said": {
+     "verdict": "PASS",
+     "evidence": "Otto carries the ball by its rings onto the field, ropes attached, horses behind (s18_a, s18_b)."
+    },
+    "hero_object": {
+     "verdict": "PASS",
+     "evidence": "Copper ball with seam and valve large in the foreground in both frames."
+    },
+    "contact": {
+     "verdict": "PASS",
+     "evidence": "Gloves grip the two rings and the ropes end at the rings; arms are hidden behind the ball but it reads as held."
+    },
+    "captions_clear_of_face": {
+     "verdict": "PASS",
+     "evidence": "Eyes about 42% down, mouth about 45%; no face below 70%."
+    },
+    "acting_changes": {
+     "verdict": "PASS",
+     "evidence": "Grimace in a, laughing in b; camera and ball position shift."
+    },
+    "reference_quality": {
+     "verdict": "PASS",
+     "evidence": "Comparable to the Reference frames in finish and depth."
+    }
+   }
+  },
+  "s19": {
+   "checks": {
+    "shows_what_is_said": {
+     "verdict": "FAIL",
+     "evidence": "Words say eight horses line up each side. s19_a shows only the ball on a dirt mound with one rope and no horses; s19_b shows one horse at the right edge and no second team."
+    },
+    "hero_object": {
+     "verdict": "FAIL",
+     "evidence": "Ball is small at the left edge of s19_a and absent from s19_b; the plan has it slung between both teams."
+    },
+    "contact": {
+     "verdict": "PASS",
+     "evidence": "s19_a rope ends at the ring and the ball sits on a mound; s19_b rope runs into the horse harness."
+    },
+    "captions_clear_of_face": {
+     "verdict": "PASS",
+     "evidence": "No faces in frame."
+    },
+    "acting_changes": {
+     "verdict": "FAIL",
+     "evidence": "s19_a is a static empty field with a ball; nothing walks or stamps. Only the camera has moved by s19_b."
+    },
+    "reference_quality": {
+     "verdict": "PASS",
+     "evidence": "Set and horse match the Reference level of finish."
+    }
+   }
+  },
+  "s20": {
+   "checks": {
+    "shows_what_is_said": {
+     "verdict": "PASS",
+     "evidence": "Otto shouts with mouth open then grimaces with a fist and arm out, horses with dust behind (s20_a, s20_b)."
+    },
+    "hero_object": {
+     "verdict": "FAIL",
+     "evidence": "Plan puts the ball and team behind Otto. The ball is not visible in either frame."
+    },
+    "contact": {
+     "verdict": "PASS",
+     "evidence": "Nothing is held; feet on the ground."
+    },
+    "captions_clear_of_face": {
+     "verdict": "PASS",
+     "evidence": "Eyes about 42% down, mouth about 49% in s20_a; s20_b similar."
+    },
+    "acting_changes": {
+     "verdict": "PASS",
+     "evidence": "Shout to grimace, arm raised, camera jolt closer."
+    },
+    "reference_quality": {
+     "verdict": "PASS",
+     "evidence": "Good finish, comparable to the Reference frames."
+    }
+   }
+  },
+  "s21": {
+   "checks": {
+    "shows_what_is_said": {
+     "verdict": "PASS",
+     "evidence": "Horse leaning into harness with rope leading to the ball, head lowered, dust at hooves (s21_a, s21_b)."
+    },
+    "hero_object": {
+     "verdict": "PASS",
+     "evidence": "Ball is tiny at the left edge but visible in both frames on the rope."
+    },
+    "contact": {
+     "verdict": "PASS",
+     "evidence": "Rope attaches to the trace strap and the ball ring."
+    },
+    "captions_clear_of_face": {
+     "verdict": "PASS",
+     "evidence": "Horse head is at about 50-60% and it is a horse; no character face under the caption."
+    },
+    "acting_changes": {
+     "verdict": "PASS",
+     "evidence": "Head drops lower and dust grows from a to b, with the camera sliding."
+    },
+    "reference_quality": {
+     "verdict": "PASS",
+     "evidence": "Horse render is clean and consistent with the set."
+    }
+   }
+  },
+  "s22": {
+   "checks": {
+    "shows_what_is_said": {
+     "verdict": "PASS",
+     "evidence": "Ball huge between ropes and the scholar peering over it, then glasses lifted with a stunned face (s22_a, s22_b)."
+    },
+    "hero_object": {
+     "verdict": "PASS",
+     "evidence": "Ball fills the lower half. The seam is not clearly visible in these two frames, but it reads as the copper ball."
+    },
+    "contact": {
+     "verdict": "PASS",
+     "evidence": "Rope ends at the ring and the scholar's hand is raised in the air; the ball hangs on the rope and is acceptable here."
+    },
+    "captions_clear_of_face": {
+     "verdict": "PASS",
+     "evidence": "Eyes about 43% down in s22_a, about 50% in s22_b, mouth about 55%."
+    },
+    "acting_changes": {
+     "verdict": "PASS",
+     "evidence": "Pointing finger to glasses pushed up with wide eyes and an arm out."
+    },
+    "reference_quality": {
+     "verdict": "PASS",
+     "evidence": "Finish matches the Reference level."
+    }
+   }
+  },
+  "s23": {
+   "checks": {
+    "shows_what_is_said": {
+     "verdict": "PASS",
+     "evidence": "Baffled scholar with a worried mouth and a raised hand, ball at the corner, horse behind (s23_a, s23_b)."
+    },
+    "hero_object": {
+     "verdict": "PASS",
+     "evidence": "Ball partly visible in the bottom corner with its valve; acceptable for a close-up."
+    },
+    "contact": {
+     "verdict": "PASS",
+     "evidence": "No held object; ball sits low in the corner."
+    },
+    "captions_clear_of_face": {
+     "verdict": "PASS",
+     "evidence": "Eyes about 53% down, mouth about 62% in both frames: borderline but at the limit; face centre is about 55%."
+    },
+    "acting_changes": {
+     "verdict": "PASS",
+     "evidence": "Mouth open to a worried line, arm positions change, camera arcs. The plan's head scratch is not clearly shown."
+    },
+    "reference_quality": {
+     "verdict": "PASS",
+     "evidence": "Finish is good."
+    }
+   }
+  },
+  "s24": {
+   "checks": {
+    "shows_what_is_said": {
+     "verdict": "PASS",
+     "evidence": "Whole field with Otto, scholar, ball and horses, with blue wisps fading in and Otto opening his arms (s24_a, s24_b)."
+    },
+    "hero_object": {
+     "verdict": "PASS",
+     "evidence": "Ball is visible on the ropes in both frames."
+    },
+    "contact": {
+     "verdict": "PASS",
+     "evidence": "Ball hangs on taut ropes running to the horses; characters stand on the grass."
+    },
+    "captions_clear_of_face": {
+     "verdict": "PASS",
+     "evidence": "Faces are small at about 45% down; caption is clear."
+    },
+    "acting_changes": {
+     "verdict": "PASS",
+     "evidence": "Wisps appear, Otto raises both arms, scholar reacts."
+    },
+    "reference_quality": {
+     "verdict": "PASS",
+     "evidence": "Looks like the Reference level for a wide shot."
+    }
+   }
+  },
+  "s25": {
+   "checks": {
+    "shows_what_is_said": {
+     "verdict": "PASS",
+     "evidence": "Otto and the scholar with blue arrows pressing from above and the sides, ball between them (s25_a, s25_b)."
+    },
+    "hero_object": {
+     "verdict": "PASS",
+     "evidence": "Ball is in view between the men."
+    },
+    "contact": {
+     "verdict": "FAIL",
+     "evidence": "The ball hovers at chest height between the men with no rope, trestle or ground contact in either frame (s25_a, s25_b)."
+    },
+    "captions_clear_of_face": {
+     "verdict": "PASS",
+     "evidence": "Eyes about 40% down in both frames."
+    },
+    "acting_changes": {
+     "verdict": "PASS",
+     "evidence": "Bored to startled faces and more arrows appear."
+    },
+    "reference_quality": {
+     "verdict": "PASS",
+     "evidence": "Clean finish."
+    }
+   }
+  },
+  "s26": {
+   "checks": {
+    "shows_what_is_said": {
+     "verdict": "PASS",
+     "evidence": "Cut-open ball with blue dots and arrows, Otto holds it and looks down, then glares (s26_a, s26_b)."
+    },
+    "hero_object": {
+     "verdict": "PASS",
+     "evidence": "Cut-away ball is clearly a ball in two halves with a visible seam."
+    },
+    "contact": {
+     "verdict": "PASS",
+     "evidence": "Hands grip the rings at each side."
+    },
+    "captions_clear_of_face": {
+     "verdict": "PASS",
+     "evidence": "Eyes about 32% down and mouth about 40%."
+    },
+    "acting_changes": {
+     "verdict": "PASS",
+     "evidence": "Calm look to a glare and the arrows grow."
+    },
+    "reference_quality": {
+     "verdict": "FAIL",
+     "evidence": "Otto's arms cross in front of the ball and two white cuff shapes sit inside the cut-away, which looks like a clipping glitch on the hero (s26_a, s26_b)."
+    }
+   }
+  },
+  "s27": {
+   "checks": {
+    "shows_what_is_said": {
+     "verdict": "PASS",
+     "evidence": "Balanced arrows with Otto lifting one half off (s27_a, s27_b)."
+    },
+    "hero_object": {
+     "verdict": "PASS",
+     "evidence": "The two halves are clearly shown, and in s27_b they are separated."
+    },
+    "contact": {
+     "verdict": "FAIL",
+     "evidence": "In s27_b the right half sits apart from Otto with its ring near his open empty right hand, so it floats rather than being held."
+    },
+    "captions_clear_of_face": {
+     "verdict": "PASS",
+     "evidence": "Eyes about 33% down and mouth about 41%."
+    },
+    "acting_changes": {
+     "verdict": "PASS",
+     "evidence": "Halves separate and Otto's arm moves from a to b."
+    },
+    "reference_quality": {
+     "verdict": "FAIL",
+     "evidence": "Same arm and cuff clipping inside the ball as s26, plus the right half detaches (s27_b)."
+    }
+   }
+  },
+  "s28": {
+   "checks": {
+    "shows_what_is_said": {
+     "verdict": "PASS",
+     "evidence": "Cut-away ball on a stool with hose to the pump, Otto at the lever; many dots in a, three dots in b."
+    },
+    "hero_object": {
+     "verdict": "PASS",
+     "evidence": "Ball sits on a stool and its seam shows."
+    },
+    "contact": {
+     "verdict": "PASS",
+     "evidence": "Hose goes from the ball valve to the pump pipe, the lever ends at Otto's hand, the ball rests on the stool."
+    },
+    "captions_clear_of_face": {
+     "verdict": "PASS",
+     "evidence": "Eyes about 42% down."
+    },
+    "acting_changes": {
+     "verdict": "PASS",
+     "evidence": "Lever rises, the dots are gone to three and the face changes from grit to a steady glare."
+    },
+    "reference_quality": {
+     "verdict": "PASS",
+     "evidence": "Pump and set are good."
+    }
+   }
+  },
+  "s29": {
+   "checks": {
+    "shows_what_is_said": {
+     "verdict": "PASS",
+     "evidence": "Cut-away ball with three lonely dots and tiny arrows against the big outside arrows (s29_a, s29_b)."
+    },
+    "hero_object": {
+     "verdict": "PASS",
+     "evidence": "Ball interior with a clear seam, filling the frame."
+    },
+    "contact": {
+     "verdict": "PASS",
+     "evidence": "Ball rests on a stool."
+    },
+    "captions_clear_of_face": {
+     "verdict": "PASS",
+     "evidence": "No faces."
+    },
+    "acting_changes": {
+     "verdict": "PASS",
+     "evidence": "Dots move and the camera drifts and zooms between frames."
+    },
+    "reference_quality": {
+     "verdict": "PASS",
+     "evidence": "Good finish."
+    }
+   }
+  },
+  "s30": {
+   "checks": {
+    "shows_what_is_said": {
+     "verdict": "PASS",
+     "evidence": "Ball with ropes tugging both ways and arrows slamming in, horses at the frame edges (s30_a, s30_b)."
+    },
+    "hero_object": {
+     "verdict": "PASS",
+     "evidence": "Seam visible; the ball is small in s30_b but readable."
+    },
+    "contact": {
+     "verdict": "PASS",
+     "evidence": "Ropes run from the ball rings to the horse harness at the edges."
+    },
+    "captions_clear_of_face": {
+     "verdict": "PASS",
+     "evidence": "No faces."
+    },
+    "acting_changes": {
+     "verdict": "PASS",
+     "evidence": "Arrows move inward, horses lean in and the camera pulls back."
+    },
+    "reference_quality": {
+     "verdict": "PASS",
+     "evidence": "Clean, symmetrical and matches the plan."
+    }
+   }
+  },
+  "s31": {
+   "checks": {
+    "shows_what_is_said": {
+     "verdict": "PASS",
+     "evidence": "Child beside the ball, looks up asking with a smile, then laughs and reaches toward the tap (s31_a, s31_b)."
+    },
+    "hero_object": {
+     "verdict": "PASS",
+     "evidence": "Ball with ring and tap on the left edge; the seam is not visible but it reads as the copper ball."
+    },
+    "contact": {
+     "verdict": "PASS",
+     "evidence": "Child's hand reaches to the ball and its tap in s31_b; the ball is cropped at the edge."
+    },
+    "captions_clear_of_face": {
+     "verdict": "PASS",
+     "evidence": "Eyes about 20% down, mouth about 31%."
+    },
+    "acting_changes": {
+     "verdict": "PASS",
+     "evidence": "Smile to open-mouth laugh and the arm moves."
+    },
+    "reference_quality": {
+     "verdict": "PASS",
+     "evidence": "Finish is good, comparable to the Reference level."
+    }
+   }
+  },
+  "s32": {
+   "checks": {
+    "shows_what_is_said": {
+     "verdict": "PASS",
+     "evidence": "Child with tongue out twists the tap, air bubbles and wisps rush in, hair blows (s32_a, s32_b)."
+    },
+    "hero_object": {
+     "verdict": "PASS",
+     "evidence": "Ball with tap and seam in view."
+    },
+    "contact": {
+     "verdict": "PASS",
+     "evidence": "Both gloves sit on the tap area in both frames."
+    },
+    "captions_clear_of_face": {
+     "verdict": "PASS",
+     "evidence": "Eyes about 36% down, mouth about 45%."
+    },
+    "acting_changes": {
+     "verdict": "PASS",
+     "evidence": "Tongue out to wide-eyed look, bubbles appear and the hair swings."
+    },
+    "reference_quality": {
+     "verdict": "PASS",
+     "evidence": "The orange hair swoosh in s32_b overlaps the ball and reads a little messy but acceptable."
+    }
+   }
+  },
+  "s33": {
+   "checks": {
+    "shows_what_is_said": {
+     "verdict": "FAIL",
+     "evidence": "Words: sixteen horses could not pull it apart. s33_a shows no horses and only a sliver of ball at the left edge; s33_b shows one horse's back and a ball with no visible crack. The plan's tired horses, cracked seam and wide low angle are missing."
+    },
+    "hero_object": {
+     "verdict": "FAIL",
+     "evidence": "In s33_a the ball is mostly hidden behind the child; in s33_b it is behind the horse and the seam is not visible."
+    },
+    "contact": {
+     "verdict": "PASS",
+     "evidence": "Nothing is held; book slips and lands on the ground in s33_b."
+    },
+    "captions_clear_of_face": {
+     "verdict": "PASS",
+     "evidence": "Child eyes about 47% down, mouth about 50%."
+    },
+    "acting_changes": {
+     "verdict": "PASS",
+     "evidence": "Scholar's book drops, Otto smile and child changes from smug to beaming."
+    },
+    "reference_quality": {
+     "verdict": "PASS",
+     "evidence": "Quality is fine."
+    }
+   }
+  },
+  "s34": {
+   "checks": {
+    "shows_what_is_said": {
+     "verdict": "PASS",
+     "evidence": "Child holds up the two hollow halves on each side of her head (s34_a, s34_b)."
+    },
+    "hero_object": {
+     "verdict": "PASS",
+     "evidence": "Two hollow copper halves clearly shown."
+    },
+    "contact": {
+     "verdict": "PASS",
+     "evidence": "Hands overlap the halves' rims in both frames and plausibly hold them."
+    },
+    "captions_clear_of_face": {
+     "verdict": "PASS",
+     "evidence": "Eyes about 50% down."
+    },
+    "acting_changes": {
+     "verdict": "FAIL",
+     "evidence": "Pose and face are the same in a and b (eyes up, faint smile, arms out); only the camera pulls back. No beaming and no peeking into a bowl as the plan gives."
+    },
+    "reference_quality": {
+     "verdict": "PASS",
+     "evidence": "Strong composition and finish."
+    }
+   }
+  }
+ },
+ "fixes": [
+  {
+   "shot": "s33",
+   "fix": "Build the planned wide low angle: child and ball on a trestle in front, seam open a finger width, tired horses with hanging heads, Otto folding arms smiling, scholar's book slipping. Keep the ball in view in both frames.",
+   "agent": "director"
+  },
+  {
+   "shot": "s19",
+   "fix": "Show both teams of eight lined up with the ball slung between them in both frames, with horses walking into line (left team in a, right team in b).",
+   "agent": "builder"
+  },
+  {
+   "shot": "s34",
+   "fix": "Give a and b different poses: beaming wide-eyed face with halves raised in a, then peeking into one empty bowl in b.",
+   "agent": "builder"
+  },
+  {
+   "shot": "s25",
+   "fix": "Put the ball on a trestle or rope between the men so it does not hover.",
+   "agent": "builder"
+  },
+  {
+   "shot": "s27",
+   "fix": "In the lift frame, hold the lifted half with two fingers (hand on the ring or rim) so it does not float away from Otto.",
+   "agent": "builder"
+  },
+  {
+   "shot": "s26",
+   "fix": "Fix the arm and cuff clipping on the cut-away ball (s26 and s27): arms should come from behind the ball with no white cuff shapes inside it.",
+   "agent": "builder"
+  },
+  {
+   "shot": "s20",
+   "fix": "Show the ball and rope behind Otto's shoulder in at least one frame, as planned.",
+   "agent": "director"
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+  "shots": {
+    "s03": {
+      "checks": {
+        "shows_what_is_said": {"verdict": "PASS", "evidence": "One team of horses in raked side view against the town wall, rope from the copper ball's ring running to the lead horse's harness. In frames 3-4 the team leans, dust rises at the hooves and the ball sits further left (rope taut). Reads as 'horses try to (pull it apart)'. Weak points: the slack rope in frame 1 is barely sagging and the staggered stepping into harness is not noticeable at phone size. The count of eight is not clear (about six readable)."},
+        "hero_object": {"verdict": "PASS", "evidence": "Copper ball with its ring is clear in the left third, around 55% down, in all four frames."},
+        "contact": {"verdict": "PASS", "evidence": "Rope attaches to the ball ring and runs to the lead horse's collar and trace; no floating objects. The rope end at the lead horse sits low near the rump in frame 1, but it reads as a trace."},
+        "captions_clear_of_face": {"verdict": "PASS", "evidence": "No human face; horse heads are small and near 45-50% down, well above the 70% caption line, so nothing is covered."},
+        "acting_changes": {"verdict": "PASS", "evidence": "Shot is about 1.8 s. Frame 1 stands still; frame 2 has dust puffs; frame 3 has the heads dipping with heavy dust; frame 4 has the lead horse's head thrown up and the ball shifted. One clear change per 1.5 s, though small at this scale."},
+        "reference_quality": {"verdict": "PASS", "evidence": "Same flat-drawn, ink-outlined look inside a 3D set as the references, with clean sky, wall and grass. Composition is loose: horses are small in the middle band and about half the frame is empty grass and half sky. Acceptable but below the tighter subject framing of the references."}
+      }
+    },
+    "s20": {
+      "checks": {
+        "shows_what_is_said": {"verdict": "PASS", "evidence": "Otto calls with his mouth open and an arm up in frame 1, then in frames 2-4 chops out toward the horses with squeezed eyes and gritted teeth, which reads as 'Now, pull!'. A horse at the right plants hooves with a faint dust puff in frame 3. The digging is understated: dust is faint in frames 2 and 4, and the horse is a cropped, headless brown mass."},
+        "hero_object": {"verdict": "PASS", "evidence": "Copper ball is at the far left edge as planned, with its ring and rope. Half-visible in frames 1-2, only a sliver in frames 3-4 as the camera pushes in. It is in view in every frame, but small."},
+        "contact": {"verdict": "PASS", "evidence": "Rope runs from the ball ring behind Otto's neck to the horse's side and is continuous. His hand is open and points, and holds nothing. In frames 3-4 the rope end over the horse's rump looks slightly clipped, but it is not floating."},
+        "captions_clear_of_face": {"verdict": "PASS", "evidence": "Face centre is at about 31%, 28%, 24% and 21% down in frames 1-4, all far above 70%. The caption zone at about 70% falls on his belt and legs and the grass."},
+        "acting_changes": {"verdict": "PASS", "evidence": "Frame 1 to frame 2 is a clear change: open mouth with a raised waving hand becomes squeezed eyes, bared teeth and the arm out. Frames 2-4 hold that pose with the camera moving. The whole Shot is only about 1.6 s, so one change satisfies the 1.5 s rule."}
+        ,
+        "reference_quality": {"verdict": "PASS", "evidence": "Otto matches the references' style (white round head, thick ink line, expressive face) and the set is consistent. Weaker: the horse is cropped to a rump and legs with no head, and the dust is too faint to sell the digging."}
+      }
+    }
+  },
+  "fixes": [
+    {"shot": "s20", "fix": "Optional polish: make the dust puffs at the hooves larger and longer-lasting from 'Hooves dug' so the dig reads without the head-less horse; or show the horse's front end instead of its rump."},
+    {"shot": "s03", "fix": "Optional polish: push the camera in or move it closer so the team fills more of the frame, and make the slack-to-taut rope change larger. The Shot passes as it is."}
+  ]
+}

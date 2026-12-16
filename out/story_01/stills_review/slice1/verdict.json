@@ -1,0 +1,38 @@
+{
+  "checks": {
+    "shows_what_is_said": {
+      "verdict": "FAIL",
+      "evidence": "s01 works: s01_0006 shows the two halves apart and s01_0035 and s01_0047 show them brought together. s02 does not. s02_0006 and s02_0018 point at a seam made of a thick raised band with a dark brown centre stripe, which reads as a strap, clamp or glue line, flanked by two gold hoops that look like more fasteners. A brass fitting with a knob (s02_0018, s02_0047) and screwed-on eyelet mounts look like exactly the screws being denied. Only s02_0047 (open hands) suggests that nothing is holding it, and there the ball sits in a cradle, so the gesture shows little. Fix: builder (Hero Object), director (action)."
+    },
+    "hero_object": {
+      "verdict": "FAIL",
+      "evidence": "s01_0006 reads well as two hollow copper bowls, although their openings face different ways (left toward camera, right sideways), so they do not look about to mate. Once closed it is weaker. s01_0035, s01_0047, s02_0006 and s02_0018 show five parallel bands (two gold hoops, two flanges, a dark stripe), so the one join between two halves is lost and it reads as a banded barrel or float. s02_0047, turned with eyelets top and bottom, reads as a lidded pot or tree bauble. Fix: builder."
+    },
+    "contact": {
+      "verdict": "FAIL",
+      "evidence": "s02_0018: the pointing arm is a short navy stub that ends bluntly over the right eyelet and does not visibly connect to a shoulder. It looks severed and floating. s02_0006: the same arm ends bluntly just above the eyelet, with the elbow humped up behind the cuff. s01_0047 and s01_0035: the right upper sleeve starts with a square cut edge beside the collar and bends into a thin loop with a spike at the elbow. s01_0035, s01_0047 and s02_0035: the fists lie flat on the front of the ball, or beside the eyelet handles, instead of gripping a handle or wrapping the shell. s01_0006: the left fist only grazes the edge of the left bowl. s02_0035 and s02_0047: the eyelets and brass fitting pass through or crowd the cradle posts and bench, so the turned ball does not sit believably. Fix: builder."
+    },
+    "captions_clear_of_face": {
+      "verdict": "PASS",
+      "evidence": "In all seven frames the eyes and mouth are well above y=1344 (70%). The lowest mouth is about y=730 (s01_0006). No captions are rendered in these stills, so this judges face position only."
+    },
+    "reference_quality": {
+      "verdict": "FAIL",
+      "evidence": "Clearly worse than reference_2 to reference_5. (1) Broken sleeve geometry (s02_0006, s02_0018, s01_0047). (2) The closed mouth is a white diamond under the moustache that reads as a beak or a stray tooth (s01_0006, s02_0006, s02_0018). (3) Framing: the hat is cut off in all four s02 frames and s01_0047, and the brows touch the top edge in s02_0047, while bench legs and stick legs take the bottom of the frame. (4) Both shots are the same flat, level, front-on medium view of a centred man and ball. The Reference frames use strong angles, depth and staging. (5) The character looks pasted on the set: no clear contact shadow under the boots, and a stray dark wedge shows between the legs in s01_0006. (6) Very thick puffy sleeves and large detailed gloves clash with hair-thin black legs. (7) The yellow burst triangles in s01_0035 look like stuck-on cut-outs."
+    }
+  },
+  "fixes": [
+    "builder: rebuild the arms so each sleeve runs unbroken from shoulder to cuff in every pose, with no blunt stubs, square ends, loops or elbow spikes (s02_0018, s02_0006, s01_0047, s01_0035).",
+    "builder: simplify the Hero Object so the closed ball has one thin, plain seam where two rims meet. Remove the two gold hoops and the dark centre stripe, and slim the double flange.",
+    "builder: remove or hide anything that reads as a screw or fastener in s02 (the brass fitting with knob, the heavy eyelet mounts), or turn them out of view.",
+    "builder: make the hands hold something real. Wrap fingers through the eyelets, or cup the shell with open palms from the sides, with the arms behind it. Fix the left fist in s01_0006.",
+    "director/builder: reframe s02 so the whole head and hat are inside the frame with headroom. Pull back or tilt up and crop the bench legs.",
+    "director/builder: make s02 say 'no glue, no screws'. Push in on the bare seam, let a finger trace it, then lift both hands well clear. Do not spin the ball into the bauble orientation, and keep the seam in one readable direction.",
+    "builder: redraw the closed mouth as a simple line or smirk so it no longer reads as a white beak.",
+    "builder: in s01_0006 turn both halves so their openings face each other along one axis, clearly about to mate.",
+    "builder: fix the cradle so the ball rests in it with no eyelet or fitting passing through the posts or bench.",
+    "director: give the two shots clearly different views (for example a wider or low three-quarter s01 that shows the field, then a close s02 on the seam) to approach the Reference staging.",
+    "builder: add contact shadows under the boots and bench, remove the dark wedge between the legs, and bring sleeve and leg thickness closer together.",
+    "builder: replace the hard yellow burst triangles with a softer or animated impact effect, or drop them."
+  ]
+}

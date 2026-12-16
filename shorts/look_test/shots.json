@@ -8,8 +8,8 @@
   ],
   "coordinate_contract": {
     "craftsman_pos": [
-      -0.42,
-      0.12,
+      -0.44,
+      0.22,
       0.0
     ],
     "drill_hole_target_world": [
@@ -37,24 +37,24 @@
       "notes": "Matches opening MS: craftsman leaning in by stone wall corner & blue banner, cranking brace drill into perforated board.",
       "cam": [
         [
-          -0.56,
-          -2.7,
+          -0.60,
+          -2.74,
           1.1
         ],
         [
-          -0.5,
-          -2.35,
+          -0.54,
+          -2.39,
           1.08
         ]
       ],
       "look": [
         [
-          -0.06,
+          -0.12,
           0.18,
           0.8
         ],
         [
-          -0.07,
+          -0.13,
           0.2,
           0.82
         ]
@@ -62,48 +62,48 @@
       "holes": [
         {
           "from": 1,
-          "spot": 1,
-          "depth": 0.5
+          "spot": 0,
+          "depth": 0.40
         },
         {
-          "from": 22,
-          "spot": 2
+          "from": 24,
+          "spot": 1
         }
       ]
     },
     {
       "id": "shot_02_drill_ecu",
       "frame_start": 46,
-      "frame_end": 78,
+      "frame_end": 90,
       "ref_match_time": 1.6,
       "framing": "ECU",
       "focal_mm": 52.0,
-      "f_stop": 2.2,
+      "f_stop": 2.4,
       "expression": "focused_squint",
       "drill_cranking": true,
-      "notes": "Matches ECU of brace drill chuck & bit spinning into wood board holes with flying wood chips and blurred stone wall behind.",
+      "notes": "ECU of brace drill chuck & steel bit spinning into perforated wood board with wood chips and gripping hand on handle.",
       "cam": [
         [
-          -0.04,
-          -0.98,
-          0.9
+          0.06,
+          -0.84,
+          0.83
         ],
         [
-          0.04,
+          0.11,
           -0.76,
-          0.86
+          0.82
         ]
       ],
       "look": [
         [
-          0.1,
-          0.2,
-          0.81
+          0.07,
+          0.20,
+          0.76
         ],
         [
-          0.14,
+          0.10,
           0.22,
-          0.8
+          0.75
         ]
       ],
       "hands_only": true,
@@ -111,51 +111,51 @@
         {
           "from": 46,
           "spot": 2,
-          "depth": 0.6
+          "depth": 0.55
         },
         {
-          "from": 62,
+          "from": 68,
           "spot": 3
         }
       ]
     },
     {
       "id": "shot_03_fort_sweep",
-      "frame_start": 79,
-      "frame_end": 141,
+      "frame_start": 91,
+      "frame_end": 159,
       "ref_match_time": 2.3,
-      "framing": "Wide / past the watchtower, over the wall, down to the army",
+      "framing": "Wide / past the watchtower, over the wall, down to the carried army",
       "focal_mm": 28.0,
-      "f_stop": 16.0,
+      "f_stop": 14.0,
       "expression": "focused_squint",
       "drill_cranking": true,
-      "notes": "Passes the gate, banner and watchtower, clears the wall and flies down to the commander and army.",
+      "notes": "Sweeps past banner & red watchtower over sculpted green bluff straight onto the advancing columns and 4-bearer litter.",
       "hide_character": true,
       "cam": [
         [
           2.6,
-          -2.2,
-          2.3
+          -2.1,
+          2.35
         ],
         [
-          2.0,
-          -0.8,
-          5.8
+          2.1,
+          0.2,
+          5.7
         ],
         [
-          3.6,
-          3.0,
-          6.8
+          4.2,
+          4.8,
+          5.6
         ],
         [
-          8.0,
-          10.0,
-          2.0
+          9.8,
+          9.6,
+          -2.0
         ],
         [
-          12.8,
           13.6,
-          -5.5
+          13.0,
+          -6.05
         ]
       ],
       "look": [
@@ -165,158 +165,159 @@
           3.2
         ],
         [
-          -1.4,
-          4.3,
-          4.6
+          -0.5,
+          5.2,
+          4.2
         ],
         [
-          2.0,
-          14.0,
-          1.0
+          10.2,
+          20.5,
+          -6.4
         ],
         [
-          14.0,
-          26.0,
+          13.7,
+          22.5,
           -7.0
         ],
         [
-          14.4,
-          22.0,
-          -6.4
+          14.2,
+          20.0,
+          -5.9
         ]
       ],
       "holes": [
         {
-          "from": 79,
+          "from": 91,
           "spot": 3
         }
       ]
     },
     {
       "id": "shot_04_courtyard_corner",
-      "frame_start": 142,
-      "frame_end": 204,
+      "frame_start": 160,
+      "frame_end": 210,
       "ref_match_time": 8.4,
       "framing": "Low MS from the left",
       "focal_mm": 40.0,
       "f_stop": 4.0,
       "drill_cranking": true,
-      "notes": "Low angle: still drilling, stops to wipe the brow, gets back to it.",
+      "notes": "Corner angle: drilling, pauses cranking cleanly to wipe brow with left hand, resumes drilling with completed holes visible.",
       "cam": [
         [
-          -1.3,
-          -1.85,
-          0.62
+          -1.46,
+          -2.26,
+          0.96
         ],
         [
-          -1.08,
-          -1.6,
-          0.66
+          -1.24,
+          -2.02,
+          1.00
         ]
       ],
       "look": [
         [
-          -0.1,
-          0.25,
-          0.86
+          -0.21,
+          0.22,
+          0.80
         ],
         [
-          -0.1,
-          0.25,
-          0.88
+          -0.21,
+          0.22,
+          0.82
         ]
       ],
       "holes": [
         {
-          "from": 142,
-          "spot": 4
+          "from": 160,
+          "spot": 4,
+          "depth": 0.2
         }
       ],
       "wipe_frames": [
-        166,
-        190
+        175,
+        196
       ],
       "expression_keyframes": [
         {
-          "frame": 142,
+          "frame": 160,
           "expr": "effort_grit"
         },
         {
-          "frame": 168,
+          "frame": 177,
           "expr": "blink"
         },
         {
-          "frame": 182,
+          "frame": 188,
           "expr": "focused_squint"
         },
         {
-          "frame": 192,
+          "frame": 198,
           "expr": "effort_grit"
         }
       ]
     },
     {
       "id": "shot_05_reaction_mcu",
-      "frame_start": 205,
+      "frame_start": 211,
       "frame_end": 270,
       "ref_match_time": 9.6,
       "framing": "MCU Front-3/4",
-      "focal_mm": 50.0,
-      "f_stop": 2.4,
+      "focal_mm": 44.0,
+      "f_stop": 2.8,
       "expression_keyframes": [
         {
-          "frame": 205,
+          "frame": 211,
           "expr": "effort_grit"
         },
         {
-          "frame": 218,
+          "frame": 226,
           "expr": "surprised_wide"
         },
         {
-          "frame": 234,
+          "frame": 238,
           "expr": "blink"
         },
         {
-          "frame": 238,
+          "frame": 242,
           "expr": "proud_grin"
         }
       ],
       "drill_cranking": true,
-      "notes": "Last hole of the row: the bit breaks through, a recoil in surprise, then jumps for joy.",
-      "breakthrough_frame": 218,
-      "sheet_frame": 256,
+      "notes": "Final hole: bit breaks through inside frame with wood splinters & sawdust burst, craftsman recoils then jumps for joy.",
+      "breakthrough_frame": 226,
+      "sheet_frame": 258,
       "cam": [
         [
-          0.1,
-          -2.65,
-          1.2
+          -0.02,
+          -3.28,
+          1.14
         ],
         [
-          0.0,
-          -2.3,
-          1.18
+          -0.12,
+          -3.18,
+          1.12
         ]
       ],
       "look": [
         [
-          -0.24,
-          0.14,
-          0.98
+          -0.14,
+          0.18,
+          0.94
         ],
         [
-          -0.31,
-          0.14,
-          1.0
+          -0.21,
+          0.18,
+          0.94
         ]
       ],
       "holes": [
         {
-          "from": 205,
+          "from": 211,
           "spot": 5,
-          "depth": 0.3
+          "depth": 0.35
         }
       ],
-      "cheer_frame": 238
+      "cheer_frame": 242
     }
   ]
 }
