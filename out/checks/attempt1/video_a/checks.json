@@ -1,0 +1,1849 @@
+{
+ "video": "255dc6173d2e743a6265c60fa76f631090a528d0339afbbd205cfdcd808486ae",
+ "verdict": "FAIL",
+ "review": "C:\\Users\\Pavan\\Documents\\anti meth\\YTVideoGen\\out\\checks\\video_a\\review\\255dc6173d2e",
+ "measured": {
+  "format": {
+   "verdict": "PASS",
+   "found": "1080x1920 at 30/1",
+   "wanted": "1080x1920 at 30 fps"
+  },
+  "length": {
+   "verdict": "FAIL",
+   "found": "147.5 s",
+   "wanted": "60-75 s"
+  },
+  "pace": {
+   "verdict": "FAIL",
+   "found": "2.39 words/s",
+   "wanted": "3.3-3.7 words/s"
+  },
+  "loudness": {
+   "verdict": "FAIL",
+   "found": "-16.5 LUFS",
+   "wanted": "-14 LUFS"
+  },
+  "stereo": {
+   "verdict": "FAIL",
+   "found": "1 channels",
+   "wanted": "stereo"
+  },
+  "movement": {
+   "verdict": "FAIL",
+   "found": "16.6% near-still frames",
+   "wanted": "under 5%"
+  }
+ },
+ "critic": {
+  "placeholder_text": {
+   "verdict": "FAIL",
+   "evidence": "A '[YOUR CHANNEL NAME]' board, cut at the left edge, shows at 0.00s, 1.84s and 141.87s. Parts of the same board also show at 20.27s ('R CHANNEL'), 31.32s ('NAME]'), 47.91s and 49.75s."
+  },
+  "text_inside_frame": {
+   "verdict": "FAIL",
+   "evidence": "Signs are cut by the frame edge while meant to be read: 0.00s 'RITOPSIS DOHRNII - AGE: 0'; 33.16s 'NEW SPECIMEN ALER' / '90 TENTACL'; 35.01s 'EW SPECIMEN'; 53.43s '1 MILLIMETER' touching the edge; 62.65s '0 TENTACLES'; 75.54s '-100% ADU'; 101.34s to 105.02s 'BALLAST WATE' / 'INVAS'; 108.71s 'ransdifferentiation: Adult'; 116.08s 'VIRAL - REAL BIOL' / 'IDENTICAL CLO'; 132.66s '8 TENTAC'; 138.19s 'INCIDENCE?' / 'HUMAN HE'. At 130.82s and 132.66s the character's head also covers '36 HOURS FLAT'."
+  },
+  "hero_object": {
+   "verdict": "FAIL",
+   "evidence": "A jellyfish shape (dome with white tentacles) is seen only partly at the right edge around 47.91s to 51.59s. It is absent from the first frame (0.00s, a crowned character on a stepped throne), from the last frame (147.33s, the same character) and from nearly every other frame, far below half."
+  },
+  "shows_what_is_said": {
+   "verdict": "FAIL",
+   "evidence": "23.95s to 27.64s: 'you scoop clear jellyfish... count 90 fine tentacles' shows only a character behind a counter, with no jellyfish, sea or jar. 29.48s 'set the jar aside' shows no jar. 60.80s 'it sinks straight down' shows the human character, not a sinking jellyfish. 66.33s 'tentacles collapse inward' shows the character with raised arms. 92.12s to 93.97s 'a glowing sphere sits pulsing' shows no sphere. 90.28s shows no couch or harbor lights as described. 141.87s 'hungry sea turtle' shows no turtle. 143.72s 'your jar breaks' shows no jar."
+  },
+  "captions_clear_of_face": {
+   "verdict": "PASS",
+   "evidence": "Checked caption placement on all seven sheets. Captions sit on the torso or below. The closest is 88.44s 'So you check', which crosses the chin just under the mouth without covering mouth or eyes."
+  },
+  "acting_changes": {
+   "verdict": "FAIL",
+   "evidence": "Pose and face stay the same across consecutive frames: 25.80s to 27.64s (same smirk and arm position), 36.85s to 38.69s (same flat face, arms hanging), 134.50s to 136.34s (identical smiling figure behind the table), 97.65s to 99.50s (same raised arms and closed eyes). The seated students at 31.32s to 33.16s do not act at all."
+  },
+  "contact": {
+   "verdict": "FAIL",
+   "evidence": "7.37s to 11.05s: the carried box hangs in front of the body with two black balls stuck on its front face instead of hands on joined arms. 106.86s to 114.23s: the character is in a sitting pose with no seat visible under it. 53.43s: the legs splay in a half-sit with no support. 95.81s: the lab figures' green screens float beside them, touched by no hand."
+  },
+  "reference_quality": {
+   "verdict": "FAIL",
+   "evidence": "The reference frames have detailed landscapes, castles, foliage, props, costumed characters, groups interacting and effects. These frames are mostly one repeated character standing centre against flat grids, plain boxes and blank floors (for example 16.58s, 71.86s, 90.28s, 134.50s), with simple block furniture and cut-off signs. They are clearly worse."
+  }
+ },
+ "problems": [
+  "FAIL length: 147.5 s, wanted 60-75 s",
+  "FAIL pace: 2.39 words/s, wanted 3.3-3.7 words/s",
+  "FAIL loudness: -16.5 LUFS, wanted -14 LUFS",
+  "FAIL stereo: 1 channels, wanted stereo",
+  "FAIL movement: 16.6% near-still frames, wanted under 5%",
+  "FAIL placeholder_text: A '[YOUR CHANNEL NAME]' board, cut at the left edge, shows at 0.00s, 1.84s and 141.87s. Parts of the same board also show at 20.27s ('R CHANNEL'), 31.32s ('NAME]'), 47.91s and 49.75s.",
+  "FAIL text_inside_frame: Signs are cut by the frame edge while meant to be read: 0.00s 'RITOPSIS DOHRNII - AGE: 0'; 33.16s 'NEW SPECIMEN ALER' / '90 TENTACL'; 35.01s 'EW SPECIMEN'; 53.43s '1 MILLIMETER' touching the edge; 62.65s '0 TENTACLES'; 75.54s '-100% ADU'; 101.34s to 105.02s 'BALLAST WATE' / 'INVAS'; 108.71s 'ransdifferentiation: Adult'; 116.08s 'VIRAL - REAL BIOL' / 'IDENTICAL CLO'; 132.66s '8 TENTAC'; 138.19s 'INCIDENCE?' / 'HUMAN HE'. At 130.82s and 132.66s the character's head also covers '36 HOURS FLAT'.",
+  "FAIL hero_object: A jellyfish shape (dome with white tentacles) is seen only partly at the right edge around 47.91s to 51.59s. It is absent from the first frame (0.00s, a crowned character on a stepped throne), from the last frame (147.33s, the same character) and from nearly every other frame, far below half.",
+  "FAIL shows_what_is_said: 23.95s to 27.64s: 'you scoop clear jellyfish... count 90 fine tentacles' shows only a character behind a counter, with no jellyfish, sea or jar. 29.48s 'set the jar aside' shows no jar. 60.80s 'it sinks straight down' shows the human character, not a sinking jellyfish. 66.33s 'tentacles collapse inward' shows the character with raised arms. 92.12s to 93.97s 'a glowing sphere sits pulsing' shows no sphere. 90.28s shows no couch or harbor lights as described. 141.87s 'hungry sea turtle' shows no turtle. 143.72s 'your jar breaks' shows no jar.",
+  "FAIL acting_changes: Pose and face stay the same across consecutive frames: 25.80s to 27.64s (same smirk and arm position), 36.85s to 38.69s (same flat face, arms hanging), 134.50s to 136.34s (identical smiling figure behind the table), 97.65s to 99.50s (same raised arms and closed eyes). The seated students at 31.32s to 33.16s do not act at all.",
+  "FAIL contact: 7.37s to 11.05s: the carried box hangs in front of the body with two black balls stuck on its front face instead of hands on joined arms. 106.86s to 114.23s: the character is in a sitting pose with no seat visible under it. 53.43s: the legs splay in a half-sit with no support. 95.81s: the lab figures' green screens float beside them, touched by no hand.",
+  "FAIL reference_quality: The reference frames have detailed landscapes, castles, foliage, props, costumed characters, groups interacting and effects. These frames are mostly one repeated character standing centre against flat grids, plain boxes and blank floors (for example 16.58s, 71.86s, 90.28s, 134.50s), with simple block furniture and cut-off signs. They are clearly worse."
+ ],
+ "failed": [],
+ "human": [],
+ "words": [
+  {
+   "word": "You",
+   "start": 0.0,
+   "end": 0.26
+  },
+  {
+   "word": "are",
+   "start": 0.26,
+   "end": 0.54
+  },
+  {
+   "word": "Christian",
+   "start": 0.54,
+   "end": 1.04
+  },
+  {
+   "word": "Summer,",
+   "start": 1.04,
+   "end": 1.44
+  },
+  {
+   "word": "king",
+   "start": 1.92,
+   "end": 2.08
+  },
+  {
+   "word": "of",
+   "start": 2.08,
+   "end": 2.36
+  },
+  {
+   "word": "an",
+   "start": 2.36,
+   "end": 2.46
+  },
+  {
+   "word": "immortal",
+   "start": 2.46,
+   "end": 2.9
+  },
+  {
+   "word": "empire,",
+   "start": 2.9,
+   "end": 3.4
+  },
+  {
+   "word": "and",
+   "start": 3.78,
+   "end": 3.92
+  },
+  {
+   "word": "somehow",
+   "start": 3.92,
+   "end": 4.38
+  },
+  {
+   "word": "you",
+   "start": 4.38,
+   "end": 4.78
+  },
+  {
+   "word": "beat",
+   "start": 4.78,
+   "end": 5.04
+  },
+  {
+   "word": "aging.",
+   "start": 5.04,
+   "end": 5.52
+  },
+  {
+   "word": "Days",
+   "start": 6.16,
+   "end": 6.36
+  },
+  {
+   "word": "earlier,",
+   "start": 6.36,
+   "end": 6.76
+  },
+  {
+   "word": "you",
+   "start": 6.98,
+   "end": 7.06
+  },
+  {
+   "word": "left",
+   "start": 7.06,
+   "end": 7.24
+  },
+  {
+   "word": "a",
+   "start": 7.24,
+   "end": 7.42
+  },
+  {
+   "word": "coastal",
+   "start": 7.42,
+   "end": 7.72
+  },
+  {
+   "word": "Italian",
+   "start": 7.72,
+   "end": 8.22
+  },
+  {
+   "word": "lab",
+   "start": 8.22,
+   "end": 8.58
+  },
+  {
+   "word": "carrying",
+   "start": 8.58,
+   "end": 8.96
+  },
+  {
+   "word": "a",
+   "start": 8.96,
+   "end": 9.18
+  },
+  {
+   "word": "forgotten",
+   "start": 9.18,
+   "end": 9.6
+  },
+  {
+   "word": "specimen",
+   "start": 9.6,
+   "end": 10.08
+  },
+  {
+   "word": "jar.",
+   "start": 10.08,
+   "end": 10.5
+  },
+  {
+   "word": "Gone.",
+   "start": 11.04,
+   "end": 11.3
+  },
+  {
+   "word": "Yet",
+   "start": 11.9,
+   "end": 12.06
+  },
+  {
+   "word": "nature",
+   "start": 12.06,
+   "end": 12.42
+  },
+  {
+   "word": "itself",
+   "start": 12.42,
+   "end": 12.96
+  },
+  {
+   "word": "reeled",
+   "start": 12.96,
+   "end": 13.46
+  },
+  {
+   "word": "your",
+   "start": 13.46,
+   "end": 13.6
+  },
+  {
+   "word": "discovery",
+   "start": 13.6,
+   "end": 14.08
+  },
+  {
+   "word": "back",
+   "start": 14.08,
+   "end": 14.48
+  },
+  {
+   "word": "into",
+   "start": 14.48,
+   "end": 14.76
+  },
+  {
+   "word": "science",
+   "start": 14.76,
+   "end": 15.06
+  },
+  {
+   "word": "history.",
+   "start": 15.06,
+   "end": 15.5
+  },
+  {
+   "word": "So",
+   "start": 16.1,
+   "end": 16.22
+  },
+  {
+   "word": "how",
+   "start": 16.22,
+   "end": 16.52
+  },
+  {
+   "word": "does",
+   "start": 16.52,
+   "end": 16.68
+  },
+  {
+   "word": "a",
+   "start": 16.68,
+   "end": 16.8
+  },
+  {
+   "word": "4",
+   "start": 16.8,
+   "end": 17.12
+  },
+  {
+   "word": ".5",
+   "start": 17.12,
+   "end": 17.72
+  },
+  {
+   "word": "millimeter",
+   "start": 17.72,
+   "end": 18.2
+  },
+  {
+   "word": "blob",
+   "start": 18.2,
+   "end": 18.68
+  },
+  {
+   "word": "erase",
+   "start": 18.68,
+   "end": 19.16
+  },
+  {
+   "word": "aging",
+   "start": 19.16,
+   "end": 19.68
+  },
+  {
+   "word": "in",
+   "start": 19.68,
+   "end": 19.9
+  },
+  {
+   "word": "36",
+   "start": 19.9,
+   "end": 20.32
+  },
+  {
+   "word": "hours?",
+   "start": 20.32,
+   "end": 20.76
+  },
+  {
+   "word": "Back",
+   "start": 21.42,
+   "end": 21.64
+  },
+  {
+   "word": "in",
+   "start": 21.64,
+   "end": 21.82
+  },
+  {
+   "word": "1988",
+   "start": 21.82,
+   "end": 22.4
+  },
+  {
+   "word": "in",
+   "start": 22.4,
+   "end": 22.8
+  },
+  {
+   "word": "Rapallo,",
+   "start": 22.8,
+   "end": 23.24
+  },
+  {
+   "word": "you",
+   "start": 23.58,
+   "end": 23.72
+  },
+  {
+   "word": "scoop",
+   "start": 23.72,
+   "end": 24.04
+  },
+  {
+   "word": "clear",
+   "start": 24.04,
+   "end": 24.42
+  },
+  {
+   "word": "jellyfish",
+   "start": 24.42,
+   "end": 24.98
+  },
+  {
+   "word": "from",
+   "start": 24.98,
+   "end": 25.22
+  },
+  {
+   "word": "the",
+   "start": 25.22,
+   "end": 25.36
+  },
+  {
+   "word": "Mediterranean",
+   "start": 25.36,
+   "end": 25.78
+  },
+  {
+   "word": "Sea.",
+   "start": 25.78,
+   "end": 26.26
+  },
+  {
+   "word": "You",
+   "start": 26.26,
+   "end": 26.82
+  },
+  {
+   "word": "count",
+   "start": 26.82,
+   "end": 27.08
+  },
+  {
+   "word": "90",
+   "start": 27.08,
+   "end": 27.54
+  },
+  {
+   "word": "fine",
+   "start": 27.54,
+   "end": 27.96
+  },
+  {
+   "word": "tentacles",
+   "start": 27.96,
+   "end": 28.34
+  },
+  {
+   "word": "on",
+   "start": 28.34,
+   "end": 28.64
+  },
+  {
+   "word": "an",
+   "start": 28.64,
+   "end": 28.76
+  },
+  {
+   "word": "adult",
+   "start": 28.76,
+   "end": 29.02
+  },
+  {
+   "word": "specimen",
+   "start": 29.02,
+   "end": 29.52
+  },
+  {
+   "word": "and",
+   "start": 29.52,
+   "end": 29.84
+  },
+  {
+   "word": "set",
+   "start": 29.84,
+   "end": 30.02
+  },
+  {
+   "word": "the",
+   "start": 30.02,
+   "end": 30.18
+  },
+  {
+   "word": "jar",
+   "start": 30.18,
+   "end": 30.34
+  },
+  {
+   "word": "aside.",
+   "start": 30.34,
+   "end": 30.8
+  },
+  {
+   "word": "Down",
+   "start": 31.38,
+   "end": 31.48
+  },
+  {
+   "word": "the",
+   "start": 31.48,
+   "end": 31.64
+  },
+  {
+   "word": "hall,",
+   "start": 31.64,
+   "end": 31.9
+  },
+  {
+   "word": "students",
+   "start": 32.3,
+   "end": 32.46
+  },
+  {
+   "word": "watch",
+   "start": 32.46,
+   "end": 32.72
+  },
+  {
+   "word": "the",
+   "start": 32.72,
+   "end": 32.96
+  },
+  {
+   "word": "lab",
+   "start": 32.96,
+   "end": 33.16
+  },
+  {
+   "word": "screen",
+   "start": 33.16,
+   "end": 33.5
+  },
+  {
+   "word": "flash",
+   "start": 33.5,
+   "end": 33.82
+  },
+  {
+   "word": "a",
+   "start": 33.82,
+   "end": 34.06
+  },
+  {
+   "word": "tiny",
+   "start": 34.06,
+   "end": 34.34
+  },
+  {
+   "word": "alert.",
+   "start": 34.34,
+   "end": 34.76
+  },
+  {
+   "word": "Translucent",
+   "start": 35.48,
+   "end": 35.9
+  },
+  {
+   "word": "bell?",
+   "start": 35.9,
+   "end": 36.26
+  },
+  {
+   "word": "Red",
+   "start": 36.64,
+   "end": 36.88
+  },
+  {
+   "word": "stomach?",
+   "start": 36.88,
+   "end": 37.26
+  },
+  {
+   "word": "Dead",
+   "start": 37.82,
+   "end": 37.92
+  },
+  {
+   "word": "by",
+   "start": 37.92,
+   "end": 38.12
+  },
+  {
+   "word": "Monday?",
+   "start": 38.12,
+   "end": 38.4
+  },
+  {
+   "word": "Your",
+   "start": 39.04,
+   "end": 39.2
+  },
+  {
+   "word": "advisor",
+   "start": 39.2,
+   "end": 39.52
+  },
+  {
+   "word": "checks",
+   "start": 39.52,
+   "end": 39.9
+  },
+  {
+   "word": "the",
+   "start": 39.9,
+   "end": 40.12
+  },
+  {
+   "word": "jar",
+   "start": 40.12,
+   "end": 40.42
+  },
+  {
+   "word": "and",
+   "start": 40.42,
+   "end": 40.62
+  },
+  {
+   "word": "scoffs",
+   "start": 40.62,
+   "end": 41.06
+  },
+  {
+   "word": "loudly.",
+   "start": 41.06,
+   "end": 41.58
+  },
+  {
+   "word": "Ouch!",
+   "start": 42.12,
+   "end": 42.52
+  },
+  {
+   "word": "Three",
+   "start": 43.1,
+   "end": 43.34
+  },
+  {
+   "word": "thick",
+   "start": 43.34,
+   "end": 43.72
+  },
+  {
+   "word": "textbooks",
+   "start": 43.72,
+   "end": 44.24
+  },
+  {
+   "word": "swear",
+   "start": 44.24,
+   "end": 44.78
+  },
+  {
+   "word": "animals",
+   "start": 44.78,
+   "end": 45.28
+  },
+  {
+   "word": "only",
+   "start": 45.28,
+   "end": 45.78
+  },
+  {
+   "word": "age",
+   "start": 45.78,
+   "end": 46.08
+  },
+  {
+   "word": "forward.",
+   "start": 46.08,
+   "end": 46.56
+  },
+  {
+   "word": "Seriously.",
+   "start": 47.06,
+   "end": 47.34
+  },
+  {
+   "word": "If",
+   "start": 47.88,
+   "end": 48.06
+  },
+  {
+   "word": "true,",
+   "start": 48.06,
+   "end": 48.42
+  },
+  {
+   "word": "you",
+   "start": 48.64,
+   "end": 48.88
+  },
+  {
+   "word": "found",
+   "start": 48.88,
+   "end": 49.08
+  },
+  {
+   "word": "a",
+   "start": 49.08,
+   "end": 49.32
+  },
+  {
+   "word": "living",
+   "start": 49.32,
+   "end": 49.58
+  },
+  {
+   "word": "time",
+   "start": 49.58,
+   "end": 49.94
+  },
+  {
+   "word": "machine",
+   "start": 49.94,
+   "end": 50.36
+  },
+  {
+   "word": "instead",
+   "start": 50.36,
+   "end": 50.72
+  },
+  {
+   "word": "of",
+   "start": 50.72,
+   "end": 50.88
+  },
+  {
+   "word": "ocean",
+   "start": 50.88,
+   "end": 51.22
+  },
+  {
+   "word": "pond",
+   "start": 51.22,
+   "end": 51.58
+  },
+  {
+   "word": "goo.",
+   "start": 51.58,
+   "end": 51.92
+  },
+  {
+   "word": "Still,",
+   "start": 52.42,
+   "end": 52.66
+  },
+  {
+   "word": "who",
+   "start": 53.0,
+   "end": 53.18
+  },
+  {
+   "word": "panics",
+   "start": 53.18,
+   "end": 53.62
+  },
+  {
+   "word": "over",
+   "start": 53.62,
+   "end": 53.86
+  },
+  {
+   "word": "one",
+   "start": 53.86,
+   "end": 54.16
+  },
+  {
+   "word": "millimeter?",
+   "start": 54.16,
+   "end": 54.62
+  },
+  {
+   "word": "Well,",
+   "start": 54.62,
+   "end": 55.38
+  },
+  {
+   "word": "your",
+   "start": 55.78,
+   "end": 55.88
+  },
+  {
+   "word": "stressed",
+   "start": 55.88,
+   "end": 56.3
+  },
+  {
+   "word": "jellyfish",
+   "start": 56.3,
+   "end": 56.92
+  },
+  {
+   "word": "panics.",
+   "start": 56.92,
+   "end": 57.44
+  },
+  {
+   "word": "By",
+   "start": 57.9,
+   "end": 57.94
+  },
+  {
+   "word": "midnight,",
+   "start": 57.94,
+   "end": 58.34
+  },
+  {
+   "word": "tank",
+   "start": 58.72,
+   "end": 58.86
+  },
+  {
+   "word": "heat",
+   "start": 58.86,
+   "end": 59.1
+  },
+  {
+   "word": "spikes,",
+   "start": 59.1,
+   "end": 59.56
+  },
+  {
+   "word": "food",
+   "start": 59.98,
+   "end": 60.14
+  },
+  {
+   "word": "drops,",
+   "start": 60.14,
+   "end": 60.56
+  },
+  {
+   "word": "and",
+   "start": 60.9,
+   "end": 61.04
+  },
+  {
+   "word": "it",
+   "start": 61.04,
+   "end": 61.16
+  },
+  {
+   "word": "sinks",
+   "start": 61.16,
+   "end": 61.48
+  },
+  {
+   "word": "straight",
+   "start": 61.48,
+   "end": 61.86
+  },
+  {
+   "word": "down.",
+   "start": 61.86,
+   "end": 62.32
+  },
+  {
+   "word": "Watch",
+   "start": 62.78,
+   "end": 62.94
+  },
+  {
+   "word": "its",
+   "start": 62.94,
+   "end": 63.16
+  },
+  {
+   "word": "cell",
+   "start": 63.16,
+   "end": 63.42
+  },
+  {
+   "word": "counter",
+   "start": 63.42,
+   "end": 63.74
+  },
+  {
+   "word": "crash",
+   "start": 63.74,
+   "end": 64.22
+  },
+  {
+   "word": "as",
+   "start": 64.22,
+   "end": 64.54
+  },
+  {
+   "word": "all",
+   "start": 64.54,
+   "end": 64.88
+  },
+  {
+   "word": "90",
+   "start": 64.88,
+   "end": 65.24
+  },
+  {
+   "word": "tentacles",
+   "start": 65.24,
+   "end": 65.74
+  },
+  {
+   "word": "collapse",
+   "start": 65.74,
+   "end": 66.26
+  },
+  {
+   "word": "inward.",
+   "start": 66.26,
+   "end": 66.72
+  },
+  {
+   "word": "Adult",
+   "start": 67.2,
+   "end": 67.44
+  },
+  {
+   "word": "muscle",
+   "start": 67.44,
+   "end": 67.86
+  },
+  {
+   "word": "and",
+   "start": 67.86,
+   "end": 68.06
+  },
+  {
+   "word": "nerve",
+   "start": 68.06,
+   "end": 68.26
+  },
+  {
+   "word": "cells",
+   "start": 68.26,
+   "end": 68.6
+  },
+  {
+   "word": "wipe",
+   "start": 68.6,
+   "end": 68.88
+  },
+  {
+   "word": "to",
+   "start": 68.88,
+   "end": 69.12
+  },
+  {
+   "word": "zero",
+   "start": 69.12,
+   "end": 69.44
+  },
+  {
+   "word": "percent.",
+   "start": 69.44,
+   "end": 69.94
+  },
+  {
+   "word": "In",
+   "start": 70.42,
+   "end": 70.56
+  },
+  {
+   "word": "24",
+   "start": 70.56,
+   "end": 71.06
+  },
+  {
+   "word": "to",
+   "start": 71.06,
+   "end": 71.2
+  },
+  {
+   "word": "36",
+   "start": 71.2,
+   "end": 71.74
+  },
+  {
+   "word": "hours,",
+   "start": 71.74,
+   "end": 72.12
+  },
+  {
+   "word": "nearly",
+   "start": 72.46,
+   "end": 72.64
+  },
+  {
+   "word": "100",
+   "start": 72.64,
+   "end": 73.28
+  },
+  {
+   "word": "%",
+   "start": 73.28,
+   "end": 73.76
+  },
+  {
+   "word": "of",
+   "start": 73.76,
+   "end": 73.9
+  },
+  {
+   "word": "that",
+   "start": 73.9,
+   "end": 74.06
+  },
+  {
+   "word": "adult",
+   "start": 74.06,
+   "end": 74.34
+  },
+  {
+   "word": "body",
+   "start": 74.34,
+   "end": 74.74
+  },
+  {
+   "word": "vanishes.",
+   "start": 74.74,
+   "end": 75.44
+  },
+  {
+   "word": "No",
+   "start": 75.9,
+   "end": 76.16
+  },
+  {
+   "word": "corpse.",
+   "start": 76.16,
+   "end": 76.46
+  },
+  {
+   "word": "Just",
+   "start": 76.96,
+   "end": 77.26
+  },
+  {
+   "word": "silence.",
+   "start": 77.26,
+   "end": 77.8
+  },
+  {
+   "word": "Gone.",
+   "start": 78.54,
+   "end": 78.74
+  },
+  {
+   "word": "Game",
+   "start": 79.36,
+   "end": 79.52
+  },
+  {
+   "word": "over",
+   "start": 79.52,
+   "end": 79.82
+  },
+  {
+   "word": "for",
+   "start": 79.82,
+   "end": 80.02
+  },
+  {
+   "word": "your",
+   "start": 80.02,
+   "end": 80.18
+  },
+  {
+   "word": "test.",
+   "start": 80.18,
+   "end": 80.56
+  },
+  {
+   "word": "Or",
+   "start": 81.02,
+   "end": 81.14
+  },
+  {
+   "word": "so",
+   "start": 81.14,
+   "end": 81.38
+  },
+  {
+   "word": "those",
+   "start": 81.38,
+   "end": 81.58
+  },
+  {
+   "word": "textbooks",
+   "start": 81.58,
+   "end": 82.0
+  },
+  {
+   "word": "claim.",
+   "start": 82.0,
+   "end": 82.38
+  },
+  {
+   "word": "Biology",
+   "start": 82.38,
+   "end": 83.16
+  },
+  {
+   "word": "locked",
+   "start": 83.16,
+   "end": 83.7
+  },
+  {
+   "word": "that",
+   "start": 83.7,
+   "end": 83.96
+  },
+  {
+   "word": "door",
+   "start": 83.96,
+   "end": 84.2
+  },
+  {
+   "word": "behind",
+   "start": 84.2,
+   "end": 84.54
+  },
+  {
+   "word": "iron",
+   "start": 84.54,
+   "end": 84.96
+  },
+  {
+   "word": "chains",
+   "start": 84.96,
+   "end": 85.5
+  },
+  {
+   "word": "while",
+   "start": 85.5,
+   "end": 85.72
+  },
+  {
+   "word": "senior",
+   "start": 85.72,
+   "end": 86.12
+  },
+  {
+   "word": "skeptics",
+   "start": 86.12,
+   "end": 86.56
+  },
+  {
+   "word": "warn",
+   "start": 86.56,
+   "end": 86.94
+  },
+  {
+   "word": "you",
+   "start": 86.94,
+   "end": 87.1
+  },
+  {
+   "word": "to",
+   "start": 87.1,
+   "end": 87.24
+  },
+  {
+   "word": "quit.",
+   "start": 87.24,
+   "end": 87.52
+  },
+  {
+   "word": "So,",
+   "start": 88.2,
+   "end": 88.22
+  },
+  {
+   "word": "you",
+   "start": 88.4,
+   "end": 88.48
+  },
+  {
+   "word": "check",
+   "start": 88.48,
+   "end": 88.68
+  },
+  {
+   "word": "your",
+   "start": 88.68,
+   "end": 88.86
+  },
+  {
+   "word": "notes",
+   "start": 88.86,
+   "end": 89.08
+  },
+  {
+   "word": "on",
+   "start": 89.08,
+   "end": 89.26
+  },
+  {
+   "word": "a",
+   "start": 89.26,
+   "end": 89.54
+  },
+  {
+   "word": "dorm",
+   "start": 89.54,
+   "end": 89.62
+  },
+  {
+   "word": "couch",
+   "start": 89.62,
+   "end": 89.94
+  },
+  {
+   "word": "under",
+   "start": 89.94,
+   "end": 90.22
+  },
+  {
+   "word": "blinking",
+   "start": 90.22,
+   "end": 90.6
+  },
+  {
+   "word": "harbor",
+   "start": 90.6,
+   "end": 90.9
+  },
+  {
+   "word": "lights.",
+   "start": 90.9,
+   "end": 91.36
+  },
+  {
+   "word": "There,",
+   "start": 91.82,
+   "end": 92.1
+  },
+  {
+   "word": "a",
+   "start": 92.46,
+   "end": 92.56
+  },
+  {
+   "word": "glowing",
+   "start": 92.56,
+   "end": 92.9
+  },
+  {
+   "word": "sphere",
+   "start": 92.9,
+   "end": 93.44
+  },
+  {
+   "word": "sits",
+   "start": 93.44,
+   "end": 93.8
+  },
+  {
+   "word": "pulsing.",
+   "start": 93.8,
+   "end": 94.44
+  },
+  {
+   "word": "Soon,",
+   "start": 94.9,
+   "end": 95.2
+  },
+  {
+   "word": "European",
+   "start": 95.48,
+   "end": 95.88
+  },
+  {
+   "word": "lab",
+   "start": 95.88,
+   "end": 96.18
+  },
+  {
+   "word": "phones",
+   "start": 96.18,
+   "end": 96.52
+  },
+  {
+   "word": "light",
+   "start": 96.52,
+   "end": 96.8
+  },
+  {
+   "word": "up",
+   "start": 96.8,
+   "end": 97.06
+  },
+  {
+   "word": "while",
+   "start": 97.06,
+   "end": 97.36
+  },
+  {
+   "word": "Genoa",
+   "start": 97.36,
+   "end": 97.76
+  },
+  {
+   "word": "biologists",
+   "start": 97.76,
+   "end": 98.32
+  },
+  {
+   "word": "confirm",
+   "start": 98.32,
+   "end": 98.9
+  },
+  {
+   "word": "your",
+   "start": 98.9,
+   "end": 99.12
+  },
+  {
+   "word": "Rapallo",
+   "start": 99.12,
+   "end": 99.52
+  },
+  {
+   "word": "notes",
+   "start": 99.52,
+   "end": 99.82
+  },
+  {
+   "word": "by",
+   "start": 99.82,
+   "end": 100.02
+  },
+  {
+   "word": "1996.",
+   "start": 100.02,
+   "end": 100.82
+  },
+  {
+   "word": "By",
+   "start": 101.6,
+   "end": 101.7
+  },
+  {
+   "word": "2009,",
+   "start": 101.7,
+   "end": 102.54
+  },
+  {
+   "word": "ballast",
+   "start": 103.06,
+   "end": 103.3
+  },
+  {
+   "word": "water",
+   "start": 103.3,
+   "end": 103.54
+  },
+  {
+   "word": "shipping",
+   "start": 103.54,
+   "end": 103.88
+  },
+  {
+   "word": "studies",
+   "start": 103.88,
+   "end": 104.32
+  },
+  {
+   "word": "trace",
+   "start": 104.32,
+   "end": 104.7
+  },
+  {
+   "word": "these",
+   "start": 104.7,
+   "end": 104.98
+  },
+  {
+   "word": "clones",
+   "start": 104.98,
+   "end": 105.26
+  },
+  {
+   "word": "across",
+   "start": 105.26,
+   "end": 105.64
+  },
+  {
+   "word": "every",
+   "start": 105.64,
+   "end": 106.12
+  },
+  {
+   "word": "ocean.",
+   "start": 106.12,
+   "end": 106.5
+  },
+  {
+   "word": "Here",
+   "start": 107.06,
+   "end": 107.28
+  },
+  {
+   "word": "is",
+   "start": 107.28,
+   "end": 107.48
+  },
+  {
+   "word": "the",
+   "start": 107.48,
+   "end": 107.66
+  },
+  {
+   "word": "wild",
+   "start": 107.66,
+   "end": 108.04
+  },
+  {
+   "word": "biological",
+   "start": 108.04,
+   "end": 108.64
+  },
+  {
+   "word": "lesson.",
+   "start": 108.64,
+   "end": 109.2
+  },
+  {
+   "word": "Through",
+   "start": 109.2,
+   "end": 109.8
+  },
+  {
+   "word": "transdifferentiation,",
+   "start": 109.8,
+   "end": 111.08
+  },
+  {
+   "word": "it",
+   "start": 111.4,
+   "end": 111.46
+  },
+  {
+   "word": "rewinds",
+   "start": 111.46,
+   "end": 112.2
+  },
+  {
+   "word": "mature",
+   "start": 112.2,
+   "end": 112.56
+  },
+  {
+   "word": "adult",
+   "start": 112.56,
+   "end": 112.92
+  },
+  {
+   "word": "cells",
+   "start": 112.92,
+   "end": 113.34
+  },
+  {
+   "word": "straight",
+   "start": 113.34,
+   "end": 113.78
+  },
+  {
+   "word": "back",
+   "start": 113.78,
+   "end": 114.14
+  },
+  {
+   "word": "into",
+   "start": 114.14,
+   "end": 114.4
+  },
+  {
+   "word": "blank",
+   "start": 114.4,
+   "end": 114.76
+  },
+  {
+   "word": "stem",
+   "start": 114.76,
+   "end": 115.12
+  },
+  {
+   "word": "cells.",
+   "start": 115.12,
+   "end": 115.58
+  },
+  {
+   "word": "Clips",
+   "start": 116.06,
+   "end": 116.28
+  },
+  {
+   "word": "of",
+   "start": 116.28,
+   "end": 116.48
+  },
+  {
+   "word": "budding",
+   "start": 116.48,
+   "end": 116.76
+  },
+  {
+   "word": "polyps",
+   "start": 116.76,
+   "end": 117.3
+  },
+  {
+   "word": "go",
+   "start": 117.3,
+   "end": 117.46
+  },
+  {
+   "word": "viral.",
+   "start": 117.46,
+   "end": 117.88
+  },
+  {
+   "word": "Wait,",
+   "start": 118.46,
+   "end": 118.66
+  },
+  {
+   "word": "how",
+   "start": 119.0,
+   "end": 119.16
+  },
+  {
+   "word": "does",
+   "start": 119.16,
+   "end": 119.28
+  },
+  {
+   "word": "that",
+   "start": 119.28,
+   "end": 119.4
+  },
+  {
+   "word": "even",
+   "start": 119.4,
+   "end": 119.58
+  },
+  {
+   "word": "work?",
+   "start": 119.58,
+   "end": 119.98
+  },
+  {
+   "word": "In",
+   "start": 120.48,
+   "end": 120.6
+  },
+  {
+   "word": "2022,",
+   "start": 120.6,
+   "end": 121.42
+  },
+  {
+   "word": "PNAS",
+   "start": 121.96,
+   "end": 122.34
+  },
+  {
+   "word": "genome",
+   "start": 122.34,
+   "end": 122.82
+  },
+  {
+   "word": "teams",
+   "start": 122.82,
+   "end": 123.26
+  },
+  {
+   "word": "find",
+   "start": 123.26,
+   "end": 123.56
+  },
+  {
+   "word": "twice",
+   "start": 123.56,
+   "end": 123.9
+  },
+  {
+   "word": "as",
+   "start": 123.9,
+   "end": 124.12
+  },
+  {
+   "word": "many",
+   "start": 124.12,
+   "end": 124.4
+  },
+  {
+   "word": "DNA",
+   "start": 124.4,
+   "end": 124.84
+  },
+  {
+   "word": "repair",
+   "start": 124.84,
+   "end": 125.2
+  },
+  {
+   "word": "genes",
+   "start": 125.2,
+   "end": 125.6
+  },
+  {
+   "word": "inside.",
+   "start": 125.6,
+   "end": 126.16
+  },
+  {
+   "word": "Verified.",
+   "start": 126.72,
+   "end": 127.18
+  },
+  {
+   "word": "Suddenly,",
+   "start": 127.66,
+   "end": 128.04
+  },
+  {
+   "word": "your",
+   "start": 128.3,
+   "end": 128.54
+  },
+  {
+   "word": "clone",
+   "start": 128.54,
+   "end": 128.84
+  },
+  {
+   "word": "counter",
+   "start": 128.84,
+   "end": 129.2
+  },
+  {
+   "word": "shoots",
+   "start": 129.2,
+   "end": 129.54
+  },
+  {
+   "word": "from",
+   "start": 129.54,
+   "end": 129.82
+  },
+  {
+   "word": "zero",
+   "start": 129.82,
+   "end": 130.24
+  },
+  {
+   "word": "back",
+   "start": 130.24,
+   "end": 130.56
+  },
+  {
+   "word": "to",
+   "start": 130.56,
+   "end": 130.76
+  },
+  {
+   "word": "eight",
+   "start": 130.76,
+   "end": 131.02
+  },
+  {
+   "word": "fresh",
+   "start": 131.02,
+   "end": 131.4
+  },
+  {
+   "word": "tentacles",
+   "start": 131.4,
+   "end": 131.86
+  },
+  {
+   "word": "in",
+   "start": 131.86,
+   "end": 132.16
+  },
+  {
+   "word": "36",
+   "start": 132.16,
+   "end": 132.7
+  },
+  {
+   "word": "hours",
+   "start": 132.7,
+   "end": 133.04
+  },
+  {
+   "word": "flat.",
+   "start": 133.04,
+   "end": 133.52
+  },
+  {
+   "word": "Before",
+   "start": 133.92,
+   "end": 134.22
+  },
+  {
+   "word": "lunch.",
+   "start": 134.22,
+   "end": 134.6
+  },
+  {
+   "word": "Unreal.",
+   "start": 135.18,
+   "end": 135.6
+  },
+  {
+   "word": "Coincidence?",
+   "start": 136.16,
+   "end": 136.86
+  },
+  {
+   "word": "Or",
+   "start": 137.22,
+   "end": 137.38
+  },
+  {
+   "word": "nature's",
+   "start": 137.38,
+   "end": 137.86
+  },
+  {
+   "word": "blueprint",
+   "start": 137.86,
+   "end": 138.18
+  },
+  {
+   "word": "for",
+   "start": 138.18,
+   "end": 138.52
+  },
+  {
+   "word": "human",
+   "start": 138.52,
+   "end": 138.8
+  },
+  {
+   "word": "healing?",
+   "start": 138.8,
+   "end": 139.18
+  },
+  {
+   "word": "Tell",
+   "start": 139.68,
+   "end": 139.78
+  },
+  {
+   "word": "me",
+   "start": 139.78,
+   "end": 139.9
+  },
+  {
+   "word": "in",
+   "start": 139.9,
+   "end": 139.98
+  },
+  {
+   "word": "the",
+   "start": 139.98,
+   "end": 140.1
+  },
+  {
+   "word": "comments,",
+   "start": 140.1,
+   "end": 140.44
+  },
+  {
+   "word": "because",
+   "start": 140.82,
+   "end": 141.18
+  },
+  {
+   "word": "unless",
+   "start": 141.18,
+   "end": 141.46
+  },
+  {
+   "word": "a",
+   "start": 141.46,
+   "end": 141.68
+  },
+  {
+   "word": "hungry",
+   "start": 141.68,
+   "end": 141.94
+  },
+  {
+   "word": "sea",
+   "start": 141.94,
+   "end": 142.26
+  },
+  {
+   "word": "turtle",
+   "start": 142.26,
+   "end": 142.52
+  },
+  {
+   "word": "eats",
+   "start": 142.52,
+   "end": 142.72
+  },
+  {
+   "word": "at",
+   "start": 142.72,
+   "end": 142.92
+  },
+  {
+   "word": "first,",
+   "start": 142.92,
+   "end": 143.26
+  },
+  {
+   "word": "your",
+   "start": 143.7,
+   "end": 143.82
+  },
+  {
+   "word": "jar",
+   "start": 143.82,
+   "end": 144.16
+  },
+  {
+   "word": "breaks",
+   "start": 144.16,
+   "end": 144.5
+  },
+  {
+   "word": "every",
+   "start": 144.5,
+   "end": 145.02
+  },
+  {
+   "word": "rule.",
+   "start": 145.02,
+   "end": 145.44
+  },
+  {
+   "word": "Subscribe",
+   "start": 146.04,
+   "end": 146.42
+  },
+  {
+   "word": "for",
+   "start": 146.42,
+   "end": 146.72
+  },
+  {
+   "word": "science!",
+   "start": 146.72,
+   "end": 147.06
+  }
+ ]
+}

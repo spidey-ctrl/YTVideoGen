@@ -1,0 +1,383 @@
+# Judge this video
+
+You are the Critic and made none of this. Open every image below. Judge only what you see.
+
+- Frames of the video, in order, each marked with its time: sheet_01.jpg, sheet_02.jpg, sheet_03.jpg, sheet_04.jpg, sheet_05.jpg, sheet_06.jpg, sheet_07.jpg, sheet_08.jpg, sheet_09.jpg, sheet_10.jpg, sheet_11.jpg, sheet_12.jpg, sheet_13.jpg, sheet_14.jpg
+- Frames of the Reference Video, to compare with: reference_01.jpg
+- probe.png: describe it, so that the Studio knows you can see.
+
+## Checks
+
+- `placeholder_text`: No bracketed or placeholder text (such as [YOUR CHANNEL NAME] or TODO) in any frame.
+- `text_inside_frame`: All on-screen text, signs and labels included, is inside the frame while it is meant to be read. A word cut off by the frame edge fails.
+- `hero_object`: The Hero Object (the jellyfish) is on screen and can be recognised in at least half of the frames, including the first and the last.
+- `shows_what_is_said`: The screen shows what is being said: what each sentence is about is on screen and its action happens. Frames are samples, so look at the frames on both sides of a word before deciding its action is missing.
+- `captions_clear_of_face`: Captions never cover a character's eyes or mouth.
+- `acting_changes`: There is a visible change of pose or expression at least every 1.5 s. One character holding still while another acts is fine.
+- `contact`: Seated or holding characters are really touching their support or object.
+- `reference_quality`: Beside the Reference Video frames, the pictures are not clearly worse.
+
+Judge what a viewer would notice at normal speed, not what is only found by studying one still.
+A FAIL gives the time in seconds and what you saw. A PASS says
+what you looked at. If you cannot see an image, say so and do not pass anything that depends on it.
+
+## Write verdict.json in this folder
+
+{"video": "255dc6173d2e743a6265c60fa76f631090a528d0339afbbd205cfdcd808486ae",
+  "probe": {"code": "the five characters in large text", "shape": "circle|square|triangle|star", "colour": "the shape's colour", "position": "where the shape is: top|middle|bottom", "dots": "how many small black dots, as a number"},
+  "checks": {"placeholder_text": {"verdict": "PASS or FAIL", "evidence": "..."}, ...every check above}}
+
+## What is said (seconds, word)
+
+  0.00  You
+  0.26  are
+  0.54  Christian
+  1.04  Summer,
+  1.92  king
+  2.08  of
+  2.36  an
+  2.46  immortal
+  2.90  empire,
+  3.78  and
+  3.92  somehow
+  4.38  you
+  4.78  beat
+  5.04  aging.
+  6.16  Days
+  6.36  earlier,
+  6.98  you
+  7.06  left
+  7.24  a
+  7.42  coastal
+  7.72  Italian
+  8.22  lab
+  8.58  carrying
+  8.96  a
+  9.18  forgotten
+  9.60  specimen
+ 10.08  jar.
+ 11.04  Gone.
+ 11.90  Yet
+ 12.06  nature
+ 12.42  itself
+ 12.96  reeled
+ 13.46  your
+ 13.60  discovery
+ 14.08  back
+ 14.48  into
+ 14.76  science
+ 15.06  history.
+ 16.10  So
+ 16.22  how
+ 16.52  does
+ 16.68  a
+ 16.80  4
+ 17.12  .5
+ 17.72  millimeter
+ 18.20  blob
+ 18.68  erase
+ 19.16  aging
+ 19.68  in
+ 19.90  36
+ 20.32  hours?
+ 21.42  Back
+ 21.64  in
+ 21.82  1988
+ 22.40  in
+ 22.80  Rapallo,
+ 23.58  you
+ 23.72  scoop
+ 24.04  clear
+ 24.42  jellyfish
+ 24.98  from
+ 25.22  the
+ 25.36  Mediterranean
+ 25.78  Sea.
+ 26.26  You
+ 26.82  count
+ 27.08  90
+ 27.54  fine
+ 27.96  tentacles
+ 28.34  on
+ 28.64  an
+ 28.76  adult
+ 29.02  specimen
+ 29.52  and
+ 29.84  set
+ 30.02  the
+ 30.18  jar
+ 30.34  aside.
+ 31.38  Down
+ 31.48  the
+ 31.64  hall,
+ 32.30  students
+ 32.46  watch
+ 32.72  the
+ 32.96  lab
+ 33.16  screen
+ 33.50  flash
+ 33.82  a
+ 34.06  tiny
+ 34.34  alert.
+ 35.48  Translucent
+ 35.90  bell?
+ 36.64  Red
+ 36.88  stomach?
+ 37.82  Dead
+ 37.92  by
+ 38.12  Monday?
+ 39.04  Your
+ 39.20  advisor
+ 39.52  checks
+ 39.90  the
+ 40.12  jar
+ 40.42  and
+ 40.62  scoffs
+ 41.06  loudly.
+ 42.12  Ouch!
+ 43.10  Three
+ 43.34  thick
+ 43.72  textbooks
+ 44.24  swear
+ 44.78  animals
+ 45.28  only
+ 45.78  age
+ 46.08  forward.
+ 47.06  Seriously.
+ 47.88  If
+ 48.06  true,
+ 48.64  you
+ 48.88  found
+ 49.08  a
+ 49.32  living
+ 49.58  time
+ 49.94  machine
+ 50.36  instead
+ 50.72  of
+ 50.88  ocean
+ 51.22  pond
+ 51.58  goo.
+ 52.42  Still,
+ 53.00  who
+ 53.18  panics
+ 53.62  over
+ 53.86  one
+ 54.16  millimeter?
+ 54.62  Well,
+ 55.78  your
+ 55.88  stressed
+ 56.30  jellyfish
+ 56.92  panics.
+ 57.90  By
+ 57.94  midnight,
+ 58.72  tank
+ 58.86  heat
+ 59.10  spikes,
+ 59.98  food
+ 60.14  drops,
+ 60.90  and
+ 61.04  it
+ 61.16  sinks
+ 61.48  straight
+ 61.86  down.
+ 62.78  Watch
+ 62.94  its
+ 63.16  cell
+ 63.42  counter
+ 63.74  crash
+ 64.22  as
+ 64.54  all
+ 64.88  90
+ 65.24  tentacles
+ 65.74  collapse
+ 66.26  inward.
+ 67.20  Adult
+ 67.44  muscle
+ 67.86  and
+ 68.06  nerve
+ 68.26  cells
+ 68.60  wipe
+ 68.88  to
+ 69.12  zero
+ 69.44  percent.
+ 70.42  In
+ 70.56  24
+ 71.06  to
+ 71.20  36
+ 71.74  hours,
+ 72.46  nearly
+ 72.64  100
+ 73.28  %
+ 73.76  of
+ 73.90  that
+ 74.06  adult
+ 74.34  body
+ 74.74  vanishes.
+ 75.90  No
+ 76.16  corpse.
+ 76.96  Just
+ 77.26  silence.
+ 78.54  Gone.
+ 79.36  Game
+ 79.52  over
+ 79.82  for
+ 80.02  your
+ 80.18  test.
+ 81.02  Or
+ 81.14  so
+ 81.38  those
+ 81.58  textbooks
+ 82.00  claim.
+ 82.38  Biology
+ 83.16  locked
+ 83.70  that
+ 83.96  door
+ 84.20  behind
+ 84.54  iron
+ 84.96  chains
+ 85.50  while
+ 85.72  senior
+ 86.12  skeptics
+ 86.56  warn
+ 86.94  you
+ 87.10  to
+ 87.24  quit.
+ 88.20  So,
+ 88.40  you
+ 88.48  check
+ 88.68  your
+ 88.86  notes
+ 89.08  on
+ 89.26  a
+ 89.54  dorm
+ 89.62  couch
+ 89.94  under
+ 90.22  blinking
+ 90.60  harbor
+ 90.90  lights.
+ 91.82  There,
+ 92.46  a
+ 92.56  glowing
+ 92.90  sphere
+ 93.44  sits
+ 93.80  pulsing.
+ 94.90  Soon,
+ 95.48  European
+ 95.88  lab
+ 96.18  phones
+ 96.52  light
+ 96.80  up
+ 97.06  while
+ 97.36  Genoa
+ 97.76  biologists
+ 98.32  confirm
+ 98.90  your
+ 99.12  Rapallo
+ 99.52  notes
+ 99.82  by
+100.02  1996.
+101.60  By
+101.70  2009,
+103.06  ballast
+103.30  water
+103.54  shipping
+103.88  studies
+104.32  trace
+104.70  these
+104.98  clones
+105.26  across
+105.64  every
+106.12  ocean.
+107.06  Here
+107.28  is
+107.48  the
+107.66  wild
+108.04  biological
+108.64  lesson.
+109.20  Through
+109.80  transdifferentiation,
+111.40  it
+111.46  rewinds
+112.20  mature
+112.56  adult
+112.92  cells
+113.34  straight
+113.78  back
+114.14  into
+114.40  blank
+114.76  stem
+115.12  cells.
+116.06  Clips
+116.28  of
+116.48  budding
+116.76  polyps
+117.30  go
+117.46  viral.
+118.46  Wait,
+119.00  how
+119.16  does
+119.28  that
+119.40  even
+119.58  work?
+120.48  In
+120.60  2022,
+121.96  PNAS
+122.34  genome
+122.82  teams
+123.26  find
+123.56  twice
+123.90  as
+124.12  many
+124.40  DNA
+124.84  repair
+125.20  genes
+125.60  inside.
+126.72  Verified.
+127.66  Suddenly,
+128.30  your
+128.54  clone
+128.84  counter
+129.20  shoots
+129.54  from
+129.82  zero
+130.24  back
+130.56  to
+130.76  eight
+131.02  fresh
+131.40  tentacles
+131.86  in
+132.16  36
+132.70  hours
+133.04  flat.
+133.92  Before
+134.22  lunch.
+135.18  Unreal.
+136.16  Coincidence?
+137.22  Or
+137.38  nature's
+137.86  blueprint
+138.18  for
+138.52  human
+138.80  healing?
+139.68  Tell
+139.78  me
+139.90  in
+139.98  the
+140.10  comments,
+140.82  because
+141.18  unless
+141.46  a
+141.68  hungry
+141.94  sea
+142.26  turtle
+142.52  eats
+142.72  at
+142.92  first,
+143.70  your
+143.82  jar
+144.16  breaks
+144.50  every
+145.02  rule.
+146.04  Subscribe
+146.42  for
+146.72  science!

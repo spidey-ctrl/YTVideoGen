@@ -1,0 +1,82 @@
+{
+  "shots": {
+    "s03": {"checks": {
+      "shows_what_is_said": {"verdict": "PASS", "evidence": "Copper ball hangs between two taut ropes with horses pulling on the right and a foreground horse on the left, in town-wall field. Only about 5 horses show, not eight per side, but the picture reads as horses pulling the ball."},
+      "hero_object": {"verdict": "PASS", "evidence": "Copper ball with ring and shine is mid-frame in both frames; small but clear."},
+      "contact": {"verdict": "PASS", "evidence": "Right rope meets the horse harness and the ball ring; left rope reaches the foreground horse in b. Ball sits on the ropes, not floating loose."},
+      "captions_clear_of_face": {"verdict": "PASS", "evidence": "No faces in the frame."},
+      "acting_changes": {"verdict": "FAIL", "evidence": "Between a and b the horses keep the same still poses; only the camera height changes and some dust puffs appear. The plan's stamping, head toss and stepping into harness is not visible."},
+      "reference_quality": {"verdict": "PASS", "evidence": "Set, ink outlines and lighting are at or above the reference bar."}
+    }},
+    "s04": {"checks": {
+      "shows_what_is_said": {"verdict": "PASS", "evidence": "Ball on rope in the foreground, a horse rump pulling at right, Otto arrives and points (a: stern, fist on rope; b: grin, pointing). Matches 'tear them apart. This was Otto'."},
+      "hero_object": {"verdict": "PASS", "evidence": "Large copper ball with ring fills the left half in both frames."},
+      "contact": {"verdict": "PASS", "evidence": "Rope runs from the ball ring behind Otto's shoulder to the horse harness; his hand grips the rope in a and points along it in b. It reads a little like him carrying a pole, but nothing floats."},
+      "captions_clear_of_face": {"verdict": "PASS", "evidence": "Face centre is at about 46% down (a) and 50% (b), above 70%."},
+      "acting_changes": {"verdict": "PASS", "evidence": "Expression changes from scowl to laughing grin, and the arm changes from gripping to pointing."},
+      "reference_quality": {"verdict": "PASS", "evidence": "Clean ink outlines and a 3D set under a low camera, close to the reference look."}
+    }},
+    "s05": {"checks": {
+      "shows_what_is_said": {"verdict": "PASS", "evidence": "Otto in the workshop wears the mayor's chain; in b he holds up the glass flask by the window. Copper halves and pump parts are on the bench and the left edge."},
+      "hero_object": {"verdict": "PASS", "evidence": "Copper halves are visible on the bench behind him in both frames."},
+      "contact": {"verdict": "PASS", "evidence": "Flask is gripped in his raised fist in b. In a the flask stands on the bench and his hand is at his collar."},
+      "captions_clear_of_face": {"verdict": "PASS", "evidence": "Face centre is at about 37% (a) and 33% (b)."},
+      "acting_changes": {"verdict": "PASS", "evidence": "Hand-at-collar pose changes to arm-raised with the flask, and the head tilts with a smirk."},
+      "reference_quality": {"verdict": "PASS", "evidence": "Comparable to the reference."}
+    }},
+    "s06": {"checks": {
+      "shows_what_is_said": {"verdict": "PASS", "evidence": "Scholar in a black gown with a book stands beside Otto, who holds the flask (a) and then lets it dangle and shrugs with arms out (b). Scholar goes from smirk to scowl."},
+      "hero_object": {"verdict": "PASS", "evidence": "Copper halves are on the bench between them in both frames."},
+      "contact": {"verdict": "PASS", "evidence": "Scholar's hand holds the book in b and a page in a. Flask is held in Otto's fist."},
+      "captions_clear_of_face": {"verdict": "PASS", "evidence": "Faces are at about 47% down in a and b."},
+      "acting_changes": {"verdict": "PASS", "evidence": "Both characters change pose and expression between frames."},
+      "reference_quality": {"verdict": "PASS", "evidence": "Two-shot with depth is at the reference bar."}
+    }},
+    "s09": {"checks": {
+      "shows_what_is_said": {"verdict": "FAIL", "evidence": "Nothing shows water leaving the barrel. No spout, no spurt, and the bucket sits empty off to the side, not under a spout. The water level in the cut-away window is the same in a and b. It reads as a man working a lever on a barrel, not as pumping water out."},
+      "hero_object": {"verdict": "PASS", "evidence": "Both copper halves are on the shelf behind, clearly visible."},
+      "contact": {"verdict": "PASS", "evidence": "His hand grips the end of the pump lever in a and b, and the lever pivots on the brass pump on the barrel."},
+      "captions_clear_of_face": {"verdict": "PASS", "evidence": "Face centre is at about 47% in both frames."},
+      "acting_changes": {"verdict": "PASS", "evidence": "Lever angle and expression change between frames."},
+      "reference_quality": {"verdict": "PASS", "evidence": "Clean and readable."}
+    }},
+    "s11": {"checks": {
+      "shows_what_is_said": {"verdict": "PASS", "evidence": "Otto stands with the barrel pushed to the edge and the air pump centred; in b he strains on the lever. No wisps leave the nozzle, but the idea of pumping reads."},
+      "hero_object": {"verdict": "PASS", "evidence": "Both copper halves sit on the bench behind the pump in both frames."},
+      "contact": {"verdict": "PASS", "evidence": "In a his hands hang free (before the grab). In b his fist is on the lever end. Hose end lies on the floor by his foot, loose, which is a minor oddity."},
+      "captions_clear_of_face": {"verdict": "PASS", "evidence": "Face centre is at about 34% (a) and 35% (b)."},
+      "acting_changes": {"verdict": "PASS", "evidence": "Determined frown changes to a strained squint, and the arms go from hanging to reaching out."},
+      "reference_quality": {"verdict": "PASS", "evidence": "Comparable to the reference."}
+    }},
+    "s14": {"checks": {
+      "shows_what_is_said": {"verdict": "PASS", "evidence": "Otto at the drawing bench holds up a compass over the sheet (a) and sets it on a circle (b); the real halves sit behind. The pump is not in view, which is minor."},
+      "hero_object": {"verdict": "PASS", "evidence": "Both halves are large and clear behind the sheet."},
+      "contact": {"verdict": "PASS", "evidence": "Fist holds the compass top in a. In b his hand holds the compass and its point is on the drawn circle."},
+      "captions_clear_of_face": {"verdict": "PASS", "evidence": "Face centre is at about 41% (a) and 42% (b)."},
+      "acting_changes": {"verdict": "PASS", "evidence": "Laughing, arm raised, then stern with arm down at the sheet."},
+      "reference_quality": {"verdict": "PASS", "evidence": "Good."}
+    }},
+    "s16": {"checks": {
+      "shows_what_is_said": {"verdict": "PASS", "evidence": "The lower half has a dark leather ring on its rim and Otto lowers the upper half (a). In b the sealed ball is joined, with the leather band visible round the seam."},
+      "hero_object": {"verdict": "PASS", "evidence": "Large copper hemispheres fill the lower half of the frame."},
+      "contact": {"verdict": "PASS", "evidence": "His hands hold the upper dome in a and both sides of the ball in b. The ball sits on the bench with a shadow."},
+      "captions_clear_of_face": {"verdict": "PASS", "evidence": "Face centre is at about 31% (a) and 32% (b)."},
+      "acting_changes": {"verdict": "PASS", "evidence": "Open hemispheres change to a closed ball, and the scowl changes to a smile."},
+      "reference_quality": {"verdict": "PASS", "evidence": "Strong, at or above the reference."}
+    }},
+    "s17": {"checks": {
+      "shows_what_is_said": {"verdict": "PASS", "evidence": "The ball connects by a hose with air bubbles to the pump, and Otto hauls the lever with effort. The 'shut the valve' tap turn is not shown at 0.75; this is a small mismatch only."},
+      "hero_object": {"verdict": "PASS", "evidence": "The closed copper ball with its valve and ring is centre-left in both frames."},
+      "contact": {"verdict": "PASS", "evidence": "Hose attaches at the ball's valve and runs to the pump. His fist grips the lever in a. In b one hand is on the lever and the other is just next to it."},
+      "captions_clear_of_face": {"verdict": "PASS", "evidence": "Face centre is at about 40% down in both."},
+      "acting_changes": {"verdict": "PASS", "evidence": "Lever lowered in a and raised in b with Otto's arms changing; bubbles move."},
+      "reference_quality": {"verdict": "PASS", "evidence": "Good."}
+    }}
+  },
+  "fixes": [
+    {"shot": "s09", "fix": "Show water leaving the barrel. Add a spout over the bucket with a water spurt on the downstroke, and lower the water level in the cut-away window between a and b."},
+    {"shot": "s03", "fix": "Give the horses visible motion: a head toss or a stamp, and a different leg pose in b. Ideally add more horses so both teams read."},
+    {"shot": "s17", "fix": "Optional: put Otto's hand on the tap at 'shut'. Also make sure both hands are actually on the lever in b."},
+    {"shot": "s11", "fix": "Optional: show a few air wisps at the nozzle, and attach or hide the loose hose end on the floor."}
+  ]
+}

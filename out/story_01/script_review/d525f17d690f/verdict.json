@@ -1,0 +1,111 @@
+{
+  "script": "d525f17d690f4c69fa1d847e292aa5d44c968c9e1ccac37c950762185c1587b7",
+  "checks": {
+    "mystery_clear": {
+      "verdict": "PASS",
+      "evidence": "n1 sets two bowls with no glue and no screws against sixteen horses, so the question is what holds them and whether the horses can part them."
+    },
+    "easy_to_follow": {
+      "verdict": "FAIL",
+      "evidence": "n5 to n6 (fix: Writer). 'metal containers caved in. That pushed him to pump out the air itself.' Caving in is no reason to switch to pumping air: an emptied vessel is crushed by outside air whether water or air was taken out, so a viewer would expect it to cave in again. DESY only says that after the wood and metal water trials 'he left the trail of water and used air filled hollow spheres'; Wikipedia gives the reason for switching to air as the porous wood ('to solve this problem'), not the caving in. The rest of the script is clear."
+    },
+    "no_filler": {
+      "verdict": "PASS",
+      "evidence": "Each line carries a step, a doubt or a beat of the pull or the Mechanism. n11 and n13 are the weakest, but removing them loses the strain of the pull and the turn into the Mechanism."
+    },
+    "story_shape": {
+      "verdict": "PASS",
+      "evidence": "Hook n1; doubt d1; escalation in steps n3 'First', n5, n6, n10 'Finally'; consequence n12; drawable Mechanism n14-n17; payoff n19 is the last line with no call to action."
+    },
+    "one_protagonist": {
+      "verdict": "PASS",
+      "evidence": "Third-person narration following Otto only; Dialogue Lines d1-d5 are three to five words."
+    },
+    "claims_complete": {
+      "verdict": "PASS",
+      "evidence": "Factual statements in n1-n10 and n12-n19 each map to c1-c19; n11 and d1-d5 are marked dramatized. The faulty causal link in n6 is recorded under easy_to_follow."
+    },
+    "dramatized_marked": {
+      "verdict": "PASS",
+      "evidence": "d1-d5 and n11 are marked; no unmarked invented line or moment found, and none of the marked lines asserts a false fact. The child in n18 is stated by DESY."
+    }
+  },
+  "claims": {
+    "c1": {
+      "verdict": "PASS",
+      "evidence": "DESY: 'Two rows of eight horses were not able to separate two copper hemispheres of approx. 50 cm diameter'."
+    },
+    "c2": {
+      "verdict": "PASS",
+      "evidence": "Wikipedia (Magdeburg hemispheres): 'they were held firmly together by the air pressure of the surrounding atmosphere' and 'Once the valve was opened, air rushed in and the hemispheres were easily separated'. Physics Today: 'the pressure inside of it is lower than the atmospheric pressure outside ... so the halves stay together'. Neither uses the words glue or screws; that part follows from the easy separation once air returned."
+    },
+    "c3": {
+      "verdict": "PASS",
+      "evidence": "Wikipedia (Guericke): 'German scientist'; 'In 1646, he was elected as Magdeburg's Burgomeister ... He held this position until his retirement in 1678.' Physics Today: 'Von Guericke, then mayor of the city of Magdeburg'."
+    },
+    "c4": {
+      "verdict": "PASS",
+      "evidence": "Wikipedia (Guericke): Aristotle 'had argued against the existence of the void and his views commanded near-universal endorsement by philosophers and scientists up to the 17th century'; 'von Guericke set about replicating this nothing phenomenon on Earth'."
+    },
+    "c5": {
+      "verdict": "PASS",
+      "evidence": "Wikipedia (Guericke): 'first started investigating the concept of a vacuum through the use of fire pumps by pumping water out of wooden barrels'. DESY: 'first wooden barrels'."
+    },
+    "c6": {
+      "verdict": "PASS",
+      "evidence": "Wikipedia (Guericke): 'the porosity of wood was allowing unwanted water, filled with dissolved air, to enter ... spoiling the vacuum inside'."
+    },
+    "c7": {
+      "verdict": "PASS",
+      "evidence": "DESY: 'The container filled with water, first wooden barrels and later on made of metal, were permeable or they imploded upon evacuation.'"
+    },
+    "c8": {
+      "verdict": "PASS",
+      "evidence": "DESY: 'Following this, he left the trail of water and used air filled hollow spheres and an air pumps with ongoing success.'"
+    },
+    "c9": {
+      "verdict": "PASS",
+      "evidence": "Wikipedia (Magdeburg hemispheres): 'a piston and cylinder with one-way flap valves'. The Guericke article says 'piston and an air gun cylinder with two-way flaps designed to pull air out', which differs on 'one-way'; flaps that stop air returning are one-way, so the first source's wording is physically right."
+    },
+    "c10": {
+      "verdict": "PASS",
+      "evidence": "Wikipedia (Magdeburg hemispheres): 'around 50 cm (20 inches) in diameter'. DESY: 'copper hemispheres of approx. 50 cm diameter'."
+    },
+    "c11": {
+      "verdict": "PASS",
+      "evidence": "DESY: 'sealed with a leather strip soaked with wax and turpentine oil'."
+    },
+    "c12": {
+      "verdict": "PASS",
+      "evidence": "Wikipedia (Magdeburg hemispheres): 'When the air was sucked out from inside the hemispheres, and the valve was closed, the hose from the pump could be detached'."
+    },
+    "c13": {
+      "verdict": "PASS",
+      "evidence": "Wikipedia (Guericke), quoting Guericke: air 'presses on ... all parts of the body from all directions'; a fluid 'exerts pressure equally across all planes'."
+    },
+    "c14": {
+      "verdict": "PASS",
+      "evidence": "Wikipedia (Magdeburg hemispheres): force equals area 'multiplied by the difference in air pressure between the inside and the outside' (zero when equal); the horses failed 'until the valve was opened to equalize the air pressure'."
+    },
+    "c15": {
+      "verdict": "PASS",
+      "evidence": "Wikipedia (Guericke): 'by pumping the air out of these spheres, he was able to reduce the internal pressure to roughly 1/25 of an atmosphere'."
+    },
+    "c16": {
+      "verdict": "PASS",
+      "evidence": "Physics Today: 'the pressure inside of it is lower than the atmospheric pressure outside pushing on it from all directions, so the halves stay together'."
+    },
+    "c17": {
+      "verdict": "PASS",
+      "evidence": "DESY, in one account of one demonstration: 'Two rows of eight horses were not able to separate two copper hemispheres ... A child on the other hand, was easily able to loose the connection ... by twisting a valve.' DESY is the only cited source for the child."
+    },
+    "c18": {
+      "verdict": "PASS",
+      "evidence": "Wikipedia (Magdeburg hemispheres): 'Once the valve was opened, air rushed in and the hemispheres were easily separated.'"
+    },
+    "c19": {
+      "verdict": "PASS",
+      "evidence": "Wikipedia (Magdeburg hemispheres): invented by Guericke 'to demonstrate the air pump that he had invented and the concept of atmospheric pressure'."
+    }
+  }
+}

@@ -1,0 +1,2 @@
+Look at each frame_N.png in this folder. Write answers.json here: {"frame_1": {"code": "the five characters in large text", "shape": "circle|square|triangle|star", "colour": "the shape's colour", "position": "where the shape is: top|middle|bottom", "dots": "how many small black dots, as a number"}, "frame_2": ..., "frame_3": ...}
+Report only what you see. If you cannot see an image, say so and write nothing for it.

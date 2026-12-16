@@ -1,0 +1,532 @@
+{
+ "shots": {
+  "s01": {
+   "checks": {
+    "shows_what_is_said": {
+     "verdict": "PASS",
+     "evidence": "s01_a: Otto holds two open copper bowls rim to rim; s01_b: they are joined, he grins. Matches 'joined two copper bowls'."
+    },
+    "hero_object": {
+     "verdict": "PASS",
+     "evidence": "Two hemispheres clearly read as bowls then a ball with seam and ring handles."
+    },
+    "contact": {
+     "verdict": "PASS",
+     "evidence": "Gloved hands grip the ring handles in both frames."
+    },
+    "captions_clear_of_face": {
+     "verdict": "PASS",
+     "evidence": "Face centre about 31% down in both frames."
+    },
+    "acting_changes": {
+     "verdict": "PASS",
+     "evidence": "Bowls apart to joined, brows up and open grin vs closed smile."
+    },
+    "reference_quality": {
+     "verdict": "PASS",
+     "evidence": "Clean, detailed, at least reference level."
+    }
+   }
+  },
+  "s02": {
+   "checks": {
+    "shows_what_is_said": {
+     "verdict": "PASS",
+     "evidence": "s02_a: fingertip traces the seam; s02_b: palms open, delighted. Reads 'no glue, no screws'."
+    },
+    "hero_object": {
+     "verdict": "PASS",
+     "evidence": "Joined ball with seam and two gold rings, large and clear."
+    },
+    "contact": {
+     "verdict": "PASS",
+     "evidence": "Hands rest on the ball in a; ball sits on a stool in both."
+    },
+    "captions_clear_of_face": {
+     "verdict": "PASS",
+     "evidence": "Face centre about 30% (a), 28% (b)."
+    },
+    "acting_changes": {
+     "verdict": "PASS",
+     "evidence": "Deadpan finger-trace to eyes-closed laugh with both hands raised."
+    },
+    "reference_quality": {
+     "verdict": "PASS",
+     "evidence": "Good."
+    }
+   }
+  },
+  "s03": {
+   "checks": {
+    "shows_what_is_said": {
+     "verdict": "PASS",
+     "evidence": "s03_a/b: long double line of horses toward a ball in the distance, ropes snapping tight in b. Reads as 'sixteen horses try to'."
+    },
+    "hero_object": {
+     "verdict": "FAIL",
+     "evidence": "s03_a and s03_b: the ball is a roughly 70 px dot at far centre-right; it does not read as a ball in two halves, and the plan wants it at frame centre."
+    },
+    "contact": {
+     "verdict": "FAIL",
+     "evidence": "s03_a/b: only the far team has a visible rope into the ball. The near team (left) has no rope reaching it, so the ball hangs on one side only."
+    },
+    "captions_clear_of_face": {
+     "verdict": "PASS",
+     "evidence": "No faces in frame."
+    },
+    "acting_changes": {
+     "verdict": "PASS",
+     "evidence": "Horses step, dust kicks, ropes go taut, camera moves between a and b."
+    },
+    "reference_quality": {
+     "verdict": "PASS",
+     "evidence": "Reasonable scene. Pale blue blob artefact over the town at top-left of s03_b (about 100,580) and near-team horses cut by the left edge."
+    }
+   }
+  },
+  "s04": {
+   "checks": {
+    "shows_what_is_said": {
+     "verdict": "PASS",
+     "evidence": "s04_a/b: ball on a rope in the foreground, a horse at the right edge, Otto behind, pointing in b. Matches 'tear them apart. This was Otto'."
+    },
+    "hero_object": {
+     "verdict": "PASS",
+     "evidence": "Large copper ball, clearly a sphere with seam and gold ring."
+    },
+    "contact": {
+     "verdict": "PASS",
+     "evidence": "Rope runs from the ball ring to the horse harness."
+    },
+    "captions_clear_of_face": {
+     "verdict": "PASS",
+     "evidence": "Face centre about 55% down in both frames, above the 70% caption band."
+    },
+    "acting_changes": {
+     "verdict": "PASS",
+     "evidence": "Otto scowls with arm out in a, grins and points in b; ball swings."
+    },
+    "reference_quality": {
+     "verdict": "FAIL",
+     "evidence": "In both frames the rope passes straight across Otto's face (hat/eyes in a, eyes and nose in b), and he is tiny with the lower 40% blurred grass. Reads as a staging error."
+    }
+   }
+  },
+  "s05": {
+   "checks": {
+    "shows_what_is_said": {
+     "verdict": "PASS",
+     "evidence": "Otto in the workshop in a chain, holds up the flask in b. Reads 'chasing something', ok."
+    },
+    "hero_object": {
+     "verdict": "FAIL",
+     "evidence": "s05_a: only a dark copper sliver at the right edge; s05_b: no copper half visible at all. The plan puts a copper half on the bench beside him."
+    },
+    "contact": {
+     "verdict": "PASS",
+     "evidence": "Flask rests on the bench in a, held in his hand in b."
+    },
+    "captions_clear_of_face": {
+     "verdict": "PASS",
+     "evidence": "Face centre about 37% (a), 35% (b)."
+    },
+    "acting_changes": {
+     "verdict": "PASS",
+     "evidence": "Hand to chin in a, arm raised with the flask in b; expression shifts."
+    },
+    "reference_quality": {
+     "verdict": "PASS",
+     "evidence": "Good."
+    }
+   }
+  },
+  "s06": {
+   "checks": {
+    "shows_what_is_said": {
+     "verdict": "PASS",
+     "evidence": "s06_a: scholar enters at right edge; s06_b: scholar glares at Otto with book. 'Scholars rejected' reads. The flask-upside-down shrug is not shown."
+    },
+    "hero_object": {
+     "verdict": "FAIL",
+     "evidence": "No copper half is visible in s06_a or s06_b; the plan puts one on the bench."
+    },
+    "contact": {
+     "verdict": "PASS",
+     "evidence": "Otto's hand grips the flask; the scholar's hand holds the book."
+    },
+    "captions_clear_of_face": {
+     "verdict": "PASS",
+     "evidence": "Faces about 33-40% down."
+    },
+    "acting_changes": {
+     "verdict": "PASS",
+     "evidence": "Scholar enters and turns to face Otto; Otto's arm and the scholar's scowl change."
+    },
+    "reference_quality": {
+     "verdict": "PASS",
+     "evidence": "Mostly good. In s06_a the scholar is cut by the right edge, and in s06_b Otto's flask and hand are hidden behind the scholar's book."
+    }
+   }
+  },
+  "s07": {
+   "checks": {
+    "shows_what_is_said": {
+     "verdict": "PASS",
+     "evidence": "Scholar close-up, mouth open and finger up in a, scowl in b. Matches 'Nature will never allow it!'."
+    },
+    "hero_object": {
+     "verdict": "PASS",
+     "evidence": "Large blurred copper half at the left foreground edge, as planned."
+    },
+    "contact": {
+     "verdict": "PASS",
+     "evidence": "Book rests in his hand and on the bench."
+    },
+    "captions_clear_of_face": {
+     "verdict": "PASS",
+     "evidence": "Face centre about 55% down."
+    },
+    "acting_changes": {
+     "verdict": "PASS",
+     "evidence": "Finger up and mouth open in a; mouth closed, hand down in b."
+    },
+    "reference_quality": {
+     "verdict": "PASS",
+     "evidence": "Good depth of field. The raised arm in a is a plain tube but acceptable."
+    }
+   }
+  },
+  "s08": {
+   "checks": {
+    "shows_what_is_said": {
+     "verdict": "PASS",
+     "evidence": "Otto taps the copper half, then points to it. Reads 'ask nature'. The half is on the bench, not picked up."
+    },
+    "hero_object": {
+     "verdict": "PASS",
+     "evidence": "One copper half is large and clear; the second half is cropped at the right edge."
+    },
+    "contact": {
+     "verdict": "PASS",
+     "evidence": "Hand on the rim, finger on the bowl in b."
+    },
+    "captions_clear_of_face": {
+     "verdict": "PASS",
+     "evidence": "Face centre about 40%."
+    },
+    "acting_changes": {
+     "verdict": "PASS",
+     "evidence": "Open-mouthed talking in a, smirk plus pointing arm in b."
+    },
+    "reference_quality": {
+     "verdict": "PASS",
+     "evidence": "Good. The half's bottom looks flat-clipped at the bench."
+    }
+   }
+  },
+  "s09": {
+   "checks": {
+    "shows_what_is_said": {
+     "verdict": "PASS",
+     "evidence": "Otto pumps the lever on the barrel with a cutaway. Water spurting into the bucket is not shown but the pumping reads."
+    },
+    "hero_object": {
+     "verdict": "FAIL",
+     "evidence": "No copper half on the shelf behind in s09_a or s09_b, as planned."
+    },
+    "contact": {
+     "verdict": "PASS",
+     "evidence": "Hand on the lever, lever on the pump, pump on the barrel."
+    },
+    "captions_clear_of_face": {
+     "verdict": "PASS",
+     "evidence": "Face centre about 38%."
+    },
+    "acting_changes": {
+     "verdict": "PASS",
+     "evidence": "Squeezed-eyes strain in a, glare with lever lowered in b."
+    },
+    "reference_quality": {
+     "verdict": "PASS",
+     "evidence": "Good. In s09_b Otto's hair touches the left edge."
+    }
+   }
+  },
+  "s10": {
+   "checks": {
+    "shows_what_is_said": {
+     "verdict": "PASS",
+     "evidence": "s10_a: barrel cutaway cracks; s10_b: drops and bubbles appear, Otto frowns. Matches 'water and air crept in'."
+    },
+    "hero_object": {
+     "verdict": "PASS",
+     "evidence": "Plan lists no copper half in this Shot."
+    },
+    "contact": {
+     "verdict": "PASS",
+     "evidence": "Cutaway frame sits on the barrel."
+    },
+    "captions_clear_of_face": {
+     "verdict": "PASS",
+     "evidence": "Face centre about 33%."
+    },
+    "acting_changes": {
+     "verdict": "PASS",
+     "evidence": "Glare in a, flat frown plus new drops in b; weak but present."
+    },
+    "reference_quality": {
+     "verdict": "PASS",
+     "evidence": "Good."
+    }
+   }
+  },
+  "s11": {
+   "checks": {
+    "shows_what_is_said": {
+     "verdict": "PASS",
+     "evidence": "Air pump in the centre and Otto working a lever. The barrel-shoving and wisps are missing."
+    },
+    "hero_object": {
+     "verdict": "FAIL",
+     "evidence": "No copper half on the shelf behind in either frame."
+    },
+    "contact": {
+     "verdict": "FAIL",
+     "evidence": "s11_a: Otto's fist is at his hip and the lever is not held. s11_b: his arm stretches about 900 px to a lever tip at the right edge, with no clear grip."
+    },
+    "captions_clear_of_face": {
+     "verdict": "PASS",
+     "evidence": "Face centre about 29-33%."
+    },
+    "acting_changes": {
+     "verdict": "PASS",
+     "evidence": "Idle in a, arm thrown out and eyes squeezed in b."
+    },
+    "reference_quality": {
+     "verdict": "FAIL",
+     "evidence": "Otto's face is cut by the left edge in both frames; the stretched arm in b looks broken."
+    }
+   }
+  },
+  "s12": {
+   "checks": {
+    "shows_what_is_said": {
+     "verdict": "PASS",
+     "evidence": "Cutaway cylinder with piston, Otto on the lever, dots in the tubes. Matches 'piston to drag air out'."
+    },
+    "hero_object": {
+     "verdict": "PASS",
+     "evidence": "Plan lists no copper half in this Shot."
+    },
+    "contact": {
+     "verdict": "PASS",
+     "evidence": "His hand grips the lever; rod joins lever to piston."
+    },
+    "captions_clear_of_face": {
+     "verdict": "PASS",
+     "evidence": "Face centre about 37%."
+    },
+    "acting_changes": {
+     "verdict": "PASS",
+     "evidence": "Piston and lever positions differ, glare in a, eyes closed in b."
+    },
+    "reference_quality": {
+     "verdict": "PASS",
+     "evidence": "Good."
+    }
+   }
+  },
+  "s13": {
+   "checks": {
+    "shows_what_is_said": {
+     "verdict": "PASS",
+     "evidence": "Extreme close-up of the flaps, one open and one shut, dots on both sides."
+    },
+    "hero_object": {
+     "verdict": "PASS",
+     "evidence": "Plan lists no copper half in this Shot."
+    },
+    "contact": {
+     "verdict": "PASS",
+     "evidence": "Rod joins the lever and piston; flaps sit in the pipe."
+    },
+    "captions_clear_of_face": {
+     "verdict": "PASS",
+     "evidence": "No faces in frame."
+    },
+    "acting_changes": {
+     "verdict": "PASS",
+     "evidence": "Piston and flap angles change between a and b, dots move."
+    },
+    "reference_quality": {
+     "verdict": "PASS",
+     "evidence": "Clean and readable."
+    }
+   }
+  },
+  "s14": {
+   "checks": {
+    "shows_what_is_said": {
+     "verdict": "PASS",
+     "evidence": "Otto with a compass over the drawing sheet, circle drawn in b. The ball halves do not appear."
+    },
+    "hero_object": {
+     "verdict": "FAIL",
+     "evidence": "No copper hemispheres in s14_a or s14_b, though the plan ends the Shot with 'the real halves'."
+    },
+    "contact": {
+     "verdict": "PASS",
+     "evidence": "Hand holds the compass in a, finger on it in b."
+    },
+    "captions_clear_of_face": {
+     "verdict": "PASS",
+     "evidence": "Face centre about 38%."
+    },
+    "acting_changes": {
+     "verdict": "PASS",
+     "evidence": "Beaming eyes-closed in a, scowl pointing at the sheet in b."
+    },
+    "reference_quality": {
+     "verdict": "PASS",
+     "evidence": "Good."
+    }
+   }
+  },
+  "s15": {
+   "checks": {
+    "shows_what_is_said": {
+     "verdict": "PASS",
+     "evidence": "s15_a: halves either side of Otto; s15_b: joined, cord stretched across the ball. Matches 'twenty inches wide'."
+    },
+    "hero_object": {
+     "verdict": "PASS",
+     "evidence": "Two halves clearly read, then a ball with seam."
+    },
+    "contact": {
+     "verdict": "PASS",
+     "evidence": "Hands grip the cord ends, cord against the ball; in a the halves rest on the bench and arms go behind it."
+    },
+    "captions_clear_of_face": {
+     "verdict": "PASS",
+     "evidence": "Face centre about 38%."
+    },
+    "acting_changes": {
+     "verdict": "PASS",
+     "evidence": "Grin with halves apart in a, wide eyes with ball joined and cord in b."
+    },
+    "reference_quality": {
+     "verdict": "PASS",
+     "evidence": "Good. In s15_b the ball hides his mouth."
+    }
+   }
+  },
+  "s16": {
+   "checks": {
+    "shows_what_is_said": {
+     "verdict": "PASS",
+     "evidence": "The upper half is lowered onto the lower half, then the closed ball with a rim band. The waxed leather ring is not clearly seen."
+    },
+    "hero_object": {
+     "verdict": "PASS",
+     "evidence": "Open bowl, floating dome and closed ball all read."
+    },
+    "contact": {
+     "verdict": "FAIL",
+     "evidence": "s16_a: the upper half floats above the lower half with no hand touching it; the arm sleeve crosses it in a flat band. s16_b: his left hand hovers beside the ball without touching it."
+    },
+    "captions_clear_of_face": {
+     "verdict": "PASS",
+     "evidence": "Face centre about 30% (a), 28% (b)."
+    },
+    "acting_changes": {
+     "verdict": "PASS",
+     "evidence": "Scowl and halves apart in a; smirk with ball closed in b."
+    },
+    "reference_quality": {
+     "verdict": "PASS",
+     "evidence": "Good lighting. The a sleeve looks polygonal and glitchy."
+    }
+   }
+  },
+  "s17": {
+   "checks": {
+    "shows_what_is_said": {
+     "verdict": "PASS",
+     "evidence": "Ball connected to the pump with Otto hauling the lever. The valve tap turn and brow wipe are not seen."
+    },
+    "hero_object": {
+     "verdict": "PASS",
+     "evidence": "Ball with seam and gold rings sits near the pump."
+    },
+    "contact": {
+     "verdict": "FAIL",
+     "evidence": "The grey hose ends loosely at the ball with a jagged cut end, and in s17_b it shows a break near 380,1075. A grey stub floats on top of the ball in both frames, not a brass side tap."
+    },
+    "captions_clear_of_face": {
+     "verdict": "PASS",
+     "evidence": "Face centre about 37-39%."
+    },
+    "acting_changes": {
+     "verdict": "PASS",
+     "evidence": "Lever and arm pose differ between a and b."
+    },
+    "reference_quality": {
+     "verdict": "FAIL",
+     "evidence": "s17_b: the sleeve folds across his face in a polygonal shape, with both fists near it. This reads as a glitch."
+    }
+   }
+  }
+ },
+ "fixes": [
+  {
+   "shot": "s03",
+   "fix": "Reframe so the copper ball is large and near centre, with a visible rope from each team's harness to its rings (near team included). Remove the blue blob artefact in s03_b.",
+   "agent": "director"
+  },
+  {
+   "shot": "s11",
+   "fix": "Keep Otto's whole face in frame. Put his hand on the lever with a normal arm length, not a 900 px stretch.",
+   "agent": "builder"
+  },
+  {
+   "shot": "s17",
+   "fix": "Attach the hose to a brass fitting on the ball and keep it unbroken. Replace the grey stub with the brass side tap and show the quarter turn. Fix the folded sleeve over his face in s17_b.",
+   "agent": "builder"
+  },
+  {
+   "shot": "s16",
+   "fix": "Make a hand touch the upper half while it is lowered, show the waxed leather ring, and fix the flat sleeve in s16_a. Put the left hand on the ball in s16_b.",
+   "agent": "builder"
+  },
+  {
+   "shot": "s04",
+   "fix": "Move the camera or ball so the rope does not cross Otto's face; bring Otto larger and closer to the planned upper third.",
+   "agent": "director"
+  },
+  {
+   "shot": "s05",
+   "fix": "Put a copper half clearly on the bench beside Otto.",
+   "agent": "director"
+  },
+  {
+   "shot": "s06",
+   "fix": "Add a copper half on the bench. Show the flask held up empty and keep it clear of the scholar's book. Bring the scholar fully in from the right edge.",
+   "agent": "director"
+  },
+  {
+   "shot": "s09",
+   "fix": "Put a copper half on the shelf behind Otto.",
+   "agent": "director"
+  },
+  {
+   "shot": "s11",
+   "fix": "Put a copper half on the shelf behind.",
+   "agent": "director"
+  },
+  {
+   "shot": "s14",
+   "fix": "Show the real copper halves on the bench at the end of the Shot, or in the b frame.",
+   "agent": "director"
+  }
+ ]
+}

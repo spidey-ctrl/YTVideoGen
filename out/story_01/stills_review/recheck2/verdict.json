@@ -1,0 +1,110 @@
+{
+ "shots": {
+  "s03": {
+   "checks": {
+    "shows_what_is_said": {
+     "verdict": "FAIL",
+     "evidence": "Words are 'sixteen horses try to'. Only one team is in view: about 5-6 horses lined up on the right; the left team is just a cropped horse head and shoulder at the left edge. Plan wanted a high wide shot (25 deg down) with both teams of eight; camera here is near ground level and cannot show sixteen. Ropes are taut and the ball hangs between them, which is right."
+    },
+    "hero_object": {
+     "verdict": "PASS",
+     "evidence": "Copper ball (hemispheres) sits at centre-left in all three frames, large and readable, with rope rings attached."
+    },
+    "contact": {
+     "verdict": "PASS",
+     "evidence": "Ropes attach to the ball rings and run to the horse harness; ball is not floating. Left rope end is hidden behind the cropped foreground horse, which reads as attached."
+    },
+    "captions_clear_of_face": {
+     "verdict": "PASS",
+     "evidence": "No human face. Cropped horse head at left-bottom (about y 75-90%) is not a face a caption would cover, and it is cropped, but it is the lowest ugly area."
+    },
+    "acting_changes": {
+     "verdict": "PASS",
+     "evidence": "a to b: horses lower heads and lean into harness, dust puffs appear at hooves in b, foreground horse shifts. a and m are nearly identical, so the change is gradual; acceptable at 1.8 s."
+    },
+    "reference_quality": {
+     "verdict": "PASS",
+     "evidence": "Style, lighting and depth match the reference bar. Weak point: large empty grass in the lower half and an awkwardly cropped foreground horse."
+    }
+   }
+  },
+  "s09": {
+   "checks": {
+    "shows_what_is_said": {
+     "verdict": "PASS",
+     "evidence": "Otto at a water barrel with a brass pump, water stream into a bucket; water level in the barrel drops from a/m to b. Matches 'pumped water out of a wooden barrel'."
+    },
+    "hero_object": {
+     "verdict": "PASS",
+     "evidence": "Two copper hemispheres sit on the table behind the pump in all three frames."
+    },
+    "contact": {
+     "verdict": "PASS",
+     "evidence": "Hand grips the end of the pump handle, handle pivots on the pump, hose runs from the spout into the bucket. Nothing floats."
+    },
+    "captions_clear_of_face": {
+     "verdict": "PASS",
+     "evidence": "Face centre at about 46% down in all frames."
+    },
+    "acting_changes": {
+     "verdict": "PASS",
+     "evidence": "Expression goes from squint and gritted teeth (a, m) to open-eyed scowl (b); handle rises a little in b; water level and hat angle change. Pumping stroke itself is small (handle moves under 20 px), so 'pumps twice' is weak but a change is visible."
+    },
+    "reference_quality": {
+     "verdict": "PASS",
+     "evidence": "Clean 2.5D set, props readable, comparable to reference."
+    }
+   }
+  },
+  "s20": {
+   "checks": {
+    "shows_what_is_said": {
+     "verdict": "FAIL",
+     "evidence": "Words are 'Now, pull! Hooves dug into the'. No hooves in view and no horses lunging: the horse is a large brown mass behind Otto with only a tiny jagged dust or hoof fragment at the right edge. Otto's arm is held out low and open, not chopped down. Plan asks for legs visible past his shoulder and dust cards puffing."
+    },
+    "hero_object": {
+     "verdict": "PASS",
+     "evidence": "Copper ball is at the left edge, partly cropped but readable, with a rope running to the horse."
+    },
+    "contact": {
+     "verdict": "PASS",
+     "evidence": "Otto stands on grass; rope ends at the horse harness buckle. Arm and hand touch nothing but need not."
+    },
+    "captions_clear_of_face": {
+     "verdict": "PASS",
+     "evidence": "Face centre at about 22-23% down, caption zone at 70% is on his torso."
+    },
+    "acting_changes": {
+     "verdict": "FAIL",
+     "evidence": "Arm pose, hand shape and expression (squint, gritted teeth, scowl) are the same in all three frames. The only change is a camera drift and zoom and a slight hat tilt. No visible arm chop on 'pull' and the mouth does not visibly move."
+    },
+    "reference_quality": {
+     "verdict": "PASS",
+     "evidence": "Character and background match the look; the horse body is a vague brown blob but is background."
+    }
+   }
+  }
+ },
+ "fixes": [
+  {
+   "shot": "s20",
+   "fix": "Animate the arm chop on 'pull' (raised to down), open and close the mouth, and pose the hand differently across the three frames."
+  },
+  {
+   "shot": "s20",
+   "fix": "Show the horses' lunge: bring hooves and legs into view past his shoulder with dust cards puffing at the hooves, as the plan says; a lowered camera drop toward the hooves would do it."
+  },
+  {
+   "shot": "s03",
+   "fix": "Pull the camera back and up so both teams of eight are in frame (high wide, about 25 deg down), or at least show the far team; drop the cropped foreground horse."
+  },
+  {
+   "shot": "s03",
+   "fix": "Make the horse step and lean more between a and m so the stepping into harness is clear; keep dust puffs."
+  },
+  {
+   "shot": "s09",
+   "fix": "Optional: increase the pump handle stroke (a clear up and down twice) so the pumping reads on a phone."
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+CMD: C:\Program Files\Blender Foundation\Blender 5.3\blender.exe -b --python-exit-code 1 -P C:\Users\Pavan\Documents\anti meth\YTVideoGen\studio\blender\shot.py -- --job C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\story_02\preview\shots\s28\job.json --textures C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\story_02\preview\textures
+RETURN: 0
+ELAPSED_SEC: 70.26
+
+--- STDOUT ---
+00:14.563  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\story_02\preview\shots\s28\partial.png'
+00:15.438  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\story_02\preview\shots\s28\partial.png'
+00:16.141  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\story_02\preview\shots\s28\partial.png'
+00:16.844  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\story_02\preview\shots\s28\partial.png'
+00:17.875  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\story_02\preview\shots\s28\partial.png'
+00:18.813  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\story_02\preview\shots\s28\partial.png'
+00:19.907  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\story_02\preview\shots\s28\partial.png'
+00:20.922  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\story_02\preview\shots\s28\partial.png'
+00:21.938  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\story_02\preview\shots\s28\partial.png'
+00:22.875  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\story_02\preview\shots\s28\partial.png'
+00:23.719  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\story_02\preview\shots\s28\partial.png'
+00:24.610  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\story_02\preview\shots\s28\partial.png'
+00:25.391  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\story_02\preview\shots\s28\partial.png'
+00:26.110  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\story_02\preview\shots\s28\partial.png'
+00:27.297  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\story_02\preview\shots\s28\partial.png'
+00:28.953  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\story_02\preview\shots\s28\partial.png'
+00:30.641  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\story_02\preview\shots\s28\partial.png'
+00:32.016  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\story_02\preview\shots\s28\partial.png'
+00:33.282  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\story_02\preview\shots\s28\partial.png'
+00:34.438  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\story_02\preview\shots\s28\partial.png'
+00:35.922  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\story_02\preview\shots\s28\partial.png'
+00:37.469  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\story_02\preview\shots\s28\partial.png'
+00:38.719  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\story_02\preview\shots\s28\partial.png'
+00:39.844  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\story_02\preview\shots\s28\partial.png'
+00:40.860  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\story_02\preview\shots\s28\partial.png'
+00:41.688  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\story_02\preview\shots\s28\partial.png'
+00:42.782  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\story_02\preview\shots\s28\partial.png'
+00:43.797  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\story_02\preview\shots\s28\partial.png'
+00:44.766  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\story_02\preview\shots\s28\partial.png'
+00:45.735  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\story_02\preview\shots\s28\partial.png'
+00:46.750  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\story_02\preview\shots\s28\partial.png'
+00:47.657  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\story_02\preview\shots\s28\partial.png'
+00:48.703  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\story_02\preview\shots\s28\partial.png'
+00:49.625  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\story_02\preview\shots\s28\partial.png'
+00:50.594  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\story_02\preview\shots\s28\partial.png'
+00:51.578  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\story_02\preview\shots\s28\partial.png'
+00:52.563  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\story_02\preview\shots\s28\partial.png'
+00:53.438  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\story_02\preview\shots\s28\partial.png'
+00:54.469  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\story_02\preview\shots\s28\partial.png'
+00:55.625  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\story_02\preview\shots\s28\partial.png'
+00:56.782  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\story_02\preview\shots\s28\partial.png'
+00:57.907  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\story_02\preview\shots\s28\partial.png'
+00:58.938  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\story_02\preview\shots\s28\partial.png'
+01:00.000  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\story_02\preview\shots\s28\partial.png'
+01:01.703  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\story_02\preview\shots\s28\partial.png'
+01:02.907  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\story_02\preview\shots\s28\partial.png'
+01:04.375  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\story_02\preview\shots\s28\partial.png'
+01:06.266  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\story_02\preview\shots\s28\partial.png'
+01:07.657  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\story_02\preview\shots\s28\partial.png'
+01:08.735  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\story_02\preview\shots\s28\partial.png'
+Extensions: reading cache failed ([Errno 13] Permission denied: 'C:\\Users\\Pavan\\AppData\\Roaming\\Blender Foundation\\Blender\\5.3\\extensions\\.cache\\compat.dat'), creating...
+Extensions: writing cache failed ([WinError 5] Access is denied: 'C:\\Users\\Pavan\\AppData\\Roaming\\Blender Foundation\\Blender').
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit
+
+
+--- STDERR ---
+

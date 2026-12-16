@@ -1,0 +1,15 @@
+CMD: C:\Program Files\Blender Foundation\Blender 5.3\blender.exe -b --python-exit-code 1 -P C:\Users\Pavan\Documents\anti meth\YTVideoGen\studio\blender\shot.py -- --job C:\Users\Pavan\AppData\Local\Temp\tmpbaotsp3t\job.json --textures C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\story_02\textures
+RETURN: 0
+ELAPSED_SEC: 68.82
+
+--- STDOUT ---
+00:52.375  render           | Saved: 'C:\Users\Pavan\AppData\Local\Temp\tmpbaotsp3t\partial.png'
+Extensions: reading cache failed ([Errno 13] Permission denied: 'C:\\Users\\Pavan\\AppData\\Roaming\\Blender Foundation\\Blender\\5.3\\extensions\\.cache\\compat.dat'), creating...
+Extensions: writing cache failed ([WinError 5] Access is denied: 'C:\\Users\\Pavan\\AppData\\Roaming\\Blender Foundation\\Blender').
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit
+
+
+--- STDERR ---
+

@@ -1,0 +1,110 @@
+{
+  "target_words_per_second": 3.5,
+  "verdict": "PASS",
+  "samples": [
+    {
+      "group": "narrator",
+      "voice": "am_michael",
+      "file": "narrator_am_michael.wav",
+      "speed": 1.291,
+      "words_per_second": 3.5,
+      "verdict": "PASS"
+    },
+    {
+      "group": "narrator",
+      "voice": "am_fenrir",
+      "file": "narrator_am_fenrir.wav",
+      "speed": 1.156,
+      "words_per_second": 3.44,
+      "verdict": "PASS"
+    },
+    {
+      "group": "narrator",
+      "voice": "am_puck",
+      "file": "narrator_am_puck.wav",
+      "speed": 1.102,
+      "words_per_second": 3.49,
+      "verdict": "PASS"
+    },
+    {
+      "group": "narrator",
+      "voice": "bm_george",
+      "file": "narrator_bm_george.wav",
+      "speed": 1.286,
+      "words_per_second": 3.37,
+      "verdict": "PASS"
+    },
+    {
+      "group": "narrator",
+      "voice": "bm_fable",
+      "file": "narrator_bm_fable.wav",
+      "speed": 1.174,
+      "words_per_second": 3.6,
+      "verdict": "PASS"
+    },
+    {
+      "group": "male",
+      "voice": "am_onyx",
+      "file": "male_am_onyx.wav",
+      "speed": 1.162,
+      "words_per_second": 3.5,
+      "verdict": "PASS"
+    },
+    {
+      "group": "male",
+      "voice": "am_eric",
+      "file": "male_am_eric.wav",
+      "speed": 1.023,
+      "words_per_second": 3.52,
+      "verdict": "PASS"
+    },
+    {
+      "group": "male",
+      "voice": "am_liam",
+      "file": "male_am_liam.wav",
+      "speed": 1.093,
+      "words_per_second": 3.49,
+      "verdict": "PASS"
+    },
+    {
+      "group": "male",
+      "voice": "bm_lewis",
+      "file": "male_bm_lewis.wav",
+      "speed": 1.259,
+      "words_per_second": 3.5,
+      "verdict": "PASS"
+    },
+    {
+      "group": "female",
+      "voice": "af_heart",
+      "file": "female_af_heart.wav",
+      "speed": 1.178,
+      "words_per_second": 3.5,
+      "verdict": "PASS"
+    },
+    {
+      "group": "female",
+      "voice": "af_bella",
+      "file": "female_af_bella.wav",
+      "speed": 1.221,
+      "words_per_second": 3.51,
+      "verdict": "PASS"
+    },
+    {
+      "group": "female",
+      "voice": "af_sarah",
+      "file": "female_af_sarah.wav",
+      "speed": 1.2,
+      "words_per_second": 3.51,
+      "verdict": "PASS"
+    },
+    {
+      "group": "female",
+      "voice": "bf_emma",
+      "file": "female_bf_emma.wav",
+      "speed": 1.145,
+      "words_per_second": 3.5,
+      "verdict": "PASS"
+    }
+  ]
+}

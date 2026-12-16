@@ -1,0 +1,14 @@
+{
+  "video": "255dc6173d2e743a6265c60fa76f631090a528d0339afbbd205cfdcd808486ae",
+  "probe": {"code": "6KVYA", "shape": "star", "colour": "blue", "position": "top", "dots": 4},
+  "checks": {
+    "placeholder_text": {"verdict": "FAIL", "evidence": "'[YOUR CHANNEL NAME]' (partly cut off) is on the back wall at 0.00, 0.92 and 1.84 s, and again at 140.95, 141.87 and 144.64 s. It also shows faintly or in part at 19.35, 47.91-49.75 and 137.27-138.19 s."},
+    "text_inside_frame": {"verdict": "FAIL", "evidence": "Signs are cut by the frame edge while they are meant to be read: '...RITOPSIS DOHRNII - AGE: 0' at 0.00 s; 'NEW SPECIMEN ALER' and '90 TENTACL' at 33.16-34.09 s; '2009 - BALLAST WATE' at 101.34-105.02 s; 'VIRAL - REAL BIOL / POLYP BUDS IDENTICAL CLC' at 116.08 s; '...NCIDENCE?' and 'HUMAN HE' at 137.27-140.03 s; '0 -> 8 TENTACLE' and '8 TENTA' at 129.90-132.66 s."},
+    "hero_object": {"verdict": "FAIL", "evidence": "A recognisable jellyfish appears only at about 47.9-51.6 s, partly off the right edge. There is none in the first frame (0.00 s: a crowned character on steps) or the last (147.33 s: the same character), and none in any other sampled frame. The specimen jar at 6.45-11.05 s is a small plain cylinder with no visible jellyfish."},
+    "shows_what_is_said": {"verdict": "FAIL", "evidence": "23.6-30.3 s: scooping jellyfish from the sea, counting 90 tentacles and setting the jar aside show only a character behind a counter, with no sea, jellyfish or jar. 39.0-42.4 s: no advisor, no jar. 60.9-69 s: no jellyfish sinking or tentacles collapsing. 82.4-87 s: no iron chains. 90.2-93.8 s: no harbor lights or glowing sphere. 141.7-143 s: no sea turtle."},
+    "captions_clear_of_face": {"verdict": "FAIL", "evidence": "At 89.36 s the caption 'a dorm couch' sits across the lower face where the mouth is, hiding it. At 88.44 s the caption 'So you check' is also over the lower face, just below the mouth."},
+    "acting_changes": {"verdict": "FAIL", "evidence": "Poses and expressions hold well past 1.5 s: 24.87-27.64 s same smirk and arm; 39.61-42.38 s same X-eyes and raised arms; 55.27-57.12 s identical; 62.65-65.41 s identical; 97.65-100.42 s arms up unchanged. 43.30-46.98 s is a still rules sign and 120.68-126.21 s a still PNAS page, with no character acting."},
+    "contact": {"verdict": "FAIL", "evidence": "6.45-11.05 s: the box and jar being carried float in front of the chest with no hands gripping them. 106.86-115.16 s: the character is in a sitting pose, knees bent, with no seat under it, only open floor."},
+    "reference_quality": {"verdict": "FAIL", "evidence": "The reference frames have detailed landscapes, castle walls, grass, effects, crowds and varied camera angles. This video is mostly one character standing centred before flat walls, plain boxes and grid floors (e.g. 6.45-11 s, 31-38 s, 66-79 s, 101-106 s), which is clearly worse."}
+  }
+}

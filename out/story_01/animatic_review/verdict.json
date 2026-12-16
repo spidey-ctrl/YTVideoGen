@@ -1,0 +1,47 @@
+{
+  "note": "Judged from one frame per second (4 sheets) plus 8 full frames and 6 reference frames. I cannot see motion, so claims about acting between frames are inferred from consecutive stills.",
+  "checks": {
+    "hook": {
+      "verdict": "PASS",
+      "evidence": "0-3 s: Otto in hat and plume holds two copper bowls, joins them into a ball (0-2 s), sits it on a stool (frame_3s, mouth open, hands up), then 3-4 s shows sixteen horses lined up toward the ball. Clear and odd. Weakness: the horses at 3-5 s are tiny and distant, so the 'tear them apart' threat is told more than shown."
+    },
+    "story_flow": {
+      "verdict": "PASS",
+      "evidence": "Otto (hat, plume, navy coat) is consistent across the Short. The scholar (black cap, glasses, white ruff) is introduced at 9-13 s and returns at 42-47 s and 62 s. The child (bonnet, red-and-white dress) appears at 57-63 s. Horses are present from 3 s. Cause chain reads: boast, scholar's objection, barrel, air leak, new pump, ball, test, failure, explanation, child. Small gaps: the child enters at 57 s with no earlier shot of her in the crowd (Can I try? comes from a face close-up); Otto's 'Then let us ask nature' at 13 s is clear only because of the caption."
+    },
+    "shows_what_is_said": {
+      "verdict": "FAIL",
+      "evidence": "Mostly matches (barrel and pump 14-24 s, drawing table and compass at 25-26 s, ball in hands 27-29 s, open hemisphere with ring at 30-31 s, scholar shouting at 11-12 s, child holding the open halves at 62-63 s). Mismatches: (1) s19 35.6-38.0 'eight horses lined up on one side, and eight on the other': frames at 35-37 s are wide empty grass with a few tiny horses and a tiny ball, so you cannot count or see two teams on two sides. (2) s20/s21 38-41 s 'Now, pull! Hooves dug in, harnesses creaked' (frame_39s): Otto grimaces beside one horse's rear, the ball hangs far left on a thin pole, and no rope visibly connects horses to ball; the horses are not seen pulling. The key action of the Story is not shown. (3) s01-s04 'tear them apart' at 4-6 s shows a distant team and a ball carried on a pole, not a pull. (4) s12 22-24 s 'little flaps to stop it coming back' shows a cutaway with small dots/flaps that read only on the caption."
+    },
+    "mechanism_clear": {
+      "verdict": "PASS",
+      "evidence": "46-56 s builds the idea with pictures: arrows pressing in on Otto and the scholar from every side at 47-48 s; cutaway ball with many dots pushing out in arrows at 48-50 s (inside air pushes back); pump beside a stool-mounted ball with only two or three dots at 53 s (frame_53s, 'that inside air'); large cutaway at 55 s with two lonely dots and a big arrow pressing in. The contrast of crowded versus nearly empty inside is clear. Weak spots: (a) 56-57 s s30 'outside air squeezed the halves together' is a tiny distant ball with tiny arrows, the key moment is the smallest picture in the sequence; (b) at 47-48 s arrows land on the people, not on the ball, so the link to the ball is implied; (c) at 46 s (frame_46s) air is blue squiggles all over the field, nice but undirected."
+    },
+    "payoff": {
+      "verdict": "PASS",
+      "evidence": "57-58 s child close-up asks (mouth open), 58-59 s smiling, reaching to the valve, 59-60 s holding the ball with a smug face, 60-62 s wide shot with Otto, child and scholar around the ball on the stool (frame_61s, all smiling/surprised), 62-63 s child with arms up and both halves apart beside her. The beat lands. Minor: 'air rushed back in' (60-61 s) has no visible air or sound-free cue, and the valve twist is hard to see at 58-59 s."
+    },
+    "variety": {
+      "verdict": "FAIL",
+      "evidence": "Size and angle change almost every shot overall (wide, close-up, over-shoulder pump, cutaways), and most 1.5 s windows show a face or gesture change. Fails at s19, 35.6-38.0 s: the frames at 35, 36 and 37 s are near-identical empty wide grass with tiny horses and no visible acting for about 2.4 s. Also 14-24 s (s09-s13) is five shots of the same medium Otto-at-pump framing in the same room with mostly the same pose and stern face, so it feels repetitive although the shot sizes shift slightly. The script measured only 1.8% near-still, so motion may exist that I cannot see."
+    },
+    "captions_legible": {
+      "verdict": "PASS",
+      "evidence": "All 8 full frames and every sheet: bold white, black-outlined, 1-3 words, centred at about 70% of the height, readable over grass, sky, wood and dark scenes (frame_3s, 11s, 19s, 30s, 39s, 46s, 53s, 61s). They sit on the torso or ball, not on eyes or mouth. Matches the Reference caption style. One note: at 3 s the caption overlaps the lower edge of the ball, still readable."
+    },
+    "reference_quality": {
+      "verdict": "PASS",
+      "evidence": "Style matches the Reference frames: flat ink-outlined faces on 3D sets, bold captions, a free camera. Characters (Otto, scholar, child) are expressive and comparable to the reference crew. Clearly weaker than the reference in two places: the horses look stiff and wooden with blocky joints (33-41 s, 46 s), and several wide shots (4-5 s, 35-37 s, 60-61 s) are empty grass with little set dressing, where the reference frames are dense with props, lights and depth. Not clearly worse overall, but these are the weakest frames."
+    }
+  },
+  "fixes": [
+    "s19 (35.6-38.0 s): replace the empty wide with a framing that shows two teams of eight horses, one each side of the ball, with harness lines to the ball; add visible acting (horses stamping, Otto raising his arm) so no 1.5 s window is still. Agent: director (framing) and builder (horse acting).",
+    "s20-s21 (38.0-41.3 s): show the pull: horses leaning into the harness, ropes taut to the ball, ball staying shut, with the ball in frame. Currently Otto's face and one horse's rear dominate and no rope or strain connects to the ball. Agent: director (Shot list) and builder (pull animation).",
+    "s30 (56.7-58.5 s, frame at 56 s): make 'outside air squeezed the halves together' a large clear picture: close shot of the ball with big arrows pressing the two halves together at the seam. Agent: director (Shot list), builder (arrows and squeeze animation).",
+    "s25 (46.1-48.2 s): point the pressure arrows at the ball, not only at the people, to tie the idea to the Hero Object. Agent: builder.",
+    "s01-s04 (0-6.7 s): make the hook show the threat: bring the horses closer or show a rope pulling on the ball so 'tear them apart' is visible in the first 5 s. Agent: director.",
+    "s09-s13 (14-25 s): vary angle and pose; five similar medium Otto-at-pump shots. Give each a different size or camera move. Agent: director.",
+    "Horse model (seen 33-47 s): smooth the stiff wooden look and add some set dressing to the empty wide shots to approach the reference density. Agent: builder.",
+    "s32-s33 (58.5-62.1 s): show the valve twist and a visible rush of air into the ball. Agent: builder."
+  ]
+}

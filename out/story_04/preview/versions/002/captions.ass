@@ -1,0 +1,152 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Caption,Poppins ExtraBold,112,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,9,0,5,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.33,Caption,,0,0,0,,{\pos(540,1344)}He pulled
+Dialogue: 0,0:00:00.33,0:00:00.90,Caption,,0,0,0,,{\pos(540,1344)}a two-tubed
+Dialogue: 0,0:00:00.90,0:00:01.65,Caption,,0,0,0,,{\pos(540,1344)}canvas {\c&H0048DEFF&\fscx112\fscy112}safety{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:01.65,0:00:02.01,Caption,,0,0,0,,{\pos(540,1344)}{\c&H0048DEFF&\fscx112\fscy112}hood{\c&H00FFFFFF&\fscx100\fscy100} over
+Dialogue: 0,0:00:02.01,0:00:02.48,Caption,,0,0,0,,{\pos(540,1344)}his head
+Dialogue: 0,0:00:02.48,0:00:02.91,Caption,,0,0,0,,{\pos(540,1344)}and stepped
+Dialogue: 0,0:00:02.91,0:00:03.25,Caption,,0,0,0,,{\pos(540,1344)}into a
+Dialogue: 0,0:00:03.25,0:00:03.72,Caption,,0,0,0,,{\pos(540,1344)}tunnel of
+Dialogue: 0,0:00:03.72,0:00:04.67,Caption,,0,0,0,,{\pos(540,1344)}{\c&H0048DEFF&\fscx112\fscy112}deadly{\c&H00FFFFFF&\fscx100\fscy100} {\c&H0048DEFF&\fscx112\fscy112}gas.{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:04.67,0:00:04.99,Caption,,0,0,0,,{\pos(540,1344)}This was
+Dialogue: 0,0:00:04.99,0:00:05.34,Caption,,0,0,0,,{\pos(540,1344)}Garrett
+Dialogue: 0,0:00:05.34,0:00:05.84,Caption,,0,0,0,,{\pos(540,1344)}{\c&H0048DEFF&\fscx112\fscy112}Morgan,{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:05.84,0:00:06.23,Caption,,0,0,0,,{\pos(540,1344)}a Black
+Dialogue: 0,0:00:06.23,0:00:06.84,Caption,,0,0,0,,{\pos(540,1344)}inventor who
+Dialogue: 0,0:00:06.84,0:00:07.29,Caption,,0,0,0,,{\pos(540,1344)}patented the
+Dialogue: 0,0:00:07.29,0:00:07.58,Caption,,0,0,0,,{\pos(540,1344)}{\c&H0048DEFF&\fscx112\fscy112}hood{\c&H00FFFFFF&\fscx100\fscy100} in
+Dialogue: 0,0:00:07.58,0:00:07.99,Caption,,0,0,0,,{\pos(540,1344)}nineteen
+Dialogue: 0,0:00:07.99,0:00:08.70,Caption,,0,0,0,,{\pos(540,1344)}fourteen.
+Dialogue: 0,0:00:08.70,0:00:09.31,Caption,,0,0,0,,{\pos(540,1344)}Racism made
+Dialogue: 0,0:00:09.31,0:00:09.91,Caption,,0,0,0,,{\pos(540,1344)}white buyers
+Dialogue: 0,0:00:09.91,0:00:10.51,Caption,,0,0,0,,{\pos(540,1344)}{\c&H0048DEFF&\fscx112\fscy112}hesitate,{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:10.51,0:00:11.06,Caption,,0,0,0,,{\pos(540,1344)}so {\c&H0048DEFF&\fscx112\fscy112}Morgan{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:11.06,0:00:11.45,Caption,,0,0,0,,{\pos(540,1344)}hired a
+Dialogue: 0,0:00:11.45,0:00:12.01,Caption,,0,0,0,,{\pos(540,1344)}white actor
+Dialogue: 0,0:00:12.01,0:00:12.38,Caption,,0,0,0,,{\pos(540,1344)}to sell
+Dialogue: 0,0:00:12.38,0:00:12.67,Caption,,0,0,0,,{\pos(540,1344)}it while
+Dialogue: 0,0:00:12.67,0:00:13.06,Caption,,0,0,0,,{\pos(540,1344)}he ran
+Dialogue: 0,0:00:13.06,0:00:13.52,Caption,,0,0,0,,{\pos(540,1344)}tests in
+Dialogue: 0,0:00:13.52,0:00:14.27,Caption,,0,0,0,,{\pos(540,1344)}{\c&H0048DEFF&\fscx112\fscy112}disguise.{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:14.27,0:00:14.72,Caption,,0,0,0,,{\pos(540,1344)}Who trusts
+Dialogue: 0,0:00:14.72,0:00:15.25,Caption,,0,0,0,,{\pos(540,1344)}two hanging
+Dialogue: 0,0:00:15.25,0:00:15.87,Caption,,0,0,0,,{\pos(540,1344)}tubes?
+Dialogue: 0,0:00:15.87,0:00:16.16,Caption,,0,0,0,,{\pos(540,1344)}Watch me
+Dialogue: 0,0:00:16.16,0:00:16.81,Caption,,0,0,0,,{\pos(540,1344)}inside thick
+Dialogue: 0,0:00:16.81,0:00:17.33,Caption,,0,0,0,,{\pos(540,1344)}{\c&H0048DEFF&\fscx112\fscy112}smoke.{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:17.33,0:00:17.72,Caption,,0,0,0,,{\pos(540,1344)}Inside a
+Dialogue: 0,0:00:17.72,0:00:18.22,Caption,,0,0,0,,{\pos(540,1344)}smoke-filled
+Dialogue: 0,0:00:18.22,0:00:18.60,Caption,,0,0,0,,{\pos(540,1344)}tent,
+Dialogue: 0,0:00:18.60,0:00:19.25,Caption,,0,0,0,,{\pos(540,1344)}{\c&H0048DEFF&\fscx112\fscy112}Morgan{\c&H00FFFFFF&\fscx100\fscy100} stayed
+Dialogue: 0,0:00:19.25,0:00:19.49,Caption,,0,0,0,,{\pos(540,1344)}{\c&H0048DEFF&\fscx112\fscy112}twenty{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:19.49,0:00:19.75,Caption,,0,0,0,,{\pos(540,1344)}{\c&H0048DEFF&\fscx112\fscy112}minutes{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:19.75,0:00:20.40,Caption,,0,0,0,,{\pos(540,1344)}unharmed,
+Dialogue: 0,0:00:20.40,0:00:20.80,Caption,,0,0,0,,{\pos(540,1344)}selling it
+Dialogue: 0,0:00:20.80,0:00:21.17,Caption,,0,0,0,,{\pos(540,1344)}around the
+Dialogue: 0,0:00:21.17,0:00:21.80,Caption,,0,0,0,,{\pos(540,1344)}country.
+Dialogue: 0,0:00:21.80,0:00:21.97,Caption,,0,0,0,,{\pos(540,1344)}Then,
+Dialogue: 0,0:00:21.97,0:00:22.38,Caption,,0,0,0,,{\pos(540,1344)}on July
+Dialogue: 0,0:00:22.38,0:00:22.97,Caption,,0,0,0,,{\pos(540,1344)}twenty-fourth,
+Dialogue: 0,0:00:22.97,0:00:23.38,Caption,,0,0,0,,{\pos(540,1344)}nineteen
+Dialogue: 0,0:00:23.38,0:00:24.01,Caption,,0,0,0,,{\pos(540,1344)}sixteen,
+Dialogue: 0,0:00:24.01,0:00:24.52,Caption,,0,0,0,,{\pos(540,1344)}workers under
+Dialogue: 0,0:00:24.52,0:00:25.01,Caption,,0,0,0,,{\pos(540,1344)}Lake Erie
+Dialogue: 0,0:00:25.01,0:00:25.68,Caption,,0,0,0,,{\pos(540,1344)}struck natural
+Dialogue: 0,0:00:25.68,0:00:26.27,Caption,,0,0,0,,{\pos(540,1344)}{\c&H0048DEFF&\fscx112\fscy112}gas.{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:26.27,0:00:26.64,Caption,,0,0,0,,{\pos(540,1344)}A {\c&H0048DEFF&\fscx112\fscy112}spark{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:26.64,0:00:27.09,Caption,,0,0,0,,{\pos(540,1344)}triggered an
+Dialogue: 0,0:00:27.09,0:00:27.79,Caption,,0,0,0,,{\pos(540,1344)}{\c&H0048DEFF&\fscx112\fscy112}explosion,{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:27.79,0:00:28.44,Caption,,0,0,0,,{\pos(540,1344)}{\c&H0048DEFF&\fscx112\fscy112}trapping{\c&H00FFFFFF&\fscx100\fscy100} men
+Dialogue: 0,0:00:28.44,0:00:28.89,Caption,,0,0,0,,{\pos(540,1344)}and {\c&H0048DEFF&\fscx112\fscy112}killing{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:28.89,0:00:29.24,Caption,,0,0,0,,{\pos(540,1344)}earlier
+Dialogue: 0,0:00:29.24,0:00:29.76,Caption,,0,0,0,,{\pos(540,1344)}{\c&H0048DEFF&\fscx112\fscy112}rescuers{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:29.76,0:00:30.36,Caption,,0,0,0,,{\pos(540,1344)}overcome by
+Dialogue: 0,0:00:30.36,0:00:30.97,Caption,,0,0,0,,{\pos(540,1344)}{\c&H0048DEFF&\fscx112\fscy112}gas.{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:30.97,0:00:31.27,Caption,,0,0,0,,{\pos(540,1344)}That night,
+Dialogue: 0,0:00:31.27,0:00:31.69,Caption,,0,0,0,,{\pos(540,1344)}Cleveland
+Dialogue: 0,0:00:31.69,0:00:32.27,Caption,,0,0,0,,{\pos(540,1344)}police woke
+Dialogue: 0,0:00:32.27,0:00:32.73,Caption,,0,0,0,,{\pos(540,1344)}{\c&H0048DEFF&\fscx112\fscy112}Morgan,{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:32.73,0:00:33.03,Caption,,0,0,0,,{\pos(540,1344)}who brought
+Dialogue: 0,0:00:33.03,0:00:33.44,Caption,,0,0,0,,{\pos(540,1344)}his brother
+Dialogue: 0,0:00:33.44,0:00:33.89,Caption,,0,0,0,,{\pos(540,1344)}Frank and
+Dialogue: 0,0:00:33.89,0:00:34.70,Caption,,0,0,0,,{\pos(540,1344)}{\c&H0048DEFF&\fscx112\fscy112}four{\c&H00FFFFFF&\fscx100\fscy100} hoods.
+Dialogue: 0,0:00:34.70,0:00:35.19,Caption,,0,0,0,,{\pos(540,1344)}{\c&H0048DEFF&\fscx112\fscy112}Rescuers{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:35.19,0:00:35.54,Caption,,0,0,0,,{\pos(540,1344)}doubted the
+Dialogue: 0,0:00:35.54,0:00:35.89,Caption,,0,0,0,,{\pos(540,1344)}hoods,
+Dialogue: 0,0:00:35.89,0:00:36.49,Caption,,0,0,0,,{\pos(540,1344)}so {\c&H0048DEFF&\fscx112\fscy112}Morgan,{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:36.49,0:00:36.80,Caption,,0,0,0,,{\pos(540,1344)}Frank,
+Dialogue: 0,0:00:36.80,0:00:37.11,Caption,,0,0,0,,{\pos(540,1344)}and two
+Dialogue: 0,0:00:37.11,0:00:37.80,Caption,,0,0,0,,{\pos(540,1344)}volunteers put
+Dialogue: 0,0:00:37.80,0:00:38.37,Caption,,0,0,0,,{\pos(540,1344)}them on.
+Dialogue: 0,0:00:38.37,0:00:38.90,Caption,,0,0,0,,{\pos(540,1344)}Stay close,
+Dialogue: 0,0:00:38.90,0:00:39.29,Caption,,0,0,0,,{\pos(540,1344)}and stay
+Dialogue: 0,0:00:39.29,0:00:39.83,Caption,,0,0,0,,{\pos(540,1344)}{\c&H0048DEFF&\fscx112\fscy112}low.{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:39.83,0:00:40.46,Caption,,0,0,0,,{\pos(540,1344)}{\c&H0048DEFF&\fscx112\fscy112}Morgan{\c&H00FFFFFF&\fscx100\fscy100} carried
+Dialogue: 0,0:00:40.46,0:00:41.13,Caption,,0,0,0,,{\pos(540,1344)}one {\c&H0048DEFF&\fscx112\fscy112}survivor{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:41.13,0:00:41.39,Caption,,0,0,0,,{\pos(540,1344)}out,
+Dialogue: 0,0:00:41.39,0:00:41.78,Caption,,0,0,0,,{\pos(540,1344)}and Frank
+Dialogue: 0,0:00:41.78,0:00:42.17,Caption,,0,0,0,,{\pos(540,1344)}followed with
+Dialogue: 0,0:00:42.17,0:00:42.73,Caption,,0,0,0,,{\pos(540,1344)}another.
+Dialogue: 0,0:00:42.73,0:00:42.95,Caption,,0,0,0,,{\pos(540,1344)}How did
+Dialogue: 0,0:00:42.95,0:00:43.39,Caption,,0,0,0,,{\pos(540,1344)}they {\c&H0048DEFF&\fscx112\fscy112}breathe{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:43.39,0:00:43.97,Caption,,0,0,0,,{\pos(540,1344)}down there?
+Dialogue: 0,0:00:43.97,0:00:44.25,Caption,,0,0,0,,{\pos(540,1344)}{\c&H0048DEFF&\fscx112\fscy112}Smoke{\c&H00FFFFFF&\fscx100\fscy100} and
+Dialogue: 0,0:00:44.25,0:00:44.87,Caption,,0,0,0,,{\pos(540,1344)}{\c&H0048DEFF&\fscx112\fscy112}gas{\c&H00FFFFFF&\fscx100\fscy100} rise,
+Dialogue: 0,0:00:44.87,0:00:45.52,Caption,,0,0,0,,{\pos(540,1344)}leaving {\c&H0048DEFF&\fscx112\fscy112}cleaner{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:45.52,0:00:45.83,Caption,,0,0,0,,{\pos(540,1344)}{\c&H0048DEFF&\fscx112\fscy112}air{\c&H00FFFFFF&\fscx100\fscy100} near
+Dialogue: 0,0:00:45.83,0:00:46.43,Caption,,0,0,0,,{\pos(540,1344)}the floor.
+Dialogue: 0,0:00:46.43,0:00:46.73,Caption,,0,0,0,,{\pos(540,1344)}A rear
+Dialogue: 0,0:00:46.73,0:00:47.10,Caption,,0,0,0,,{\pos(540,1344)}flap on
+Dialogue: 0,0:00:47.10,0:00:47.66,Caption,,0,0,0,,{\pos(540,1344)}his canvas
+Dialogue: 0,0:00:47.66,0:00:48.15,Caption,,0,0,0,,{\pos(540,1344)}{\c&H0048DEFF&\fscx112\fscy112}hood{\c&H00FFFFFF&\fscx100\fscy100} tucked
+Dialogue: 0,0:00:48.15,0:00:48.49,Caption,,0,0,0,,{\pos(540,1344)}under his
+Dialogue: 0,0:00:48.49,0:00:48.88,Caption,,0,0,0,,{\pos(540,1344)}coat,
+Dialogue: 0,0:00:48.88,0:00:49.43,Caption,,0,0,0,,{\pos(540,1344)}while twin
+Dialogue: 0,0:00:49.43,0:00:50.08,Caption,,0,0,0,,{\pos(540,1344)}side tubes
+Dialogue: 0,0:00:50.08,0:00:50.65,Caption,,0,0,0,,{\pos(540,1344)}joined behind
+Dialogue: 0,0:00:50.65,0:00:51.15,Caption,,0,0,0,,{\pos(540,1344)}his waist
+Dialogue: 0,0:00:51.15,0:00:51.61,Caption,,0,0,0,,{\pos(540,1344)}into one
+Dialogue: 0,0:00:51.61,0:00:52.26,Caption,,0,0,0,,{\pos(540,1344)}tube hanging
+Dialogue: 0,0:00:52.26,0:00:52.61,Caption,,0,0,0,,{\pos(540,1344)}toward the
+Dialogue: 0,0:00:52.61,0:00:53.13,Caption,,0,0,0,,{\pos(540,1344)}floor.
+Dialogue: 0,0:00:53.13,0:00:53.35,Caption,,0,0,0,,{\pos(540,1344)}A wet
+Dialogue: 0,0:00:53.35,0:00:53.71,Caption,,0,0,0,,{\pos(540,1344)}{\c&H0048DEFF&\fscx112\fscy112}sponge{\c&H00FFFFFF&\fscx100\fscy100} at
+Dialogue: 0,0:00:53.71,0:00:54.25,Caption,,0,0,0,,{\pos(540,1344)}that opening
+Dialogue: 0,0:00:54.25,0:00:54.58,Caption,,0,0,0,,{\pos(540,1344)}cooled
+Dialogue: 0,0:00:54.58,0:00:55.30,Caption,,0,0,0,,{\pos(540,1344)}incoming {\c&H0048DEFF&\fscx112\fscy112}air{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:55.30,0:00:55.73,Caption,,0,0,0,,{\pos(540,1344)}and {\c&H0048DEFF&\fscx112\fscy112}trapped{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:55.73,0:00:56.13,Caption,,0,0,0,,{\pos(540,1344)}{\c&H0048DEFF&\fscx112\fscy112}smoke{\c&H00FFFFFF&\fscx100\fscy100} and
+Dialogue: 0,0:00:56.13,0:00:56.67,Caption,,0,0,0,,{\pos(540,1344)}dust.
+Dialogue: 0,0:00:56.67,0:00:57.35,Caption,,0,0,0,,{\pos(540,1344)}Exhaling lifted
+Dialogue: 0,0:00:57.35,0:00:57.66,Caption,,0,0,0,,{\pos(540,1344)}a top
+Dialogue: 0,0:00:57.66,0:00:58.34,Caption,,0,0,0,,{\pos(540,1344)}ball {\c&H0048DEFF&\fscx112\fscy112}valve,{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:58.34,0:00:58.99,Caption,,0,0,0,,{\pos(540,1344)}{\c&H0048DEFF&\fscx112\fscy112}venting{\c&H00FFFFFF&\fscx100\fscy100} {\c&H0048DEFF&\fscx112\fscy112}stale{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:58.99,0:00:59.35,Caption,,0,0,0,,{\pos(540,1344)}{\c&H0048DEFF&\fscx112\fscy112}air{\c&H00FFFFFF&\fscx100\fscy100} and
+Dialogue: 0,0:00:59.35,0:00:59.89,Caption,,0,0,0,,{\pos(540,1344)}drawing {\c&H0048DEFF&\fscx112\fscy112}fresh{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:59.89,0:01:00.50,Caption,,0,0,0,,{\pos(540,1344)}{\c&H0048DEFF&\fscx112\fscy112}air{\c&H00FFFFFF&\fscx100\fscy100} up.
+Dialogue: 0,0:01:00.50,0:01:01.03,Caption,,0,0,0,,{\pos(540,1344)}That airflow
+Dialogue: 0,0:01:01.03,0:01:01.58,Caption,,0,0,0,,{\pos(540,1344)}let {\c&H0048DEFF&\fscx112\fscy112}Morgan{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:01.58,0:01:02.03,Caption,,0,0,0,,{\pos(540,1344)}make {\c&H0048DEFF&\fscx112\fscy112}four{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:02.03,0:01:02.98,Caption,,0,0,0,,{\pos(540,1344)}trips inside,
+Dialogue: 0,0:01:02.98,0:01:03.70,Caption,,0,0,0,,{\pos(540,1344)}helping {\c&H0048DEFF&\fscx112\fscy112}rescue{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:03.70,0:01:04.41,Caption,,0,0,0,,{\pos(540,1344)}survivors and
+Dialogue: 0,0:01:04.41,0:01:05.18,Caption,,0,0,0,,{\pos(540,1344)}recover fallen
+Dialogue: 0,0:01:05.18,0:01:05.93,Caption,,0,0,0,,{\pos(540,1344)}{\c&H0048DEFF&\fscx112\fscy112}rescuers.{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:05.93,0:01:06.37,Caption,,0,0,0,,{\pos(540,1344)}Inside that
+Dialogue: 0,0:01:06.37,0:01:06.76,Caption,,0,0,0,,{\pos(540,1344)}tunnel,
+Dialogue: 0,0:01:06.76,0:01:07.32,Caption,,0,0,0,,{\pos(540,1344)}the two-tubed
+Dialogue: 0,0:01:07.32,0:01:08.05,Caption,,0,0,0,,{\pos(540,1344)}canvas {\c&H0048DEFF&\fscx112\fscy112}safety{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:08.05,0:01:08.77,Caption,,0,0,0,,{\pos(540,1344)}{\c&H0048DEFF&\fscx112\fscy112}hood{\c&H00FFFFFF&\fscx100\fscy100} {\c&H0048DEFF&\fscx112\fscy112}rescuers{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:08.77,0:01:09.42,Caption,,0,0,0,,{\pos(540,1344)}doubted {\c&H0048DEFF&\fscx112\fscy112}saved{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:09.42,0:01:10.01,Caption,,0,0,0,,{\pos(540,1344)}{\c&H0048DEFF&\fscx112\fscy112}lives.{\c&H00FFFFFF&\fscx100\fscy100}

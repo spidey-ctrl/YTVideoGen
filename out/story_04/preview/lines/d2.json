@@ -1,0 +1,30 @@
+{
+ "voice": "am_onyx",
+ "words": [
+  {
+   "word": "Watch",
+   "start": 0.0,
+   "end": 0.1855
+  },
+  {
+   "word": "me",
+   "start": 0.1855,
+   "end": 0.298
+  },
+  {
+   "word": "inside",
+   "start": 0.298,
+   "end": 0.7230000000000001
+  },
+  {
+   "word": "thick",
+   "start": 0.7230000000000001,
+   "end": 0.948
+  },
+  {
+   "word": "smoke.",
+   "start": 0.948,
+   "end": 1.3418333333333334
+  }
+ ]
+}

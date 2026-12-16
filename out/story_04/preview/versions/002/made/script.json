@@ -1,0 +1,109 @@
+{
+  "hero_object": "the two-tubed canvas safety hood",
+  "cast": {
+    "buyer": "am_eric",
+    "morgan": "am_onyx",
+    "bystander": "af_heart"
+  },
+  "lines": [
+    {
+      "id": "n1",
+      "speaker": "narrator",
+      "text": "He pulled a two-tubed canvas safety hood over his head and stepped into a tunnel of deadly gas."
+    },
+    {
+      "id": "n2",
+      "speaker": "narrator",
+      "text": "This was Garrett Morgan, a Black inventor who patented the hood in nineteen fourteen."
+    },
+    {
+      "id": "n3",
+      "speaker": "narrator",
+      "text": "Racism made white buyers hesitate, so Morgan hired a white actor to sell it while he ran tests in disguise."
+    },
+    {
+      "id": "d1",
+      "speaker": "buyer",
+      "text": "Who trusts two hanging tubes?",
+      "dramatized": true
+    },
+    {
+      "id": "d2",
+      "speaker": "morgan",
+      "text": "Watch me inside thick smoke.",
+      "dramatized": true
+    },
+    {
+      "id": "n4",
+      "speaker": "narrator",
+      "text": "Inside a smoke-filled tent, Morgan stayed twenty minutes unharmed, selling it around the country."
+    },
+    {
+      "id": "n5",
+      "speaker": "narrator",
+      "text": "Then, on July twenty-fourth, nineteen sixteen, workers under Lake Erie struck natural gas."
+    },
+    {
+      "id": "n6",
+      "speaker": "narrator",
+      "text": "A spark triggered an explosion, trapping men and killing earlier rescuers overcome by gas."
+    },
+    {
+      "id": "n7",
+      "speaker": "narrator",
+      "text": "That night, Cleveland police woke Morgan, who brought his brother Frank and four hoods."
+    },
+    {
+      "id": "n8",
+      "speaker": "narrator",
+      "text": "Rescuers doubted the hoods, so Morgan, Frank, and two volunteers put them on."
+    },
+    {
+      "id": "d3",
+      "speaker": "morgan",
+      "text": "Stay close, and stay low.",
+      "dramatized": true
+    },
+    {
+      "id": "n9",
+      "speaker": "narrator",
+      "text": "Morgan carried one survivor out, and Frank followed with another."
+    },
+    {
+      "id": "d4",
+      "speaker": "bystander",
+      "text": "How did they breathe down there?",
+      "dramatized": true
+    },
+    {
+      "id": "n10",
+      "speaker": "narrator",
+      "text": "Smoke and gas rise, leaving cleaner air near the floor."
+    },
+    {
+      "id": "n11",
+      "speaker": "narrator",
+      "text": "A rear flap on his canvas hood tucked under his coat, while twin side tubes joined behind his waist into one tube hanging toward the floor."
+    },
+    {
+      "id": "n12",
+      "speaker": "narrator",
+      "text": "A wet sponge at that opening cooled incoming air and trapped smoke and dust."
+    },
+    {
+      "id": "n13",
+      "speaker": "narrator",
+      "text": "Exhaling lifted a top ball valve, venting stale air and drawing fresh air up."
+    },
+    {
+      "id": "n14",
+      "speaker": "narrator",
+      "text": "That airflow let Morgan make four trips inside, helping rescue survivors and recover fallen rescuers."
+    },
+    {
+      "id": "n15",
+      "speaker": "narrator",
+      "text": "Inside that tunnel, the two-tubed canvas safety hood rescuers doubted saved lives."
+    }
+  ]
+}

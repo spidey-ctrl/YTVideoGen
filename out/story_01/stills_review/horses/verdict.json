@@ -1,0 +1,56 @@
+{
+  "checks": {
+    "shows_what_is_said": {
+      "verdict": "FAIL",
+      "evidence": "Per Shot: s03 PASS (horses step and kick up dust, ropes tight on a tiny ball; frames 0006/0027/0048). s04 PASS, weak (ball on taut rope, one horse rump at right edge, Otto frowns then grins and points; no visible heave). s18 PASS (Otto brings the ball, horses lined up behind). s19 PASS (left team, right team, then both; horses walk). s20 FAIL: the words are 'Hooves dug into the' but s20_0006/0025/0043 show Otto's face and one cropped horse leg at the left edge; no hoof is seen digging and no dust puffs. s21 PASS (skidding hooves with dust, strap and buckle, head lowers in s21_0046). s22 PASS, weak (ball between ropes, horse rump behind; nothing trembles). s23 PASS, weak. s24 PASS (whole field, Otto arms wide; wisps are another group's). s30 FAIL: planned as ball, ropes pulling both ways and horses behind; s30_0010 has no horse at all and s30_0036 only a sliver of dark at the left edge, ropes simply run out of frame, so nothing shows 'tug uselessly'. s33 PASS (horses hang heads, Otto folds arms; ball not cracked and no child, excused)."
+    },
+    "hero_object": {
+      "verdict": "FAIL",
+      "evidence": "Ball in view: s03 yes but tiny (about 60 px wide at 52% height, all three frames). s04 yes, large. s18 yes. s19 only s19_0066, tiny; s19_0008 and s19_0037 have no ball (frames are of the team; acceptable for 'lined up on one side'). s20 yes at the right edge, partly cropped in 0043. s21 FAIL: plan says the rope runs to the ball in the distance; in all three frames the rope exits the frame to the left and no ball appears. s22 yes, large. s23 yes in 0010, cropped at bottom corner in 0037. s24 tiny (about 60 px). s30 yes, small but centred. s33 yes (cropped at left edge in 0009)."
+    },
+    "contact": {
+      "verdict": "FAIL",
+      "evidence": "Good: hooves sit on dirt or grass in s03, s18, s19, s24, s33; the rope passes through a ring on the trace and the trace meets the collar with a buckle in s19 and s24 (rope threads each horse at collar height); the ball's ring takes the rope in s18, s22, s30. Defects: (1) s33_0009: the rope from the ball ends abruptly in mid-air at about x=985, y=1220, below and in front of the horses, attached to nothing. (2) s21_0026 and s21_0046: the rope does not end at the trace ring; it carries straight on across the collar and, in 0046, across the horse's eye and cheek to the frame edge, so it clips through the horse instead of tying on. (3) s33_0029: the rope runs at hoof height under the trace line and exits the frame, so it does not visibly meet the harness. (4) s04 and s20: the rope appears to come from behind the ball yet crosses in front of Otto's chin and chest (s04_0006) or sprouts from behind his beard (s20_0025, s20_0043), reading as a pole through his neck; minor."
+    },
+    "captions_clear_of_face": {
+      "verdict": "PASS",
+      "evidence": "Otto stand-in mouths: s04 about 45%, s18 about 43%, s20 about 55%, s22 about 41%, s23 about 58% (0010 and 0037), all above 62%. Horse faces are not under the caption in most frames. Risk to watch: s21_0046 has the horse's nose and mouth at about 68-75% height at x 800-940, inside a centred 3-word caption span; s03_0006 has a horse face around 68-74% but at the far left edge. No fail, but check when captions are laid on."
+    },
+    "acting_changes": {
+      "verdict": "FAIL",
+      "evidence": "Changes seen: s03 (standing, then dust and stepping), s04 (Otto frown, grin, point), s18 (effort face, then eyes shut), s19 (walking legs, new horses entering), s20 (mouth open and arm raised, then gritted effort), s21 (skid, dust, head lowers), s24 (heads lower between frames), s33 (heads hang, Otto's arms fold). Static: s22 (0011 vs 0035) Otto's half-lidded face and pose are identical, only the camera moves, and the ball does not tremble; s23 (0010 vs 0037) same face, only camera arc; s30 (0010 vs 0036) identical apart from a small pull back, nothing moves. s22 and s23 are partly the stand-in figure, so re-judge them once the scholar is in, but the ball and horses give no motion either."
+    },
+    "horses_read": {
+      "verdict": "FAIL",
+      "evidence": "Close up they read very well as draught horses: collar, hame, trace with buckle, rope ring, white feathered fetlocks, three coats (bay, chestnut, dapple grey) that are not cloned (s19, s21, s33_0029). Fail is about the teams: no frame ever shows eight a side. s03 shows about 4 cropped horses near and about 3 clumped far; s19_0066 and s24 show 1-3 per side cut by the frame edge; s30 shows none; s04, s22 and s23 show one rump. The request for a Shot that 'reveals both full teams' (s03) is not met."
+    },
+    "reference_quality": {
+      "verdict": "PASS",
+      "evidence": "Against reference_1 to reference_6 the ink outline, shading and set richness are equal or better, and the horse close-ups in s21 are strong. Composition notes: s19, s24 and s30 leave about half the frame as empty dirt or grass in the lower half, and the ball is tiny in s03, s19_0066 and s24, which is weaker than the reference frames, where the subject fills the middle of the screen. Not clearly worse, but see fixes."
+    }
+  },
+  "per_shot": {
+    "s03": "shows PASS, hero WEAK (tiny ball), contact PASS, captions PASS, acting PASS, teams not countable",
+    "s04": "shows PASS, hero PASS, contact minor (rope draws across Otto's chin), captions PASS, acting PASS, one horse rump only",
+    "s18": "shows PASS, hero PASS, contact PASS (rope sits at hoof height in foreground, ambiguous), captions PASS, acting PASS",
+    "s19": "shows PASS, hero PASS, contact PASS, captions PASS, acting PASS, teams cropped, empty lower half",
+    "s20": "shows FAIL (hooves not seen digging, no dust), hero PASS, contact minor, captions PASS, acting PASS",
+    "s21": "shows PASS, hero FAIL (no ball anywhere), contact FAIL (rope runs across collar and eye), captions PASS with risk at 0046, acting PASS",
+    "s22": "shows PASS, hero PASS, contact PASS, captions PASS, acting FAIL (static)",
+    "s23": "shows PASS, hero PASS, contact PASS, captions PASS, acting FAIL (static)",
+    "s24": "shows PASS, hero WEAK (tiny ball), contact PASS, captions PASS, acting PASS, 1-2 horses per side, empty lower half",
+    "s30": "shows FAIL (no horses), hero PASS, contact n/a (ropes leave the frame), captions PASS, acting FAIL (static)",
+    "s33": "shows PASS, hero PASS, contact FAIL (rope ends in mid-air in 0009, hoof-height rope in 0029), captions PASS, acting PASS"
+  },
+  "fixes": [
+    "Builder: s33 rope ends in mid-air (s33_0009) and runs at hoof height (s33_0029); make each rope end on the nearest horse's trace ring, and the ball end on the ball ring, in every frame.",
+    "Builder: s21 rope must stop at the trace ring, not run on across the collar and the horse's eye (s21_0026, s21_0046).",
+    "Director: s30 reframe to show both teams behind the ball with taut ropes (the plan says horses behind); pull back or move the camera so at least the near team's rumps and ropes are in view.",
+    "Director: s21 add the ball in the distance at the end of the rope, as the plan says (or turn the camera to include it).",
+    "Director: s03, s19 and s24, rake the camera along the rope diagonally and lower the horizon so each team's eight stagger into depth and the empty lower half of the frame is used; the ball should be larger than 60 px in s03 and s24.",
+    "Builder: s20 add hoof-dig and dust cards and a lunge pose, and Director: frame the legs so the hooves biting the ground are visible with Otto.",
+    "Builder: s22, s23 and s30 add motion (ball tremble, rope shiver, a horse head toss or heave) so frames differ by more than the camera; re-judge s22 and s23 when the scholar replaces the stand-in.",
+    "Builder: s04 and s20 fix rope depth order so it does not pass through or from behind Otto's chin and neck; minor.",
+    "Director: when captions are laid, check s21_0046 where the horse's mouth sits in the caption band."
+  ]
+}

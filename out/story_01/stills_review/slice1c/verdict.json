@@ -1,0 +1,29 @@
+{
+  "checks": {
+    "shows_what_is_said": {
+      "verdict": "PASS",
+      "evidence": "s01_0006.png shows two copper halves held apart by their rings; s01_0035.png and s01_0047.png show them closed into one ball, so 'joined two copper bowls' is seen. In s02_0006.png and s02_0018.png Otto points along a bare seam, and in s02_0035.png and s02_0047.png he raises both open hands while the ball stays shut on its stool, which reads as 'nothing is holding it'."
+    },
+    "hero_object": {
+      "verdict": "PASS",
+      "evidence": "s01_0006.png shows a hollow bowl with its rim beside a matching domed half. In s01_0035.png, s01_0047.png and all four s02 frames it is clearly one copper ball with a raised seam down it, two ring handles and a valve. It is large and readable at phone size."
+    },
+    "contact": {
+      "verdict": "FAIL",
+      "evidence": "s02_0006.png: the pointing arm (right of screen) is cut apart by the white collar. The collar is drawn over the forearm and cuff, leaving a hard-edged notch and a sliver of sleeve, so the hand seems to hang out of the collar with no arm joined to it. It is in the middle of the frame at the start of s02. Fix: Builder. The other contacts are good: fingers wrap the ring handles in all s01 frames, the left hand and pointing finger meet the ball and seam in s02_0018.png, the ball sits in its rope cradle on the stool, and the boots have ground shadows in s01."
+    },
+    "captions_clear_of_face": {
+      "verdict": "PASS",
+      "evidence": "In all seven frames the eyes and mouth lie between about 20% and 40% of the frame height, far above a caption band at 70%. The band would fall across the lower part of the ball, or the ball and stool top."
+    },
+    "reference_quality": {
+      "verdict": "PASS",
+      "evidence": "Ink outlines, shading, copper highlights and the layered field, wall and town are as finished as reference_2.png and reference_3.png, and the character is clearly readable and expressive. The weaker point is staging: all seven frames are front-on and centred with the same pose layout, whereas the reference frames (reference_2.png to reference_4.png) use angled views and off-centre composition. This is noticeable but not enough to make these clearly worse. The arm fault in s02_0006.png is counted under contact."
+    }
+  },
+  "fixes": [
+    "Builder (required): in s02_0006.png, draw the pointing arm, cuff and hand in front of the collar, or route the elbow lower so the arm never passes under it, and check the in-between frames from there to s02_0018.png.",
+    "Director (optional): give s02 a clearly different view from s01, for example a three-quarter angle or a closer framing on the seam, so the pointing at the seam is larger and the two Shots do not both look front-on and centred.",
+    "Director (optional): in s01_0047.png the boots sit on the bottom edge of the frame; end the push-in slightly earlier or aim it so the feet keep some ground below them."
+  ]
+}

@@ -1,0 +1,26 @@
+CMD: C:\Program Files\Blender Foundation\Blender 5.3\blender.exe -b --python-exit-code 1 -P C:\Users\Pavan\Documents\anti meth\YTVideoGen\studio\blender\shot.py -- --job C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\builder_s0102\preview\s01\job.json --textures C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\builder_s0102\run\textures
+RETURN: 0
+ELAPSED_SEC: 62.21
+
+--- STDOUT ---
+00:09.594  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\builder_s0102\preview\s01\partial.png'
+00:15.062  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\builder_s0102\preview\s01\partial.png'
+00:21.984  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\builder_s0102\preview\s01\partial.png'
+00:25.719  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\builder_s0102\preview\s01\partial.png'
+00:29.344  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\builder_s0102\preview\s01\partial.png'
+00:35.469  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\builder_s0102\preview\s01\partial.png'
+00:39.687  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\builder_s0102\preview\s01\partial.png'
+00:43.906  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\builder_s0102\preview\s01\partial.png'
+00:48.797  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\builder_s0102\preview\s01\partial.png'
+00:52.531  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\builder_s0102\preview\s01\partial.png'
+00:56.266  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\builder_s0102\preview\s01\partial.png'
+00:59.750  render           | Saved: 'C:\Users\Pavan\Documents\anti meth\YTVideoGen\out\builder_s0102\preview\s01\partial.png'
+BlenderMCP addon registered
+BlenderMCP addon unregistered
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit
+
+
+--- STDERR ---
+

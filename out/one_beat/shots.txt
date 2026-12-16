@@ -1,0 +1,4 @@
+file 'shots/s01.mp4'
+file 'shots/s02.mp4'
+file 'shots/s03.mp4'
+file 'shots/s04.mp4'

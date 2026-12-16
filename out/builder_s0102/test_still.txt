@@ -1,0 +1,6 @@
+test_one_frame_of_a_shot_can_be_rendered_as_a_still (tests.test_staged.Staged.test_one_frame_of_a_shot_can_be_rendered_as_a_still) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 194.648s
+
+OK

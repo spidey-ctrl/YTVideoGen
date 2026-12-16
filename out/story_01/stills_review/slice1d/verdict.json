@@ -1,0 +1,30 @@
+{
+  "checks": {
+    "shows_what_is_said": {
+      "verdict": "PASS",
+      "evidence": "s01_0006 shows two separate copper halves held apart in Otto's hands, s01_0025 shows them moving together, s01_0047 shows them closed into one ball, so 'joined two copper bowls' is readable. s02_0001 to s02_0049 show a closed ball on a stool with a seam line, a smug Otto pointing along the seam (0006, 0011, 0015, 0023, 0030) and then open raised palms in 0049, which fits 'no glue and no screws' (nothing holds it, hands off). The pointing finger is a little to the side of the seam in 0023 and 0030, which is minor."
+    },
+    "hero_object": {
+      "verdict": "PASS",
+      "evidence": "In s01_0006 and s01_0025 the open left bowl shows its hollow interior and the right bowl shows its dome, so they read as two bowls. In s01_0047 and every s02 frame the closed ball has a clear vertical seam, gold side handles and a top fitting, and its copper colour stands out from the green and blue background. It is the largest, brightest object in every frame."
+    },
+    "contact": {
+      "verdict": "PASS",
+      "evidence": "s01_0006, s01_0025, s01_0047: each hand sits on a gold handle ring at the side of its half and the halves move with the hands, nothing floats. s02: the ball rests on the stool top with a visible base ring, the left hand lies flat on the ball in all frames, the right hand touches the ball surface at or beside the seam (0001, 0006, 0011, 0015, 0023, 0030). In s02_0049 both hands are raised clear of the ball by intent, and the ball stays seated on the stool. Small oddity: in s01 the arms leave the body at collar height and the halves overlap the torso, but nothing looks detached."
+    },
+    "captions_clear_of_face": {
+      "verdict": "PASS",
+      "evidence": "In all ten frames the eyes and mouth are in the upper 40% of the frame (about y 250 to 450 of 1152 in s01, y 280 to 420 in s02). The caption band at about 70% (y near 800) falls on the ball, hands and torso, never on the face. In s01 the hands and ball sit at about 600 to 880, so the caption would overlap the ball, not the face; that is allowed."
+    },
+    "reference_quality": {
+      "verdict": "PASS",
+      "evidence": "Characters are ink-outlined and flat-drawn inside a lit 3D field, as in reference_2 and reference_3, and the set, grass, lighting and copper shading are at least as polished as the references. No placeholder text, nothing cut off. Weaker than the references in motion variety: s02_0001, 0006 and 0011 are nearly identical (same pose, same camera, only a small hand shift), and both Shots use a straight-on locked camera where the references use angled, moving cameras. Judged on a still this is not clearly worse; watch the near-still share in the video."
+    }
+  },
+  "fixes": [
+    "s02: make the pose or expression change visibly in the first 1.5 s; frames 0001, 0006 and 0011 look the same. Move the pointing finger along the seam, or turn the head, or lean in.",
+    "s02_0023 and 0030: put the pointing fingertip on the seam line itself, not on the shell to its right, so 'nothing holds the seam' is clear.",
+    "Optional, both Shots: add a slight camera angle or push-in to match the Reference Videos' moving, angled cameras; both Shots are dead-on frontal.",
+    "Optional, s01: lift the arm roots so they leave the shoulders, not the collar, so the halves do not overlap the torso so heavily."
+  ]
+}

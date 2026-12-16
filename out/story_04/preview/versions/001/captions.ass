@@ -1,0 +1,124 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Caption,Poppins ExtraBold,112,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,9,0,5,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.40,Caption,,0,0,0,,{\pos(540,1344)}He pulled a
+Dialogue: 0,0:00:00.40,0:00:00.90,Caption,,0,0,0,,{\pos(540,1344)}two-tubed
+Dialogue: 0,0:00:00.90,0:00:01.65,Caption,,0,0,0,,{\pos(540,1344)}canvas safety
+Dialogue: 0,0:00:01.65,0:00:02.15,Caption,,0,0,0,,{\pos(540,1344)}hood over his
+Dialogue: 0,0:00:02.15,0:00:02.62,Caption,,0,0,0,,{\pos(540,1344)}head and
+Dialogue: 0,0:00:02.62,0:00:03.25,Caption,,0,0,0,,{\pos(540,1344)}stepped into a
+Dialogue: 0,0:00:03.25,0:00:04.05,Caption,,0,0,0,,{\pos(540,1344)}tunnel of deadly
+Dialogue: 0,0:00:04.05,0:00:04.67,Caption,,0,0,0,,{\pos(540,1344)}gas.
+Dialogue: 0,0:00:04.67,0:00:05.34,Caption,,0,0,0,,{\pos(540,1344)}This was Garrett
+Dialogue: 0,0:00:05.34,0:00:05.84,Caption,,0,0,0,,{\pos(540,1344)}Morgan,
+Dialogue: 0,0:00:05.84,0:00:06.70,Caption,,0,0,0,,{\pos(540,1344)}a Black inventor
+Dialogue: 0,0:00:06.70,0:00:07.20,Caption,,0,0,0,,{\pos(540,1344)}who patented
+Dialogue: 0,0:00:07.20,0:00:07.58,Caption,,0,0,0,,{\pos(540,1344)}the hood in
+Dialogue: 0,0:00:07.58,0:00:07.99,Caption,,0,0,0,,{\pos(540,1344)}nineteen
+Dialogue: 0,0:00:07.99,0:00:08.70,Caption,,0,0,0,,{\pos(540,1344)}fourteen.
+Dialogue: 0,0:00:08.70,0:00:09.31,Caption,,0,0,0,,{\pos(540,1344)}Racism made
+Dialogue: 0,0:00:09.31,0:00:09.91,Caption,,0,0,0,,{\pos(540,1344)}white buyers
+Dialogue: 0,0:00:09.91,0:00:10.51,Caption,,0,0,0,,{\pos(540,1344)}hesitate,
+Dialogue: 0,0:00:10.51,0:00:11.35,Caption,,0,0,0,,{\pos(540,1344)}so Morgan hired
+Dialogue: 0,0:00:11.35,0:00:12.01,Caption,,0,0,0,,{\pos(540,1344)}a white actor
+Dialogue: 0,0:00:12.01,0:00:12.51,Caption,,0,0,0,,{\pos(540,1344)}to sell it
+Dialogue: 0,0:00:12.51,0:00:13.06,Caption,,0,0,0,,{\pos(540,1344)}while he ran
+Dialogue: 0,0:00:13.06,0:00:14.27,Caption,,0,0,0,,{\pos(540,1344)}tests in disguise.
+Dialogue: 0,0:00:14.27,0:00:14.92,Caption,,0,0,0,,{\pos(540,1344)}Who trusts two
+Dialogue: 0,0:00:14.92,0:00:15.87,Caption,,0,0,0,,{\pos(540,1344)}hanging tubes?
+Dialogue: 0,0:00:15.87,0:00:16.59,Caption,,0,0,0,,{\pos(540,1344)}Watch me inside
+Dialogue: 0,0:00:16.59,0:00:17.33,Caption,,0,0,0,,{\pos(540,1344)}thick smoke.
+Dialogue: 0,0:00:17.33,0:00:17.72,Caption,,0,0,0,,{\pos(540,1344)}Inside a
+Dialogue: 0,0:00:17.72,0:00:18.22,Caption,,0,0,0,,{\pos(540,1344)}smoke-filled
+Dialogue: 0,0:00:18.22,0:00:18.60,Caption,,0,0,0,,{\pos(540,1344)}tent,
+Dialogue: 0,0:00:18.60,0:00:19.25,Caption,,0,0,0,,{\pos(540,1344)}Morgan stayed
+Dialogue: 0,0:00:19.25,0:00:19.75,Caption,,0,0,0,,{\pos(540,1344)}twenty minutes
+Dialogue: 0,0:00:19.75,0:00:20.40,Caption,,0,0,0,,{\pos(540,1344)}unharmed,
+Dialogue: 0,0:00:20.40,0:00:21.09,Caption,,0,0,0,,{\pos(540,1344)}selling it around
+Dialogue: 0,0:00:21.09,0:00:21.80,Caption,,0,0,0,,{\pos(540,1344)}the country.
+Dialogue: 0,0:00:21.80,0:00:21.97,Caption,,0,0,0,,{\pos(540,1344)}Then,
+Dialogue: 0,0:00:21.97,0:00:22.38,Caption,,0,0,0,,{\pos(540,1344)}on July
+Dialogue: 0,0:00:22.38,0:00:22.97,Caption,,0,0,0,,{\pos(540,1344)}twenty-fourth,
+Dialogue: 0,0:00:22.97,0:00:24.01,Caption,,0,0,0,,{\pos(540,1344)}nineteen sixteen,
+Dialogue: 0,0:00:24.01,0:00:24.52,Caption,,0,0,0,,{\pos(540,1344)}workers under
+Dialogue: 0,0:00:24.52,0:00:25.33,Caption,,0,0,0,,{\pos(540,1344)}Lake Erie struck
+Dialogue: 0,0:00:25.33,0:00:26.27,Caption,,0,0,0,,{\pos(540,1344)}natural gas.
+Dialogue: 0,0:00:26.27,0:00:27.00,Caption,,0,0,0,,{\pos(540,1344)}A spark triggered
+Dialogue: 0,0:00:27.00,0:00:27.79,Caption,,0,0,0,,{\pos(540,1344)}an explosion,
+Dialogue: 0,0:00:27.79,0:00:28.44,Caption,,0,0,0,,{\pos(540,1344)}trapping men
+Dialogue: 0,0:00:28.44,0:00:28.89,Caption,,0,0,0,,{\pos(540,1344)}and killing
+Dialogue: 0,0:00:28.89,0:00:29.76,Caption,,0,0,0,,{\pos(540,1344)}earlier rescuers
+Dialogue: 0,0:00:29.76,0:00:30.36,Caption,,0,0,0,,{\pos(540,1344)}overcome by
+Dialogue: 0,0:00:30.36,0:00:30.97,Caption,,0,0,0,,{\pos(540,1344)}gas.
+Dialogue: 0,0:00:30.97,0:00:31.27,Caption,,0,0,0,,{\pos(540,1344)}That night,
+Dialogue: 0,0:00:31.27,0:00:32.04,Caption,,0,0,0,,{\pos(540,1344)}Cleveland police
+Dialogue: 0,0:00:32.04,0:00:32.73,Caption,,0,0,0,,{\pos(540,1344)}woke Morgan,
+Dialogue: 0,0:00:32.73,0:00:33.17,Caption,,0,0,0,,{\pos(540,1344)}who brought his
+Dialogue: 0,0:00:33.17,0:00:33.77,Caption,,0,0,0,,{\pos(540,1344)}brother Frank
+Dialogue: 0,0:00:33.77,0:00:34.70,Caption,,0,0,0,,{\pos(540,1344)}and four hoods.
+Dialogue: 0,0:00:34.70,0:00:35.19,Caption,,0,0,0,,{\pos(540,1344)}Rescuers
+Dialogue: 0,0:00:35.19,0:00:35.54,Caption,,0,0,0,,{\pos(540,1344)}doubted the
+Dialogue: 0,0:00:35.54,0:00:35.89,Caption,,0,0,0,,{\pos(540,1344)}hoods,
+Dialogue: 0,0:00:35.89,0:00:36.49,Caption,,0,0,0,,{\pos(540,1344)}so Morgan,
+Dialogue: 0,0:00:36.49,0:00:36.80,Caption,,0,0,0,,{\pos(540,1344)}Frank,
+Dialogue: 0,0:00:36.80,0:00:37.11,Caption,,0,0,0,,{\pos(540,1344)}and two
+Dialogue: 0,0:00:37.11,0:00:37.80,Caption,,0,0,0,,{\pos(540,1344)}volunteers put
+Dialogue: 0,0:00:37.80,0:00:38.37,Caption,,0,0,0,,{\pos(540,1344)}them on.
+Dialogue: 0,0:00:38.37,0:00:38.90,Caption,,0,0,0,,{\pos(540,1344)}Stay close,
+Dialogue: 0,0:00:38.90,0:00:39.83,Caption,,0,0,0,,{\pos(540,1344)}and stay low.
+Dialogue: 0,0:00:39.83,0:00:40.46,Caption,,0,0,0,,{\pos(540,1344)}Morgan carried
+Dialogue: 0,0:00:40.46,0:00:41.39,Caption,,0,0,0,,{\pos(540,1344)}one survivor out,
+Dialogue: 0,0:00:41.39,0:00:41.78,Caption,,0,0,0,,{\pos(540,1344)}and Frank
+Dialogue: 0,0:00:41.78,0:00:42.17,Caption,,0,0,0,,{\pos(540,1344)}followed with
+Dialogue: 0,0:00:42.17,0:00:42.73,Caption,,0,0,0,,{\pos(540,1344)}another.
+Dialogue: 0,0:00:42.73,0:00:43.09,Caption,,0,0,0,,{\pos(540,1344)}How did they
+Dialogue: 0,0:00:43.09,0:00:43.60,Caption,,0,0,0,,{\pos(540,1344)}breathe down
+Dialogue: 0,0:00:43.60,0:00:43.97,Caption,,0,0,0,,{\pos(540,1344)}there?
+Dialogue: 0,0:00:43.97,0:00:44.52,Caption,,0,0,0,,{\pos(540,1344)}Smoke and gas
+Dialogue: 0,0:00:44.52,0:00:44.87,Caption,,0,0,0,,{\pos(540,1344)}rise,
+Dialogue: 0,0:00:44.87,0:00:45.52,Caption,,0,0,0,,{\pos(540,1344)}leaving cleaner
+Dialogue: 0,0:00:45.52,0:00:45.92,Caption,,0,0,0,,{\pos(540,1344)}air near the
+Dialogue: 0,0:00:45.92,0:00:46.43,Caption,,0,0,0,,{\pos(540,1344)}floor.
+Dialogue: 0,0:00:46.43,0:00:47.00,Caption,,0,0,0,,{\pos(540,1344)}A rear flap
+Dialogue: 0,0:00:47.00,0:00:47.66,Caption,,0,0,0,,{\pos(540,1344)}on his canvas
+Dialogue: 0,0:00:47.66,0:00:48.15,Caption,,0,0,0,,{\pos(540,1344)}hood tucked
+Dialogue: 0,0:00:48.15,0:00:48.88,Caption,,0,0,0,,{\pos(540,1344)}under his coat,
+Dialogue: 0,0:00:48.88,0:00:49.71,Caption,,0,0,0,,{\pos(540,1344)}while twin side
+Dialogue: 0,0:00:49.71,0:00:50.35,Caption,,0,0,0,,{\pos(540,1344)}tubes joined
+Dialogue: 0,0:00:50.35,0:00:51.15,Caption,,0,0,0,,{\pos(540,1344)}behind his waist
+Dialogue: 0,0:00:51.15,0:00:51.91,Caption,,0,0,0,,{\pos(540,1344)}into one tube
+Dialogue: 0,0:00:51.91,0:00:52.53,Caption,,0,0,0,,{\pos(540,1344)}hanging toward
+Dialogue: 0,0:00:52.53,0:00:53.13,Caption,,0,0,0,,{\pos(540,1344)}the floor.
+Dialogue: 0,0:00:53.13,0:00:53.64,Caption,,0,0,0,,{\pos(540,1344)}A wet sponge
+Dialogue: 0,0:00:53.64,0:00:54.25,Caption,,0,0,0,,{\pos(540,1344)}at that opening
+Dialogue: 0,0:00:54.25,0:00:55.03,Caption,,0,0,0,,{\pos(540,1344)}cooled incoming
+Dialogue: 0,0:00:55.03,0:00:55.73,Caption,,0,0,0,,{\pos(540,1344)}air and trapped
+Dialogue: 0,0:00:55.73,0:00:56.67,Caption,,0,0,0,,{\pos(540,1344)}smoke and dust.
+Dialogue: 0,0:00:56.67,0:00:57.41,Caption,,0,0,0,,{\pos(540,1344)}Exhaling lifted a
+Dialogue: 0,0:00:57.41,0:00:58.34,Caption,,0,0,0,,{\pos(540,1344)}top ball valve,
+Dialogue: 0,0:00:58.34,0:00:59.24,Caption,,0,0,0,,{\pos(540,1344)}venting stale air
+Dialogue: 0,0:00:59.24,0:00:59.61,Caption,,0,0,0,,{\pos(540,1344)}and drawing
+Dialogue: 0,0:00:59.61,0:01:00.50,Caption,,0,0,0,,{\pos(540,1344)}fresh air up.
+Dialogue: 0,0:01:00.50,0:01:01.23,Caption,,0,0,0,,{\pos(540,1344)}That airflow let
+Dialogue: 0,0:01:01.23,0:01:01.80,Caption,,0,0,0,,{\pos(540,1344)}Morgan make
+Dialogue: 0,0:01:01.80,0:01:02.98,Caption,,0,0,0,,{\pos(540,1344)}four trips inside,
+Dialogue: 0,0:01:02.98,0:01:03.70,Caption,,0,0,0,,{\pos(540,1344)}helping rescue
+Dialogue: 0,0:01:03.70,0:01:04.41,Caption,,0,0,0,,{\pos(540,1344)}survivors and
+Dialogue: 0,0:01:04.41,0:01:05.18,Caption,,0,0,0,,{\pos(540,1344)}recover fallen
+Dialogue: 0,0:01:05.18,0:01:05.93,Caption,,0,0,0,,{\pos(540,1344)}rescuers.
+Dialogue: 0,0:01:05.93,0:01:06.37,Caption,,0,0,0,,{\pos(540,1344)}Inside that
+Dialogue: 0,0:01:06.37,0:01:06.76,Caption,,0,0,0,,{\pos(540,1344)}tunnel,
+Dialogue: 0,0:01:06.76,0:01:07.32,Caption,,0,0,0,,{\pos(540,1344)}the two-tubed
+Dialogue: 0,0:01:07.32,0:01:08.05,Caption,,0,0,0,,{\pos(540,1344)}canvas safety
+Dialogue: 0,0:01:08.05,0:01:08.77,Caption,,0,0,0,,{\pos(540,1344)}hood rescuers
+Dialogue: 0,0:01:08.77,0:01:09.42,Caption,,0,0,0,,{\pos(540,1344)}doubted saved
+Dialogue: 0,0:01:09.42,0:01:10.01,Caption,,0,0,0,,{\pos(540,1344)}lives.
