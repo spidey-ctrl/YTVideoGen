@@ -1,0 +1,145 @@
+{
+  "claims": [
+    {
+      "id": "c1",
+      "claim": "Garrett Morgan's breathing device consisted of a canvas hood worn over the head with a double tube extending down both sides and merging into a single tube at the back.",
+      "lines": ["n1", "n11", "n15"],
+      "sources": [
+        "https://lemelson.mit.edu/resources/garrett-morgan",
+        "https://patents.google.com/patent/US1113675A/en"
+      ],
+      "support": "In 1914, Morgan obtained a patent for a breathing device that consisted of a canvas hood placed over the head. A double tube extended from the hood and merged into a single tube at the back."
+    },
+    {
+      "id": "c2",
+      "claim": "Garrett A. Morgan was a Black inventor in Cleveland, Ohio who received U.S. Patent 1,113,675 for his breathing device in 1914.",
+      "lines": ["n2"],
+      "sources": [
+        "https://patents.google.com/patent/US1113675A/en",
+        "https://case.edu/ech/articles/m/morgan-garrett-a",
+        "https://case.edu/ech/articles/w/waterworks-tunnel-disasters"
+      ],
+      "support": "The hero was black Clevelander GARRET A. MORGAN, inventor of a breathing device/safety hood... Morgan invented a safety helmet to protect the wearer from smoke and ammonia, introducing his \"Breathing Device\" in 1912, patenting it in 1914..."
+    },
+    {
+      "id": "c3",
+      "claim": "Racism made prospective white buyers hesitant to buy from a Black inventor, so Morgan hired a white actor to sell the safety hood while he conducted demonstrations in disguise.",
+      "lines": ["n3"],
+      "sources": [
+        "https://www.uspto.gov/learning-and-resources/journeys-innovation/historical-stories/courage-and-caution",
+        "https://en.wikipedia.org/wiki/Garrett_Morgan"
+      ],
+      "support": "For public appearances, he hired a white man to act as the primary salesman while he conducted the actual demonstration of its effectiveness... He was able to sell his invention around the country, sometimes using the tactic of hiring a white actor, who would take credit rather than revealing himself as its inventor."
+    },
+    {
+      "id": "c4",
+      "claim": "Disguised as 'Big Chief Mason,' Morgan entered an enclosed tent filled with black smoke, stayed there for 20 minutes before emerging unharmed, and was able to sell his invention around the country.",
+      "lines": ["n4"],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Garrett_Morgan"
+      ],
+      "support": "He would demonstrate the device by building a noxious fire fueled by tar, sulfur, formaldehyde, and manure inside an enclosed tent. Disguised as \"Big Chief Mason\", he would enter the tent full of black smoke, and would remain there for 20 minutes before emerging unharmed... He was able to sell his invention around the country, sometimes using the tactic of hiring a white actor, who would take credit rather than revealing himself as its inventor."
+    },
+    {
+      "id": "c5",
+      "claim": "On July 24, 1916, workers digging a waterworks tunnel beneath Lake Erie struck a pocket of natural gas.",
+      "lines": ["n5"],
+      "sources": [
+        "https://case.edu/ech/articles/w/waterworks-tunnel-disasters",
+        "https://lemelson.mit.edu/resources/garrett-morgan"
+      ],
+      "support": "The final disaster took place 12 years later, on 24 July 1916, when workmen digging in a 10' wide tunnel hit a pocket of natural gas."
+    },
+    {
+      "id": "c6",
+      "claim": "A spark triggered an explosion that filled the Lake Erie tunnel with gas, trapping a work crew and killing 11 men and 10 earlier would-be rescuers overcome by gas.",
+      "lines": ["n1", "n6"],
+      "sources": [
+        "https://case.edu/ech/articles/w/waterworks-tunnel-disasters",
+        "https://www.uspto.gov/learning-and-resources/journeys-innovation/historical-stories/courage-and-caution"
+      ],
+      "support": "A spark triggered an explosion, killing 11 men and 10 would-be rescuers who were overcome by gas when they entered the pressurized tunnel. Natural gas vented up from the lakebed and somehow caught fire, trapping a work crew under hundreds of feet of detritus, miles from shore."
+    },
+    {
+      "id": "c7",
+      "claim": "That night, Cleveland police requested Morgan's help, and Morgan arrived at the tunnel with his brother Frank and four smoke hoods.",
+      "lines": ["n7"],
+      "sources": [
+        "https://case.edu/ech/articles/w/waterworks-tunnel-disasters",
+        "https://en.wikipedia.org/wiki/Garrett_Morgan"
+      ],
+      "support": "Morgan was roused in the middle of the night... He and his brother Frank, arrived on the scene still wearing their pajamas and bringing four Smoke Hoods with them."
+    },
+    {
+      "id": "c8",
+      "claim": "Most rescuers on the scene were initially skeptical of the hoods, so Garrett Morgan, his brother Frank, and two other volunteers put on the hoods and entered the gas-filled tunnel.",
+      "lines": ["n1", "n8", "n15"],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Garrett_Morgan",
+        "https://case.edu/ech/articles/w/waterworks-tunnel-disasters",
+        "https://lemelson.mit.edu/resources/garrett-morgan"
+      ],
+      "support": "Most of the rescuers on the scene were initially skeptical of his device, so he and his brother went into the tunnel along with two other volunteers, and pulled out two men from the previous rescue attempts."
+    },
+    {
+      "id": "c9",
+      "claim": "Morgan emerged from the tunnel carrying one survivor on his back, and his brother Frank followed behind carrying another.",
+      "lines": ["n9", "n15"],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Garrett_Morgan",
+        "https://case.edu/ech/articles/w/waterworks-tunnel-disasters"
+      ],
+      "support": "He emerged carrying a victim on his back, and his brother followed just behind with another."
+    },
+    {
+      "id": "c10",
+      "claim": "In a smoky or gas-filled space, smoke and fumes rise toward the upper part while a comparatively smoke-free layer of cleaner air remains near the floor.",
+      "lines": ["n10"],
+      "sources": [
+        "https://patents.google.com/patent/US1113675A/en",
+        "https://en.wikipedia.org/wiki/Garrett_Morgan"
+      ],
+      "support": "...will enter a zone or layer of comparatively pure air, since when the upper part of the room is filled with fumes or gas to the point of asphyxiation the lower portion of the room will be comparatively free from smoke for some time..."
+    },
+    {
+      "id": "c11",
+      "claim": "The hood was formed of flexible gas-impervious material (described as canvas) with a rear flap inserted under the wearer's coat, and twin tubes passing down around both sides of the waist to rest on the hips and unite behind the body into one single tube hanging behind the wearer down to a lower level near the floor.",
+      "lines": ["n11"],
+      "sources": [
+        "https://patents.google.com/patent/US1113675A/en",
+        "https://lemelson.mit.edu/resources/garrett-morgan"
+      ],
+      "support": "A. is a hood formed of flexible material impervious to water and gas such as rubber cloth... The hood is provided with a downwardly and rearwardly extending flap B which can be inserted underneath the coat to prevent gases or dust from entering the hood... the tubes D, D, which pass downwardly around the waist, on both sides of the body, so as to rest upon the hips—and there unite behind the body to form a single tube [D], which depends behind the wearer... and at the lower extremity it is provided with the opening D² which will fall with the tube to a lower level than the body."
+    },
+    {
+      "id": "c12",
+      "claim": "A water-moistened sponge inside the lower opening of the breathing tube cooled incoming air and trapped smoke and dust.",
+      "lines": ["n12"],
+      "sources": [
+        "https://patents.google.com/patent/US1113675A/en",
+        "https://lemelson.mit.edu/resources/garrett-morgan"
+      ],
+      "support": "The lower end of the tube is lined for some distance with an absorbent material, such as sponge, S., which is moistened with water before using the appliance. This serves to keep the air moist at the entrance to the tube and checks the ascent of smoke and dust up the tube and also tends to freshen the air entering the tube by adding a cooler temperature to the air."
+    },
+    {
+      "id": "c13",
+      "claim": "Exhaled breath from the lungs passed through an exhaust tube to lift a light ball gravity valve at the top outlet of the hood, venting foul air outward and drawing fresh air up the intake tube by suction.",
+      "lines": ["n13", "n14"],
+      "sources": [
+        "https://patents.google.com/patent/US1113675A/en"
+      ],
+      "support": "...when the used air from the lungs is discharged into this tube it will act upon a light ball H in an opening H^1 at the top of the hood and raise it. This ball closes the opening H and when raised the draft from the mouth will produce a current through this opening which will draw all the foul air from the upper end of the hood and will increase the draft through the air-inlet tube D by suction."
+    },
+    {
+      "id": "c14",
+      "claim": "Morgan personally made four trips into the tunnel during the rescue, helping rescue survivors and retrieve the bodies of fallen rescuers.",
+      "lines": ["n14", "n15"],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Garrett_Morgan",
+        "https://case.edu/ech/articles/w/waterworks-tunnel-disasters",
+        "https://lemelson.mit.edu/resources/garrett-morgan"
+      ],
+      "support": "His device was also used to retrieve the bodies of the rescuers that did not survive. Morgan personally made four trips into the tunnel during the rescue..."
+    }
+  ]
+}

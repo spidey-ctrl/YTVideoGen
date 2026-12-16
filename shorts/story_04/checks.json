@@ -1,0 +1,1782 @@
+{
+ "video": "62b76f2ab401abe35d1e594d0c99ed7643b3fd5be7c9a249cb6d917dafce9dc0",
+ "verdict": "FAIL",
+ "review": "C:\\Users\\Pavan\\Documents\\anti meth\\YTVideoGen\\out\\story_04\\preview\\review\\258e255f9db9",
+ "measured": {
+  "format": {
+   "verdict": "PASS",
+   "found": "1080x1920 at 30/1",
+   "wanted": "1080x1920 at 30 fps"
+  },
+  "length": {
+   "verdict": "PASS",
+   "found": "69.9 s",
+   "wanted": "60-75 s"
+  },
+  "pace": {
+   "verdict": "PASS",
+   "found": "3.46 words/s",
+   "wanted": "3.3-3.7 words/s"
+  },
+  "loudness": {
+   "verdict": "PASS",
+   "found": "-13.7 LUFS",
+   "wanted": "-14 LUFS"
+  },
+  "stereo": {
+   "verdict": "PASS",
+   "found": "2 channels",
+   "wanted": "stereo"
+  },
+  "movement": {
+   "verdict": "PASS",
+   "found": "0.2% near-still frames",
+   "wanted": "under 5%"
+  },
+  "shot_length": {
+   "verdict": "PASS",
+   "found": "all within range",
+   "wanted": "1.5-2.5 s each"
+  }
+ },
+ "critic": {
+  "placeholder_text": {
+   "verdict": "PASS",
+   "evidence": "Inspected all 141 frames across sheet_01.jpg to sheet_12.jpg (0.00s-69.80s), including all captions, the 1914 patent blueprint (7.00s-8.50s), timer dial (18.00s-19.50s), July 24 1916 Lake Erie map card (22.00s-22.50s), mechanism labels (46.50s-60.00s), and final plaque (68.50s-69.80s); no bracketed or placeholder text appears anywhere."
+  },
+  "text_inside_frame": {
+   "verdict": "PASS",
+   "evidence": "Checked all captions, signs, and labels across sheet_01.jpg to sheet_12.jpg (0.00s-69.80s). Every caption, the patent poster (7.00s-8.50s), dial numbers (18.00s-19.50s), Lake Erie map card (22.00s-22.50s), mechanism labels (46.50s-60.00s), and display plaque (68.50s-69.80s) remains inside the frame edges with no word cut off by the frame border (noting brief mid-frame overlap where 'WAIST TUBE' passes behind the hood/coat edge at 51.50s/52.50s and 'FRESH AIR' passes behind the 'venting stale' caption at 58.50s before clearing at 52.00s/53.00s and 59.00s-60.00s)."
+  },
+  "hero_object": {
+   "verdict": "PASS",
+   "evidence": "Inspected all 141 frames across sheet_01.jpg to sheet_12.jpg. The two-tubed canvas safety hood is clearly recognisable in 108 of 141 frames (~77%, well above half) as a physical hood worn, held, or displayed (0.00s-6.50s, 9.00s-21.50s, 33.00s-53.00s, 57.00s-69.80s), plus in the patent blueprint (7.00s-8.50s) and lower-tube close-ups (53.50s-56.50s), including both the first frame (0.00s) and the last frame (69.80s)."
+  },
+  "shows_what_is_said": {
+   "verdict": "FAIL",
+   "evidence": "At 33.00s-35.00s (sheet_06.jpg), while the narration says Morgan brought 'Frank and four hoods', only 3 hoods are visible on screen, and at 36.00s-37.50s (sheet_07.jpg) during 'Morgan, Frank, and two volunteers put them on', only Morgan, Frank, and 1 volunteer (red coat) are shown putting hoods on with no second volunteer visible in the group (38.00s-39.50s also show only 3 hooded figures). At 46.50s-51.00s (sheet_08.jpg, sheet_09.jpg), during 'A rear flap on his canvas hood tucked under his coat' (46.43s-48.49s), the screen stays on a front-facing view of Morgan pointing upward with a 'CLEAN AIR' floor label; the 'REAR FLAP' view does not appear until 49.00s-51.00s (while the narration is already on 'while twin side tubes joined behind his waist') and shows the flap above/outside his coat collar with only one tube visible, while the twin side tubes joining behind his waist do not appear until 51.50s (during 'into one tube hanging toward the floor'). Should be fixed by director."
+  },
+  "captions_clear_of_face": {
+   "verdict": "PASS",
+   "evidence": "Checked caption placement across all 141 frames in sheet_01.jpg to sheet_12.jpg (0.00s-69.80s). Captions sit ~70% down the frame clear of all foreground and midground characters' eyes and mouths (at 23.00s during a fast vertical tilt into the tunnel, a tiny distant worker briefly passes behind 'nineteen' before clearing above 'sixteen,' at 23.50s)."
+  },
+  "acting_changes": {
+   "verdict": "FAIL",
+   "evidence": "Multiple intervals of 1.5s to 2.0s show all on-screen characters completely frozen with no visible change of pose or expression: 18.00s-19.50s (sheet_04.jpg, Morgan inside the tent holds still while only the wall timer hand turns), 27.00s-28.50s (sheet_05.jpg, both workers stay frozen in the exact same raised-arms pose after the explosion), 33.00s-35.00s (sheet_06.jpg, Morgan, Frank, and the rescuer stand frozen for 2.0s while only the camera pans left), 49.00s-51.00s and 51.50s-53.00s (sheet_09.jpg, Morgan stands completely frozen in the mechanism views), 60.50s-62.00s (sheet_11.jpg, Morgan holds still with the lantern while the camera tilts), and 66.00s-68.00s (sheet_12.jpg, Morgan stands frozen for 2.0s while only the camera drifts and floor air swirls animate). Should be fixed by builder."
+  },
+  "contact": {
+   "verdict": "FAIL",
+   "evidence": "At 40.00s-41.00s (sheet_07.jpg), Morgan walks out carrying a survivor across his shoulders while his right arm gestures outward and his left arm hangs straight down at his side with neither hand touching or holding the survivor, who floats behind his hood/neck. At 41.50s-43.50s (sheet_07.jpg, sheet_08.jpg), Frank walks out carrying a second survivor while his right hand rests on his own hip and his left arm points straight out into empty air, neither hand touching the floating survivor. At 64.50s-65.50s (sheet_11.jpg), Frank carries a fallen rescuer with both arms hanging down at his sides (and at 64.50s Morgan has his right hand on his stomach and left arm at his side), not holding the carried rescuer. Should be fixed by builder."
+  },
+  "reference_quality": {
+   "verdict": "PASS",
+   "evidence": "Compared sheet_01.jpg through sheet_12.jpg against reference_01.jpg. The 3D sets (brick tunnels with rail tracks and lanterns, sunlit workshop, fair booth, smoke-test tent, Lake Erie night skyline, and dark-blue mechanism cutaways) and 2D black-ink-outlined characters and explosions match the 2.5D Look and visual quality of reference_01.jpg and are not clearly worse (noting two brief glitches: an empty hood hovering directly above Morgan's head at 20.50s-21.50s, and Morgan's tie visible through the raised hood window at 35.50s)."
+  }
+ },
+ "problems": [
+  "FAIL shows_what_is_said: At 33.00s-35.00s (sheet_06.jpg), while the narration says Morgan brought 'Frank and four hoods', only 3 hoods are visible on screen, and at 36.00s-37.50s (sheet_07.jpg) during 'Morgan, Frank, and two volunteers put them on', only Morgan, Frank, and 1 volunteer (red coat) are shown putting hoods on with no second volunteer visible in the group (38.00s-39.50s also show only 3 hooded figures). At 46.50s-51.00s (sheet_08.jpg, sheet_09.jpg), during 'A rear flap on his canvas hood tucked under his coat' (46.43s-48.49s), the screen stays on a front-facing view of Morgan pointing upward with a 'CLEAN AIR' floor label; the 'REAR FLAP' view does not appear until 49.00s-51.00s (while the narration is already on 'while twin side tubes joined behind his waist') and shows the flap above/outside his coat collar with only one tube visible, while the twin side tubes joining behind his waist do not appear until 51.50s (during 'into one tube hanging toward the floor'). Should be fixed by director.",
+  "FAIL acting_changes: Multiple intervals of 1.5s to 2.0s show all on-screen characters completely frozen with no visible change of pose or expression: 18.00s-19.50s (sheet_04.jpg, Morgan inside the tent holds still while only the wall timer hand turns), 27.00s-28.50s (sheet_05.jpg, both workers stay frozen in the exact same raised-arms pose after the explosion), 33.00s-35.00s (sheet_06.jpg, Morgan, Frank, and the rescuer stand frozen for 2.0s while only the camera pans left), 49.00s-51.00s and 51.50s-53.00s (sheet_09.jpg, Morgan stands completely frozen in the mechanism views), 60.50s-62.00s (sheet_11.jpg, Morgan holds still with the lantern while the camera tilts), and 66.00s-68.00s (sheet_12.jpg, Morgan stands frozen for 2.0s while only the camera drifts and floor air swirls animate). Should be fixed by builder.",
+  "FAIL contact: At 40.00s-41.00s (sheet_07.jpg), Morgan walks out carrying a survivor across his shoulders while his right arm gestures outward and his left arm hangs straight down at his side with neither hand touching or holding the survivor, who floats behind his hood/neck. At 41.50s-43.50s (sheet_07.jpg, sheet_08.jpg), Frank walks out carrying a second survivor while his right hand rests on his own hip and his left arm points straight out into empty air, neither hand touching the floating survivor. At 64.50s-65.50s (sheet_11.jpg), Frank carries a fallen rescuer with both arms hanging down at his sides (and at 64.50s Morgan has his right hand on his stomach and left arm at his side), not holding the carried rescuer. Should be fixed by builder."
+ ],
+ "failed": [
+  "b209bbd701ecd5a09cf67786699d8bbe749cdb9d9da0c644dc1eddc3058b0138",
+  "62b76f2ab401abe35d1e594d0c99ed7643b3fd5be7c9a249cb6d917dafce9dc0"
+ ],
+ "human": [],
+ "words": [
+  {
+   "word": "He",
+   "start": 0.0,
+   "end": 0.07241666666666666,
+   "line": "n1",
+   "speaker": "narrator"
+  },
+  {
+   "word": "pulled",
+   "start": 0.07241666666666666,
+   "end": 0.33491666666666664,
+   "line": "n1",
+   "speaker": "narrator"
+  },
+  {
+   "word": "a",
+   "start": 0.33491666666666664,
+   "end": 0.39741666666666664,
+   "line": "n1",
+   "speaker": "narrator"
+  },
+  {
+   "word": "two-tubed",
+   "start": 0.39741666666666664,
+   "end": 0.8974166666666666,
+   "line": "n1",
+   "speaker": "narrator"
+  },
+  {
+   "word": "canvas",
+   "start": 0.8974166666666666,
+   "end": 1.2974166666666667,
+   "line": "n1",
+   "speaker": "narrator"
+  },
+  {
+   "word": "safety",
+   "start": 1.2974166666666667,
+   "end": 1.6474166666666665,
+   "line": "n1",
+   "speaker": "narrator"
+  },
+  {
+   "word": "hood",
+   "start": 1.6474166666666665,
+   "end": 1.8099166666666666,
+   "line": "n1",
+   "speaker": "narrator"
+  },
+  {
+   "word": "over",
+   "start": 1.8099166666666666,
+   "end": 2.009916666666667,
+   "line": "n1",
+   "speaker": "narrator"
+  },
+  {
+   "word": "his",
+   "start": 2.009916666666667,
+   "end": 2.147416666666667,
+   "line": "n1",
+   "speaker": "narrator"
+  },
+  {
+   "word": "head",
+   "start": 2.147416666666667,
+   "end": 2.484916666666667,
+   "line": "n1",
+   "speaker": "narrator"
+  },
+  {
+   "word": "and",
+   "start": 2.484916666666667,
+   "end": 2.6224166666666666,
+   "line": "n1",
+   "speaker": "narrator"
+  },
+  {
+   "word": "stepped",
+   "start": 2.6224166666666666,
+   "end": 2.9099166666666667,
+   "line": "n1",
+   "speaker": "narrator"
+  },
+  {
+   "word": "into",
+   "start": 2.9099166666666667,
+   "end": 3.147416666666667,
+   "line": "n1",
+   "speaker": "narrator"
+  },
+  {
+   "word": "a",
+   "start": 3.147416666666667,
+   "end": 3.2474166666666666,
+   "line": "n1",
+   "speaker": "narrator"
+  },
+  {
+   "word": "tunnel",
+   "start": 3.2474166666666666,
+   "end": 3.5974166666666667,
+   "line": "n1",
+   "speaker": "narrator"
+  },
+  {
+   "word": "of",
+   "start": 3.5974166666666667,
+   "end": 3.7224166666666667,
+   "line": "n1",
+   "speaker": "narrator"
+  },
+  {
+   "word": "deadly",
+   "start": 3.7224166666666667,
+   "end": 4.047416666666666,
+   "line": "n1",
+   "speaker": "narrator"
+  },
+  {
+   "word": "gas.",
+   "start": 4.047416666666666,
+   "end": 4.529125,
+   "line": "n1",
+   "speaker": "narrator"
+  },
+  {
+   "word": "This",
+   "start": 4.666666666666667,
+   "end": 4.815083333333334,
+   "line": "n2",
+   "speaker": "narrator"
+  },
+  {
+   "word": "was",
+   "start": 4.815083333333334,
+   "end": 4.990083333333334,
+   "line": "n2",
+   "speaker": "narrator"
+  },
+  {
+   "word": "Garrett",
+   "start": 4.990083333333334,
+   "end": 5.340083333333333,
+   "line": "n2",
+   "speaker": "narrator"
+  },
+  {
+   "word": "Morgan,",
+   "start": 5.340083333333333,
+   "end": 5.765083333333333,
+   "line": "n2",
+   "speaker": "narrator"
+  },
+  {
+   "word": "a",
+   "start": 5.840083333333334,
+   "end": 5.9150833333333335,
+   "line": "n2",
+   "speaker": "narrator"
+  },
+  {
+   "word": "Black",
+   "start": 5.9150833333333335,
+   "end": 6.2275833333333335,
+   "line": "n2",
+   "speaker": "narrator"
+  },
+  {
+   "word": "inventor",
+   "start": 6.2275833333333335,
+   "end": 6.702583333333333,
+   "line": "n2",
+   "speaker": "narrator"
+  },
+  {
+   "word": "who",
+   "start": 6.702583333333333,
+   "end": 6.840083333333334,
+   "line": "n2",
+   "speaker": "narrator"
+  },
+  {
+   "word": "patented",
+   "start": 6.840083333333334,
+   "end": 7.202583333333333,
+   "line": "n2",
+   "speaker": "narrator"
+  },
+  {
+   "word": "the",
+   "start": 7.202583333333333,
+   "end": 7.2900833333333335,
+   "line": "n2",
+   "speaker": "narrator"
+  },
+  {
+   "word": "hood",
+   "start": 7.2900833333333335,
+   "end": 7.502583333333334,
+   "line": "n2",
+   "speaker": "narrator"
+  },
+  {
+   "word": "in",
+   "start": 7.502583333333334,
+   "end": 7.577583333333333,
+   "line": "n2",
+   "speaker": "narrator"
+  },
+  {
+   "word": "nineteen",
+   "start": 7.577583333333333,
+   "end": 7.990083333333334,
+   "line": "n2",
+   "speaker": "narrator"
+  },
+  {
+   "word": "fourteen.",
+   "start": 7.990083333333334,
+   "end": 8.572541666666666,
+   "line": "n2",
+   "speaker": "narrator"
+  },
+  {
+   "word": "Racism",
+   "start": 8.7,
+   "end": 9.083208333333333,
+   "line": "n3",
+   "speaker": "narrator"
+  },
+  {
+   "word": "made",
+   "start": 9.083208333333333,
+   "end": 9.308208333333333,
+   "line": "n3",
+   "speaker": "narrator"
+  },
+  {
+   "word": "white",
+   "start": 9.308208333333333,
+   "end": 9.533208333333333,
+   "line": "n3",
+   "speaker": "narrator"
+  },
+  {
+   "word": "buyers",
+   "start": 9.533208333333333,
+   "end": 9.908208333333333,
+   "line": "n3",
+   "speaker": "narrator"
+  },
+  {
+   "word": "hesitate,",
+   "start": 9.908208333333333,
+   "end": 10.433208333333333,
+   "line": "n3",
+   "speaker": "narrator"
+  },
+  {
+   "word": "so",
+   "start": 10.508208333333332,
+   "end": 10.683208333333333,
+   "line": "n3",
+   "speaker": "narrator"
+  },
+  {
+   "word": "Morgan",
+   "start": 10.683208333333333,
+   "end": 11.058208333333333,
+   "line": "n3",
+   "speaker": "narrator"
+  },
+  {
+   "word": "hired",
+   "start": 11.058208333333333,
+   "end": 11.345708333333333,
+   "line": "n3",
+   "speaker": "narrator"
+  },
+  {
+   "word": "a",
+   "start": 11.345708333333333,
+   "end": 11.445708333333332,
+   "line": "n3",
+   "speaker": "narrator"
+  },
+  {
+   "word": "white",
+   "start": 11.445708333333332,
+   "end": 11.708208333333333,
+   "line": "n3",
+   "speaker": "narrator"
+  },
+  {
+   "word": "actor",
+   "start": 11.708208333333333,
+   "end": 12.008208333333332,
+   "line": "n3",
+   "speaker": "narrator"
+  },
+  {
+   "word": "to",
+   "start": 12.008208333333332,
+   "end": 12.133208333333332,
+   "line": "n3",
+   "speaker": "narrator"
+  },
+  {
+   "word": "sell",
+   "start": 12.133208333333332,
+   "end": 12.383208333333332,
+   "line": "n3",
+   "speaker": "narrator"
+  },
+  {
+   "word": "it",
+   "start": 12.383208333333332,
+   "end": 12.508208333333332,
+   "line": "n3",
+   "speaker": "narrator"
+  },
+  {
+   "word": "while",
+   "start": 12.508208333333332,
+   "end": 12.670708333333332,
+   "line": "n3",
+   "speaker": "narrator"
+  },
+  {
+   "word": "he",
+   "start": 12.670708333333332,
+   "end": 12.783208333333333,
+   "line": "n3",
+   "speaker": "narrator"
+  },
+  {
+   "word": "ran",
+   "start": 12.783208333333333,
+   "end": 13.058208333333333,
+   "line": "n3",
+   "speaker": "narrator"
+  },
+  {
+   "word": "tests",
+   "start": 13.058208333333333,
+   "end": 13.433208333333333,
+   "line": "n3",
+   "speaker": "narrator"
+  },
+  {
+   "word": "in",
+   "start": 13.433208333333333,
+   "end": 13.520708333333332,
+   "line": "n3",
+   "speaker": "narrator"
+  },
+  {
+   "word": "disguise.",
+   "start": 13.520708333333332,
+   "end": 14.114916666666666,
+   "line": "n3",
+   "speaker": "narrator"
+  },
+  {
+   "word": "Who",
+   "start": 14.266666666666667,
+   "end": 14.347750000000001,
+   "line": "d1",
+   "speaker": "buyer"
+  },
+  {
+   "word": "trusts",
+   "start": 14.347750000000001,
+   "end": 14.722750000000001,
+   "line": "d1",
+   "speaker": "buyer"
+  },
+  {
+   "word": "two",
+   "start": 14.722750000000001,
+   "end": 14.92275,
+   "line": "d1",
+   "speaker": "buyer"
+  },
+  {
+   "word": "hanging",
+   "start": 14.92275,
+   "end": 15.24775,
+   "line": "d1",
+   "speaker": "buyer"
+  },
+  {
+   "word": "tubes?",
+   "start": 15.24775,
+   "end": 15.739208333333334,
+   "line": "d1",
+   "speaker": "buyer"
+  },
+  {
+   "word": "Watch",
+   "start": 15.866666666666667,
+   "end": 16.05216666666667,
+   "line": "d2",
+   "speaker": "morgan"
+  },
+  {
+   "word": "me",
+   "start": 16.05216666666667,
+   "end": 16.164666666666665,
+   "line": "d2",
+   "speaker": "morgan"
+  },
+  {
+   "word": "inside",
+   "start": 16.164666666666665,
+   "end": 16.589666666666666,
+   "line": "d2",
+   "speaker": "morgan"
+  },
+  {
+   "word": "thick",
+   "start": 16.589666666666666,
+   "end": 16.814666666666668,
+   "line": "d2",
+   "speaker": "morgan"
+  },
+  {
+   "word": "smoke.",
+   "start": 16.814666666666668,
+   "end": 17.2085,
+   "line": "d2",
+   "speaker": "morgan"
+  },
+  {
+   "word": "Inside",
+   "start": 17.333333333333332,
+   "end": 17.662125,
+   "line": "n4",
+   "speaker": "narrator"
+  },
+  {
+   "word": "a",
+   "start": 17.662125,
+   "end": 17.724625,
+   "line": "n4",
+   "speaker": "narrator"
+  },
+  {
+   "word": "smoke-filled",
+   "start": 17.724625,
+   "end": 18.224625,
+   "line": "n4",
+   "speaker": "narrator"
+  },
+  {
+   "word": "tent,",
+   "start": 18.224625,
+   "end": 18.524625,
+   "line": "n4",
+   "speaker": "narrator"
+  },
+  {
+   "word": "Morgan",
+   "start": 18.599625,
+   "end": 18.974625,
+   "line": "n4",
+   "speaker": "narrator"
+  },
+  {
+   "word": "stayed",
+   "start": 18.974625,
+   "end": 19.249624999999998,
+   "line": "n4",
+   "speaker": "narrator"
+  },
+  {
+   "word": "twenty",
+   "start": 19.249624999999998,
+   "end": 19.487125,
+   "line": "n4",
+   "speaker": "narrator"
+  },
+  {
+   "word": "minutes",
+   "start": 19.487125,
+   "end": 19.749624999999998,
+   "line": "n4",
+   "speaker": "narrator"
+  },
+  {
+   "word": "unharmed,",
+   "start": 19.749624999999998,
+   "end": 20.324624999999997,
+   "line": "n4",
+   "speaker": "narrator"
+  },
+  {
+   "word": "selling",
+   "start": 20.399625,
+   "end": 20.712125,
+   "line": "n4",
+   "speaker": "narrator"
+  },
+  {
+   "word": "it",
+   "start": 20.712125,
+   "end": 20.799625,
+   "line": "n4",
+   "speaker": "narrator"
+  },
+  {
+   "word": "around",
+   "start": 20.799625,
+   "end": 21.087125,
+   "line": "n4",
+   "speaker": "narrator"
+  },
+  {
+   "word": "the",
+   "start": 21.087125,
+   "end": 21.174625,
+   "line": "n4",
+   "speaker": "narrator"
+  },
+  {
+   "word": "country.",
+   "start": 21.174625,
+   "end": 21.652041666666666,
+   "line": "n4",
+   "speaker": "narrator"
+  },
+  {
+   "word": "Then,",
+   "start": 21.8,
+   "end": 21.933583333333335,
+   "line": "n5",
+   "speaker": "narrator"
+  },
+  {
+   "word": "on",
+   "start": 21.971083333333333,
+   "end": 22.108583333333335,
+   "line": "n5",
+   "speaker": "narrator"
+  },
+  {
+   "word": "July",
+   "start": 22.108583333333335,
+   "end": 22.383583333333334,
+   "line": "n5",
+   "speaker": "narrator"
+  },
+  {
+   "word": "twenty-fourth,",
+   "start": 22.383583333333334,
+   "end": 22.933583333333335,
+   "line": "n5",
+   "speaker": "narrator"
+  },
+  {
+   "word": "nineteen",
+   "start": 22.971083333333333,
+   "end": 23.383583333333334,
+   "line": "n5",
+   "speaker": "narrator"
+  },
+  {
+   "word": "sixteen,",
+   "start": 23.383583333333334,
+   "end": 23.933583333333335,
+   "line": "n5",
+   "speaker": "narrator"
+  },
+  {
+   "word": "workers",
+   "start": 24.008583333333334,
+   "end": 24.346083333333333,
+   "line": "n5",
+   "speaker": "narrator"
+  },
+  {
+   "word": "under",
+   "start": 24.346083333333333,
+   "end": 24.521083333333333,
+   "line": "n5",
+   "speaker": "narrator"
+  },
+  {
+   "word": "Lake",
+   "start": 24.521083333333333,
+   "end": 24.733583333333335,
+   "line": "n5",
+   "speaker": "narrator"
+  },
+  {
+   "word": "Erie",
+   "start": 24.733583333333335,
+   "end": 25.008583333333334,
+   "line": "n5",
+   "speaker": "narrator"
+  },
+  {
+   "word": "struck",
+   "start": 25.008583333333334,
+   "end": 25.333583333333333,
+   "line": "n5",
+   "speaker": "narrator"
+  },
+  {
+   "word": "natural",
+   "start": 25.333583333333333,
+   "end": 25.683583333333335,
+   "line": "n5",
+   "speaker": "narrator"
+  },
+  {
+   "word": "gas.",
+   "start": 25.683583333333335,
+   "end": 26.143833333333333,
+   "line": "n5",
+   "speaker": "narrator"
+  },
+  {
+   "word": "A",
+   "start": 26.266666666666666,
+   "end": 26.313583333333334,
+   "line": "n6",
+   "speaker": "narrator"
+  },
+  {
+   "word": "spark",
+   "start": 26.313583333333334,
+   "end": 26.638583333333333,
+   "line": "n6",
+   "speaker": "narrator"
+  },
+  {
+   "word": "triggered",
+   "start": 26.638583333333333,
+   "end": 27.001083333333334,
+   "line": "n6",
+   "speaker": "narrator"
+  },
+  {
+   "word": "an",
+   "start": 27.001083333333334,
+   "end": 27.088583333333332,
+   "line": "n6",
+   "speaker": "narrator"
+  },
+  {
+   "word": "explosion,",
+   "start": 27.088583333333332,
+   "end": 27.713583333333332,
+   "line": "n6",
+   "speaker": "narrator"
+  },
+  {
+   "word": "trapping",
+   "start": 27.78858333333333,
+   "end": 28.16358333333333,
+   "line": "n6",
+   "speaker": "narrator"
+  },
+  {
+   "word": "men",
+   "start": 28.16358333333333,
+   "end": 28.438583333333334,
+   "line": "n6",
+   "speaker": "narrator"
+  },
+  {
+   "word": "and",
+   "start": 28.438583333333334,
+   "end": 28.563583333333334,
+   "line": "n6",
+   "speaker": "narrator"
+  },
+  {
+   "word": "killing",
+   "start": 28.563583333333334,
+   "end": 28.888583333333333,
+   "line": "n6",
+   "speaker": "narrator"
+  },
+  {
+   "word": "earlier",
+   "start": 28.888583333333333,
+   "end": 29.23858333333333,
+   "line": "n6",
+   "speaker": "narrator"
+  },
+  {
+   "word": "rescuers",
+   "start": 29.23858333333333,
+   "end": 29.763583333333333,
+   "line": "n6",
+   "speaker": "narrator"
+  },
+  {
+   "word": "overcome",
+   "start": 29.763583333333333,
+   "end": 30.213583333333332,
+   "line": "n6",
+   "speaker": "narrator"
+  },
+  {
+   "word": "by",
+   "start": 30.213583333333332,
+   "end": 30.36358333333333,
+   "line": "n6",
+   "speaker": "narrator"
+  },
+  {
+   "word": "gas.",
+   "start": 30.36358333333333,
+   "end": 30.845291666666665,
+   "line": "n6",
+   "speaker": "narrator"
+  },
+  {
+   "word": "That",
+   "start": 30.966666666666665,
+   "end": 31.05620833333333,
+   "line": "n7",
+   "speaker": "narrator"
+  },
+  {
+   "word": "night,",
+   "start": 31.05620833333333,
+   "end": 31.218708333333332,
+   "line": "n7",
+   "speaker": "narrator"
+  },
+  {
+   "word": "Cleveland",
+   "start": 31.268708333333333,
+   "end": 31.693708333333333,
+   "line": "n7",
+   "speaker": "narrator"
+  },
+  {
+   "word": "police",
+   "start": 31.693708333333333,
+   "end": 32.043708333333335,
+   "line": "n7",
+   "speaker": "narrator"
+  },
+  {
+   "word": "woke",
+   "start": 32.043708333333335,
+   "end": 32.26870833333333,
+   "line": "n7",
+   "speaker": "narrator"
+  },
+  {
+   "word": "Morgan,",
+   "start": 32.26870833333333,
+   "end": 32.668708333333335,
+   "line": "n7",
+   "speaker": "narrator"
+  },
+  {
+   "word": "who",
+   "start": 32.731208333333335,
+   "end": 32.84370833333333,
+   "line": "n7",
+   "speaker": "narrator"
+  },
+  {
+   "word": "brought",
+   "start": 32.84370833333333,
+   "end": 33.03120833333333,
+   "line": "n7",
+   "speaker": "narrator"
+  },
+  {
+   "word": "his",
+   "start": 33.03120833333333,
+   "end": 33.168708333333335,
+   "line": "n7",
+   "speaker": "narrator"
+  },
+  {
+   "word": "brother",
+   "start": 33.168708333333335,
+   "end": 33.44370833333333,
+   "line": "n7",
+   "speaker": "narrator"
+  },
+  {
+   "word": "Frank",
+   "start": 33.44370833333333,
+   "end": 33.76870833333333,
+   "line": "n7",
+   "speaker": "narrator"
+  },
+  {
+   "word": "and",
+   "start": 33.76870833333333,
+   "end": 33.89370833333333,
+   "line": "n7",
+   "speaker": "narrator"
+  },
+  {
+   "word": "four",
+   "start": 33.89370833333333,
+   "end": 34.11870833333333,
+   "line": "n7",
+   "speaker": "narrator"
+  },
+  {
+   "word": "hoods.",
+   "start": 34.11870833333333,
+   "end": 34.562416666666664,
+   "line": "n7",
+   "speaker": "narrator"
+  },
+  {
+   "word": "Rescuers",
+   "start": 34.7,
+   "end": 35.18691666666667,
+   "line": "n8",
+   "speaker": "narrator"
+  },
+  {
+   "word": "doubted",
+   "start": 35.18691666666667,
+   "end": 35.44941666666667,
+   "line": "n8",
+   "speaker": "narrator"
+  },
+  {
+   "word": "the",
+   "start": 35.44941666666667,
+   "end": 35.53691666666667,
+   "line": "n8",
+   "speaker": "narrator"
+  },
+  {
+   "word": "hoods,",
+   "start": 35.53691666666667,
+   "end": 35.83691666666667,
+   "line": "n8",
+   "speaker": "narrator"
+  },
+  {
+   "word": "so",
+   "start": 35.88691666666667,
+   "end": 36.06191666666667,
+   "line": "n8",
+   "speaker": "narrator"
+  },
+  {
+   "word": "Morgan,",
+   "start": 36.06191666666667,
+   "end": 36.43691666666667,
+   "line": "n8",
+   "speaker": "narrator"
+  },
+  {
+   "word": "Frank,",
+   "start": 36.48691666666667,
+   "end": 36.76191666666667,
+   "line": "n8",
+   "speaker": "narrator"
+  },
+  {
+   "word": "and",
+   "start": 36.79941666666667,
+   "end": 36.91191666666667,
+   "line": "n8",
+   "speaker": "narrator"
+  },
+  {
+   "word": "two",
+   "start": 36.91191666666667,
+   "end": 37.11191666666667,
+   "line": "n8",
+   "speaker": "narrator"
+  },
+  {
+   "word": "volunteers",
+   "start": 37.11191666666667,
+   "end": 37.66191666666667,
+   "line": "n8",
+   "speaker": "narrator"
+  },
+  {
+   "word": "put",
+   "start": 37.66191666666667,
+   "end": 37.79941666666667,
+   "line": "n8",
+   "speaker": "narrator"
+  },
+  {
+   "word": "them",
+   "start": 37.79941666666667,
+   "end": 37.93691666666667,
+   "line": "n8",
+   "speaker": "narrator"
+  },
+  {
+   "word": "on.",
+   "start": 37.93691666666667,
+   "end": 38.219208333333334,
+   "line": "n8",
+   "speaker": "narrator"
+  },
+  {
+   "word": "Stay",
+   "start": 38.36666666666667,
+   "end": 38.563875,
+   "line": "d3",
+   "speaker": "morgan"
+  },
+  {
+   "word": "close,",
+   "start": 38.563875,
+   "end": 38.863875,
+   "line": "d3",
+   "speaker": "morgan"
+  },
+  {
+   "word": "and",
+   "start": 38.901375,
+   "end": 39.013875,
+   "line": "d3",
+   "speaker": "morgan"
+  },
+  {
+   "word": "stay",
+   "start": 39.013875,
+   "end": 39.288875,
+   "line": "d3",
+   "speaker": "morgan"
+  },
+  {
+   "word": "low.",
+   "start": 39.288875,
+   "end": 39.69241666666667,
+   "line": "d3",
+   "speaker": "morgan"
+  },
+  {
+   "word": "Morgan",
+   "start": 39.833333333333336,
+   "end": 40.13,
+   "line": "n9",
+   "speaker": "narrator"
+  },
+  {
+   "word": "carried",
+   "start": 40.13,
+   "end": 40.455000000000005,
+   "line": "n9",
+   "speaker": "narrator"
+  },
+  {
+   "word": "one",
+   "start": 40.455000000000005,
+   "end": 40.68,
+   "line": "n9",
+   "speaker": "narrator"
+  },
+  {
+   "word": "survivor",
+   "start": 40.68,
+   "end": 41.13,
+   "line": "n9",
+   "speaker": "narrator"
+  },
+  {
+   "word": "out,",
+   "start": 41.13,
+   "end": 41.355000000000004,
+   "line": "n9",
+   "speaker": "narrator"
+  },
+  {
+   "word": "and",
+   "start": 41.392500000000005,
+   "end": 41.505,
+   "line": "n9",
+   "speaker": "narrator"
+  },
+  {
+   "word": "Frank",
+   "start": 41.505,
+   "end": 41.78,
+   "line": "n9",
+   "speaker": "narrator"
+  },
+  {
+   "word": "followed",
+   "start": 41.78,
+   "end": 42.0675,
+   "line": "n9",
+   "speaker": "narrator"
+  },
+  {
+   "word": "with",
+   "start": 42.0675,
+   "end": 42.167500000000004,
+   "line": "n9",
+   "speaker": "narrator"
+  },
+  {
+   "word": "another.",
+   "start": 42.167500000000004,
+   "end": 42.59704166666667,
+   "line": "n9",
+   "speaker": "narrator"
+  },
+  {
+   "word": "How",
+   "start": 42.733333333333334,
+   "end": 42.824958333333335,
+   "line": "d4",
+   "speaker": "bystander"
+  },
+  {
+   "word": "did",
+   "start": 42.824958333333335,
+   "end": 42.949958333333335,
+   "line": "d4",
+   "speaker": "bystander"
+  },
+  {
+   "word": "they",
+   "start": 42.949958333333335,
+   "end": 43.08745833333334,
+   "line": "d4",
+   "speaker": "bystander"
+  },
+  {
+   "word": "breathe",
+   "start": 43.08745833333334,
+   "end": 43.387458333333335,
+   "line": "d4",
+   "speaker": "bystander"
+  },
+  {
+   "word": "down",
+   "start": 43.387458333333335,
+   "end": 43.59995833333333,
+   "line": "d4",
+   "speaker": "bystander"
+  },
+  {
+   "word": "there?",
+   "start": 43.59995833333333,
+   "end": 43.845083333333335,
+   "line": "d4",
+   "speaker": "bystander"
+  },
+  {
+   "word": "Smoke",
+   "start": 43.96666666666667,
+   "end": 44.13345833333334,
+   "line": "n10",
+   "speaker": "narrator"
+  },
+  {
+   "word": "and",
+   "start": 44.13345833333334,
+   "end": 44.245958333333334,
+   "line": "n10",
+   "speaker": "narrator"
+  },
+  {
+   "word": "gas",
+   "start": 44.245958333333334,
+   "end": 44.52095833333333,
+   "line": "n10",
+   "speaker": "narrator"
+  },
+  {
+   "word": "rise,",
+   "start": 44.52095833333333,
+   "end": 44.82095833333334,
+   "line": "n10",
+   "speaker": "narrator"
+  },
+  {
+   "word": "leaving",
+   "start": 44.870958333333334,
+   "end": 45.17095833333334,
+   "line": "n10",
+   "speaker": "narrator"
+  },
+  {
+   "word": "cleaner",
+   "start": 45.17095833333334,
+   "end": 45.52095833333333,
+   "line": "n10",
+   "speaker": "narrator"
+  },
+  {
+   "word": "air",
+   "start": 45.52095833333333,
+   "end": 45.70845833333333,
+   "line": "n10",
+   "speaker": "narrator"
+  },
+  {
+   "word": "near",
+   "start": 45.70845833333333,
+   "end": 45.83345833333333,
+   "line": "n10",
+   "speaker": "narrator"
+  },
+  {
+   "word": "the",
+   "start": 45.83345833333333,
+   "end": 45.92095833333334,
+   "line": "n10",
+   "speaker": "narrator"
+  },
+  {
+   "word": "floor.",
+   "start": 45.92095833333334,
+   "end": 46.29470833333333,
+   "line": "n10",
+   "speaker": "narrator"
+  },
+  {
+   "word": "A",
+   "start": 46.43333333333333,
+   "end": 46.487624999999994,
+   "line": "n11",
+   "speaker": "narrator"
+  },
+  {
+   "word": "rear",
+   "start": 46.487624999999994,
+   "end": 46.725125,
+   "line": "n11",
+   "speaker": "narrator"
+  },
+  {
+   "word": "flap",
+   "start": 46.725125,
+   "end": 47.000125,
+   "line": "n11",
+   "speaker": "narrator"
+  },
+  {
+   "word": "on",
+   "start": 47.000125,
+   "end": 47.100125,
+   "line": "n11",
+   "speaker": "narrator"
+  },
+  {
+   "word": "his",
+   "start": 47.100125,
+   "end": 47.262625,
+   "line": "n11",
+   "speaker": "narrator"
+  },
+  {
+   "word": "canvas",
+   "start": 47.262625,
+   "end": 47.662625,
+   "line": "n11",
+   "speaker": "narrator"
+  },
+  {
+   "word": "hood",
+   "start": 47.662625,
+   "end": 47.887625,
+   "line": "n11",
+   "speaker": "narrator"
+  },
+  {
+   "word": "tucked",
+   "start": 47.887625,
+   "end": 48.150124999999996,
+   "line": "n11",
+   "speaker": "narrator"
+  },
+  {
+   "word": "under",
+   "start": 48.150124999999996,
+   "end": 48.325125,
+   "line": "n11",
+   "speaker": "narrator"
+  },
+  {
+   "word": "his",
+   "start": 48.325125,
+   "end": 48.487624999999994,
+   "line": "n11",
+   "speaker": "narrator"
+  },
+  {
+   "word": "coat,",
+   "start": 48.487624999999994,
+   "end": 48.812625,
+   "line": "n11",
+   "speaker": "narrator"
+  },
+  {
+   "word": "while",
+   "start": 48.875125,
+   "end": 49.087624999999996,
+   "line": "n11",
+   "speaker": "narrator"
+  },
+  {
+   "word": "twin",
+   "start": 49.087624999999996,
+   "end": 49.425124999999994,
+   "line": "n11",
+   "speaker": "narrator"
+  },
+  {
+   "word": "side",
+   "start": 49.425124999999994,
+   "end": 49.712624999999996,
+   "line": "n11",
+   "speaker": "narrator"
+  },
+  {
+   "word": "tubes",
+   "start": 49.712624999999996,
+   "end": 50.075125,
+   "line": "n11",
+   "speaker": "narrator"
+  },
+  {
+   "word": "joined",
+   "start": 50.075125,
+   "end": 50.350125,
+   "line": "n11",
+   "speaker": "narrator"
+  },
+  {
+   "word": "behind",
+   "start": 50.350125,
+   "end": 50.650124999999996,
+   "line": "n11",
+   "speaker": "narrator"
+  },
+  {
+   "word": "his",
+   "start": 50.650124999999996,
+   "end": 50.812625,
+   "line": "n11",
+   "speaker": "narrator"
+  },
+  {
+   "word": "waist",
+   "start": 50.812625,
+   "end": 51.150124999999996,
+   "line": "n11",
+   "speaker": "narrator"
+  },
+  {
+   "word": "into",
+   "start": 51.150124999999996,
+   "end": 51.387625,
+   "line": "n11",
+   "speaker": "narrator"
+  },
+  {
+   "word": "one",
+   "start": 51.387625,
+   "end": 51.612624999999994,
+   "line": "n11",
+   "speaker": "narrator"
+  },
+  {
+   "word": "tube",
+   "start": 51.612624999999994,
+   "end": 51.912625,
+   "line": "n11",
+   "speaker": "narrator"
+  },
+  {
+   "word": "hanging",
+   "start": 51.912625,
+   "end": 52.262625,
+   "line": "n11",
+   "speaker": "narrator"
+  },
+  {
+   "word": "toward",
+   "start": 52.262625,
+   "end": 52.525124999999996,
+   "line": "n11",
+   "speaker": "narrator"
+  },
+  {
+   "word": "the",
+   "start": 52.525124999999996,
+   "end": 52.612624999999994,
+   "line": "n11",
+   "speaker": "narrator"
+  },
+  {
+   "word": "floor.",
+   "start": 52.612624999999994,
+   "end": 52.986374999999995,
+   "line": "n11",
+   "speaker": "narrator"
+  },
+  {
+   "word": "A",
+   "start": 53.13333333333333,
+   "end": 53.151375,
+   "line": "n12",
+   "speaker": "narrator"
+  },
+  {
+   "word": "wet",
+   "start": 53.151375,
+   "end": 53.351375,
+   "line": "n12",
+   "speaker": "narrator"
+  },
+  {
+   "word": "sponge",
+   "start": 53.351375,
+   "end": 53.638875,
+   "line": "n12",
+   "speaker": "narrator"
+  },
+  {
+   "word": "at",
+   "start": 53.638875,
+   "end": 53.713875,
+   "line": "n12",
+   "speaker": "narrator"
+  },
+  {
+   "word": "that",
+   "start": 53.713875,
+   "end": 53.876375,
+   "line": "n12",
+   "speaker": "narrator"
+  },
+  {
+   "word": "opening",
+   "start": 53.876375,
+   "end": 54.251374999999996,
+   "line": "n12",
+   "speaker": "narrator"
+  },
+  {
+   "word": "cooled",
+   "start": 54.251374999999996,
+   "end": 54.576375,
+   "line": "n12",
+   "speaker": "narrator"
+  },
+  {
+   "word": "incoming",
+   "start": 54.576375,
+   "end": 55.026375,
+   "line": "n12",
+   "speaker": "narrator"
+  },
+  {
+   "word": "air",
+   "start": 55.026375,
+   "end": 55.301375,
+   "line": "n12",
+   "speaker": "narrator"
+  },
+  {
+   "word": "and",
+   "start": 55.301375,
+   "end": 55.426375,
+   "line": "n12",
+   "speaker": "narrator"
+  },
+  {
+   "word": "trapped",
+   "start": 55.426375,
+   "end": 55.726375,
+   "line": "n12",
+   "speaker": "narrator"
+  },
+  {
+   "word": "smoke",
+   "start": 55.726375,
+   "end": 56.013875,
+   "line": "n12",
+   "speaker": "narrator"
+  },
+  {
+   "word": "and",
+   "start": 56.013875,
+   "end": 56.126374999999996,
+   "line": "n12",
+   "speaker": "narrator"
+  },
+  {
+   "word": "dust.",
+   "start": 56.126374999999996,
+   "end": 56.53966666666667,
+   "line": "n12",
+   "speaker": "narrator"
+  },
+  {
+   "word": "Exhaling",
+   "start": 56.666666666666664,
+   "end": 57.06420833333333,
+   "line": "n13",
+   "speaker": "narrator"
+  },
+  {
+   "word": "lifted",
+   "start": 57.06420833333333,
+   "end": 57.351708333333335,
+   "line": "n13",
+   "speaker": "narrator"
+  },
+  {
+   "word": "a",
+   "start": 57.351708333333335,
+   "end": 57.414208333333335,
+   "line": "n13",
+   "speaker": "narrator"
+  },
+  {
+   "word": "top",
+   "start": 57.414208333333335,
+   "end": 57.664208333333335,
+   "line": "n13",
+   "speaker": "narrator"
+  },
+  {
+   "word": "ball",
+   "start": 57.664208333333335,
+   "end": 57.88920833333333,
+   "line": "n13",
+   "speaker": "narrator"
+  },
+  {
+   "word": "valve,",
+   "start": 57.88920833333333,
+   "end": 58.26420833333333,
+   "line": "n13",
+   "speaker": "narrator"
+  },
+  {
+   "word": "venting",
+   "start": 58.33920833333333,
+   "end": 58.66420833333333,
+   "line": "n13",
+   "speaker": "narrator"
+  },
+  {
+   "word": "stale",
+   "start": 58.66420833333333,
+   "end": 58.98920833333333,
+   "line": "n13",
+   "speaker": "narrator"
+  },
+  {
+   "word": "air",
+   "start": 58.98920833333333,
+   "end": 59.23920833333333,
+   "line": "n13",
+   "speaker": "narrator"
+  },
+  {
+   "word": "and",
+   "start": 59.23920833333333,
+   "end": 59.35170833333333,
+   "line": "n13",
+   "speaker": "narrator"
+  },
+  {
+   "word": "drawing",
+   "start": 59.35170833333333,
+   "end": 59.61420833333333,
+   "line": "n13",
+   "speaker": "narrator"
+  },
+  {
+   "word": "fresh",
+   "start": 59.61420833333333,
+   "end": 59.88920833333333,
+   "line": "n13",
+   "speaker": "narrator"
+  },
+  {
+   "word": "air",
+   "start": 59.88920833333333,
+   "end": 60.07670833333333,
+   "line": "n13",
+   "speaker": "narrator"
+  },
+  {
+   "word": "up.",
+   "start": 60.07670833333333,
+   "end": 60.364625,
+   "line": "n13",
+   "speaker": "narrator"
+  },
+  {
+   "word": "That",
+   "start": 60.5,
+   "end": 60.60066666666667,
+   "line": "n14",
+   "speaker": "narrator"
+  },
+  {
+   "word": "airflow",
+   "start": 60.60066666666667,
+   "end": 61.025666666666666,
+   "line": "n14",
+   "speaker": "narrator"
+  },
+  {
+   "word": "let",
+   "start": 61.025666666666666,
+   "end": 61.22566666666667,
+   "line": "n14",
+   "speaker": "narrator"
+  },
+  {
+   "word": "Morgan",
+   "start": 61.22566666666667,
+   "end": 61.57566666666666,
+   "line": "n14",
+   "speaker": "narrator"
+  },
+  {
+   "word": "make",
+   "start": 61.57566666666666,
+   "end": 61.800666666666665,
+   "line": "n14",
+   "speaker": "narrator"
+  },
+  {
+   "word": "four",
+   "start": 61.800666666666665,
+   "end": 62.025666666666666,
+   "line": "n14",
+   "speaker": "narrator"
+  },
+  {
+   "word": "trips",
+   "start": 62.025666666666666,
+   "end": 62.35066666666667,
+   "line": "n14",
+   "speaker": "narrator"
+  },
+  {
+   "word": "inside,",
+   "start": 62.35066666666667,
+   "end": 62.900666666666666,
+   "line": "n14",
+   "speaker": "narrator"
+  },
+  {
+   "word": "helping",
+   "start": 62.97566666666667,
+   "end": 63.32566666666666,
+   "line": "n14",
+   "speaker": "narrator"
+  },
+  {
+   "word": "rescue",
+   "start": 63.32566666666666,
+   "end": 63.70066666666666,
+   "line": "n14",
+   "speaker": "narrator"
+  },
+  {
+   "word": "survivors",
+   "start": 63.70066666666666,
+   "end": 64.30066666666667,
+   "line": "n14",
+   "speaker": "narrator"
+  },
+  {
+   "word": "and",
+   "start": 64.30066666666667,
+   "end": 64.41316666666667,
+   "line": "n14",
+   "speaker": "narrator"
+  },
+  {
+   "word": "recover",
+   "start": 64.41316666666667,
+   "end": 64.83816666666667,
+   "line": "n14",
+   "speaker": "narrator"
+  },
+  {
+   "word": "fallen",
+   "start": 64.83816666666667,
+   "end": 65.17566666666667,
+   "line": "n14",
+   "speaker": "narrator"
+  },
+  {
+   "word": "rescuers.",
+   "start": 65.17566666666667,
+   "end": 65.81191666666666,
+   "line": "n14",
+   "speaker": "narrator"
+  },
+  {
+   "word": "Inside",
+   "start": 65.93333333333334,
+   "end": 66.20954166666667,
+   "line": "n15",
+   "speaker": "narrator"
+  },
+  {
+   "word": "that",
+   "start": 66.20954166666667,
+   "end": 66.37204166666668,
+   "line": "n15",
+   "speaker": "narrator"
+  },
+  {
+   "word": "tunnel,",
+   "start": 66.37204166666668,
+   "end": 66.72204166666667,
+   "line": "n15",
+   "speaker": "narrator"
+  },
+  {
+   "word": "the",
+   "start": 66.75954166666666,
+   "end": 66.84704166666667,
+   "line": "n15",
+   "speaker": "narrator"
+  },
+  {
+   "word": "two-tubed",
+   "start": 66.84704166666667,
+   "end": 67.32204166666666,
+   "line": "n15",
+   "speaker": "narrator"
+  },
+  {
+   "word": "canvas",
+   "start": 67.32204166666666,
+   "end": 67.69704166666666,
+   "line": "n15",
+   "speaker": "narrator"
+  },
+  {
+   "word": "safety",
+   "start": 67.69704166666666,
+   "end": 68.04704166666667,
+   "line": "n15",
+   "speaker": "narrator"
+  },
+  {
+   "word": "hood",
+   "start": 68.04704166666667,
+   "end": 68.27204166666667,
+   "line": "n15",
+   "speaker": "narrator"
+  },
+  {
+   "word": "rescuers",
+   "start": 68.27204166666667,
+   "end": 68.77204166666667,
+   "line": "n15",
+   "speaker": "narrator"
+  },
+  {
+   "word": "doubted",
+   "start": 68.77204166666667,
+   "end": 69.12204166666668,
+   "line": "n15",
+   "speaker": "narrator"
+  },
+  {
+   "word": "saved",
+   "start": 69.12204166666668,
+   "end": 69.42204166666667,
+   "line": "n15",
+   "speaker": "narrator"
+  },
+  {
+   "word": "lives.",
+   "start": 69.42204166666667,
+   "end": 69.86141666666667,
+   "line": "n15",
+   "speaker": "narrator"
+  }
+ ]
+}

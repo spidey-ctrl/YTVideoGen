@@ -1,0 +1,37 @@
+{
+  "music_level": 0.13,
+  "music_sections": [
+    {"from_shot": "s01", "to_shot": "s02", "root_hz": 73.42, "bpm": 116, "brightness": 0.30},
+    {"from_shot": "s03", "to_shot": "s09", "root_hz": 98.00, "bpm": 124, "brightness": 0.50},
+    {"from_shot": "s10", "to_shot": "s11", "root_hz": 110.00, "bpm": 136, "brightness": 0.55},
+    {"from_shot": "s12", "to_shot": "s13", "root_hz": 65.41, "bpm": 108, "brightness": 0.25},
+    {"from_shot": "s14", "to_shot": "s15", "root_hz": 55.00, "bpm": 92, "brightness": 0.22},
+    {"from_shot": "s16", "to_shot": "s21", "root_hz": 82.41, "bpm": 144, "brightness": 0.60},
+    {"from_shot": "s22", "to_shot": "s29", "root_hz": 98.00, "bpm": 122, "brightness": 0.58},
+    {"from_shot": "s30", "to_shot": "s34", "root_hz": 110.00, "bpm": 132, "brightness": 0.72}
+  ],
+  "cues": [
+    {"shot": "s01", "offset": 0.05, "kind": "hood_whoosh", "duration": 0.45, "gain": 0.55},
+    {"shot": "s02", "offset": 0.15, "kind": "gas_hiss", "duration": 1.85, "gain": 0.48},
+    {"shot": "s03", "offset": 0.10, "kind": "paper_slide", "duration": 0.35, "gain": 0.50},
+    {"shot": "s04", "offset": 0.08, "kind": "paper_slide", "duration": 0.35, "gain": 0.52},
+    {"shot": "s05", "offset": 0.12, "kind": "doubt_pluck", "duration": 0.60, "gain": 0.42},
+    {"shot": "s08", "offset": 0.05, "kind": "doubt_pluck", "duration": 0.55, "gain": 0.45},
+    {"shot": "s10", "offset": 0.05, "kind": "clock_tick", "duration": 1.80, "gain": 0.48},
+    {"shot": "s10", "offset": 0.10, "kind": "gas_hiss", "duration": 1.65, "gain": 0.35},
+    {"shot": "s12", "offset": 0.10, "kind": "water_sub", "duration": 1.95, "gain": 0.52},
+    {"shot": "s13", "offset": 0.05, "kind": "gas_hiss", "duration": 1.50, "gain": 0.45},
+    {"shot": "s13", "offset": 0.40, "kind": "pickaxe_clink", "duration": 1.80, "gain": 0.65},
+    {"shot": "s14", "offset": 0.00, "kind": "explosion_boom", "duration": 2.45, "gain": 0.92},
+    {"shot": "s16", "offset": 0.08, "kind": "door_knock", "duration": 0.80, "gain": 0.62},
+    {"shot": "s18", "offset": 0.25, "kind": "hood_whoosh", "duration": 0.50, "gain": 0.55},
+    {"shot": "s20", "offset": 0.10, "kind": "hero_swell", "duration": 1.40, "gain": 0.45},
+    {"shot": "s22", "offset": 0.10, "kind": "gas_hiss", "duration": 1.90, "gain": 0.40},
+    {"shot": "s26", "offset": 0.15, "kind": "valve_vent", "duration": 1.25, "gain": 0.42},
+    {"shot": "s28", "offset": 0.15, "kind": "valve_vent", "duration": 1.30, "gain": 0.58},
+    {"shot": "s29", "offset": 0.10, "kind": "valve_vent", "duration": 1.55, "gain": 0.56},
+    {"shot": "s30", "offset": 0.10, "kind": "hero_swell", "duration": 1.60, "gain": 0.52},
+    {"shot": "s33", "offset": 0.15, "kind": "hero_swell", "duration": 1.90, "gain": 0.60},
+    {"shot": "s34", "offset": 0.05, "kind": "hero_swell", "duration": 1.45, "gain": 0.65}
+  ]
+}

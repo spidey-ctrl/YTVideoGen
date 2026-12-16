@@ -10,14 +10,20 @@ FONT_SIZE = 112
 OUTLINE = 9
 CENTRE_Y = 0.70
 BAND = (CENTRE_Y - 0.04, CENTRE_Y + 0.04)  # the share of the frame height the text covers
-MAX_WORDS = 3
+MAX_WORDS = 2
 FIT = 0.96  # the widest a caption may be, as a share of the frame width
+KEYWORDS = {
+    "gas", "deadly", "safety", "hood", "morgan", "hesitate", "disguise", "smoke",
+    "twenty", "minutes", "explosion", "spark", "trapping", "killing", "rescuers",
+    "four", "low", "survivor", "breathe", "cleaner", "air", "sponge", "trapped",
+    "valve", "venting", "stale", "fresh", "rescue", "saved", "lives",
+}
 
 
 def fits(text: str) -> bool:
     """Whether the text, with its outline, stays inside the frame at the caption size."""
     font = ImageFont.truetype(str(FONT_FILE), FONT_SIZE)
-    return font.getlength(text) + 2 * OUTLINE <= WIDTH * FIT
+    return font.getlength(text) * 1.12 + 2 * OUTLINE <= WIDTH * FIT
 
 
 def group(words: list) -> list:
@@ -60,12 +66,20 @@ def _stamp(seconds: float) -> str:
     return f"0:{minutes:02d}:{centiseconds / 100:05.2f}"
 
 
+def _style_word(word: str) -> str:
+    safe = word.replace("{", "(").replace("}", ")")
+    bare = safe.strip(".,!?;:\"'()[]-—–…“”‘’").lower()
+    if bare in KEYWORDS:
+        return f"{{\\c&H0048DEFF&\\fscx112\\fscy112}}{safe}{{\\c&H00FFFFFF&\\fscx100\\fscy100}}"
+    return safe
+
+
 def ass(captions: list) -> str:
     """The captions as an ASS subtitle file."""
     position = f"{{\\pos({WIDTH // 2},{round(HEIGHT * CENTRE_Y)})}}"
     events = "".join(
         f"Dialogue: 0,{_stamp(start)},{_stamp(end)},Caption,,0,0,0,,"
-        f"{position}{text.replace('{', '(').replace('}', ')')}\n"
+        f"{position}{' '.join(_style_word(w) for w in text.split())}\n"
         for start, end, text in captions)
     return f"""[Script Info]
 ScriptType: v4.00+

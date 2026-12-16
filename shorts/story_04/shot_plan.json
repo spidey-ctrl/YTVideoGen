@@ -1,0 +1,1090 @@
+{
+ "shots": [
+  {
+   "id": "s01",
+   "from": [
+    "n1",
+    0
+   ],
+   "start": 0.0,
+   "end": 2.48,
+   "words": "He pulled a two-tubed canvas safety hood over his head",
+   "set": "tunnel_lake_erie",
+   "on_screen": "Morgan stands at the lantern-lit tunnel threshold facing front three-quarter, holding the two-tubed canvas safety hood above his head with twin side tubes hanging down to his hips and uniting behind his back into one single lower tube. Swirling gas haze looms in the tunnel arch behind him.",
+   "action": "On 'pulled' Morgan lowers the canvas safety hood cleanly over his head and seals the rear flap into his coat collar; his eyes appear steadily through the transparent mica viewport on 'head', while the twin side tubes settle onto his hips.",
+   "framing": "Medium close-up, front three-quarter. Hood fills the center width at 30-55% height, eyes inside viewport in the upper third above the 62-75% caption zone, twin tubes visible around his waist.",
+   "camera": "Fast push in from medium shot toward the mica viewport and hood crown.",
+   "assets": [
+    "tunnel_lake_erie",
+    "morgan",
+    "safety_hood",
+    "smoke_gas"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s02",
+   "from": [
+    "n1",
+    10
+   ],
+   "start": 2.48,
+   "end": 4.67,
+   "words": "and stepped into a tunnel of deadly gas.",
+   "set": "tunnel_lake_erie",
+   "on_screen": "Full figure of hooded Morgan from a low side-front three-quarter angle stepping across the tunnel mouth into the brick-arched passage. Thick yellow-grey gas clouds swirl overhead while a pale-blue clean air band hugs the floor where his single rear tube trails behind him.",
+   "action": "On 'stepped' Morgan strides firmly forward into the gas clouds, raising a gloved hand to steady his lantern; overhead smoke swirls past the upper half of the hood while his single rear intake tube sways near the floor.",
+   "framing": "Full shot, low angle inside the tunnel mouth, Morgan striding diagonally toward left foreground; full safety hood, waist Y-join, and trailing single floor tube readable.",
+   "camera": "Smooth dolly track backwards ahead of Morgan into the smoky tunnel.",
+   "assets": [
+    "tunnel_lake_erie",
+    "morgan",
+    "safety_hood",
+    "smoke_gas",
+    "air_marks"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s03",
+   "from": [
+    "n2",
+    0
+   ],
+   "start": 4.67,
+   "end": 6.7,
+   "words": "This was Garrett Morgan, a Black inventor",
+   "set": "morgan_workshop",
+   "on_screen": "Garrett Morgan in a sharp 1914 dark waistcoat and white shirtsleeves inside his sunlit Cleveland workshop, standing behind his wooden workbench beside canvas bolts, shears, and the two-tubed canvas safety hood resting upright on a wooden stand.",
+   "action": "Morgan turns toward the camera, adjusts his vest lapel, and lifts one hand onto the canvas dome of the safety hood with a confident, determined nod on 'inventor'.",
+   "framing": "Medium shot, eye-level side three-quarter. Morgan's head in the upper third, the Hero Object perched prominently at mid-frame on the bench.",
+   "camera": "Slow dolly sideways left-to-right past foreground sewing spools toward Morgan and the hood.",
+   "assets": [
+    "morgan_workshop",
+    "morgan",
+    "safety_hood"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s04",
+   "from": [
+    "n2",
+    7
+   ],
+   "start": 6.7,
+   "end": 8.7,
+   "words": "who patented the hood in nineteen fourteen.",
+   "set": "morgan_workshop",
+   "on_screen": "Morgan's workbench top with the physical two-tubed canvas safety hood on the left and a crisp unrolled patent drawing sheet on the right showing clean ink cross-section lines of the hood and rear single floor tube (no cut-off text) beside an embossed red wax seal.",
+   "action": "Morgan's hands unroll and flatten the patent blueprint across the bench on 'patented', then press a brass stamp firmly onto the red wax seal on 'nineteen fourteen' while tapping the hood rim.",
+   "framing": "High over-the-shoulder close-up angled down at the workbench, Morgan's profile in the top-left corner, blueprint and Hero Object filling the lower-middle frame clear of edges.",
+   "camera": "Slow crane down and push in toward the patent diagram and safety hood.",
+   "assets": [
+    "morgan_workshop",
+    "morgan",
+    "safety_hood"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s05",
+   "from": [
+    "n3",
+    0
+   ],
+   "start": 8.7,
+   "end": 10.51,
+   "words": "Racism made white buyers hesitate,",
+   "set": "demo_ground",
+   "on_screen": "At an outdoor trade booth, Morgan in a dark suit extends the two-tubed canvas safety hood across a display table toward two white buyers in bowler hats and wool coats.",
+   "action": "Morgan holds the hood forward; on 'white buyers' both men glance coolly at Morgan, fold their arms tightly, shake their heads, and take a stiff step back on 'hesitate'.",
+   "framing": "Medium-wide, eye-level three-quarter shot; Morgan at left, two hesitant buyers at right, the safety hood centered between them.",
+   "camera": "Slow pull back, widening the gap between Morgan and the buyers.",
+   "assets": [
+    "demo_ground",
+    "morgan",
+    "buyer",
+    "safety_hood"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s06",
+   "from": [
+    "n3",
+    5
+   ],
+   "start": 10.51,
+   "end": 12.51,
+   "words": "so Morgan hired a white actor to sell it",
+   "set": "demo_ground",
+   "on_screen": "Behind the display booth curtain edge, Morgan hands the safety hood to a dapper white salesman actor in a striped waistcoat; in the foreground, buyers turn back toward the booth.",
+   "action": "Morgan discreetly passes the two-tubed canvas safety hood to the actor and gestures him out; the actor flashes a confident grin, steps into the light, and raises the hood aloft on 'sell it'.",
+   "framing": "Two-shot medium close-up from the reverse side, actor stepping into center-right foreground, Morgan watching quietly at left depth.",
+   "camera": "Gentle truck right following the actor stepping forward with the hood.",
+   "assets": [
+    "demo_ground",
+    "morgan",
+    "actor",
+    "buyer",
+    "safety_hood"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s07",
+   "from": [
+    "n3",
+    14
+   ],
+   "start": 12.51,
+   "end": 14.27,
+   "words": "while he ran tests in disguise.",
+   "set": "demo_ground",
+   "on_screen": "Beside the canvas smoke demonstration tent behind the booth, Morgan stands dressed in his 'Big Chief Mason' Plains disguise tunic and feathered headdress, holding the two-tubed canvas safety hood by its crown and single rear tube.",
+   "action": "Morgan settles the disguise headband, squeezes a damp sponge briskly into the lower single tube cup, and checks the rear waist Y-junction before stepping toward the tent flap.",
+   "framing": "Low medium close-up, side three-quarter, Morgan's disguised face in the upper third and the safety hood's twin tubes and single rear stem clear in middle frame.",
+   "camera": "Push in toward Morgan and the hood's lower sponge cup.",
+   "assets": [
+    "demo_ground",
+    "morgan",
+    "safety_hood"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s08",
+   "from": [
+    "d1",
+    0
+   ],
+   "start": 14.27,
+   "end": 15.87,
+   "words": "Who trusts two hanging tubes?",
+   "set": "demo_ground",
+   "on_screen": "Tight medium close-up of the skeptical white buyer in his bowler hat standing beside the display table, where the safety hood hangs on a wooden rack with its twin side tubes and rear single tube in clear profile.",
+   "action": "The buyer raises an eyebrow, flicks one gloved finger dismissively at the hanging air tubes, and speaks 'Who trusts two hanging tubes?' with clear mouth movement.",
+   "framing": "Tight close-up, front-side three-quarter; buyer's face centered at 20-45% height (well clear of captions at 62-75%), hood tubes visible at lower left.",
+   "camera": "Slow 18-degree arc around the buyer's skeptical face and pointing hand.",
+   "assets": [
+    "demo_ground",
+    "buyer",
+    "safety_hood"
+   ],
+   "speaker_face_visible": "buyer"
+  },
+  {
+   "id": "s09",
+   "from": [
+    "d2",
+    0
+   ],
+   "start": 15.87,
+   "end": 17.72,
+   "words": "Watch me inside thick smoke. Inside a",
+   "set": "demo_ground",
+   "on_screen": "Morgan in his disguise coat standing right outside the canvas smoke tent doorway as thick dark smoke curls out of the top gap; he holds the safety hood ready in both hands.",
+   "action": "Morgan looks straight out and speaks 'Watch me inside thick smoke.' with clear mouth animation (15.87-17.21 s); on 'Inside a' his mouth closes firmly as he pulls the canvas hood down over his head and parts the tent flap.",
+   "framing": "Medium close-up from the opposite side to s08; Morgan's face in the upper third above the caption zone throughout, tent doorway at right.",
+   "camera": "Dolly in toward the parting tent flap as Morgan enters.",
+   "assets": [
+    "demo_ground",
+    "morgan",
+    "safety_hood",
+    "smoke_gas"
+   ],
+   "speaker_face_visible": "morgan"
+  },
+  {
+   "id": "s10",
+   "from": [
+    "n4",
+    2
+   ],
+   "start": 17.72,
+   "end": 19.75,
+   "words": "smoke-filled tent, Morgan stayed twenty minutes",
+   "set": "demo_ground",
+   "on_screen": "Interior of the enclosed canvas tent packed overhead with heavy billowing black-brown smoke plumes from a brazier; Morgan stands calmly in the center wearing the two-tubed canvas safety hood, holding an open brass pocket watch while clean air wisps hover near the floor.",
+   "action": "Dark smoke eddies thickly past the top of Morgan's hood while his gloved thumb taps the pocket watch and its minute hand sweeps briskly forward; his chest rises and falls steadily in calm breaths.",
+   "framing": "Low-angle full shot inside the tent, Hero Object silhouette sharp against lantern-backlit smoke, rear single tube reaching down into clean pale-blue floor air.",
+   "camera": "Slow creeping orbit around Morgan inside the smoke.",
+   "assets": [
+    "demo_ground",
+    "morgan",
+    "safety_hood",
+    "smoke_gas",
+    "air_marks"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s11",
+   "from": [
+    "n4",
+    8
+   ],
+   "start": 19.75,
+   "end": 21.8,
+   "words": "unharmed, selling it around the country.",
+   "set": "demo_ground",
+   "on_screen": "Outside the tent beside stacked wooden shipping crates, Morgan pulls the hood off smiling without a cough, while buyers step up eagerly reaching for boxed safety hoods beside the salesman actor.",
+   "action": "On 'unharmed' Morgan lifts the safety hood off smoothly and beams; on 'selling it' buyers nod eagerly, hand over coins, and lift fresh two-tubed hoods off the display crate.",
+   "framing": "Medium-wide, eye-level three-quarter shot; Morgan at left lifting the hood, crates and buyers filling mid-right.",
+   "camera": "Pull back smoothly from Morgan to reveal the bustling sale table and stacked crates.",
+   "assets": [
+    "demo_ground",
+    "morgan",
+    "actor",
+    "buyer",
+    "safety_hood",
+    "smoke_gas"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s12",
+   "from": [
+    "n5",
+    0
+   ],
+   "start": 21.8,
+   "end": 24.01,
+   "words": "Then, on July twenty-fourth, nineteen sixteen,",
+   "set": "tunnel_lake_erie",
+   "on_screen": "Moonlit wide night view of Lake Erie's dark rolling water and the Cleveland waterworks intake crib tower silhouetted in the distance, showing the vertical shaft descending straight down beneath the lakebed.",
+   "action": "Moonlight shimmers across dark waves and lantern light glows atop the intake crib before the view descends smoothly past the waterline into the earth beneath the lake.",
+   "framing": "High wide establishing shot transitioning vertically from lake surface down toward the submerged tunnel shaft.",
+   "camera": "Steep vertical crane down from the night horizon toward the underwater shaft.",
+   "assets": [
+    "tunnel_lake_erie"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s13",
+   "from": [
+    "n5",
+    6
+   ],
+   "start": 24.01,
+   "end": 26.27,
+   "words": "workers under Lake Erie struck natural gas.",
+   "set": "tunnel_lake_erie",
+   "on_screen": "Deep inside the cramped brick-arched tunnel lit by swinging oil lanterns, two tunnel workers in muddy overalls and caps swing pickaxes at the damp clay excavation face.",
+   "action": "One worker swings his pickaxe hard into the clay seam on 'struck'; chunks of clay break away and pale yellow-grey natural gas plumes hiss forcefully out of the cracked fissure into the tunnel air.",
+   "framing": "Medium shot, side three-quarter along the tunnel rails; workers at center-left facing right into the heading wall.",
+   "camera": "Push in toward the cracking clay wall as gas hisses out.",
+   "assets": [
+    "tunnel_lake_erie",
+    "tunnel_crew",
+    "smoke_gas"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s14",
+   "from": [
+    "n6",
+    0
+   ],
+   "start": 26.27,
+   "end": 28.56,
+   "words": "A spark triggered an explosion, trapping men and",
+   "set": "tunnel_lake_erie",
+   "on_screen": "Inside the gas-filled tunnel, a steel pick spark flares near a lantern flame, igniting the swirling gas clouds behind heavy tunnel timber struts.",
+   "action": "On 'spark' a bright orange spark leaps into the gas; on 'explosion' a dramatic amber flash expands down the brick arch, dropping timber beams and rubble across the rails as trapped workers throw arms over their faces behind the haze.",
+   "framing": "Low-angle medium close-up with a slight Dutch tilt, dramatic backlit blast and falling timber silhouettes.",
+   "camera": "Quick whip pull back with a brief shock jolt on the blast.",
+   "assets": [
+    "tunnel_lake_erie",
+    "tunnel_crew",
+    "smoke_gas"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s15",
+   "from": [
+    "n6",
+    8
+   ],
+   "start": 28.56,
+   "end": 30.97,
+   "words": "killing earlier rescuers overcome by gas.",
+   "set": "tunnel_lake_erie",
+   "on_screen": "Respectful, solemn wide-medium view inside the dense gas-choked tunnel: shadowy silhouettes of earlier unhooded rescuers in wool coats stagger softly in heavy amber-grey haze while an oil lantern sits tilted on the rail.",
+   "action": "Two earlier rescuers clutch their collars against the rising toxic gas haze and sink slowly onto one knee in somber silhouette as the lantern flame dims gently in the mist.",
+   "framing": "Wide solemn silhouette shot, low mist across the foreground, quiet respectful distance.",
+   "camera": "Slow sombre lateral track across the drifting gas veil.",
+   "assets": [
+    "tunnel_lake_erie",
+    "tunnel_crew",
+    "smoke_gas"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s16",
+   "from": [
+    "n7",
+    0
+   ],
+   "start": 30.97,
+   "end": 32.73,
+   "words": "That night, Cleveland police woke Morgan,",
+   "set": "morgan_home_door",
+   "on_screen": "Moonlit front porch of Morgan's Cleveland home; a Cleveland police officer in brass-buttoned navy uniform and cap stands at the door holding a lantern as Morgan opens the door pulling a dark coat over his nightshirt.",
+   "action": "On 'That night' the officer raps sharply on the door frame; on 'woke Morgan' Morgan swings the door wide, wide-eyed and alert, pulling his overcoat over his shoulder as the officer points urgently toward the lake.",
+   "framing": "Medium close-up from porch three-quarter looking toward the lit doorway, both faces in the upper half.",
+   "camera": "Push in toward Morgan's alert face in the doorway light.",
+   "assets": [
+    "morgan_home_door",
+    "policeman",
+    "morgan"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s17",
+   "from": [
+    "n7",
+    6
+   ],
+   "start": 32.73,
+   "end": 35.19,
+   "words": "who brought his brother Frank and four hoods. Rescuers",
+   "set": "tunnel_lake_erie",
+   "on_screen": "Lantern-lit staging area outside the tunnel shaft mouth; Garrett Morgan and his brother Frank stride up in dark overcoats carrying an armful/rack of four distinct two-tubed canvas safety hoods while wary rescuers look on at the edge.",
+   "action": "Morgan and Frank hurry forward and set the four safety hoods cleanly on a wooden crate on 'four hoods'; on 'Rescuers' two uniformed rescuers at the foreground edge turn with furrowed brows.",
+   "framing": "Low full shot tracking backward ahead of Morgan and Frank, Hero Objects prominent in center frame.",
+   "camera": "Track backwards ahead of Morgan and Frank, easing slightly right toward the waiting rescuers.",
+   "assets": [
+    "tunnel_lake_erie",
+    "morgan",
+    "frank",
+    "tunnel_crew",
+    "safety_hood"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s18",
+   "from": [
+    "n8",
+    1
+   ],
+   "start": 35.19,
+   "end": 37.66,
+   "words": "doubted the hoods, so Morgan, Frank, and two volunteers",
+   "set": "tunnel_lake_erie",
+   "on_screen": "At the shaft staging platform, skeptical rescuers cross their arms at left while Morgan, Frank, and two brave volunteers stand ready at right, each gripping one of the four two-tubed canvas safety hoods.",
+   "action": "On 'doubted' the skeptical rescuers shake their heads and step back; on 'Morgan, Frank, and two volunteers' the four men step forward shoulder-to-shoulder and raise the hoods up toward their heads.",
+   "framing": "Medium-wide eye-level two-group shot, faces in upper third, the four safety hoods clearly visible across mid-frame.",
+   "camera": "Smooth arc around from the doubting rescuers onto the four volunteers lifting the hoods.",
+   "assets": [
+    "tunnel_lake_erie",
+    "morgan",
+    "frank",
+    "tunnel_crew",
+    "safety_hood"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s19",
+   "from": [
+    "n8",
+    10
+   ],
+   "start": 37.66,
+   "end": 39.77,
+   "words": "put them on. Stay close, and stay low.",
+   "set": "tunnel_lake_erie",
+   "on_screen": "Morgan in the center-left foreground with Frank and the two volunteers behind him at the smoky tunnel entrance, wearing the canvas safety hoods. Morgan's hood features a clear transparent mica faceplate showing his determined eyes and mouth clearly.",
+   "action": "On 'put them on.' (37.66-38.22 s, mouths closed) all four pull the hoods over their heads and tuck the rear flaps inside their coat collars; on 'Stay close, and stay low.' (38.37-39.63 s) Morgan turns toward his team, crouches lower, beckons them forward, and his mouth animates clearly inside the transparent mica faceplate.",
+   "framing": "Medium close-up, slightly low angle; Morgan's hooded head and transparent mica viewport centered at 20-45% height (well above the 62-75% caption zone), twin side tubes visible over his shoulders.",
+   "camera": "Slow push in toward Morgan's viewport as the four crouch into the tunnel haze.",
+   "assets": [
+    "tunnel_lake_erie",
+    "morgan",
+    "frank",
+    "tunnel_crew",
+    "safety_hood",
+    "smoke_gas"
+   ],
+   "speaker_face_visible": "morgan"
+  },
+  {
+   "id": "s20",
+   "from": [
+    "n9",
+    0
+   ],
+   "start": 39.77,
+   "end": 41.44,
+   "words": "Morgan carried one survivor out, and",
+   "set": "tunnel_lake_erie",
+   "on_screen": "The lantern-lit tunnel exit: hooded Morgan steps briskly out of the heavy dark tunnel mist carrying an unconscious tunnel worker securely across his shoulders as helpers rush forward to receive him.",
+   "action": "Morgan strides out through the drifting mist, carefully supporting the limp survivor across his back while his rear single intake tube hangs cleanly behind him; waiting hands reach up to steady the rescued worker.",
+   "framing": "Medium-full shot, front three-quarter at the tunnel portal, Hero Object and rescue carry dominant at center.",
+   "camera": "Track backwards ahead of Morgan stepping out into the open shaft light.",
+   "assets": [
+    "tunnel_lake_erie",
+    "morgan",
+    "tunnel_crew",
+    "safety_hood",
+    "smoke_gas"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s21",
+   "from": [
+    "n9",
+    6
+   ],
+   "start": 41.44,
+   "end": 43.9,
+   "words": "Frank followed with another. How did they breathe down there?",
+   "set": "tunnel_lake_erie",
+   "on_screen": "Two-shot in depth at the shaft portal: at right foreground stands an anxious woman bystander in a 1916 wool coat and shawl; behind her at left, Frank in his two-tubed safety hood emerges carrying a second survivor into helpers' arms.",
+   "action": "From 41.44-42.53 s Frank carries the second survivor safely out of the smoke while the bystander watches wide-eyed with mouth closed; on 'How did they breathe down there?' (42.67-43.78 s) she turns toward the crowd and points intently at Frank's hanging tubes with clear mouth animation.",
+   "framing": "Depth two-shot: bystander's face upper right (20-45% height, above captions), Frank and safety hood in left-midground depth.",
+   "camera": "Rack focus from Frank emerging in depth to the bystander while pushing in slightly on her face.",
+   "assets": [
+    "tunnel_lake_erie",
+    "frank",
+    "tunnel_crew",
+    "bystander",
+    "safety_hood",
+    "smoke_gas"
+   ],
+   "speaker_face_visible": "bystander"
+  },
+  {
+   "id": "s22",
+   "from": [
+    "n10",
+    0
+   ],
+   "start": 43.9,
+   "end": 46.37,
+   "words": "Smoke and gas rise, leaving cleaner air near the floor.",
+   "set": "tunnel_lake_erie",
+   "on_screen": "Architectural cut-away side cross-section of the Lake Erie tunnel: dark swirling smoke and amber-grey gas plumes fill the upper two-thirds toward the brick ceiling, separated cleanly above a pale-blue band of fresh air wisps flowing along the bottom brick floor beside Morgan's boots and the lower end of his single rear hanging tube.",
+   "action": "On 'Smoke and gas rise' dark smoke plumes float upward toward the arched ceiling; on 'leaving cleaner air near the floor' cool pale-blue air_marks wisps glide smoothly across the lower 30 cm layer around the intake tube opening.",
+   "framing": "Wide cut-away side profile of the vertical tunnel cross-section, clearly showing upper toxic layer vs lower clean floor band.",
+   "camera": "Smooth vertical tilt down from the gas-choked ceiling to the clean blue air band at floor level.",
+   "assets": [
+    "tunnel_lake_erie",
+    "morgan",
+    "safety_hood",
+    "smoke_gas",
+    "air_marks"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s23",
+   "from": [
+    "n11",
+    0
+   ],
+   "start": 46.37,
+   "end": 48.81,
+   "words": "A rear flap on his canvas hood tucked under his coat,",
+   "set": "tunnel_lake_erie",
+   "on_screen": "Mechanism cut-away rear-side view of Morgan's shoulders and neck: the downward rear canvas flap of his safety hood sits tucked tightly inside the raised collar of his buttoned coat while dark smoke wisps drift outside.",
+   "action": "Morgan's gloved fingers press the coat collar snug around the tucked rear flap; dark smoke wisps drifting near his neck deflect cleanly off the sealed cloth edge without getting inside the hood.",
+   "framing": "Medium close-up, rear-side three-quarter aimed at the neck and collar seam, hood dome at top-center.",
+   "camera": "Push in cleanly on the tucked rear flap and sealed coat collar.",
+   "assets": [
+    "tunnel_lake_erie",
+    "morgan",
+    "safety_hood",
+    "smoke_gas"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s24",
+   "from": [
+    "n11",
+    11
+   ],
+   "start": 48.81,
+   "end": 51.08,
+   "words": "while twin side tubes joined behind his waist",
+   "set": "tunnel_lake_erie",
+   "on_screen": "Rear three-quarter Mechanism view of Morgan's torso from shoulders to hips: the twin ribbed air tubes pass symmetrically down from both sides of the hood across his shoulders, loop around both sides of his waist resting on his hips, and converge cleanly behind his lower back into a single Y-junction.",
+   "action": "Pale-blue directional highlight streams pulse along both twin side tubes from his hips into the rear waist Y-junction as Morgan leans slightly forward, showing the exact behind-back tube geometry.",
+   "framing": "Medium shot orbiting from side-back to straight rear view of Morgan's waist and hips.",
+   "camera": "Smooth 50-degree orbit behind Morgan's back to reveal both side tubes uniting at the rear waist join.",
+   "assets": [
+    "tunnel_lake_erie",
+    "morgan",
+    "safety_hood",
+    "air_marks"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s25",
+   "from": [
+    "n11",
+    19
+   ],
+   "start": 51.08,
+   "end": 53.07,
+   "words": "into one tube hanging toward the floor.",
+   "set": "tunnel_lake_erie",
+   "on_screen": "Full rear view starting at Morgan's waist Y-junction and running straight down along the single central breathing tube hanging behind his coat and boots down into the bright pale-blue clean air band hovering just above the tunnel floor.",
+   "action": "The single rear tube hangs steadily behind Morgan's heels into the clean floor air wisps, swaying slightly as he steps, with pale-blue air wisps curling right up to the lower flared opening.",
+   "framing": "Vertical rear close-to-medium view starting at the waist join and ending on the single lower opening just above the floor.",
+   "camera": "Vertical crane and tilt down from the rear waist junction down to the lower tube mouth near the floor.",
+   "assets": [
+    "tunnel_lake_erie",
+    "morgan",
+    "safety_hood",
+    "air_marks",
+    "smoke_gas"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s26",
+   "from": [
+    "n12",
+    0
+   ],
+   "start": 53.07,
+   "end": 54.96,
+   "words": "A wet sponge at that opening cooled incoming",
+   "set": "tunnel_lake_erie",
+   "on_screen": "Cut-away extreme close-up of the lower bell cup opening at the bottom tip of the single rear tube, sliced open to reveal a porous tan sponge lining the mouth, glistening with blue water droplets (air_marks drops).",
+   "action": "Water drops bead and soak the porous sponge; ambient air dots glide upward into the flared opening, pass through the moistened sponge, and shift into bright crisp cool pale-blue air dots rising into the tube.",
+   "framing": "Extreme close-up straight-on cut-away of the lower intake opening and damp sponge in the middle third.",
+   "camera": "Slow push in toward the damp sponge interior.",
+   "assets": [
+    "tunnel_lake_erie",
+    "safety_hood",
+    "air_marks"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s27",
+   "from": [
+    "n12",
+    8
+   ],
+   "start": 54.96,
+   "end": 56.6,
+   "words": "air and trapped smoke and dust.",
+   "set": "tunnel_lake_erie",
+   "on_screen": "Opposite-angle cut-away extreme close-up of the wet sponge pores inside the lower tube opening, showing both pale-blue clean air dots and stray dark soot/smoke specks entering from below.",
+   "action": "Clean pale-blue air dots pass smoothly upward through the sponge into the tube, while dark soot and smoke flecks collide with the glistening wet sponge fibers and stick fast, unable to rise further.",
+   "framing": "Extreme close-up tilted slightly upward from below the sponge mouth.",
+   "camera": "Slow pull back with a subtle 15-degree arc around the tube opening.",
+   "assets": [
+    "tunnel_lake_erie",
+    "safety_hood",
+    "air_marks",
+    "smoke_gas"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s28",
+   "from": [
+    "n13",
+    0
+   ],
+   "start": 56.6,
+   "end": 58.27,
+   "words": "Exhaling lifted a top ball valve,",
+   "set": "tunnel_lake_erie",
+   "on_screen": "Cut-away close-up of the crown of Morgan's canvas safety hood: inside the hood, an inner mouthpiece/exhaust pipe rises straight to a top outlet nozzle holding a small light ball resting on its circular valve seat.",
+   "action": "Morgan's face in cut-away profile exhales into the inner pipe; warm pale-blue exhaled air dots and an upward push arrow strike the underside of the little ball, lifting the ball valve smoothly up off its seat.",
+   "framing": "Close-up cut-away of the upper hood and exhaust valve, Morgan's upper face in lower-left corner clear of captions.",
+   "camera": "Tilt slightly upward following the lifted ball valve rising inside the top outlet.",
+   "assets": [
+    "tunnel_lake_erie",
+    "morgan",
+    "safety_hood",
+    "air_marks"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s29",
+   "from": [
+    "n13",
+    6
+   ],
+   "start": 58.27,
+   "end": 60.43,
+   "words": "venting stale air and drawing fresh air up.",
+   "set": "tunnel_lake_erie",
+   "on_screen": "Full cut-away side-three-quarter view of Morgan wearing the complete safety hood system inside the smoky tunnel: top ball valve open above, twin side tubes uniting behind his waist into the single lower tube near the clean floor band.",
+   "action": "On 'venting stale air' exhaust puffs stream out past the lifted ball valve into the upper smoke; as the ball valve settles shut on 'drawing fresh air up', suction arrows and bright streams of fresh blue air dots surge continuously UP the rear floor tube, split at the waist join, and fill the hood around Morgan's face.",
+   "framing": "Full-body cut-away medium shot, side three-quarter, showing the entire closed-loop Mechanism from floor intake to crown outlet.",
+   "camera": "Slow pull back revealing the full vertical airflow path from floor to crown.",
+   "assets": [
+    "tunnel_lake_erie",
+    "morgan",
+    "safety_hood",
+    "air_marks",
+    "smoke_gas"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s30",
+   "from": [
+    "n14",
+    0
+   ],
+   "start": 60.43,
+   "end": 62.28,
+   "words": "That airflow let Morgan make four trips",
+   "set": "tunnel_lake_erie",
+   "on_screen": "Inside the lantern-lit tunnel passage, hooded Morgan marches steadily back into the swirling smoke while pale-blue air dots stream reliably up his rear floor tube; four rapid faint lantern milestone passes / overlapping silhouette beats mark his repeated trips inward.",
+   "action": "Morgan strides briskly forward into the smoke past three tunnel arch ribs, pausing briefly to adjust his lantern before pressing deeper; fresh air dots race upward inside his rear tube as the ball valve pulses at his crown.",
+   "framing": "Medium tracking shot, side-front three-quarter moving briskly alongside Morgan past brick arch pillars.",
+   "camera": "Brisk lateral tracking dolly moving inward with Morgan past tunnel arches.",
+   "assets": [
+    "tunnel_lake_erie",
+    "morgan",
+    "safety_hood",
+    "air_marks",
+    "smoke_gas"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s31",
+   "from": [
+    "n14",
+    7
+   ],
+   "start": 62.28,
+   "end": 64.23,
+   "words": "inside, helping rescue survivors",
+   "set": "tunnel_lake_erie",
+   "on_screen": "Deep inside the hazy tunnel beside collapsed timber beams, hooded Morgan and hooded Frank gently lift a dazed, coughing survivor up from beside the rail and drape the survivor's arm across Morgan's shoulder.",
+   "action": "Morgan kneels down in the clean lower air layer, hooks one arm solidly under the survivor's back, and lifts him upright on 'rescue survivors' as Frank steadies him from the other side.",
+   "framing": "Low medium close-up inside the tunnel haze, Morgan's transparent mica viewport and twin shoulder tubes prominent at center.",
+   "camera": "Slow push in as they lift the survivor up toward the lantern light.",
+   "assets": [
+    "tunnel_lake_erie",
+    "morgan",
+    "frank",
+    "tunnel_crew",
+    "safety_hood",
+    "smoke_gas"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s32",
+   "from": [
+    "n14",
+    11
+   ],
+   "start": 64.23,
+   "end": 65.87,
+   "words": "and recover fallen rescuers.",
+   "set": "tunnel_lake_erie",
+   "on_screen": "Dignified, low-key wide-medium shot down the dark brick tunnel: Morgan, Frank, and a masked volunteer in their two-tubed safety hoods walk slowly in solemn step, carefully carrying a coat-draped fallen rescuer on a stretcher/shoulder carry out toward the distant shaft light.",
+   "action": "Heads slightly bowed behind their mica faceplates, Morgan and his team walk with measured, respectful steadiness toward the glowing tunnel exit while soft lantern beams cut across the mist.",
+   "framing": "Wide solemn side-three-quarter shot in respectful silhouette/low-key light, tunnel exit glowing ahead.",
+   "camera": "Slow respectful lateral track gliding alongside the solemn procession.",
+   "assets": [
+    "tunnel_lake_erie",
+    "morgan",
+    "frank",
+    "tunnel_crew",
+    "safety_hood",
+    "smoke_gas"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s33",
+   "from": [
+    "n15",
+    0
+   ],
+   "start": 65.87,
+   "end": 68.21,
+   "words": "Inside that tunnel, the two-tubed canvas safety hood",
+   "set": "tunnel_lake_erie",
+   "on_screen": "Heroic low-angle view inside the tunnel near the portal: Morgan strides out from dark gas haze toward dawn lantern light, showcasing the complete two-tubed canvas safety hood—canvas dome, transparent mica faceplate, coat-tucked rear flap, twin waist tubes joining behind, and single floor intake tube glowing softly with clean air.",
+   "action": "Morgan walks steadily forward out of the drifting tunnel haze, his lantern beam illuminating the canvas texture and twin ribbed side tubes as pale-blue clean air wisps swirl around the rear floor opening.",
+   "framing": "Low-angle full-to-medium tracking shot centered squarely on the Hero Object worn by Morgan.",
+   "camera": "Smooth heroic tracking pull-back and subtle rise ahead of Morgan toward the portal light.",
+   "assets": [
+    "tunnel_lake_erie",
+    "morgan",
+    "safety_hood",
+    "smoke_gas",
+    "air_marks"
+   ],
+   "speaker_face_visible": null
+  },
+  {
+   "id": "s34",
+   "from": [
+    "n15",
+    8
+   ],
+   "start": 68.21,
+   "end": 69.79,
+   "words": "rescuers doubted saved lives.",
+   "set": "tunnel_lake_erie",
+   "on_screen": "At the bright tunnel mouth (mirroring Shot 1), Morgan stands front three-quarter holding the two-tubed canvas safety hood proudly in front of his chest/upper torso so the entire dome, viewport, twin side tubes, and rear waist join stay unmistakably visible in center frame; beside and behind him, humbled rescuers clap or bow their heads while rescued survivors embrace the bystander and family.",
+   "action": "Morgan lifts the hood cleanly forward in both hands with a quiet, proud smile on 'saved lives' as Frank stands beside him, the once-skeptical rescuers nod in awe, and survivors lean warmly together in relief.",
+   "framing": "Medium close-up, front three-quarter (mirroring s01): the Hero Object fills the middle frame clearly, Morgan's beaming face in the upper third well above the 62-75% caption zone, humbled rescuers and survivors framing the background.",
+   "camera": "Slow, steady pull back ending cleanly on Morgan, the two-tubed canvas safety hood, and the rescued survivors.",
+   "assets": [
+    "tunnel_lake_erie",
+    "morgan",
+    "frank",
+    "tunnel_crew",
+    "bystander",
+    "safety_hood"
+   ],
+   "speaker_face_visible": null
+  }
+ ],
+ "missing_assets": [
+  {
+   "id": "tunnel_lake_erie",
+   "kind": "set",
+   "description": "1916 Lake Erie waterworks disaster set: (1) moonlit night lake surface and distant intake crib shaft descending beneath the lakebed; (2) lantern-lit shaft portal/staging area with wooden crate, rails, and tunnel mouth; (3) cramped brick-arched underground waterworks tunnel with mine rails, oil lanterns, timber struts, clay fissure heading, rubble props, and a side cut-away wall mode for the Mechanism explanation.",
+   "poses_or_expressions": [
+    "lake night surface and crib",
+    "tunnel portal staging",
+    "tunnel interior intact",
+    "tunnel clay fissure cracked",
+    "tunnel post-blast rubble",
+    "tunnel cut-away cross-section"
+   ],
+   "used_in": [
+    "s01",
+    "s02",
+    "s12",
+    "s13",
+    "s14",
+    "s15",
+    "s17",
+    "s18",
+    "s19",
+    "s20",
+    "s21",
+    "s22",
+    "s23",
+    "s24",
+    "s25",
+    "s26",
+    "s27",
+    "s28",
+    "s29",
+    "s30",
+    "s31",
+    "s32",
+    "s33",
+    "s34"
+   ]
+  },
+  {
+   "id": "morgan_workshop",
+   "kind": "set",
+   "description": "Garrett Morgan's 1914 Cleveland workshop: plank floor, warm sunlit window, wooden workbench, bolts of canvas cloth, tailor shears, wooden hood stand, and an unrolled patent drawing sheet (ink cross-section sketch of the hood and rear tube with red wax seal and brass stamp — no small or cut-off text).",
+   "poses_or_expressions": [
+    "patent sheet rolled",
+    "patent sheet unrolled and stamped"
+   ],
+   "used_in": [
+    "s03",
+    "s04"
+   ]
+  },
+  {
+   "id": "demo_ground",
+   "kind": "set",
+   "description": "1914 public demonstration and sales ground: wooden trade booth table with cloth drape, stacked wooden shipping crates, hood rack, and an enclosed canvas demonstration smoke tent with parting front doorway flap, dark brazier stove, and interior cut-away view.",
+   "poses_or_expressions": [
+    "booth with rack",
+    "tent flap closed",
+    "tent flap parting",
+    "tent interior smoke-filled"
+   ],
+   "used_in": [
+    "s05",
+    "s06",
+    "s07",
+    "s08",
+    "s09",
+    "s10",
+    "s11"
+   ]
+  },
+  {
+   "id": "morgan_home_door",
+   "kind": "set",
+   "description": "Moonlit front stoop and lit glass-paned wooden front door of Garrett Morgan's Cleveland home at night, warm porch lantern and cozy hall glow behind the opening door.",
+   "poses_or_expressions": [
+    "door closed",
+    "door swung open"
+   ],
+   "used_in": [
+    "s16"
+   ]
+  },
+  {
+   "id": "safety_hood",
+   "kind": "prop",
+   "description": "Hero Object (Patent US1113675A): Garrett Morgan's two-tubed canvas safety hood. Flexible gas-impervious cream-tan canvas dome covering the head with a wide framed transparent mica faceplate/viewport across the eyes and mouth, downward rear flap tucking inside a coat collar, twin ribbed flexible side tubes passing down over both sides of the waist/hips and uniting behind the wearer's back in a Y-junction into ONE single central air tube hanging behind the body down near the floor, ending in a flared opening containing a porous damp sponge filter; plus cut-away mode showing inner mouthpiece/exhaust duct lifting a small light ball gravity valve at the top outlet.",
+   "poses_or_expressions": [
+    "held open in hands",
+    "worn and sealed (rear flap tucked, twin waist tubes, single rear floor tube)",
+    "hanging on display rack",
+    "rack of four hoods",
+    "cut-away collar and tucked flap",
+    "cut-away rear waist Y-junction and single lower tube",
+    "cut-away lower cup with wet sponge",
+    "cut-away crown with top ball valve closed/lifted"
+   ],
+   "used_in": [
+    "s01",
+    "s02",
+    "s03",
+    "s04",
+    "s05",
+    "s06",
+    "s07",
+    "s08",
+    "s09",
+    "s10",
+    "s11",
+    "s17",
+    "s18",
+    "s19",
+    "s20",
+    "s21",
+    "s22",
+    "s23",
+    "s24",
+    "s25",
+    "s26",
+    "s27",
+    "s28",
+    "s29",
+    "s30",
+    "s31",
+    "s32",
+    "s33",
+    "s34"
+   ]
+  },
+  {
+   "id": "morgan",
+   "kind": "character",
+   "description": "Garrett Morgan (Protagonist): 2.5D ink-outlined drawn puppet (front, side, rear-three-quarter cards, posable arms and legs). Warm brown skin, neat 1910s moustache, short dark parted hair; tailored dark 1914 suit/waistcoat (s03-s06, s11), 'Big Chief Mason' Plains disguise coat and feathered headdress swap (s07, s09-s10), and dark overcoat hastily pulled over nightshirt/collar for the night rescue (s01-s02, s16-s34). Includes pocket watch prop.",
+   "poses_or_expressions": [
+    "determined",
+    "proud_smile",
+    "focused",
+    "urgent_alert",
+    "calm_steady",
+    "effort",
+    "relieved_smile",
+    "blink",
+    "talking_open/closed",
+    "arms: pull hood over/off head, unroll/stamp sheet, offer hood, adjust sponge, hold watch, open door, beckon crouch, shoulder-carry survivor, display hood"
+   ],
+   "used_in": [
+    "s01",
+    "s02",
+    "s03",
+    "s04",
+    "s05",
+    "s06",
+    "s07",
+    "s09",
+    "s10",
+    "s11",
+    "s16",
+    "s17",
+    "s18",
+    "s19",
+    "s20",
+    "s22",
+    "s23",
+    "s24",
+    "s25",
+    "s28",
+    "s29",
+    "s30",
+    "s31",
+    "s32",
+    "s33",
+    "s34"
+   ]
+  },
+  {
+   "id": "frank",
+   "kind": "character",
+   "description": "Frank Morgan (Garrett's brother): 2.5D drawn puppet, slightly taller/broader silhouette, warm brown skin, short dark hair, trim moustache, dark overcoat over nightshirt, posable limbs.",
+   "poses_or_expressions": [
+    "alert",
+    "determined",
+    "effort",
+    "solemn",
+    "relieved",
+    "blink",
+    "arms: carry hoods, pull hood on, carry survivor, assist lift/stretcher"
+   ],
+   "used_in": [
+    "s17",
+    "s18",
+    "s19",
+    "s21",
+    "s31",
+    "s32",
+    "s34"
+   ]
+  },
+  {
+   "id": "buyer",
+   "kind": "character",
+   "description": "1914 white buyers (two coat/hat variants): 2.5D drawn puppet in wool overcoat, bowler hat, crisp collar and tie, posable arms and gloved hands.",
+   "poses_or_expressions": [
+    "skeptical_scowl",
+    "raised_eyebrow",
+    "talking_open/closed",
+    "impressed_nod",
+    "blink",
+    "arms: fold arms, step back, point dismissively at tubes, reach for hood with coins"
+   ],
+   "used_in": [
+    "s05",
+    "s06",
+    "s08",
+    "s11"
+   ]
+  },
+  {
+   "id": "actor",
+   "kind": "character",
+   "description": "White salesman actor hired by Morgan: 2.5D drawn puppet in 1914 striped waistcoat, neat jacket, and trilby/boater hat, smooth confident grin, posable arms.",
+   "poses_or_expressions": [
+    "confident_grin",
+    "sales_pitch",
+    "blink",
+    "arms: accept hood, hold hood aloft"
+   ],
+   "used_in": [
+    "s06",
+    "s11"
+   ]
+  },
+  {
+   "id": "policeman",
+   "kind": "character",
+   "description": "1916 Cleveland police officer: 2.5D drawn puppet in dark navy brass-buttoned uniform coat and visored police cap, holding an oil night lantern.",
+   "poses_or_expressions": [
+    "urgent",
+    "alert",
+    "blink",
+    "arms: knock on door, point urgently toward lake"
+   ],
+   "used_in": [
+    "s16"
+   ]
+  },
+  {
+   "id": "tunnel_crew",
+   "kind": "character",
+   "description": "1916 Lake Erie tunnel workers, earlier rescuers, hood volunteers, and survivors: modular 2.5D drawn puppet set with miner cap/muddy overalls variant (workers/survivors) and rescue coat/helmet variant (skeptical rescuers, two hood volunteers, and dignified fallen-rescuer carry), posable limbs and pickaxe/lantern props.",
+   "poses_or_expressions": [
+    "working",
+    "startled_shield",
+    "overcome_solemn",
+    "skeptical_arms_crossed",
+    "ready_hooded",
+    "limp_carried",
+    "dazed_relieved",
+    "humbled_applaud",
+    "blink"
+   ],
+   "used_in": [
+    "s13",
+    "s14",
+    "s15",
+    "s17",
+    "s18",
+    "s19",
+    "s20",
+    "s21",
+    "s31",
+    "s32",
+    "s34"
+   ]
+  },
+  {
+   "id": "bystander",
+   "kind": "character",
+   "description": "Crowd bystander (woman, voiced by af_heart): 2.5D drawn puppet in 1916 dark wool coat, knitted shawl, and brimmed wool hat, posable arms and hands.",
+   "poses_or_expressions": [
+    "anxious",
+    "amazed",
+    "talking_open/closed",
+    "relieved_smile",
+    "blink",
+    "arms: clasp hands, point toward hood tubes, embrace survivor"
+   ],
+   "used_in": [
+    "s21",
+    "s34"
+   ]
+  },
+  {
+   "id": "smoke_gas",
+   "kind": "effect",
+   "description": "Flat hand-drawn 2.5D keyframed effect cards complementing pale-blue air_marks: heavy charcoal-brown tar smoke plumes (demo tent), amber-grey rising natural gas clouds (tunnel), dark soot/dust flecks (trapped on wet sponge), and bright orange spark + explosion flash cards.",
+   "poses_or_expressions": [
+    "thick_smoke_plume",
+    "natural_gas_wisp",
+    "soot_dust_speck",
+    "spark_flash"
+   ],
+   "used_in": [
+    "s01",
+    "s02",
+    "s09",
+    "s10",
+    "s11",
+    "s13",
+    "s14",
+    "s15",
+    "s19",
+    "s20",
+    "s21",
+    "s22",
+    "s23",
+    "s25",
+    "s27",
+    "s29",
+    "s30",
+    "s31",
+    "s32",
+    "s33"
+   ]
+  }
+ ]
+}
