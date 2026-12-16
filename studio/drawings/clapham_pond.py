@@ -413,11 +413,85 @@ def painted_oak(variant):
     return image.resize((1024, 1024), Image.Resampling.LANCZOS)
 
 
+def foreground():
+    """1080 x 660, for the foot of a frame (540 px wide): a fallen oak limb with its broken end, mossy boulders, ferns
+    and a few toadstools, all ink-outlined, on a clear ground."""
+    rng = random.Random(61)
+    w, h = 1080, 660
+    image = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(image)
+
+    def shade(box_, alpha=110):
+        layer = Image.new("RGBA", image.size, (0, 0, 0, 0))
+        ImageDraw.Draw(layer).ellipse(box_, fill=(20, 16, 10, alpha))
+        image.alpha_composite(layer.filter(ImageFilter.GaussianBlur(16)))
+
+    def fern(x, y, size, lean):
+        for k in range(-3, 4):
+            end = (x + k * size * 0.3 + lean, y - size * (1.0 - 0.11 * abs(k)))
+            mid = (x + k * size * 0.12, y - size * 0.8)
+            stem = [((1 - q) ** 2 * x + 2 * q * (1 - q) * mid[0] + q * q * end[0],
+                     (1 - q) ** 2 * y + 2 * q * (1 - q) * mid[1] + q * q * end[1]) for q in [i / 9 for i in range(10)]]
+            green = rng.choice(((104, 112, 46, 255), (148, 118, 42, 255), (84, 96, 40, 255), (166, 96, 40, 255)))
+            for i, (px, py) in enumerate(stem[2:], 2):
+                reach = size * 0.24 * (1 - i / 12)
+                for side in (-1, 1):
+                    leaf_ = [(px, py), (px + side * reach, py - reach * 0.1), (px + side * reach * 0.5, py - reach * 0.7)]
+                    draw.polygon(leaf_, fill=green, outline=INK, width=2)
+            draw.line(stem, fill=INK, width=8)
+            draw.line(stem, fill=(120, 98, 44, 255), width=3)
+
+    def boulder(x, y, rx, ry):
+        shade([x - rx * 1.25, y - ry * 0.3, x + rx * 1.3, y + ry * 1.2])
+        edge = [(x + rx * math.cos(a) * rng.uniform(0.86, 1.1), y + ry * (math.sin(a) if math.sin(a) < 0 else 0.55 * math.sin(a))
+                 * rng.uniform(0.86, 1.1)) for a in [math.tau * i / 13 for i in range(13)]]
+        draw.polygon(edge, fill=(124, 112, 100, 255), outline=INK, width=9)
+        draw.polygon([(x - rx * 0.6, y - ry * 0.35), (x - rx * 0.15, y - ry * 0.75), (x + rx * 0.45, y - ry * 0.55),
+                      (x + rx * 0.1, y - ry * 0.3)], fill=(174, 158, 134, 255))
+        for _ in range(9):
+            mx, my = x + rng.uniform(-0.7, 0.7) * rx, y - ry * rng.uniform(0.45, 0.85) * 0.9
+            draw.ellipse([mx - 16, my - 8, mx + 16, my + 8], fill=(112, 120, 46, 255))
+        draw.line([(x + rx * 0.2, y - ry * 0.2), (x + rx * 0.35, y + ry * 0.1), (x + rx * 0.3, y + ry * 0.35)], fill=INK, width=5)
+
+    fern(96, 420, 190, -30)
+    fern(1000, 350, 170, 36)
+    boulder(930, 420, 112, 92)
+    boulder(1030, 510, 74, 60)
+    # The fallen limb, lying across the lower left and running out of the picture.
+    shade([-60, 470, 800, 640], 130)
+    limb = [(-30, 420), (180, 438), (360, 462), (520, 470), (650, 498), (668, 566), (540, 576), (380, 566), (200, 560),
+            (-30, 548)]
+    draw.polygon(limb, fill=(104, 70, 46, 255), outline=INK, width=11)
+    draw.line([(0, 440), (190, 456), (360, 480), (530, 490), (636, 510)], fill=(166, 118, 76, 255), width=16)
+    for _ in range(34):
+        x = rng.uniform(0, 590)
+        y = 456 + x * 0.06 + rng.uniform(0, 84)
+        draw.line([(x, y), (x + rng.uniform(30, 90), y + rng.uniform(0, 12))], fill=(58, 36, 24, 255), width=6)
+    stub = [(250, 452), (268, 372), (300, 360), (314, 384), (322, 460)]
+    draw.polygon(stub, fill=(104, 70, 46, 255), outline=INK, width=9)
+    draw.ellipse([266, 356, 312, 386], fill=(206, 166, 112, 255), outline=INK, width=6)
+    draw.ellipse([622, 494, 694, 572], fill=(206, 166, 112, 255), outline=INK, width=10)  # the broken end
+    for r in (24, 13):
+        draw.ellipse([658 - r * 0.9, 533 - r, 658 + r * 0.9, 533 + r], outline=(132, 92, 58, 255), width=5)
+    for x, y, r in ((420, 576, 30), (462, 590, 21), (772, 548, 24)):
+        draw.rectangle([x - r * 0.28, y, x + r * 0.28, y + r * 1.1], fill=(232, 220, 192, 255), outline=INK, width=5)
+        draw.pieslice([x - r, y - r * 0.9, x + r, y + r * 0.9], 180, 360, fill=(182, 72, 40, 255), outline=INK, width=6)
+    for _ in range(26):  # fallen oak leaves round about
+        x, y, a = rng.uniform(40, 1040), rng.uniform(560, 650), rng.uniform(0, 6.3)
+        tone = rng.choice(((176, 106, 44, 255), (196, 134, 52, 255), (140, 82, 40, 255)))
+        oval = [(x + 22 * math.cos(a) * math.cos(t) - 11 * math.sin(a) * math.sin(t),
+                 y + (22 * math.sin(a) * math.cos(t) + 11 * math.cos(a) * math.sin(t)) * 0.6)
+                for t in [math.tau * k / 12 for k in range(12)]]
+        draw.polygon(oval, fill=tone, outline=INK, width=3)
+    return image
+
+
 def draw(folder):
     for i in range(2):
         painted_oak(i).save(folder / f"clapham_pond_painted_oak_{i}.png")
     leaf_floating().save(folder / "clapham_pond_leaf_floating.png")
     leaf().save(folder / "clapham_pond_leaf.png")
+    foreground().save(folder / "clapham_pond_foreground.png")
     sky().save(folder / "clapham_pond_sky.png")
     sky_wide().save(folder / "clapham_pond_sky_wide.png")
     grass().save(folder / "clapham_pond_grass.png")

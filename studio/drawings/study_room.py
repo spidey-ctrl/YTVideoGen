@@ -205,8 +205,102 @@ def shadow():
     return image
 
 
+def chair():
+    """560 x 700: a tall chair back facing us: two turned posts with finials, a carved crest rail and a padded dull-red
+    panel, in a honey wood much lighter than a brown coat."""
+    image = Image.new("RGBA", (560, 700), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(image)
+    wood, light = (196, 140, 78, 255), (232, 182, 112, 255)
+    for x in (24, 476):
+        draw.rectangle([x, 92, x + 60, 699], fill=wood, outline=INK, width=9)
+        draw.ellipse([x - 6, 18, x + 66, 96], fill=wood, outline=INK, width=9)
+        draw.line([(x + 16, 110), (x + 16, 690)], fill=light, width=9)
+        for y in (150, 330, 520):
+            draw.rectangle([x - 6, y, x + 66, y + 22], fill=light, outline=INK, width=7)
+    crest = [(80, 120), (140, 92), (200, 100), (240, 40), (280, 24), (320, 40), (360, 100), (420, 92), (480, 120),
+             (480, 196), (80, 196)]
+    draw.polygon(crest, fill=wood, outline=INK, width=10)
+    for x in (170, 280, 390):
+        draw.ellipse([x - 24, 118, x + 24, 166], fill=light, outline=INK, width=7)
+    draw.rectangle([84, 196, 476, 699], fill=(150, 66, 58, 255), outline=INK, width=9)
+    for y in range(250, 700, 90):
+        for x in range(130, 480, 75):
+            draw.ellipse([x - 8, y - 8, x + 8, y + 8], fill=(226, 178, 80, 255), outline=INK, width=4)
+    return image
+
+
+def window_night():
+    """512 x 768: the study window at night: deep blue panes with a few stars, and in one pane the small warm
+    reflection of the candle."""
+    image = Image.new("RGBA", (512, 768), INK)
+    draw = ImageDraw.Draw(image)
+    draw.rectangle([14, 14, 497, 753], fill=(112, 80, 56, 255))
+    rng = random.Random(8)
+    for r in range(3):
+        for k in range(2):
+            x0, y0 = 40 + k * 228, 40 + r * 234
+            for i in range(214):
+                f = (r + i / 214) / 3
+                draw.line([(x0, y0 + i), (x0 + 204, y0 + i)],
+                          fill=(int(22 + 26 * f), int(32 + 44 * f), int(68 + 58 * f), 255))
+            for _ in range(5):
+                x, y = x0 + rng.randint(10, 194), y0 + rng.randint(10, 200)
+                draw.ellipse([x - 3, y - 3, x + 3, y + 3], fill=(226, 232, 250, 255))
+            draw.line([(x0 + 24, y0 + 70), (x0 + 78, y0 + 18)], fill=(110, 138, 190, 255), width=8)
+            draw.rectangle([x0, y0, x0 + 204, y0 + 214], outline=INK, width=7)
+    halo = Image.new("L", image.size, 0)
+    ImageDraw.Draw(halo).ellipse([92, 560, 196, 690], fill=150)
+    warm = Image.new("RGBA", image.size, (255, 170, 60, 255))
+    warm.putalpha(halo.filter(ImageFilter.GaussianBlur(20)))
+    image.alpha_composite(warm)
+    draw = ImageDraw.Draw(image)
+    draw.polygon([(144, 582), (160, 618), (152, 644), (136, 644), (128, 618)], fill=(255, 196, 80, 255))
+    draw.rectangle([137, 650, 151, 694], fill=(214, 196, 160, 255))
+    return image
+
+
+def desktop():
+    """1900 x 1700 (1 mm a pixel): the top of a desk seen from straight above, its far edge at the top: dark planks
+    running from the viewer away, with seams, grain and knots, the candle's warm pool at the far right and the near
+    edge falling into dark."""
+    w, h = 1900, 1700
+    rng = random.Random(21)
+    image = Image.new("RGBA", (w, h), (104, 66, 42, 255))
+    draw = ImageDraw.Draw(image)
+    tones = ((112, 72, 44, 255), (96, 60, 38, 255), (124, 80, 48, 255), (104, 66, 40, 255))
+    x, n = 0, 0
+    while x < w:
+        wide = rng.randint(190, 260)
+        draw.rectangle([x, 0, x + wide, h], fill=tones[n % 4])
+        for _ in range(9):  # grain: long wavering lines along the plank
+            gx, phase = x + rng.randint(20, wide - 20), rng.uniform(0, 6.3)
+            y0 = rng.randint(-200, h - 300)
+            run = [(gx + 9 * math.sin(y * 0.008 + phase), y) for y in range(y0, y0 + rng.randint(350, 900), 40)]
+            draw.line(run, fill=(72, 44, 28, 255) if rng.random() < 0.65 else (150, 102, 62, 255), width=rng.randint(4, 8))
+        if rng.random() < 0.7:
+            kx, ky = x + wide // 2 + rng.randint(-40, 40), rng.randint(200, h - 200)
+            for grow, col in ((34, (78, 48, 30, 255)), (18, (52, 32, 22, 255))):
+                draw.ellipse([kx - grow, ky - grow * 2, kx + grow, ky + grow * 2], fill=col)
+        draw.line([(x, 0), (x, h)], fill=(28, 16, 12, 255), width=14)
+        draw.line([(x + 14, 0), (x + 14, h)], fill=(160, 110, 68, 255), width=5)
+        x, n = x + wide, n + 1
+    pool = Image.new("L", (w, h), 0)
+    ImageDraw.Draw(pool).ellipse([900, -160, 2060, 820], fill=110)
+    warm = Image.new("RGBA", (w, h), (255, 178, 84, 255))
+    warm.putalpha(pool.filter(ImageFilter.GaussianBlur(160)))
+    image.alpha_composite(warm)
+    fall = Image.new("L", (1, h), 0)
+    for y in range(h):
+        fall.putpixel((0, y), int(170 * max(0.0, (y - 700) / 1000)))
+    dark = Image.new("RGBA", (w, h), (18, 10, 14, 255))
+    dark.putalpha(fall.resize((w, h)))
+    image.alpha_composite(dark)
+    ImageDraw.Draw(image).rectangle([0, 0, w - 1, h - 1], outline=INK, width=16)
+    return image
+
+
 def draw(folder):
     for name, make in (("wall", wall), ("floor", floor), ("wood", wood), ("window", window), ("window_tall", window_tall),
                        ("curtain", curtain), ("light", light), ("sheet", sheet), ("case", case), ("panel", panel),
-                       ("shadow", shadow)):
+                       ("shadow", shadow), ("chair", chair), ("window_night", window_night), ("desktop", desktop)):
         make().save(folder / f"study_room_{name}.png")

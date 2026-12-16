@@ -103,7 +103,25 @@ def bead():
     return image
 
 
+def droplet():
+    """256 x 176, over the same spot as bead but much smaller: a clear drop of oil with the silver showing all round
+    and through it, a shadowed far edge, a bright near edge where the light gathers, and one small shine."""
+    image = canvas(256, 176)
+    shade = Image.new("RGBA", image.size, (0, 0, 0, 0))
+    ImageDraw.Draw(shade).ellipse(box(76, 64, 196, 136), fill=(92, 96, 116, 110))
+    image.alpha_composite(shade.filter(ImageFilter.GaussianBlur(5 * SS)))
+    body = Image.new("RGBA", image.size, (0, 0, 0, 0))
+    bd = ImageDraw.Draw(body)
+    bd.ellipse(box(72, 48, 184, 126), fill=(236, 188, 52, 150), outline=(146, 98, 26, 255), width=5 * SS)
+    bd.ellipse(box(92, 86, 172, 118), fill=(255, 232, 130, 190))  # the light gathered at the near side
+    image.alpha_composite(body)
+    draw = ImageDraw.Draw(image)
+    draw.ellipse(box(94, 58, 118, 76), fill=(255, 255, 248, 255))
+    return image
+
+
 def draw(folder):
     save(spoon(), folder / "teaspoon_spoon.png")
     save(stone(), folder / "teaspoon_stone.png")
     save(bead(), folder / "teaspoon_bead.png")
+    save(droplet(), folder / "teaspoon_droplet.png")

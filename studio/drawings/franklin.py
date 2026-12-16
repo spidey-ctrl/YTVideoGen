@@ -30,17 +30,17 @@ MOUTH = (110, 40, 44, 255)
 # Turns are kept small on purpose: the glasses, nose and eyes of a drawn round head slide off it when it is turned far,
 # so a "profile" is a face that looks a little to the side, with the body doing the turning.
 FACINGS = {"front": 0, "right": 26, "left": -26, "profile_right": 40, "profile_left": -40, "wind_a": 0, "wind_b": 0,
-           "three_quarter_right": 64, "three_quarter_left": -64, "front_curl": 0}
+           "three_quarter_right": 64, "three_quarter_left": -64, "front_curl": 0, "breeze_a": 0, "breeze_b": 0, "bent": 0}
 # Opt-in tidy hair (front_curl, wind_a, wind_b): the grey hair hangs close to the head and ends in curls, and in a wind
 # only a small flutter of curls and two short neck-cloth tails show, with no wing-shaped slab beside the head.
-TIDY = ("front_curl", "wind_a", "wind_b")
+TIDY = ("front_curl", "wind_a", "wind_b", "breeze_a", "breeze_b")
 # Opt-in drawn turns. three_quarter_*: the face oval is narrower on the far side, the far lens and eye are narrower,
 # the nose breaks the far cheek line and the near ear shows. side_*: a true side view (see _side_head), drawn
 # for a face that looks to screen right and mirrored for screen left, on its own side-on coat.
 SIDE = {"side_right": 1, "side_left": -1}
 # Front faces in a wind from screen left: the hair and the ends of the neck-cloth stream to screen right. Two drawings
 # that differ in how far they stream, swapped every few frames, make them flutter.
-WIND = {"wind_a": 1.0, "wind_b": 0.62}
+WIND = {"wind_a": 1.0, "wind_b": 0.62, "breeze_a": 1.0, "breeze_b": 0.62}
 EXPRESSIONS = ["neutral", "wry_smile", "raised_brow", "thoughtful", "satisfied_smile", "reading", "watching",
                "blink", "frustrated"]
 
@@ -165,7 +165,21 @@ def _neck(image, turn=0):
     shape(image, neck, SKIN, 15, round_=False, shade=SKIN_SHADE)
 
 
-def _cloth(image, wind=0.0, tidy=False):
+def _tied_ends(image, wind):
+    """Two short ends hanging from a knot under the chin, lifted to the right by the wind: clearly one piece with the
+    neck-cloth, not a flap beside the head."""
+    lift = 30 * wind
+    for dx, long_, rise in ((-30, 50, 0.35), (16, 58, 1.0)):
+        x, y = CX + dx, CY + 336
+        tail = [(x - 14, y), (x + 18, y - 4), (x + 40 + lift * rise, y + long_ - lift * rise * 0.5),
+                (x + 12 + lift * rise, y + long_ + 6 - lift * rise * 0.5), (x - 4 + lift * rise * 0.5, y + long_ * 0.8)]
+        shape(image, tail, LINEN, 10, shade=LINEN_SHADE, round_=False)
+    knot = [(CX - 42, CY + 320), (CX - 12, CY + 308), (CX + 22, CY + 312), (CX + 40, CY + 336), (CX + 16, CY + 356),
+            (CX - 26, CY + 354)]
+    shape(image, knot, LINEN, 11, shade=LINEN_SHADE)
+
+
+def _cloth(image, wind=0.0, tidy=False, tied=False):
     """The white neck-cloth wrapped round the neck at the bottom of the card, over the neck and under the chin."""
     if wind and not tidy:  # its two ends fly out to the right
         for k, (dy, spread) in enumerate(((0, 1.0), (60, 0.8))):
@@ -177,7 +191,9 @@ def _cloth(image, wind=0.0, tidy=False):
             (CX + 160, CY + 420), (CX - 160, CY + 420)]
     shape(image, band, LINEN, 13, shade=LINEN_SHADE, round_=False)
     line(ImageDraw.Draw(image), [(CX, CY + 316), (CX, CY + 410)], 5, LINEN_SHADE)
-    if wind and tidy:  # two short tails that lift a little to the right, never reaching past the hair
+    if tied:
+        _tied_ends(image, wind)
+    elif wind and tidy:  # two short tails that lift a little to the right, never reaching past the hair
         for dy, lift in ((6, 1.0), (46, 0.6)):
             tail = [(CX + 120, CY + 318 + dy * 0.3), (CX + 170, CY + 300 + dy * 0.3 - 16 * wind * lift),
                     (CX + 226 + 20 * wind * lift, CY + 296 + dy * 0.3 - 30 * wind * lift),
@@ -210,7 +226,7 @@ def _bare_head(facing):
         line(draw, curve((ex - 70 + k * 10, CY + y), (ex, CY + y - 8), (ex + 70 - k * 10, CY + y)), 4, WRINKLE)
     _locks(image, turn, wind, tidy)
     _hairline(image, turn)
-    _cloth(image, wind, tidy)
+    _cloth(image, wind, tidy, facing.startswith("breeze"))
     return image
 
 
@@ -316,9 +332,54 @@ def _open_mouth(image, expression, mx, my, w):
     line(draw, smooth(hollow) + smooth(hollow)[:2], 11)
 
 
+def _bent_head(expression, mouth):
+    """Front-on with the head bent over something low: the whole head has sunk over the neck-cloth, the crown shows
+    more, the eyes look down under lowered lids through low spectacles, a small nose and, well clear of it, the mouth."""
+    image = canvas(800, 900)
+    _tidy_hair(image, 0.0)
+    _neck(image)
+    _cloth(image, 0.0, True)
+    over = canvas(800, 900)
+    shape(over, _face(0), SKIN, 17, shade=SKIN_SHADE, light=(255, 218, 160, 255))
+    ex, ey = CX, CY + 34
+    for x in (ex - 126, ex + 126):
+        blush = Image.new("L", over.size, 0)
+        ImageDraw.Draw(blush).ellipse(box(x - 40, ey + 78, x + 40, ey + 122), fill=70)
+        layer = Image.new("RGBA", over.size, (232, 108, 108, 255))
+        layer.putalpha(blush.filter(ImageFilter.GaussianBlur(14 * SS)))
+        over.alpha_composite(layer)
+    draw = ImageDraw.Draw(over)
+    for k, y in enumerate((-148, -120)):
+        line(draw, curve((ex - 70 + k * 10, ey + y), (ex, ey + y - 8), (ex + 70 - k * 10, ey + y)), 4, WRINKLE)
+    # The crown, tipped toward us: thin strands running forward from the parting on top.
+    for k in range(-4, 5):
+        line(draw, curve((CX + k * 8, CY - 246), (CX + k * 34, CY - 222), (CX + k * 46, CY - 168 + abs(k) * 10)), 6,
+             GREY_DARK if k % 2 else GREY)
+    _glasses(over, ex, ey + 14, 1.0, 1.0, 1.0)
+    for x in (ex - 86, ex + 86):
+        _eye(over, x, ey + 8, "open", 0, 16, 0.42, 1.0)
+    draw = ImageDraw.Draw(over)
+    for side in (-1, 1):  # calm, level brows
+        a, b = (ex + side * 134, ey - 66), (ex + side * 38, ey - 70)
+        mid = ((a[0] + b[0]) / 2, ey - 82)
+        line(draw, curve(a, mid, b), 30, INK)
+        line(draw, curve(a, mid, b), 18, GREY)
+    # The nose, seen from above: only the line down one side and round the tip, never a closed oval.
+    line(draw, curve((ex + 6, ey + 34), (ex + 16, ey + 68), (ex + 30, ey + 86), (ex + 10, ey + 100), (ex - 18, ey + 90)), 8)
+    if mouth == "open":
+        _open_mouth(over, expression, ex, ey + 142, 0.8)
+    else:
+        line(ImageDraw.Draw(over), curve((ex - 38, ey + 148), (ex, ey + 158), (ex + 38, ey + 148)), 12)
+    _locks(over, 0, 0.0, True)
+    image.alpha_composite(over, (0, 62 * SS))
+    return image
+
+
 def head(expression, facing, mouth="closed"):
     if facing in SIDE:
         return _side_head(expression, SIDE[facing], mouth)
+    if facing == "bent":
+        return _bent_head(expression, mouth)
     turn = FACINGS[facing]
     image = _bare_head(facing).copy()
     sx = 1 - abs(turn) / 400  # features crowd together as the face turns
@@ -613,6 +674,37 @@ def coat():
     return image
 
 
+def desk_coat():
+    """900x740: the coat of a man sitting at a desk, seen from in front: broad rounded shoulders that stand out well
+    beside his head, lapels, the waistcoat, and his left arm (screen right) going down behind the desk. The writing arm
+    is the rig's own, from the other shoulder."""
+    image = canvas(900, 740)
+    body = [(330, 52), (450, 38), (570, 52), (690, 96), (790, 150), (842, 250), (858, 420), (866, 720), (450, 730),
+            (34, 720), (42, 420), (58, 250), (110, 150), (210, 96)]
+    shape(image, body, COAT, 0, shade=COAT_DEEP, light=COAT_LIGHT)
+    draw = ImageDraw.Draw(image)
+    vest = [(380, 100), (450, 130), (520, 100), (540, 300), (548, 700), (352, 700), (360, 300)]
+    shape(image, vest, VEST, 11, shade=VEST_SHADE, round_=False)
+    draw = ImageDraw.Draw(image)
+    for y in range(190, 640, 62):
+        draw.ellipse(box(440, y - 12, 462, y + 12), fill=BRASS, outline=INK, width=5 * SS)
+    for side in (-1, 1):
+        lapel = [(450 + side * 70, 92), (450 + side * 140, 70), (450 + side * 210, 150), (450 + side * 128, 340),
+                 (450 + side * 112, 700), (450 + side * 92, 700), (450 + side * 96, 320)]
+        shape(image, lapel, COAT_LIGHT, 11, round_=False, shade=COAT_DEEP)
+        draw = ImageDraw.Draw(image)
+        for y in (250, 330, 410):
+            draw.ellipse(box(450 + side * 150 - 10, y - 10, 450 + side * 150 + 10, y + 10), fill=BRASS, outline=INK,
+                         width=4 * SS)
+    # The seam between the body and the upper arm on each side, so that the shoulders read as shoulders.
+    line(draw, curve((738, 170), (706, 300), (700, 480), (716, 700)), 12)
+    line(draw, curve((162, 170), (190, 260), (200, 330)), 12)
+    cloth = [(372, 46), (450, 62), (528, 46), (548, 104), (488, 134), (450, 118), (412, 134), (352, 104)]
+    shape(image, cloth, LINEN, 11, shade=LINEN_SHADE, round_=False)
+    line(ImageDraw.Draw(image), smooth(body) + smooth(body)[:2], 17)
+    return image
+
+
 def hand(pose):
     return _scholar_hand(pose, sleeve=COAT, sleeve_light=COAT_LIGHT, sleeve_deep=COAT_DEEP, cuff=LINEN,
                          cuff_shade=LINEN_SHADE, finger=1.0, creases=False)
@@ -645,6 +737,7 @@ def draw(folder):
                 save(head(expression, facing, mouth), folder / f"franklin_head_{facing}_{expression}_{mouth}.png")
     save(coat(), folder / "franklin_coat.png")
     save(side_coat(), folder / "franklin_coat_side.png")
+    save(desk_coat(), folder / "franklin_coat_desk.png")
     for pose in ("grip", "cup", "point", "open", "fist"):
         save(hand(pose), folder / f"franklin_hand_{pose}.png")
     save(shoe(), folder / "franklin_shoe.png")

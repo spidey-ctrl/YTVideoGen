@@ -24,4 +24,6 @@ Small additions to existing assets:
 - `bamboo_cane` / franklin: no new asset. s33, s34, s15, s21, s30 use `side_left` / `side_right` (medium or wide, one near arm only) and the "frustrated" expression; s2, s31 and s26 use fist, cuff and cane only (hands only).
 
 # Retry 1 (new plan): no new asset
+Used differently (Retry of s36, s27, s28, 2026-12-14; no new asset): `oil_vessel` flask slides along the `water_barrel` head from one side to the other in s36; `clapham_pond` with its mirror (glass_water) seen at a slant toward the far bank with reflected oaks, clouds and reeds in s27; `lab_bench` room dressing (bench, tray, dropper, jar) as the foreground of the chest-up backdrop, with a receding side wall and shelf, in s28.
+
 Used differently: `franklin` side_left / side_right on every Shot that had a bodiless fist (s2, s3, s4, s17, s19, s20, s24, s26, s31, s32). `gentleman` profile heads for bishop, captain, a grey-costume traveller (s7) and Rayleigh (s29), body not front-on. A true side-view gentleman body would be a new Builder drawing (not required, a fallback is named in the Shots).

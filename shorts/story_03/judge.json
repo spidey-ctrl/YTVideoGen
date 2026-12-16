@@ -1,0 +1,3212 @@
+{
+ "shots": {
+  "s33": {
+   "judged": {
+    "fabf89a394c7f521b88c7dbf34e34b8fd48930cfdc08bba47a06add8c2a4c574": {
+     "verdict": "PASS",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s33_a and s33_b: Franklin on the right bank with the cane, the pond mostly ripple strokes and the calm, reflecting water pushed against the near shore, so the calming visibly did not work on this side."
+      },
+      "framing": {
+       "verdict": "PASS",
+       "evidence": "s33_a, s33_b: raised view, Franklin whole at the right at about 40% of the frame height, water filling the left, shore and water at mid-frame."
+      },
+      "contact": {
+       "verdict": "PASS",
+       "evidence": "s33_a, s33_b: the fist is on the cane, the brown sleeve runs from the shoulder to the hand, both feet are on the grass."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "s33_a to s33_b: the brows and mouth turn to a frown, the calm patch narrows toward the shore, the ripple strokes and the leaf move."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s33_a, s33_b: Franklin, his hand and the whole cane are inside the frame; only set (trees, pond, roofs) runs off the edges."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s33_a, s33_b against reference_01.jpg: ink-outlined flat character in a set with depth (grass, pond rim, path, trees, houses)."
+      },
+      "props_readable": {
+       "verdict": "PASS",
+       "evidence": "s33_a, s33_b: pond, bamboo cane, path, bare trees, leaves and the branch reflection read as such. IT FAILED. is large and readable in s33_b."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s33_a, s33_b: glasses and wig sit on the head, the neck-cloth joins head to body, eyes open; very different from s33_after."
+      }
+     },
+     "review": "j01"
+    }
+   },
+   "tries": [],
+   "unclear": 0,
+   "status": "PASS",
+   "passed": {
+    "review": "j01",
+    "asked": "99aa828da254881a90899b7b0e90418f2588a960af81fde06072a6075ad60d86"
+   }
+  },
+  "s34": {
+   "judged": {
+    "ba7ae4115d733bf573edaae6d1d974a8c5bde01d5ab8a291c32b341526816a9a": {
+     "verdict": "PASS",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s34_a and s34_b: the calm reflecting water spreads from the left third to almost the whole pond; Franklin is tiny on the left bank."
+      },
+      "framing": {
+       "verdict": "PASS",
+       "evidence": "s34_a, s34_b: high view, the whole rim inside the frame, centred, about 420 px of 540; clearly a different size and angle from s34_before."
+      },
+      "contact": {
+       "verdict": "PASS",
+       "evidence": "s34_a, s34_b: Franklin stands at the left rim of the pond; nothing is held and nothing passes through him."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "s34_a to s34_b: the mirror sweeps left to right and leaves only a narrow rippled band at the right."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s34_a, s34_b: Franklin and the whole pond are inside the frame; only side trees and the path run off the edges."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s34_a, s34_b against reference_01.jpg: drawn set with depth (houses, trees, path, pond, grass)."
+      },
+      "props_readable": {
+       "verdict": "PASS",
+       "evidence": "s34_b: pond, path, trees and houses read; the branches on the pale water read as the oaks' reflection, though they are drawn about as solid as real branches. ONE SIDE / WORKED. is readable on two lines in both stills."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s34_a, s34_b: the tiny Franklin has head, body and legs; differs clearly from s34_before (s33) and s34_after (s1)."
+      }
+     },
+     "review": "j01"
+    }
+   },
+   "tries": [],
+   "unclear": 0,
+   "status": "PASS",
+   "passed": {
+    "review": "j01",
+    "asked": "91f8402e9d5fb74da8812521b8587f5b8e3bea54fe20f81d5f2a5fd002b89f26"
+   }
+  },
+  "s1": {
+   "judged": {
+    "27c92e4115f4187cf8e474195c8f859aae344eb497c27720fe3ca147a1eda07f": {
+     "verdict": "FAIL",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "FAIL",
+       "evidence": "s1_a and s1_b: the words say 'a rough pond', but the pond behind Franklin is a flat grey-blue sheet with a few thin horizontal white dashes and reads as calm, with no chop (compare the ripple strokes in s33). Builder: draw the rough water behind him."
+      },
+      "framing": {
+       "verdict": "PASS",
+       "evidence": "s1_a, s1_b: tight chest-up, front-on, head large and centred, fist and cane at the lower right, inside the margins."
+      },
+      "contact": {
+       "verdict": "FAIL",
+       "evidence": "s1_a and s1_b: the fist and its cream cuff at the lower right sit flat on the front of the coat with no forearm or sleeve leading to them; the brown sleeve beside them runs straight down out of frame, so the hand looks stuck on. Builder: join the cuff to a bent sleeve from the shoulder."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "s1_a to s1_b: the brows lift and the flat mouth becomes a wry smile."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s1_a, s1_b: head, hair, hand and cane top are inside the frame; the cane foot leaves the bottom edge as planned."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s1_a, s1_b against reference_01.jpg: ink-outlined flat character before layered pond, path, trees and clouds."
+      },
+      "props_readable": {
+       "verdict": "PASS",
+       "evidence": "s1_a, s1_b: spectacles, cane, pond water, path and bare trees read as such."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s1_a, s1_b: glasses and nose stay in place, neck present, eyes open; differs from s1_before (s34) and s1_after (s2). The hand joint is failed under contact."
+      }
+     },
+     "review": "j01"
+    },
+    "e6d7e154844b103b5283c38e1845a8b096c525d0ff3b126cc24136aaf5f29403": {
+     "verdict": "PASS",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s1_a, s1_b: Franklin chest-up with spectacles, brown coat and cane, in front of a pond with white chop."
+      },
+      "framing": {
+       "verdict": "PASS",
+       "evidence": "s1_a, s1_b: tight chest-up, face large and centred, fist and cane at the lower right, pond and trees behind."
+      },
+      "contact": {
+       "verdict": "PASS",
+       "evidence": "s1_a, s1_b: the fingers wrap over the cane and the cuff and sleeve run back to the shoulder. The arms are thick rounded tubes laid over the coat but read as arms."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "s1_a to s1_b: brows change angle, the flat mouth becomes a one-sided smile, slight push in."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s1_a, s1_b: wig, face, fist and cane top are all inside the frame; only the coat and the cane foot leave at the bottom."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s1_a, s1_b against reference_01: ink-outlined flat character; pond, bank, path, trees, rooftops and clouds give layered depth."
+      },
+      "props_readable": {
+       "verdict": "PASS",
+       "evidence": "s1_a, s1_b: pond, trees, spectacles and a corked stick read at once. No bamboo joints show at this crop."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s1_a, s1_b, s1_before, s1_after: glasses and nose sit square on the face, neck present, hand joined to an arm; neighbours are a high pond view and an open pond, both clearly different."
+      }
+     },
+     "review": "j08"
+    }
+   },
+   "tries": [],
+   "unclear": 0,
+   "status": "PASS",
+   "passed": {
+    "review": "j08",
+    "asked": "12a312f1574a5c8ab9d9ff7a0087f2e81e72ef932c9e8b37e7b5ccf3e5c46ebe"
+   }
+  },
+  "s2": {
+   "judged": {
+    "ec8dbe1952a6d314d542cbfecec7c528cf4512a06a4606ca110de7cfb4143953": {
+     "verdict": "PASS",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s2_a and s2_b: a broad calm patch on rippled water is carried from left to right, with leaves blowing the same way."
+      },
+      "framing": {
+       "verdict": "PASS",
+       "evidence": "s2_a, s2_b: close raised view, water in the lower two thirds, far bank and oaks across the top, no side rim or person."
+      },
+      "contact": {
+       "verdict": "PASS",
+       "evidence": "s2_a, s2_b: no hands or bodies; trees stand on the far bank, reeds rise from the water."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "s2_a to s2_b: the calm patch and its reflection move well to the right, ripples close in behind and the leaves change place."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s2_a, s2_b: the patch, trees and leaves are inside the frame; only foreground reeds and clouds run off."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s2_a, s2_b against reference_01.jpg: drawn set with real depth from foreground reeds to far treeline."
+      },
+      "props_readable": {
+       "verdict": "PASS",
+       "evidence": "s2_a, s2_b: water, reeds, leaves, bare oaks and far bank read at once."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s2_a, s2_b: no people; clearly different from s2_before (s1) and s2_after (s35)."
+      }
+     },
+     "review": "j01"
+    }
+   },
+   "tries": [],
+   "unclear": 0,
+   "status": "PASS",
+   "passed": {
+    "review": "j01",
+    "asked": "cb07aa84d3a62cc95936617146c0f2ba526190f64608e94a903627214184eceb"
+   }
+  },
+  "s35": {
+   "judged": {
+    "97c5c53db1597ff7cb45613d2c207af82f2f23cf6fd019b08544e8376f1291fb": {
+     "verdict": "PASS",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s35_a and s35_b: the calm water is a narrow crescent against the right shore, rippled water to the left, leaves ending up on the bank."
+      },
+      "framing": {
+       "verdict": "PASS",
+       "evidence": "s35_a, s35_b: raised view down the right shore, curved rim and grass at the right, water at the left, no person."
+      },
+      "contact": {
+       "verdict": "PASS",
+       "evidence": "s35_a, s35_b: stones, reeds and the tree sit on the ground; leaves lie on water and grass."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "s35_a to s35_b: leaves move from the water onto the rim and pile up, the ripples shift and the crescent narrows slightly."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s35_a, s35_b: the crescent, rim and leaves are inside the frame; only foreground reeds run off."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s35_a, s35_b against reference_01.jpg: drawn shore receding into depth with reeds, stones and a tree."
+      },
+      "props_readable": {
+       "verdict": "PASS",
+       "evidence": "s35_a, s35_b: water, earth rim, grass, reeds, stones, leaves and tree read."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s35_a, s35_b: no people; clearly different from s35_before (s2) and s35_after (s3)."
+      }
+     },
+     "review": "j01"
+    }
+   },
+   "tries": [],
+   "unclear": 0,
+   "status": "PASS",
+   "passed": {
+    "review": "j01",
+    "asked": "1c777b9414f339062ce17e0c735e31bc5e6894a722cbf27e6a525f5fe7f1156f"
+   }
+  },
+  "s3": {
+   "judged": {
+    "ccf6e180e20229f255c392157882a40f83542de4d60647f633c39234136c30a2": {
+     "verdict": "FAIL",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s3_a and s3_b: a board with three squares on the bank, Franklin facing it with the cane, crosses filling the squares."
+      },
+      "framing": {
+       "verdict": "PASS",
+       "evidence": "s3_a, s3_b: board at the left, Franklin in side view at the right, both whole and clear. He is shown full length, and the cane foot and shoes sit lower than 62% of the height."
+      },
+      "contact": {
+       "verdict": "FAIL",
+       "evidence": "s3_a and s3_b, about x 185-210, y 255-280 of the 378x672 still: the cream cuff disc is drawn on the far side of the cane from the arm, beyond the fist, so it sticks out like a knob or second hand and the sleeve does not end in a cuff. Builder: put the cuff between the sleeve and the fist."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "s3_a to s3_b: the board goes from one red cross to three."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s3_a, s3_b: Franklin, hand, cane and board are all inside the frame."
+      },
+      "look": {
+       "verdict": "FAIL",
+       "evidence": "s3_a and s3_b, lower third: the foreground grass is coarse, blocky, near-black striped clumps that look like a low-resolution placeholder texture, clearly worse than the grass in reference_01.jpg and in s4. Builder: redraw or rescale the grass."
+      },
+      "props_readable": {
+       "verdict": "PASS",
+       "evidence": "s3_a, s3_b: board on a post, red crosses, cane, pond and house read."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s3_a, s3_b: glasses and wig in place, neck-cloth joins the head, eyes open; differs from s3_before (s35) and s3_after (s4). The cuff fault is failed under contact."
+      }
+     },
+     "review": "j01"
+    },
+    "2af91f93180587714dbbf33ecb68a59dc15c7f22bee601f7ce37bc39f453f4a3": {
+     "verdict": "PASS",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s3_a shows one red cross, s3_b three, in three boxes on the board, with Franklin facing it."
+      },
+      "framing": {
+       "verdict": "PASS",
+       "evidence": "s3_a, s3_b: board at the left, Franklin in full side view at the right, crosses near mid-height. Clear composition."
+      },
+      "contact": {
+       "verdict": "PASS",
+       "evidence": "s3_a, s3_b: the fist closes round the cane, the sleeve joins the shoulder, shoes and board post sit on the grass."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "s3_a to s3_b: the second and third crosses appear, with a few pixels of cane and camera movement."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s3_a, s3_b: board, whole figure and cane are inside the frame."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s3_a, s3_b against reference_01: ink-outlined figure; grass foreground, pond, bare shrubs and houses in layers. Plainer than the reference but not clearly worse."
+      },
+      "props_readable": {
+       "verdict": "PASS",
+       "evidence": "s3_a, s3_b: board on a post, red crosses, ringed cane, pond and houses all read."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s3_a, s3_b, s3_before, s3_after: ear, glasses and nose stay on the head, neck under the collar; the high shore view before and the big numeral 1 layout after are different."
+      }
+     },
+     "review": "j08"
+    }
+   },
+   "tries": [],
+   "unclear": 0,
+   "status": "PASS",
+   "passed": {
+    "review": "j08",
+    "asked": "fba9e7c28e976e020086ebab96556a9fdf70cd317c803c35e8847be3e4495de8"
+   }
+  },
+  "s4": {
+   "judged": {
+    "5baa73c081ba8932843db831e1c037b68399a3e6d1c0a454095a36522a13bcee": {
+     "verdict": "PASS",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s4_a and s4_b: a large numeral 1 on the board, then a red cross stamped at its lower right, Franklin beside it."
+      },
+      "framing": {
+       "verdict": "PASS",
+       "evidence": "s4_a, s4_b: tall board at the right with a numeral about 300 px of 960, Franklin knees-up and beyond at the left, inside the margins."
+      },
+      "contact": {
+       "verdict": "PASS",
+       "evidence": "s4_a, s4_b: the fist holds the cane at the board's left edge, the sleeve runs from the shoulder, feet and post are on the ground."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "s4_a to s4_b: the cross and dust puffs appear, Franklin's eyes close and his mouth changes."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s4_a, s4_b: Franklin, cane, numeral and cross are whole inside the frame."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s4_a, s4_b against reference_01.jpg: ink-outlined character and board on a bank with pond, bushes and sky behind."
+      },
+      "props_readable": {
+       "verdict": "PASS",
+       "evidence": "s4_b: board, numeral 1, red cross and cane read; the numeral stays readable."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s4_a, s4_b: face features in place, neck present, eyes closed in b rather than half-lidded; differs from s4_before (s3) and s4_after (s5)."
+      }
+     },
+     "review": "j01"
+    }
+   },
+   "tries": [],
+   "unclear": 0,
+   "status": "PASS",
+   "passed": {
+    "review": "j01",
+    "asked": "e59c451171ec24be703dfc23eeb51f23961c4bd0fbec4614c18d8564275f24a1"
+   }
+  },
+  "s5": {
+   "judged": {
+    "abaa5c442443d52d9a2ae3dbe44b988c6178c658015ac998be0f37be48555542": {
+     "verdict": "PASS",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s5_a and s5_b: a sailing ship with sailors on deck riding in calm, reflecting water with rough swell around it."
+      },
+      "framing": {
+       "verdict": "PASS",
+       "evidence": "s5_a, s5_b: ship about two thirds of the width, right of centre, waterline at mid-height, bowsprit well inside the edge."
+      },
+      "contact": {
+       "verdict": "PASS",
+       "evidence": "s5_a, s5_b: sailors stand on the deck, the ship sits on the water, sails hang from the masts and lines."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "s5_a to s5_b: the swell changes shape and sits a little farther down from the hull, and the ship shifts slightly. The change is small."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s5_a, s5_b: the whole ship and all sailors are inside the frame."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s5_a, s5_b against reference_01.jpg: outlined flat ship on a sea receding in depth under a clouded sky."
+      },
+      "props_readable": {
+       "verdict": "PASS",
+       "evidence": "s5_a, s5_b: ship, sails, flag, sailors, reflection and waves read at once."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s5_a, s5_b: the sailors are too small to show matching faces and vary in shirt and hat; differs from s5_before (s4) and s5_after (bearded man and boat)."
+      }
+     },
+     "review": "j01"
+    }
+   },
+   "tries": [],
+   "unclear": 0,
+   "status": "PASS",
+   "passed": {
+    "review": "j01",
+    "asked": "bafc2b4eb79622af4924c9ff351d1068c1204786d7e00f9264c814cc2e8ea3e9"
+   }
+  },
+  "s6": {
+   "judged": {
+    "73d2b8d869922cc54fa21915de00ba5b63717b45c4516bd28b3ba4a907eff20d": {
+     "verdict": "PASS",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s6_a, s6_b: a white-bearded bishop with skullcap and purple robe in profile, with the sea and one small boat behind him."
+      },
+      "framing": {
+       "verdict": "PASS",
+       "evidence": "s6_a, s6_b: large bust at the left facing right, body running off the bottom, boat wholly inside at the right and clear of his face."
+      },
+      "contact": {
+       "verdict": "PASS",
+       "evidence": "s6_a, s6_b: no hands or arms drawn; head, neck and robe join; the boat sits on the water with its reflection under it."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "s6_a to s6_b: the open eye becomes a closed smiling arc, the waves shift and the camera pushes in slightly."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s6_a, s6_b: head, cap, beard and boat are inside the frame; only the torso runs off the bottom."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "Compared with reference_01.jpg: ink-outlined flat character in front of a sea that recedes to a horizon, with clouds; no placeholder."
+      },
+      "props_readable": {
+       "verdict": "PASS",
+       "evidence": "s6_a, s6_b: skullcap, robe, sea and rowing boat read at once."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s6_a, s6_b, s6_before, s6_after: features stay on the head, neck present, eyes not half-lidded; differs clearly from the ship Shot before and the two-man Shot after."
+      }
+     },
+     "review": "j02"
+    }
+   },
+   "tries": [],
+   "unclear": 0,
+   "status": "PASS",
+   "passed": {
+    "review": "j02",
+    "asked": "dcf751718e4dbbcf32de06163827776a8c09b20bf397eafed3c080fd3c2e882c"
+   }
+  },
+  "s36": {
+   "judged": {
+    "213bc4ecfacff3cbffff4483404fcbf42e496ea420e21f0c5dda491718c5927b": {
+     "verdict": "FAIL",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "FAIL",
+       "evidence": "s36_a, s36_b: two men stand facing each other with a flask between them on a barrel, but nothing shows 'gave'. The flask stays centred, neither offers or takes it, and the bishop's planned look down and nod cannot be seen (his eye stays level and his head barely changes). Director: make the gift visible, for example the flask moving from the bishop's side to the traveller's."
+      },
+      "framing": {
+       "verdict": "PASS",
+       "evidence": "s36_a, s36_b: two busts face each other with a clear gap between noses; the flask is centred, large, covers neither face and stands at about 59% of the height."
+      },
+      "contact": {
+       "verdict": "PASS",
+       "evidence": "s36_a, s36_b: the flask's base sits on the barrel head; no hands or arms; the barrel stands in front of both bodies without passing through them."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "s36_a to s36_b: the traveller's eye and brow lift toward the sky, the sky darkens and the camera pushes in slightly. The bishop's nod is not visible."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s36_a, s36_b: both heads, the hat and the flask are wholly inside."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "Compared with reference_01.jpg: outlined flat characters with barrel, rail, mast, sea receding to a horizon and clouded sky."
+      },
+      "props_readable": {
+       "verdict": "PASS",
+       "evidence": "s36_a, s36_b: flask of gold oil with cork, barrel, rail and mast read. The rigging behind the flask is weak and can look like a ladder."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s36_a, s36_b, s36_before, s36_after: the two faces differ, necks present, eyes open; differs from the bishop-and-boat Shot before and the storm Shot after."
+      }
+     },
+     "review": "j02"
+    },
+    "f96723bbf903c88abea0a576365df58a0ad1ed3cf60a737c12cbd28a8955615a": {
+     "verdict": "PASS",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "Looked at s36_a and s36_b: a bearded bishop in purple with a skullcap faces a hatted traveller, sea and rails behind. The corked flask of gold oil stands by the bishop in _a and by the traveller in _b, so the oil passes from one to the other."
+      },
+      "framing": {
+       "verdict": "PASS",
+       "evidence": "s36_a and s36_b: two profiles face each other with a clear gap between the noses, barrel and flask between them. The flask base sits at about 58% of the height, at about 35% of the width in _a and 65% in _b, without covering either face. The bishop's hair and the traveller's hat brim come close to the side posts but are clear of them."
+      },
+      "contact": {
+       "verdict": "PASS",
+       "evidence": "s36_a and s36_b: the flask base rests on the barrel head with a shadow under it in both positions. No hands or arms are drawn, as the plan says, and nothing passes through a body."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "Between s36_a and s36_b the flask moves from left to right, the traveller goes from open-eyed and neutral to closed-eyed and smiling, the bishop's smile and head position change, and a glint appears on the flask."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s36_a and s36_b: both faces, the hat, the skullcap and the flask are wholly inside the frame. Only the lower bodies run out of view."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s36_a, s36_b against reference_01.jpg: ink-outlined flat characters, a barrel in front, figures behind it, rail and posts, then a sea receding to the horizon under clouds. The set is plainer than the reference but not a flat band."
+      },
+      "props_readable": {
+       "verdict": "PASS",
+       "evidence": "s36_a and s36_b: the barrel with its hoops, the corked flask of oil, the wooden rails and posts and the sea all read at once."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s36_a and s36_b: both heads sit on necks, features stay on the heads, the closed eyes are clear closed-eye arcs, the two faces differ and no stray hand or arm appears. The Shot differs clearly from s36_before (single bishop, bright sea) and s36_after (distant ship)."
+      }
+     },
+     "review": "j07"
+    }
+   },
+   "tries": [],
+   "unclear": 0,
+   "status": "PASS",
+   "passed": {
+    "review": "j07",
+    "asked": "a771f4aaf5e883e75cb64f64756004cd9dff39c845dd056f8fcf1c7ef5311032"
+   }
+  },
+  "s7": {
+   "judged": {
+    "a8a505ac365be3163c4fd4a8d7245a0f44d3d0b52538f2efefd14114fd92ce47": {
+     "verdict": "FAIL",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s7_a shows a small ship in a heavy dark sea; s7_b shows the sea smooth around it."
+      },
+      "framing": {
+       "verdict": "PASS",
+       "evidence": "s7_a, s7_b: horizon near 35%, ship small at the right third, wholly inside, reflection below."
+      },
+      "contact": {
+       "verdict": "PASS",
+       "evidence": "s7_a, s7_b: the ship sits on the water; no people or hands."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "s7_a to s7_b: swell and white caps vanish, the water turns smooth and a bright break opens in the sky."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s7_a, s7_b: the ship is wholly inside; only clouds meet the edges."
+      },
+      "look": {
+       "verdict": "FAIL",
+       "evidence": "s7_b (coordinates at 540x960): the lower 70% is a nearly empty gradient slab with faint stepped, box-like smudges at the lower left (about x 0-190, y 700-830) and lower right, and a stray white dash near x 245, y 645. They read as rendering artifacts and it is clearly worse than the reference. Builder: draw calm water with clean reflections and perspective, and remove the banding and stray marks."
+      },
+      "props_readable": {
+       "verdict": "PASS",
+       "evidence": "s7_a, s7_b: ship, sea, clouds and sun read at once."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s7_a, s7_b, s7_before, s7_after: no faces or hands; unlike the Shots before and after."
+      }
+     },
+     "review": "j02"
+    },
+    "0812e785d6a38ccabea47e6da5f197045127c1bb50c01dc4b7c60193885382f7": {
+     "verdict": "PASS",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s7_a has a heaving sea with white caps round a small ship; s7_b has flat water and a bright break in the sky."
+      },
+      "framing": {
+       "verdict": "PASS",
+       "evidence": "s7_a, s7_b: horizon near 35% of the height, small ship in the right third with its reflection below."
+      },
+      "contact": {
+       "verdict": "PASS",
+       "evidence": "s7_a, s7_b: the hull sits on the water and meets its reflection; nothing hovers. No people."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "s7_a to s7_b: swell and caps go, water flattens, light opens in the sky."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s7_a, s7_b: ship and reflection wholly inside the frame."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s7_a, s7_b against reference_01: outlined flat ship and clouds; wave size and streak size fall off to the horizon. The calm water in s7_b is plain but keeps depth."
+      },
+      "props_readable": {
+       "verdict": "PASS",
+       "evidence": "s7_a, s7_b: sailing ship, sea, clouds and sun glow read at once."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s7_a, s7_b, s7_before, s7_after: no faces or limbs; the two men at a barrel before and the profile close-up after are clearly different."
+      }
+     },
+     "review": "j08"
+    }
+   },
+   "tries": [],
+   "unclear": 0,
+   "status": "PASS",
+   "passed": {
+    "review": "j08",
+    "asked": "0216d94b0332d6455dd1df54f36f11180486ba050a2bd369c4185e45908a9b2c"
+   }
+  },
+  "s8": {
+   "judged": {
+    "de622498d293bdb72336da33656fcc1656a8943b4abac30634d5ebb42355ef06": {
+     "verdict": "PASS",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s8_a, s8_b: a mustached man in a flat black hat and navy coat at a ship's rail over a rough sea reads as a captain."
+      },
+      "framing": {
+       "verdict": "PASS",
+       "evidence": "s8_a, s8_b: large chest-up in profile facing left, whole hat inside with side room, rail and sea behind."
+      },
+      "contact": {
+       "verdict": "PASS",
+       "evidence": "s8_a, s8_b: no hands or arms drawn; head, neck, neckerchief and coat join; nothing passes through him."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "s8_a to s8_b: the head shifts forward to the left, the brow lowers, the sea heaves and the ropes move."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s8_a, s8_b: hat, face and neck are wholly inside."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "Compared with reference_01.jpg: outlined flat character with rail, mast, ropes, sea and storm clouds in layers."
+      },
+      "props_readable": {
+       "verdict": "PASS",
+       "evidence": "s8_a, s8_b: hat, neckerchief, rail, mast, ropes and sea read."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s8_a, s8_b, s8_before, s8_after: nose, mustache and hair stay on the head, neck present, eye open; unlike the neighbouring Shots."
+      }
+     },
+     "review": "j02"
+    }
+   },
+   "tries": [],
+   "unclear": 0,
+   "status": "PASS",
+   "passed": {
+    "review": "j02",
+    "asked": "cafb249ec5809a27c5cbc1df3e6f846465f328c2f24122b099d6e75af8e52558"
+   }
+  },
+  "s9": {
+   "judged": {
+    "508d56a37aed3ca792d41dc38bcb2d066fc2e797f77e1aadfd8aa5a11f8c3226": {
+     "verdict": "FAIL",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s9_a, s9_b: a tipped terracotta jar on a rail pours a gold stream into the sea."
+      },
+      "framing": {
+       "verdict": "PASS",
+       "evidence": "s9_a, s9_b: jar about 35% of the width on the rail at about 35% of the height; in s9_b the stream and landing point are visible, with no rail bar across them."
+      },
+      "contact": {
+       "verdict": "FAIL",
+       "evidence": "s9_a (coordinates at 540x960): the stream stops in mid-air near x 308, y 455, while its landing ring and smooth spot already sit on the water near y 520, so the stream hangs unconnected above them. Builder: run the stream to the water, or show no ring until it lands."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "s9_a to s9_b: the stream thickens and lengthens and a smooth patch spreads on the water."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s9_a, s9_b: jar and stream are wholly inside; only the rail runs off the sides."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "Compared with reference_01.jpg: outlined jar and rail, plank deck in front, sea receding to a horizon."
+      },
+      "props_readable": {
+       "verdict": "FAIL",
+       "evidence": "s9_a, s9_b (coordinates at 540x960): the top rail stops dead at x 300 and starts again at x 490, so the ship's rail reads as a broken fence. The green rectangle with white dots on the jar (about x 165-220, y 180-280) reads as a stuck-on card or circuit board, not as part of an oil jar. Builder: make the rail continuous, or a clearly framed opening, and replace the label with a plain jar or a readable olive motif."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s9_a, s9_b, s9_before, s9_after: no faces or hands; unlike the captain Shot before and the ship Shot after."
+      }
+     },
+     "review": "j02"
+    },
+    "88b8ee94ddcc180a63ed7e937d61ce4ed2fb2943164ef0277aa82a5d7726e96b": {
+     "verdict": "PASS",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s9_a, s9_b: a tipped jar with an olive sprig pours a gold stream over a rail into the sea, and a smooth patch forms where it lands."
+      },
+      "framing": {
+       "verdict": "PASS",
+       "evidence": "s9_a, s9_b: jar on the rail in the upper part, whole stream and landing point visible, no rail bar across the stream."
+      },
+      "contact": {
+       "verdict": "PASS",
+       "evidence": "s9_a, s9_b: the jar sits on the top rail with a shadow under it, against the short post; the stream starts at the mouth and reaches the water."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "s9_a to s9_b: the stream widens and the smooth patch spreads."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s9_a, s9_b: jar, stream and landing point are inside the frame."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s9_a, s9_b against reference_01: outlined flat jar and rail with deck in front and waves receding to the horizon."
+      },
+      "props_readable": {
+       "verdict": "PASS",
+       "evidence": "s9_a, s9_b: terracotta jar, gold oil, wooden rail, deck planks and sea read."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s9_a, s9_b, s9_before, s9_after: no faces or hands; the man in profile before and the ship with crew after are different."
+      }
+     },
+     "review": "j08"
+    }
+   },
+   "tries": [],
+   "unclear": 0,
+   "status": "PASS",
+   "passed": {
+    "review": "j08",
+    "asked": "7d6daef09e3b4c0b6146444245fd90b06eb79209162bd9680b48fcecf1297655"
+   }
+  },
+  "s10": {
+   "judged": {
+    "62d293d50fa6688743b16e5301082c7e7ee2975a14791c3f9c88dd18565f961b": {
+     "verdict": "PASS",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s10_a, s10_b: a level crewed ship rides in smooth water while rough waves run outside it."
+      },
+      "framing": {
+       "verdict": "PASS",
+       "evidence": "s10_a, s10_b: ship centred at a bit over half the width, horizon near 40%, calm patch across the frame with rough water below."
+      },
+      "contact": {
+       "verdict": "PASS",
+       "evidence": "s10_a, s10_b: the ship sits in the water with its reflection; the small crew stand on deck."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "s10_a to s10_b: the sky and sun brighten clearly and the outer waves move."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s10_a, s10_b: ship, sails and flag are wholly inside."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "Compared with reference_01.jpg: outlined ship, layered waves, horizon, clouds and sun give depth."
+      },
+      "props_readable": {
+       "verdict": "PASS",
+       "evidence": "s10_a, s10_b: ship, sails, flag, crew, reflection and sea read at once. The calm patch still carries many white dashes, so it is less mirror-like than planned."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s10_a, s10_b, s10_before, s10_after: the crew are repeated tiny figures whose faces are too small to read as clones; unlike the jar Shot before and the Franklin Shot after."
+      }
+     },
+     "review": "j02"
+    }
+   },
+   "tries": [],
+   "unclear": 0,
+   "status": "PASS",
+   "passed": {
+    "review": "j02",
+    "asked": "4e012c6197302575c7486640a6874f911ea737c0243c82fd3815de23b15ced02"
+   }
+  },
+  "s11": {
+   "judged": {
+    "de36f023fa88f36eb04114698ca7438ce1c3958a312655e617785cbfc07c883c": {
+     "verdict": "FAIL",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s11_a, s11_b: Franklin with glasses and cane stands beside the rippled pond."
+      },
+      "framing": {
+       "verdict": "PASS",
+       "evidence": "s11_a, s11_b: front-on chest-up right of centre, pond at the left, no legs. Note: the cane fist sits near y 720-795 of 960, below the plan's y 595 limit."
+      },
+      "contact": {
+       "verdict": "FAIL",
+       "evidence": "s11_a, s11_b (coordinates at 540x960): the cane hand and its cuff (about x 320-455, y 720-795) lie on the chest with a closed rounded end on the left and no sleeve leading to it from either shoulder; the brown arm strips hang straight down past it like ribbons. Builder: join the hand to a sleeve that comes from the shoulder."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "s11_a to s11_b: the neutral mouth becomes a wry smile, the brows and eyes change and the camera pushes in."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s11_a, s11_b: face, hand and cane top are inside the frame."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "Compared with reference_01.jpg: outlined flat character before pond, bank, path, trees and houses in layers."
+      },
+      "props_readable": {
+       "verdict": "FAIL",
+       "evidence": "s11_a, s11_b (coordinates at 540x960): the white outlined shape over his right shoulder (about x 375-475, y 605-685), apparently the streaming neck-cloth end, reads as a loose flap or a second white glove. Builder: draw it as cloth tied from the collar."
+      },
+      "human_review": {
+       "verdict": "FAIL",
+       "evidence": "s11_a, s11_b: the hand on the cane (about x 320-455, y 720-795 at 540x960) has no arm and body behind it; it looks like a detached glove stuck on the coat. Builder."
+      }
+     },
+     "review": "j02"
+    },
+    "7fc084a91d4b6fbc5d3886559ee6f775683ee7cd4e9db2a69dc16653427e45da": {
+     "verdict": "PASS",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s11_a, s11_b: Franklin by the pond, looking down and then up with a smile, as a lead-in to the test. No testing act is drawn in these two stills and only a small piece of pond shows."
+      },
+      "framing": {
+       "verdict": "PASS",
+       "evidence": "s11_a, s11_b: chest-up, cane fist at the lower right, pond at the lower left."
+      },
+      "contact": {
+       "verdict": "PASS",
+       "evidence": "s11_a, s11_b: fingers wrap over the cane; cuff and sleeve run back to the shoulder."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "s11_a to s11_b: eyes go from lowered to straight ahead, the mouth turns to a one-sided smile, slight push in."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s11_a, s11_b: wig, face, fist and cane top are inside the frame."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s11_a, s11_b against reference_01: ink-outlined character with pond, grass, path, trees and rooftops in depth."
+      },
+      "props_readable": {
+       "verdict": "PASS",
+       "evidence": "s11_a, s11_b: pond water, trees, spectacles and corked cane read."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s11_a, s11_b, s11_before, s11_after: face features stay on the head, neck present; the ship before and the high pond view after are different."
+      }
+     },
+     "review": "j08"
+    }
+   },
+   "tries": [],
+   "unclear": 0,
+   "status": "PASS",
+   "passed": {
+    "review": "j08",
+    "asked": "8ddf2202f07ad6fb447dc11678ddb20fb9ec123fc332d89c459030a5de719d44"
+   }
+  },
+  "s12": {
+   "judged": {
+    "5d74b9a6addd1ba309526fc72a3db54da692ddb7a1d05a891bf0ace0f1b8d899": {
+     "verdict": "PASS",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s12_a, s12_b: the whole pond with Franklin and his cane on the right bank, ripple strokes on the water and leaves drifting right."
+      },
+      "framing": {
+       "verdict": "PASS",
+       "evidence": "s12_a, s12_b: high wide view, whole water surface inside, Franklin small at the right."
+      },
+      "contact": {
+       "verdict": "PASS",
+       "evidence": "s12_a, s12_b: Franklin stands on the bank with the cane beside his hand; nothing passes through him."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "s12_a to s12_b: the view tracks sideways and the leaves move to the right."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s12_a, s12_b: Franklin, cane and pond water are wholly inside; only the bank rim, a side tree and houses meet the edges."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "Compared with reference_01.jpg: drawn lawn, path, pond, trees and houses recede with clear depth."
+      },
+      "props_readable": {
+       "verdict": "PASS",
+       "evidence": "s12_a, s12_b: pond, path, trees, bushes, leaves, houses and the man with a cane read."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s12_a, s12_b, s12_before, s12_after: no visible face fault at this size; unlike the close Franklin Shot before and the side view after."
+      }
+     },
+     "review": "j02"
+    }
+   },
+   "tries": [],
+   "unclear": 0,
+   "status": "PASS",
+   "passed": {
+    "review": "j02",
+    "asked": "9d38c722b74d190cfcea4f6b8944fba5bfb1ce7e55fc8162d24477646a65e86e"
+   }
+  },
+  "s13": {
+   "judged": {
+    "814e83261138ad110642888d453c3fab14e81fd00df6ac84fbdd91bcade0bdf7": {
+     "verdict": "PASS",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s13_a, s13_b: Franklin stands on the right bank, pond with ripple strokes to the left, dry leaves at coat/chest height, at different places in the two stills."
+      },
+      "framing": {
+       "verdict": "PASS",
+       "evidence": "s13_a, s13_b: Franklin whole, side view, right third, about half the frame height, shoes just above the 62% line, wig clear of the right edge, pond at the left. Note: in s13_a a third leaf peeks out from behind his arm."
+      },
+      "contact": {
+       "verdict": "PASS",
+       "evidence": "s13_a, s13_b: the near fist sits on top of the cane, the cane reaches the ground, the sleeve joins the shoulder, shoes rest on the grass."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "s13_a mouth is a flat line; s13_b mouth is turned down in a frown. Leaves move and the camera drifts slightly."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s13_a, s13_b: face, hand, shoes, cane and leaves are all inside the frame."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s13_a, s13_b against reference_01: ink-outlined flat character; grass, pond, path, oaks and houses give layered depth."
+      },
+      "props_readable": {
+       "verdict": "PASS",
+       "evidence": "s13_a, s13_b: cane, leaves, pond, bush, trees and houses read. Note: in s13_a the two leaves lie over the coat and can look like patches on it."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s13_a, s13_b against s13_before and s13_after: spectacles sit on the head, neck-cloth joins head to body, eye open, neighbouring Shots clearly differ."
+      }
+     },
+     "review": "j03"
+    }
+   },
+   "tries": [],
+   "unclear": 0,
+   "status": "PASS",
+   "passed": {
+    "review": "j03",
+    "asked": "3fee0f615912e74e2020b6e992fbdc9f47e88e60947ecd2c3734512c188030c3"
+   }
+  },
+  "s14": {
+   "judged": {
+    "e36c4abce4c4b82614dab3bcaceef134bdc5dd33bbbc9e4877e8f950b489dfd8": {
+     "verdict": "PASS",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s14_a smooth sky-reflecting water fills the middle; s14_b it is pushed to the right rim and rippled water covers the rest."
+      },
+      "framing": {
+       "verdict": "PASS",
+       "evidence": "s14_a, s14_b: the whole pond seen from high up, centred, rim wholly inside and above about 62% of the height, no person."
+      },
+      "contact": {
+       "verdict": "PASS",
+       "evidence": "s14_a, s14_b: no hands or bodies; trees, reeds and stones sit on the ground."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "The mirror patch moves from the middle (s14_a) to the right side (s14_b)."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s14_a, s14_b: the pond rim is whole; only foreground reeds run off the edges."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s14_a, s14_b against reference_01: outlined drawn set with foreground reeds, path, pond, oaks and far tree line, real depth."
+      },
+      "props_readable": {
+       "verdict": "PASS",
+       "evidence": "Pond, path, reeds, stones, oaks and ripples read. Note: the dark branch shapes at the pond's upper right are a reflection that looks a little like floating twigs."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s14_a, s14_b against s14_before (Franklin on the bank) and s14_after (Franklin with cane): clearly different Shots; no characters in s14."
+      }
+     },
+     "review": "j03"
+    }
+   },
+   "tries": [],
+   "unclear": 0,
+   "status": "PASS",
+   "passed": {
+    "review": "j03",
+    "asked": "cabd1861849f05fa8055100b1088e25550a2156528c9dcc8c1ae13c6325ceb07"
+   }
+  },
+  "s15": {
+   "judged": {
+    "a4e2893cba7356fb52abb44569817652d5b5457e407d0eb8554f0368ab6c8d4a": {
+     "verdict": "PASS",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s15_b: Franklin on the left bank tips the cane over the water, a gold pour hangs from its tip and smooth reflecting water opens below."
+      },
+      "framing": {
+       "verdict": "PASS",
+       "evidence": "s15_a, s15_b: Franklin whole at the left third, about half the height, cane in front of him and clear of arm and neck, pour ends at about 54% of the height."
+      },
+      "contact": {
+       "verdict": "PASS",
+       "evidence": "s15_a, s15_b: the fist closes on the cane's end, the sleeve joins the shoulder, shoes rest on the bank, the pour starts at the cane tip."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "s15_a cane points up, water all chop; s15_b cane tipped down, gold pour and mirror patch appear."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s15_a, s15_b: face, hand, shoes, cane and pour are wholly inside the frame."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s15_a, s15_b against reference_01: outlined flat character; bank, pond, bushes and oaks recede in depth."
+      },
+      "props_readable": {
+       "verdict": "PASS",
+       "evidence": "Cane, pond, bank, bushes and trees read; in s15_b the gold shape reads as a pour, though it ends in a thin point with no splash."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s15_a, s15_b against s15_before and s15_after: features stay on the head, neck present, eye open, arm joined to body, neighbouring Shots differ."
+      }
+     },
+     "review": "j03"
+    }
+   },
+   "tries": [],
+   "unclear": 0,
+   "status": "PASS",
+   "passed": {
+    "review": "j03",
+    "asked": "aad340e92da3fca18dff666269a9aa1596d98feb9d122ee1e4ab30416150516f"
+   }
+  },
+  "s37": {
+   "judged": {
+    "d27fe6750c34b9895c581997765d137a3b8091df8ff2e702ace9f43f538faaa6": {
+     "verdict": "PASS",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s37_a, s37_b: bare oak on the left bank, reeds bent hard to the right, dry leaves flying out over rippled water. Note: the oak itself does not visibly bend."
+      },
+      "framing": {
+       "verdict": "PASS",
+       "evidence": "s37_a, s37_b: oak and reeds at the left, its foot at about 55% of the height, water filling the right and lower frame; clear composition, no person."
+      },
+      "contact": {
+       "verdict": "PASS",
+       "evidence": "s37_a, s37_b: the trunk is rooted in the grass among the reeds, stones sit on the water's edge, only the blown leaves are airborne."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "The leaves are in new places further right in s37_b and the camera has drifted slightly against s37_a."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s37_a, s37_b: the oak's crown and branch tips are inside the frame, close to the left edge but not cut."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s37_a, s37_b against reference_01: outlined drawn set with near reeds, oak, curving shore, far oak and hills, real depth."
+      },
+      "props_readable": {
+       "verdict": "PASS",
+       "evidence": "s37_a, s37_b: oak, reeds, leaves, stones, water and clouds read at once."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s37_a, s37_b against s37_before (Franklin pouring) and s37_after (high pond view): clearly different; no characters."
+      }
+     },
+     "review": "j03"
+    }
+   },
+   "tries": [],
+   "unclear": 0,
+   "status": "PASS",
+   "passed": {
+    "review": "j03",
+    "asked": "b4b5c5d8b9364812584add54c6781084b25458a37b67b349624603cb72b68656"
+   }
+  },
+  "s16": {
+   "judged": {
+    "17b914000527e1743d1820b80df9e23c3d65189a23decc3c8e4da558e067cacb": {
+     "verdict": "PASS",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s16_a mirror water only along the left side, chop elsewhere; s16_b the whole pond is smooth and reflects the oaks up to the right bank."
+      },
+      "framing": {
+       "verdict": "PASS",
+       "evidence": "s16_a, s16_b: whole pond centred from a high view; in s16_a the front edge is partway across."
+      },
+      "contact": {
+       "verdict": "PASS",
+       "evidence": "s16_a, s16_b: no hands or bodies; trees, reeds and stones sit on the ground, only falling leaves are airborne."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "The smooth patch grows from the left strip (s16_a) to the full pond (s16_b)."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s16_a, s16_b: the pond rim and oaks are whole."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s16_a, s16_b against reference_01: foreground reeds, pond, far bank, oaks and hills give depth."
+      },
+      "props_readable": {
+       "verdict": "PASS",
+       "evidence": "Pond, reeds, stones, oaks, leaves and tree reflections read."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s16_a, s16_b against s16_before (oak and reeds by the water) and s16_after (close far shore): clearly different; no characters."
+      }
+     },
+     "review": "j03"
+    }
+   },
+   "tries": [],
+   "unclear": 0,
+   "status": "PASS",
+   "passed": {
+    "review": "j03",
+    "asked": "3aa0ab22509ca94ce2cf954f45f89c202224ba700733f66597ce8b85508c73dc"
+   }
+  },
+  "s38": {
+   "judged": {
+    "49f30e6d81431ff2af75748b8371da79b68c96d112c652651dddf3f4b75e2e2b": {
+     "verdict": "PASS",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s38_a, s38_b: the far shore with a big oak and its upside-down reflection in smooth water."
+      },
+      "framing": {
+       "verdict": "PASS",
+       "evidence": "s38_a, s38_b: shore at about 40% of the height, oak and reflection right of centre and readable as one pair; the reflection's lowest twigs dip just below the 62% line."
+      },
+      "contact": {
+       "verdict": "PASS",
+       "evidence": "s38_a, s38_b: the oak is rooted on the bank and its reflection lines up beneath it; no bodies."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "s38_a the ripple strip hides the top of the reflection; s38_b the strip has drawn back and the reflected trunk is whole."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s38_a, s38_b: the big oak and its reflection are whole; only the small side oak and foreground reeds reach the edges."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s38_a, s38_b against reference_01: near reeds, open water, bank, oaks and hills give depth; drawn outlines."
+      },
+      "props_readable": {
+       "verdict": "PASS",
+       "evidence": "Oak, reflection, reeds, floating leaves, clouds and water read."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s38_a, s38_b against s38_before (high whole pond) and s38_after (Franklin with spoon): clearly different; no characters."
+      }
+     },
+     "review": "j03"
+    }
+   },
+   "tries": [],
+   "unclear": 0,
+   "status": "PASS",
+   "passed": {
+    "review": "j03",
+    "asked": "5ccc3c3dd4959b482042ba0b09904884a1a50436303eb88c79bca98a90e52113"
+   }
+  },
+  "s17": {
+   "judged": {
+    "61310b0ae953249cde9a2797d0587bb7dabdc635a0fc322e949719d6a733b4fa": {
+     "verdict": "PASS",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s17_a, s17_b: Franklin holds a spoon of gold oil over smooth reflecting water; in s17_b a drop has left the bowl and is falling. The ripple is not visible in either still."
+      },
+      "framing": {
+       "verdict": "PASS",
+       "evidence": "s17_a, s17_b: Franklin at the left, about 60% of the height, spoon long and clear at mid height over the calm water. Shown to the shoes rather than waist-up."
+      },
+      "contact": {
+       "verdict": "PASS",
+       "evidence": "s17_a, s17_b: the fist wraps the spoon handle, the sleeve joins the shoulder, shoes rest on the bank."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "s17_b has a separate drop below the bowl that s17_a lacks, and the camera has pushed in slightly."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s17_a, s17_b: face, hand, spoon and drop are wholly inside the frame."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s17_a, s17_b against reference_01: outlined flat character; curving bank, water, path and oaks give depth. Note: the reflections in the calm water are blocky."
+      },
+      "props_readable": {
+       "verdict": "PASS",
+       "evidence": "Spoon with oil, drop, pond, bank and trees read; the calm water reads through its reflected branches."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s17_a, s17_b against s17_before (far-shore oak) and s17_after (chest-up Franklin): spectacles and nose stay put, neck present, eye open, arm joined, Shots differ."
+      }
+     },
+     "review": "j03"
+    }
+   },
+   "tries": [],
+   "unclear": 0,
+   "status": "PASS",
+   "passed": {
+    "review": "j03",
+    "asked": "68498605babe01442b97be253e606a63fe3a328b2bdab8d0308183bbc2d84c18"
+   }
+  },
+  "s18": {
+   "judged": {
+    "84c1ce4a3bc74c792a0fc5d0db95328110fbb0e8d37700f5c3ad4ea19c77f16d": {
+     "verdict": "FAIL",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "FAIL",
+       "evidence": "s18_a, s18_b: the water behind Franklin is a flat grey-blue band with a few straight pale lines. It reflects no sky or trees, shows no patch or gold edge and no chop at the far rim, so nothing shows 'half an acre, as smooth as a looking-glass'. Fix: Builder."
+      },
+      "framing": {
+       "verdict": "PASS",
+       "evidence": "s18_a, s18_b: chest-up, facing the lens, face a little below centre, cane upright at the right with margin, pond behind."
+      },
+      "contact": {
+       "verdict": "FAIL",
+       "evidence": "s18_a, s18_b, around x 195-290, y 495-550 of 378x672: the cane hand ends in a round white cuff opening facing left that joins no sleeve. The hand floats on the chest while the brown sleeve beside it runs straight on down past the frame. Fix: Builder."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "s18_a mouth open and speaking; s18_b closed smile with the eyes curved up, and a slight push in."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s18_a, s18_b: face, wig, hand and cane top are wholly inside the frame."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s18_a, s18_b against reference_01: outlined flat character before grass, pond edge and oaks in depth. The water and arm faults are failed under their own checks."
+      },
+      "props_readable": {
+       "verdict": "FAIL",
+       "evidence": "s18_a, s18_b: the pond reads as a flat grey panel ruled with straight lines rather than water at once, above all as a looking-glass. Fix: Builder."
+      },
+      "human_review": {
+       "verdict": "FAIL",
+       "evidence": "s18_a, s18_b: the cane hand has no arm behind it (detached cuff at the chest). In s18_a he also speaks to the lens with both eyes drawn shut. Fix: Builder."
+      }
+     },
+     "review": "j03"
+    },
+    "d30e66622ec636d071fa6672be210b63836a0840f1a4e6a0e634f69c81430f78": {
+     "verdict": "PASS",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s18_a, s18_b: behind Franklin the pond mirrors the trees, with a gold edge and chop at the far rim; he speaks, then smiles."
+      },
+      "framing": {
+       "verdict": "PASS",
+       "evidence": "s18_a, s18_b: chest-up with the face large and the mirror water across the lower part behind him."
+      },
+      "contact": {
+       "verdict": "PASS",
+       "evidence": "s18_a, s18_b: fingers wrap over the cane; cuff and sleeve run back to the shoulder."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "s18_a has an open speaking mouth and open eyes; s18_b a closed smile with happy closed eyes."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s18_a, s18_b: wig, face, fist and cane top are inside the frame."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s18_a, s18_b against reference_01: ink-outlined character; reflective water, bank, path and trees give depth."
+      },
+      "props_readable": {
+       "verdict": "PASS",
+       "evidence": "s18_a, s18_b: the tree reflections make the pale surface read as still water; cane and trees read."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s18_a, s18_b, s18_before, s18_after: glasses and nose stay in place, closed eyes are smile arcs, neck present; the side view with a spoon before and the numeral 2 layout after are different."
+      }
+     },
+     "review": "j08"
+    }
+   },
+   "tries": [],
+   "unclear": 0,
+   "status": "PASS",
+   "passed": {
+    "review": "j08",
+    "asked": "b5a316633cb1b4679f51e44d14b3cd2bd787bbe34cc1ef83d8027bb61935b735"
+   }
+  },
+  "s19": {
+   "judged": {
+    "e586e29ba61c2150944fe56a7a319573d0e0941aa1bcd1a681238ac3c97441a4": {
+     "verdict": "FAIL",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s19_a, s19_b: numeral 2 board at left, Franklin in side view at right on the pebble shore facing it with the cane; in _b a red cross is stamped over the 2, which carries the 'didn't' of the numbered list."
+      },
+      "framing": {
+       "verdict": "PASS",
+       "evidence": "s19_a, s19_b: board left, Franklin right, lake and fells behind, clear two-part 9:16 composition. The board and numeral are much smaller than planned (numeral about 125 px on a 960 px frame against 250) but read at once."
+      },
+      "contact": {
+       "verdict": "FAIL",
+       "evidence": "s19_a at about x180-225 y250-275 and s19_b at about x150-190 y255-278: the near hand is assembled backwards. The brown sleeve joins the fist on the finger side, and the white cuff with its brown end sticks out past the fist toward the board, like a stub or second wrist (compare s20_a, where the cuff is correctly between sleeve and fist). Fix: Builder."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "s19_a to s19_b: the red cross appears over the 2 and the cane swings from upright to tilted."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s19_a, s19_b: face, fist, cane, shoes and board are all inside the frame."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s19_a, s19_b against reference_01: ink-outlined flat character, pebble ground receding to water and layered fells."
+      },
+      "props_readable": {
+       "verdict": "PASS",
+       "evidence": "s19_a, s19_b: number board on a post, cane, pebble shore, lake and hills all read; the 2 is still recognisable under the cross. Note: the smooth grey rim along the water at lower right looks somewhat like a kerb."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s19_a, s19_b, s19_before, s19_after: glasses and wig sit on the head, neck present, eye open, arm joined to the body; differs clearly from both neighbouring Shots. The backwards hand is failed under contact."
+      }
+     },
+     "review": "j04"
+    },
+    "59bde4605fd10b9a47f51609dd0ab58bf82057f000e998f57fdd18c1b32bd128": {
+     "verdict": "PASS",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s19_a shows the big 2, s19_b a red cross stamped over it, matching the crosses used for 'didn't'. Secrecy itself is not drawn."
+      },
+      "framing": {
+       "verdict": "PASS",
+       "evidence": "s19_a, s19_b: board at the left, Franklin at the right, numeral clear. The numeral is well under the planned 250 px (about 135 px at 540 wide) but reads at once."
+      },
+      "contact": {
+       "verdict": "PASS",
+       "evidence": "s19_a, s19_b: the fist holds the cane, the sleeve joins the shoulder, cane foot, shoes and post meet the ground."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "s19_a to s19_b: the cross appears and the arm and cane swing toward the board."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s19_a, s19_b: board, whole figure and cane are inside the frame."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s19_a, s19_b against reference_01: outlined figure; pebble shore, lake, wooded fells and clouds in layers."
+      },
+      "props_readable": {
+       "verdict": "PASS",
+       "evidence": "s19_a, s19_b: numbered board, red cross, cane, pebbles, water and hills read. The pale rim on the water at the right looks a little like a kerb."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s19_a, s19_b, s19_before, s19_after: head, ear and glasses hold together, neck present; the chest-up before and the closer side view after are different."
+      }
+     },
+     "review": "j08"
+    }
+   },
+   "tries": [],
+   "unclear": 0,
+   "status": "PASS",
+   "passed": {
+    "review": "j08",
+    "asked": "7e754ad90bdb1cdcacf70f6edc85a895027bb9f786d5943c9c88d75c5f2951e4"
+   }
+  },
+  "s20": {
+   "judged": {
+    "33360113c52fcfac6308ce7fcf3a80d17a0880e9ae2b750ca2bd17ec0eb45d46": {
+     "verdict": "FAIL",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "FAIL",
+       "evidence": "s20_b at about x284 y256: the oil in the hollow top is only a few-pixel glint on the rim. No gold bead or hollow is readable, and s20_a shows just a corked cane, so 'carried oil in the hollow top of his cane' is not seen. Fix: Builder (make the open top and gold bead bold)."
+      },
+      "framing": {
+       "verdict": "PASS",
+       "evidence": "s20_a, s20_b: Franklin large in side view at left, cane upright in front of him, lake and fells behind; head has left margin. The cane top sits lower than planned (about 37% of height against 24%) but the composition is clear."
+      },
+      "contact": {
+       "verdict": "PASS",
+       "evidence": "s20_a, s20_b at about x255-300 y390-425: fingers wrap the cane, with sleeve, cuff and fist joined in order."
+      },
+      "motion": {
+       "verdict": "FAIL",
+       "evidence": "s20_a to s20_b: the cork does not twist or lift out, it has simply vanished (nowhere in s20_b), and no bead is visibly welling; pose and expression are otherwise unchanged. Fix: Builder."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s20_a, s20_b: face, hand and whole cane inside the frame; only the legs leave the bottom, as a waist-up view intends."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s20_a, s20_b against reference_01: outlined flat character before a receding pebble shore, water and layered hills."
+      },
+      "props_readable": {
+       "verdict": "FAIL",
+       "evidence": "s20_b: the bead of gold oil on the rim is too small to read as anything; it looks like a speck or highlight. The cane itself reads. Fix: Builder."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s20_a, s20_b, s20_before, s20_after: glasses, ear and wig stay in place, neck present, eye open, hand on a joined arm; differs clearly from s19 and s21."
+      }
+     },
+     "review": "j04"
+    },
+    "6ed44d42a51887e41539ae9c09979f5a5c070e5ec5a4f57af19f1464fc04117d": {
+     "verdict": "FAIL",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s20_a shows the corked cane held by Franklin; s20_b the cork off and gold at the open top."
+      },
+      "framing": {
+       "verdict": "PASS",
+       "evidence": "s20_a, s20_b: Franklin in side view at the left, cane and its top clear at the right against the hills and lake."
+      },
+      "contact": {
+       "verdict": "FAIL",
+       "evidence": "s20_b: the cork hangs in mid-air above and to the right of the cane top, with a wide gap and no hand on it, so it floats (the plan says it lifts out only a little). The grip on the cane itself is good. Builder: keep the cork at the rim, tilted and still seated; if it must come right out, Director: show a hand drawing it."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "s20_a to s20_b: the cork leaves the top and a gold bead appears on the rim."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s20_a, s20_b: face, fist, cane and cork are inside the frame; only the legs leave at the bottom."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s20_a, s20_b against reference_01: ink-outlined figure and cane; pebble shore, lake, wooded fells and clouds give depth."
+      },
+      "props_readable": {
+       "verdict": "FAIL",
+       "evidence": "s20_b: the oil is a hard round gold ball with a highlight perched on the rim, which reads as a brass knob or marble and not as liquid; the loose cork reads as a small peg hovering in the sky. Builder: draw the oil as a welling, wet dome or drip from the open rim and keep the cork by it."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s20_a, s20_b, s20_before, s20_after: ear, glasses and nose stay on the head, neck present, hand joined to an arm; the numeral 2 layout before and the three-figure shore view after are different."
+      }
+     },
+     "review": "j08"
+    },
+    "83daa988f958f7c05d7b446d4d582f5629f050c5caecd31343fb86c67ad1ed3d": {
+     "verdict": "FAIL",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "Looked at s20_a and s20_b. Franklin in side view holds a bamboo cane upright, with a tipped cork at its top and amber liquid coming out of the top. In s20_b the liquid has run into a long drip, which with the cork shows that oil is carried in the hollow top of the cane."
+      },
+      "framing": {
+       "verdict": "PASS",
+       "evidence": "Looked at s20_a and s20_b. Franklin stands on the left and the cane is upright on the right, with its top and the oil in the upper third against the hills. The hand is mid-frame and nothing important sits in the lower third. The cane is at about 76% of the width rather than the planned 60%, and the view runs below the waist, but the composition still reads clearly."
+      },
+      "contact": {
+       "verdict": "FAIL",
+       "evidence": "s20_b, x about 299-310, y about 180-258 (378x672 still): the drip hangs beside the right edge of the cane as a separate strip, with its end bulb just above the first ring and off the bamboo. It does not run down the outside of the top joint and reads as floating next to it. The fist does wrap the cane and the sleeve is joined to the body. Fix: Builder (draw the drip on the surface of the joint)."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "s20_a shows only a dome of oil at the top; in s20_b it has spilled into a long drip down to near the first ring, with a slight push in. The cork is already tipped in s20_a, and the eye barely moves between the two frames."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "Looked at all four edges of s20_a and s20_b. Head, wig, hand, the whole cane, cork and oil are inside the frame. Only the lower legs run off the bottom edge."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "Compared s20_a and s20_b with reference_01.jpg. An ink-outlined flat character stands on a pebble shore that recedes to water, wooded hills and clouds, so the set has depth and nothing looks like a placeholder."
+      },
+      "props_readable": {
+       "verdict": "FAIL",
+       "evidence": "s20_a, cane top, x about 288-314, y about 156-182: the oil is an opaque orange round lump with a heavy dark outline and dark notches. It reads as a knob or a nut stuck on the cane, not as wet see-through pale-gold oil, and the plan rules out a ball or knob. The cane, cork, shore and lake read well. Fix: Builder (draw a low, see-through, pale-gold dome that sits on the rim)."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "Looked at s20_a, s20_b, s20_before and s20_after. The glasses, nose, ear and wig sit correctly on the profile head, there is a neck, the eye is open, and the arm joins the body. The Shot is clearly different from the one before and the one after."
+      }
+     },
+     "review": "j12"
+    },
+    "53a494452197dab1a9def654a3b0cdbd8d6fd30bfd6ef511780e6741c253d156": {
+     "verdict": "FAIL",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "FAIL",
+       "evidence": "s20_a and s20_b: Franklin holds the cane and gold oil runs from a tilted cork, but no dark open hollow (the planned black crescent) can be seen at the top in either frame. The gold dome sits where the opening should be, so the oil looks stuck on the end of a solid cane and 'the hollow top' is not shown. In s20_a the cork and dome read mostly as a small gold fitting. The pale-gold oil is also close in colour to the yellow-green cane. Fix: Builder (show a dark mouth beside the cork and make the oil stand out from the cane)."
+      },
+      "framing": {
+       "verdict": "PASS",
+       "evidence": "s20_a and s20_b: Franklin in side view fills the left and middle, the cane stands upright right of his face with its top at about 24% of the height, the oil is in the upper third, and the lake and fells sit behind. The composition is clear. The cane is at about 76% of the width (plan about 60%) and his legs run off the bottom."
+      },
+      "contact": {
+       "verdict": "PASS",
+       "evidence": "s20_a and s20_b: the fingers wrap round the cane, the cuff joins the bent brown sleeve and the sleeve starts at the shoulder under the collar. The cork sits on the rim."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "Between s20_a and s20_b the drip lengthens from just below the rim to almost the first dark ring. His eyes do not visibly move."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s20_a and s20_b: face, fist, cork, drip and both ends of the cane are inside the frame. Only the legs leave the bottom edge."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s20_a, s20_b against reference_01.jpg: ink-outlined flat character, pebble shore receding to the lake and layered fells. The pale raised band along the water's edge looks a little like a kerb."
+      },
+      "props_readable": {
+       "verdict": "PASS",
+       "evidence": "s20_a and s20_b: the bamboo cane with dark rings, the tan cork, the lake, the pebbles and the fells read. The drip in s20_b reads as liquid."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s20_a, s20_b: spectacles sit over the eye with the arm to the ear, neck present, eye open, arm attached. s20_before (sign and full figure) and s20_after (wide with three men) look clearly different."
+      }
+     },
+     "review": "j13"
+    }
+   },
+   "tries": [
+    "83daa988f958f7c05d7b446d4d582f5629f050c5caecd31343fb86c67ad1ed3d",
+    "53a494452197dab1a9def654a3b0cdbd8d6fd30bfd6ef511780e6741c253d156"
+   ],
+   "unclear": 0,
+   "status": "FAIL",
+   "checks": {
+    "shows_the_words": "s20_a and s20_b: Franklin holds the cane and gold oil runs from a tilted cork, but no dark open hollow (the planned black crescent) can be seen at the top in either frame. The gold dome sits where the opening should be, so the oil looks stuck on the end of a solid cane and 'the hollow top' is not shown. In s20_a the cork and dome read mostly as a small gold fitting. The pale-gold oil is also close in colour to the yellow-green cane. Fix: Builder (show a dark mouth beside the cork and make the oil stand out from the cane)."
+   }
+  },
+  "s21": {
+   "judged": {
+    "66bb5c9801c974288a947f51784f6951b7bc905a7cb4eca441a9ba4c92af27e4": {
+     "verdict": "FAIL",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "FAIL",
+       "evidence": "s21_a, s21_b: both friends face the camera in both frames; neither looks at Franklin or turns a head to the tilted cane, so he is holding it out to nobody who is watching and 'showed it to friends' does not read. Fix: Builder (friends face him and turn to the cane, as planned)."
+      },
+      "framing": {
+       "verdict": "PASS",
+       "evidence": "s21_a, s21_b: Franklin large at the left third, two smaller friends farther up the shore at the right, lake band behind, margins kept. The gap between the friends is slightly under the planned 50 px at 540 wide."
+      },
+      "contact": {
+       "verdict": "PASS",
+       "evidence": "s21_a, s21_b: cane passes through Franklin's fist upright and tilted; the friends' arms hang at their sides and their feet meet the ground."
+      },
+      "motion": {
+       "verdict": "FAIL",
+       "evidence": "s21_b at about x303 y176: the blue-coated friend's mouth opens although no Dialogue Line is spoken in this Shot and the plan says mouths closed; the planned head turn toward the cane does not happen (cane tilt and Franklin's smile do show). Fix: Builder."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s21_a, s21_b: all three faces, hands and the cane are inside the frame."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s21_a, s21_b against reference_01: outlined characters staged at two depths on a receding pebble shore with water and fells. The lower 40% is bare pebbles."
+      },
+      "props_readable": {
+       "verdict": "PASS",
+       "evidence": "s21_a, s21_b: cane, pebble shore, lake and wooded fells read."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s21_a, s21_b, s21_before, s21_after: the friends differ in hair, hat and coat, heads have necks, eyes open, no features slide; differs clearly from s20 and s39."
+      }
+     },
+     "review": "j04"
+    },
+    "10ffff37f061412d41630d51d2f5b855c2879429747bdadede2261b03b17fa18": {
+     "verdict": "PASS",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s21_a and s21_b: Franklin on the pebble shore holds the cane, and two friends farther along the shore turn to it."
+      },
+      "framing": {
+       "verdict": "PASS",
+       "evidence": "s21_a, s21_b: Franklin whole at the left, about half the frame height; two friends small at the right with a gap between them; lake band behind; all figures above the lower third."
+      },
+      "contact": {
+       "verdict": "PASS",
+       "evidence": "s21_a, s21_b: the near fist wraps the cane in both frames, the sleeve joins at the shoulder, all feet are on the ground, the friends touch nothing."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "Between s21_a and s21_b the cane tilts toward the friends, both friends turn from front to profile toward it and shift closer."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s21_a, s21_b: no face, hand or cane touches a frame edge."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s21_a, s21_b against reference_01.jpg: ink-outlined figures, depth from large near pebbles to shore, lake and fells."
+      },
+      "props_readable": {
+       "verdict": "PASS",
+       "evidence": "s21_a, s21_b: the jointed cane, pebble shore, lake and wooded fells read at once."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s21_a, s21_b: glasses and nose sit on the head, all heads are joined to bodies, the three faces and builds differ; the framing differs from s21_before (close on Franklin) and s21_after (empty lake)."
+      }
+     },
+     "review": "j09"
+    }
+   },
+   "tries": [],
+   "unclear": 0,
+   "status": "PASS",
+   "passed": {
+    "review": "j09",
+    "asked": "df931929b0b73519598ffe769b5d7a3e4e606d3394f23b0e0339b36ad7be80a8"
+   }
+  },
+  "s39": {
+   "judged": {
+    "0b347f6b9abfb2e9a96048aaa9fb2fc18938b3089e94592ddb6652a1563ab0d7": {
+     "verdict": "FAIL",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s39_a, s39_b: a broad lake below layered fells with a pebble shore and no people."
+      },
+      "framing": {
+       "verdict": "PASS",
+       "evidence": "s39_a, s39_b: lake fills about 40% to 79% of the height, fells above, pebbles about 21% below. The far waterline is nearly level, only roughened by grass tufts."
+      },
+      "contact": {
+       "verdict": "PASS",
+       "evidence": "s39_a, s39_b: no hands or bodies; far and near shores meet the water."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "s39_a to s39_b: the calm reflecting water spreads from a small patch to the full width of the lake. Cloud shadows over the fells cannot be made out."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s39_a, s39_b: no face, hand or key prop to cut; lake and fells run off the sides naturally."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s39_a, s39_b against reference_01: inked, layered fells, lake and ragged near shore give depth."
+      },
+      "props_readable": {
+       "verdict": "FAIL",
+       "evidence": "s39_a at about y305-385: the calm water is a detached oval of tree texture in mid-lake, not joined to the far shore. It reads as a floating mat or island pasted on the water, not as a reflection (in s39_b it reads better). Fix: Builder."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s39_a, s39_b, s39_before, s39_after: no characters in the Shot; differs completely from s21 and s22."
+      }
+     },
+     "review": "j04"
+    },
+    "91ce245e43e8b1a80a3fb3644a3f3628505d3c04d9afa3947b6faceecae8d76c": {
+     "verdict": "FAIL",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s39_a, s39_b: a wide lake under layered fells with a pebble shore and no people."
+      },
+      "framing": {
+       "verdict": "PASS",
+       "evidence": "s39_a, s39_b: fells above, water from about 40% to 79% of the height, pebble shore below, no people. The far waterline at about y 268 of 672 is nearly straight; judged under look."
+      },
+      "contact": {
+       "verdict": "PASS",
+       "evidence": "s39_a, s39_b: no hands or bodies; nothing floats in the air."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "The pale calm band on the lake widens from about y 325 in s39_a to about y 357 in s39_b. No cloud shadow on the fells and no push-in could be seen."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s39_a, s39_b: only clouds meet the top edge; no face, hand or key prop is cut."
+      },
+      "look": {
+       "verdict": "FAIL",
+       "evidence": "s39_a and s39_b: the picture is a stack of flat horizontal bands (fells, a grey-green strip, a plain blue slab with small white dashes, pebbles). The far waterline is nearly ruler-straight and the calm band ends in a dead straight horizontal edge, where the plan asks for ragged shores and a soft edge. Clearly weaker than reference_01.jpg. Fix: Builder."
+      },
+      "props_readable": {
+       "verdict": "FAIL",
+       "evidence": "s39_a and s39_b, about y 270 to 357: the calm water does not read as a reflection. It is a hazy grey-green strip of blobs that does not mirror the fell outlines or the sky, so it reads as a mud flat or fog laid across the lake. Fix: Builder."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s39_a, s39_b: no faces or hands; clearly different from s39_before (Franklin and friends) and s39_after (front-on man)."
+      }
+     },
+     "review": "j09"
+    },
+    "8dc8c06c055fa34d5e9a3b433924989d36d430952cc02472482738cb958a4871": {
+     "verdict": "PASS",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s39_a and s39_b: a broad lake below layered fells, reflecting fells and clouds, with a pebble shore and no people."
+      },
+      "framing": {
+       "verdict": "PASS",
+       "evidence": "s39_a: the lake fills about 40% to 82% of the height, pebbles are about the bottom 18%, fells and sky are above. The near shore is ragged and the far shore is broken by grass tufts, though its base runs nearly level."
+      },
+      "contact": {
+       "verdict": "PASS",
+       "evidence": "s39_a, s39_b: no people or held things. The wooded islets sit on the water with reflections under them."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "Between s39_a and s39_b the calm mirrored area widens, the rippled blue patch shrinks toward the lower left and a reflected cloud appears there. No cloud shadow on the fells is visible."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s39_a, s39_b: no face, hand or key prop in the Shot; the lake and fells are meant to run past the edges."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s39_a, s39_b against reference_01.jpg: ink-outlined fells and clouds in layers, islets, water and shore give real depth; nothing placeholder."
+      },
+      "props_readable": {
+       "verdict": "PASS",
+       "evidence": "s39_a, s39_b: fells, islets, mirror water and pebble shore read; the upside-down ridge and clouds mark the water as a reflection."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "No people in s39. s39_before (three men on the shore) and s39_after (front-on clergyman) look clearly different."
+      }
+     },
+     "review": "j13"
+    }
+   },
+   "tries": [],
+   "unclear": 0,
+   "status": "PASS",
+   "passed": {
+    "review": "j13",
+    "asked": "742a5c911a1ad04ce8bbcb653ad9d15c7a0daf995dee1d600e5325a5bc72e113"
+   }
+  },
+  "s22": {
+   "judged": {
+    "3daf57165f0358dbb93ba3b5a78f4cd5e19e40bec2bb896a3130ba877ca0292f": {
+     "verdict": "PASS",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s22_a, s22_b: a man in a black hat, dark coat and white clerical collar, chest-up before lake and fells."
+      },
+      "framing": {
+       "verdict": "PASS",
+       "evidence": "s22_a, s22_b: large centred chest-up, lake behind the shoulders, no legs or arms, whole hat inside the frame."
+      },
+      "contact": {
+       "verdict": "PASS",
+       "evidence": "s22_a, s22_b: no hands; head, neck, collar and coat are joined."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "s22_a to s22_b: front face turns to a left profile and the brow sits higher."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s22_a, s22_b: hat, face and collar fully inside; only the coat leaves the bottom."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s22_a, s22_b against reference_01: ink-outlined flat character in front of water, shore tufts and layered hills."
+      },
+      "props_readable": {
+       "verdict": "PASS",
+       "evidence": "s22_a, s22_b: hat, clerical bands, coat buttons, lake and fells read."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s22_a, s22_b, s22_before, s22_after: nose and eyes stay on the head in both views, neck present, eyes open; differs from s39 and from the study in s23."
+      }
+     },
+     "review": "j04"
+    }
+   },
+   "tries": [],
+   "unclear": 0,
+   "status": "PASS",
+   "passed": {
+    "review": "j04",
+    "asked": "206ff3d646e9f1f2f2f8358bf7a0a38c118b3ce8a9af445aa8ddbfa50980cd97"
+   }
+  },
+  "s23": {
+   "judged": {
+    "502c75fb0875f88a74b1a4306cc3bfdbb5219b57899e3cebc49a4a454f9f0ed3": {
+     "verdict": "FAIL",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "FAIL",
+       "evidence": "s23_a, s23_b: Farish looks level toward the window in both frames, never at the letter, and keeps a faint smile. The slightly raised brow reads as calm interest, not as disbelief at what he has heard. Fix: Builder (eyes down to the letter, then a clear disbelieving face)."
+      },
+      "framing": {
+       "verdict": "PASS",
+       "evidence": "s23_a, s23_b: profile head right of centre, window left, desk with flat letter and candle below; the letter does not cover him."
+      },
+      "contact": {
+       "verdict": "PASS",
+       "evidence": "s23_a, s23_b: letter lies flat on the desk top, candle stands on it, body sits behind the desk; no arms or hands."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "s23_a to s23_b: the head moves back and up and the brow rises. The planned eye drop to the letter is not visible in either still."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s23_a, s23_b: hat, face, letter and candle fully inside; only desk drawers run off the sides."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s23_a, s23_b against reference_01: outlined flat character between wall, window and desk in layers. The desk front is a large plain area."
+      },
+      "props_readable": {
+       "verdict": "PASS",
+       "evidence": "s23_a, s23_b: window, wallpaper, desk with drawers, written letter and lit candle read."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s23_a, s23_b, s23_before, s23_after: face features stay on the head, neck present, eyes open; the study differs from s22 by the lake and from s24."
+      }
+     },
+     "review": "j04"
+    },
+    "b91a7467791e1b39b3599546fe90a4da1226578bebee879fa072ffb304f897ca": {
+     "verdict": "FAIL",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s23_a, s23_b: the man looks down at the written letter on the desk, then his eye goes wide in disbelief."
+      },
+      "framing": {
+       "verdict": "PASS",
+       "evidence": "s23_a, s23_b: profile head at the right third facing the window, desk hiding him below the collar and shoulders, whole letter flat on the desk, candle on the left, no arms or hands."
+      },
+      "contact": {
+       "verdict": "PASS",
+       "evidence": "s23_a, s23_b: the candle stands on its dish on the desk, the letter lies flat, the head joins the neck and collar."
+      },
+      "motion": {
+       "verdict": "FAIL",
+       "evidence": "The eye and brow change as planned, but the mouth also moves: a closed smiling line in s23_a becomes an open dark round mouth in s23_b, and this Shot states no Dialogue Line. Fix: Builder."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s23_a, s23_b: head, hat, letter and candle are all inside the frame; only the window and desk drawers run off the edges."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s23_a, s23_b against reference_01.jpg: ink-outlined figure between a near desk with a slanted top and a window wall behind. The depth is shallow and the desk front fills much of the lower frame."
+      },
+      "props_readable": {
+       "verdict": "PASS",
+       "evidence": "s23_a, s23_b: window, lit candle, letter, desk with drawers and hat read at once."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s23_a, s23_b: nose, eye and hair sit on the head and the neck is visible; the lowered lid in s23_a is a glance down that opens in s23_b; different from s23_before (profile by the lake) and s23_after (numeral board)."
+      }
+     },
+     "review": "j09"
+    },
+    "319a22166ce1621cc6c75df5a97396a0fa7248d143154784c2966f513a377540": {
+     "verdict": "FAIL",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s23_a: the clergyman looks down toward the written letter. s23_b: head drawn back, eye wide and brow raised, which reads as doubt at what he has read."
+      },
+      "framing": {
+       "verdict": "FAIL",
+       "evidence": "s23_a and s23_b: the plan is a chest-up figure, but the back of the desk cuts him off just under the collar, leaving only a thin strip of coat (about 260 to 312 px of 672). He reads as a head resting at desk level, sunk behind the desk, while the drawer front fills the bottom third. Fix: Builder (raise the figure or lower the desk so his chest shows above it)."
+      },
+      "contact": {
+       "verdict": "PASS",
+       "evidence": "s23_a, s23_b: no arms or hands, as planned. The letter lies flat on the desk and the candle stands on it; head, neck and collar are joined."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "Between s23_a and s23_b the eye goes from lowered to wide open, the brow lifts and the head moves back to the right."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s23_a, s23_b: hat, face, letter and candle are wholly inside the frame."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s23_a, s23_b against reference_01.jpg: ink-outlined character; window, papered wall, panelling, desk and rug give layered depth."
+      },
+      "props_readable": {
+       "verdict": "PASS",
+       "evidence": "s23_a, s23_b: window, desk, lit candle and handwritten letter read at once."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s23_a, s23_b: nose and hat stay seated, neck present, the lowered lid in s23_a has its pupil aimed at the letter and opens in s23_b. s23_before (same man in profile at the lake) and s23_after (number board at the pond) differ in set."
+      }
+     },
+     "review": "j13"
+    }
+   },
+   "tries": [
+    "502c75fb0875f88a74b1a4306cc3bfdbb5219b57899e3cebc49a4a454f9f0ed3",
+    "b91a7467791e1b39b3599546fe90a4da1226578bebee879fa072ffb304f897ca",
+    "319a22166ce1621cc6c75df5a97396a0fa7248d143154784c2966f513a377540"
+   ],
+   "unclear": 0,
+   "status": "STOP",
+   "checks": {
+    "framing": "s23_a and s23_b: the plan is a chest-up figure, but the back of the desk cuts him off just under the collar, leaving only a thin strip of coat (about 260 to 312 px of 672). He reads as a head resting at desk level, sunk behind the desk, while the drawer front fills the bottom third. Fix: Builder (raise the figure or lower the desk so his chest shows above it)."
+   }
+  },
+  "s24": {
+   "judged": {
+    "626001cf9d0e373d02c8dfd45401e4d37a292a567e1ccfe8d6c5db676ebae8f0": {
+     "verdict": "FAIL",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s24_a, s24_b: numeral 3 board at left, Franklin in side view at right facing it with his cane; the red cross stamped in s24_b carries the 'didn't'."
+      },
+      "framing": {
+       "verdict": "PASS",
+       "evidence": "s24_a, s24_b: large board left, Franklin right, cane clear of the board with a gap, foot by his shoes. His back is about 51 px from the edge at 540 wide against the planned 60."
+      },
+      "contact": {
+       "verdict": "PASS",
+       "evidence": "s24_a, s24_b: his hand is on the cane below the cork, cane foot and shoes on the grass."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "s24_a to s24_b: red cross and dust specks appear at the board's lower right and Franklin's mouth shifts to a smile; the 3 stays whole."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s24_a, s24_b: board, head, hand, cane and feet inside the frame."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s24_a, s24_b against reference_01: outlined board and character on receding grass with water and trees behind."
+      },
+      "props_readable": {
+       "verdict": "FAIL",
+       "evidence": "s24_a, s24_b: the pond is only a thin level blue stripe (about y370-390) that reads as a canal or band, not a pond, and the grey domes of strokes behind (about y210-330) read as haze or heaps, not trees. Board and cane read. Fix: Builder."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s24_a, s24_b, s24_before, s24_after: glasses and wig in place, neck present, eye open, arm joined; differs clearly from s23 and s40."
+      }
+     },
+     "review": "j04"
+    },
+    "dda7d90e0907d0d4dbc82cd315eab1cf8b4c4dc9e84e13c56bca664a6ff9efe3": {
+     "verdict": "PASS",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s24_a shows a big 3 by the pond with Franklin and his cane; s24_b adds a red cross."
+      },
+      "framing": {
+       "verdict": "PASS",
+       "evidence": "s24_a, s24_b: large square board with a whole 3 at the left, Franklin in side view at the right facing it, a clear gap between cane and board, soft pond behind. His shoes, the cane foot and the lower edge of the cross sit a little below the 62% line but all are clear to see."
+      },
+      "contact": {
+       "verdict": "PASS",
+       "evidence": "s24_a, s24_b: the fist grips the cane near its top, the cane foot and shoes are on the grass, the board stands on its post."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "The red cross with small dust puffs appears at the board's lower right in s24_b and the board jolts slightly; absent in s24_a."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s24_a, s24_b: board, cross, Franklin and cane are all inside the frame; only a background tree meets the right edge."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s24_a, s24_b against reference_01.jpg: ink-outlined figure, foreground grass, pond, bare oaks and a far tree line give depth."
+      },
+      "props_readable": {
+       "verdict": "PASS",
+       "evidence": "s24_a, s24_b: the numeral board, the 3, the red cross, the cane, pond and trees read at once; the 3 stays readable with the cross present."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s24_a, s24_b: glasses and hair sit on the head, the head joins the collar; different from s24_before (study) and s24_after (spoon on a stone)."
+      }
+     },
+     "review": "j09"
+    }
+   },
+   "tries": [],
+   "unclear": 0,
+   "status": "PASS",
+   "passed": {
+    "review": "j09",
+    "asked": "88de8c3333c102c69828c2bb55a0257e47bdf25fc68754bf5e401d3b298daac2"
+   }
+  },
+  "s40": {
+   "judged": {
+    "91e05855ed3fcdb4e5a87772333b09b5535ad3b7e1783d3ffc9421cb5b1bd4c4": {
+     "verdict": "FAIL",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s40_a, s40_b: a single silver spoon holding one gold drop, set apart on a stone by the pond, fits 'He gave only'."
+      },
+      "framing": {
+       "verdict": "PASS",
+       "evidence": "s40_a, s40_b: spoon and stone fill about two thirds of the width near mid-height, water above, grass below."
+      },
+      "contact": {
+       "verdict": "PASS",
+       "evidence": "s40_a, s40_b: spoon lies on the stone and the stone has a shadow on the bank; no person or hand."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "s40_a to s40_b: the glint moves from the left of the drop to the right and the camera pushes in slightly."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s40_a, s40_b: spoon, drop and stone fully inside the frame."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s40_a, s40_b against reference_01: outlined drawing with foreground reeds, stone, water and a far bank with trees and reflections."
+      },
+      "props_readable": {
+       "verdict": "FAIL",
+       "evidence": "s40_a, s40_b at about x200-310 y275-340: the oil is a domed yellow round with a white highlight inside a pale ring in a wide silver bowl, which reads at first glance as a fried egg or yolk, not a bead of oil. Fix: Builder (smaller translucent gold bead, silver showing round it)."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s40_a, s40_b, s40_before, s40_after: no face or hand in the Shot; differs clearly from the board before and Franklin with the spoon after."
+      }
+     },
+     "review": "j04"
+    },
+    "c8e767184d0c51573ccb9b17544a1c0c1a54e864235223812d9101814f7c0dd1": {
+     "verdict": "FAIL",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s40_a, s40_b: a teaspoon holding one gold bead of oil, shown close by the pond."
+      },
+      "framing": {
+       "verdict": "PASS",
+       "evidence": "s40_a, s40_b: spoon about two thirds of the width, near mid height, whole stone inside the frame and above the 62% line, water behind, no person."
+      },
+      "contact": {
+       "verdict": "PASS",
+       "evidence": "s40_a, s40_b: the spoon lies on the stone and the stone has a dark shadow on the bank beneath it."
+      },
+      "motion": {
+       "verdict": "FAIL",
+       "evidence": "s40_a and s40_b look almost the same: the stone, spoon and bead sit in exactly the same place at the same size, and no tremble, glint across the bowl or drifting reflection can be seen. Only the ground and pebbles behind shift by a few pixels, so the push-in slides the bank under a stone that stays fixed to the screen. Fix: Builder."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s40_a, s40_b: spoon, bead and stone are whole; only foreground reeds meet the edges."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s40_a, s40_b against reference_01.jpg: ink-outlined stone and spoon in front of bank, water, reflected oaks and a far tree line."
+      },
+      "props_readable": {
+       "verdict": "PASS",
+       "evidence": "s40_a, s40_b: silver spoon with handle and bowl, gold bead, flat speckled stone and pond read at once."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s40_a, s40_b: no faces or hands; different from s40_before (numeral board) and s40_after (Franklin holding the spoon)."
+      }
+     },
+     "review": "j09"
+    },
+    "9cdac286553533b186ce7d270d4f183d077f8f815ae48c12378d89bc06219381": {
+     "verdict": "PASS",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s40_a and s40_b: a silver teaspoon with a bead of gold oil in its bowl, on a stone by the pond: the small amount he gave. No person or hand."
+      },
+      "framing": {
+       "verdict": "PASS",
+       "evidence": "s40_a, s40_b: spoon about 60% of the width at mid height, stone wholly inside and ending above 62% of the height, water above it."
+      },
+      "contact": {
+       "verdict": "PASS",
+       "evidence": "s40_a, s40_b: the spoon lies on the stone, the bead stays inside the bowl and the stone sits on the bank with shade under it."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "Between s40_a and s40_b the bead shifts within the bowl, the glint moves to the right of the bowl and the light streaks on the water move."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s40_a, s40_b: spoon, bead and stone are wholly inside the frame."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s40_a, s40_b against reference_01.jpg: ink outlines, far trees and reflections, water, stone, bank, grass and reeds give depth."
+      },
+      "props_readable": {
+       "verdict": "PASS",
+       "evidence": "s40_a, s40_b: teaspoon, golden bead (clearest in s40_b), flat stone and pond read."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "No face or limb in s40. s40_before (number board with Franklin) and s40_after (Franklin holding the spoon) look clearly different."
+      }
+     },
+     "review": "j13"
+    }
+   },
+   "tries": [],
+   "unclear": 0,
+   "status": "PASS",
+   "passed": {
+    "review": "j13",
+    "asked": "026c6a8f128bb5f2aaa688a2b0cd4241ef8e67f00a2c2396f726293c95f25c12"
+   }
+  },
+  "s25": {
+   "judged": {
+    "292ccd21b9bd09f05fefa11e1de4730146324f203e474b9f54c50db0961959bd": {
+     "verdict": "PASS",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s25_a, s25_b: Franklin on the right bank holds a silver spoon with yellow oil in the bowl out in front; behind him a wide smooth patch of water with tree reflections, ripple strokes only at the far left."
+      },
+      "framing": {
+       "verdict": "PASS",
+       "evidence": "s25_a, s25_b: Franklin whole at the right third, about 55% of the height; pond fills left and middle with far and near rims both visible; spoon long and clear; feet just above the 62% line."
+      },
+      "contact": {
+       "verdict": "PASS",
+       "evidence": "s25_a, s25_b: fingers close round the spoon handle, sleeve joins at the shoulder, both feet stand on the bank with a shadow."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "s25_a to s25_b: spoon and fist rise about 30 px of 672, the eye and mouth change into a small smile."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s25_a, s25_b: head, hand, spoon and feet are all inside the frame."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s25 against reference_01: ink-outlined flat figure; grass, pond, trees, hedge line and houses give layers of depth."
+      },
+      "props_readable": {
+       "verdict": "PASS",
+       "evidence": "s25_a, s25_b: spoon (bowl, handle, oil), pond, ripples, oaks and houses each read. The spoon is very large for a teaspoon but still reads as a spoon."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s25_a, s25_b, s25_before, s25_after: glasses, nose and wig sit on the head, neck present, and the Shot differs clearly from the spoon close-up before and the bust after."
+      }
+     },
+     "review": "j05"
+    }
+   },
+   "tries": [],
+   "unclear": 0,
+   "status": "PASS",
+   "passed": {
+    "review": "j05",
+    "asked": "4e505d8bd34849a20b678ff828685f7ca05170e2a97499f69302e0b9d8daf554"
+   }
+  },
+  "s26": {
+   "judged": {
+    "a2ab10900e9449272db41ba9e2d20af73aff05cbce59c8921029085a8602a367": {
+     "verdict": "PASS",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s26_a, s26_b: Franklin in true profile looks across calm water; by s26_b the brow and down-turned mouth read as puzzled thought."
+      },
+      "framing": {
+       "verdict": "PASS",
+       "evidence": "s26_a, s26_b: clear bust cut at chest, head about 40% of the height, water and far shore behind and to the left. He sits nearer the centre than the planned right third, but the composition is clear."
+      },
+      "contact": {
+       "verdict": "PASS",
+       "evidence": "s26_a, s26_b: head, neck and collar join; the sleeve runs down from the shoulder with a clean outline; no hands shown."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "s26_a to s26_b: the mouth turns from a slight smile to a downturn and the brow changes its slant."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s26_a, s26_b: whole head and face inside the frame; only the torso runs off the bottom, as a bust."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s26 against reference_01: inked flat figure in front of water, far bank with trees, and sky; reads as layered space."
+      },
+      "props_readable": {
+       "verdict": "PASS",
+       "evidence": "s26_a, s26_b: water with reflections, bare oaks, far shore and clouds read at once."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s26_a, s26_b, s26_before, s26_after: glasses, nose and wig stay put, neck present, eyes open; differs clearly from the wide before and the leaf after."
+      }
+     },
+     "review": "j05"
+    }
+   },
+   "tries": [],
+   "unclear": 0,
+   "status": "PASS",
+   "passed": {
+    "review": "j05",
+    "asked": "48307f78a1b90f6c584414715b09d376bdc4e8d1a358c6d38cca1cf2be3b2e62"
+   }
+  },
+  "s27": {
+   "judged": {
+    "13c6a600d62d4c7675ecb08c3d59ef4a5b6ebb94a8eb256ff0227554eae26caf": {
+     "verdict": "FAIL",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s27_a, s27_b: an oak leaf on smooth dark blue water with a faint rainbow tint, the sign of a thin film; no ripples or patch edge."
+      },
+      "framing": {
+       "verdict": "PASS",
+       "evidence": "s27_a, s27_b: one leaf about 34% of the width at about 45% of the height, water filling the frame."
+      },
+      "contact": {
+       "verdict": "PASS",
+       "evidence": "s27_a, s27_b: a reflection is joined to the leaf's lower edge, so it reads as resting on the water; no hands."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "s27_a to s27_b: the leaf drifts about 25 px to the right and turns, and the coloured tint shifts."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s27_a, s27_b: the whole leaf and its reflection are inside the frame."
+      },
+      "look": {
+       "verdict": "FAIL",
+       "evidence": "s27_a and s27_b: apart from one small leaf the frame is a flat blue gradient with a soft colour band; no surface detail, perspective, reflection of surroundings or near/far cue, and the whole lower half is blank. This is an empty slab with no real depth, clearly barer than reference_01. Director (the plan's picture rules out every depth cue) and Builder (give the water surface depth without ripple rings or a patch edge; the reflection's edges are also jagged)."
+      },
+      "props_readable": {
+       "verdict": "PASS",
+       "evidence": "s27_a, s27_b: the oak leaf reads at once, and its reflection tells that the blue is water."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s27_a, s27_b, s27_before, s27_after: no faces or limbs; differs completely from the bust before and the laboratory after."
+      }
+     },
+     "review": "j05"
+    },
+    "2f323101e8e8ca515e54fa618319a90e7385ff10bec7bd5f3ce1d1459aba1e58": {
+     "verdict": "FAIL",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s27_a and s27_b: a leaf on smooth pond water with a faint rainbow tint spreading round it, which reads as a very thin film. The tint is faint."
+      },
+      "framing": {
+       "verdict": "FAIL",
+       "evidence": "s27_a and s27_b: the two oaks on the far bank are cut off by the top edge, leaving only two trunks and a stub of branch. There are no bare oaks to see, only their reflections. The bank fills the whole top 18% instead of a strip from about 8% to 18%. Fix: Builder."
+      },
+      "contact": {
+       "verdict": "PASS",
+       "evidence": "s27_a and s27_b: the leaf's reflection is joined to its lower edge and moves with it; there is no offset drop shadow. No hands or bodies are in the Shot. The waterline where the leaf touches is barely visible."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "From s27_a to s27_b the leaf drifts right and slightly down and turns a little, its reflection moves with it, and the cloud patches shift."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s27_a and s27_b: the key prop, the leaf, is wholly inside the frame. The reeds at the left edge are foreground dressing; the cut-off oaks are failed under framing."
+      },
+      "look": {
+       "verdict": "FAIL",
+       "evidence": "s27_a and s27_b against reference_01.jpg: the picture reads as a flat green band over a flat blue gradient. The water does not recede: it has no perspective or change of detail apart from the colour shade and three patches, so it is an empty slab rather than a view across a pond at 35 degrees. Clearly weaker than the reference. Fix: Builder."
+      },
+      "props_readable": {
+       "verdict": "FAIL",
+       "evidence": "s27_a and s27_b: with the real crowns out of frame, the sharp full-strength branches under the two trunks read as tree roots, not as reflected oaks. The three pale jagged horizontal patches in the lower half read as smears or foam, not as reflected clouds. Fix: Builder."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s27_a and s27_b have no faces, hands or arms. The Shot is clearly different from s27_before (a man's profile) and s27_after (the laboratory)."
+      }
+     },
+     "review": "j07"
+    },
+    "e95b2d8ee54ddfae919e67853f66f7aaebc53eeb35b5b27d5053954d6095bbf2": {
+     "verdict": "FAIL",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s27_a, s27_b: a leaf on the pond sits on a faint rainbow tint with no edge, which reads as a very thin film."
+      },
+      "framing": {
+       "verdict": "PASS",
+       "evidence": "s27_a, s27_b: far bank strip at the top, leaf about a third of the width near mid height, reeds at lower left, receding water. The reflected oaks end at about 30% of the height, so the leaf is below them and not in front of them as planned."
+      },
+      "contact": {
+       "verdict": "FAIL",
+       "evidence": "s27_a and s27_b: the leaf does not rest on the water. There is no waterline, and a ghost copy of the leaf hangs about 45 px below it, so it reads as hovering above the pond with an offset shadow. Fix: Builder."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "Between s27_a and s27_b the leaf drifts right and down and turns, and the pale reflections slide."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s27_a, s27_b: the leaf is whole; only the corner reeds meet the edge."
+      },
+      "look": {
+       "verdict": "FAIL",
+       "evidence": "s27_a and s27_b: the lower half is a plain blue gradient with two hard jagged pale shapes and five pale wavy strokes (about y 170, 222, 318, 410 and 490 of 672), which look pasted on. The plan asks for no ripple strokes and a smooth mirror. Weaker than reference_01.jpg. Fix: Builder."
+      },
+      "props_readable": {
+       "verdict": "FAIL",
+       "evidence": "s27_a and s27_b: the two pale jagged shapes at about y 380 to 435 and 495 to 578 do not read as reflected clouds; they look like ice floes, torn paper or holes in the water. Fix: Builder."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s27_a, s27_b: no faces or hands; different from s27_before (Franklin close up) and s27_after (laboratory)."
+      }
+     },
+     "review": "j09"
+    },
+    "9d3defc90fcfeda676e84cdb5c9eeb821e1dc754af5b8623e0b21873c2ce83fa": {
+     "verdict": "PASS",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s27_a and s27_b: one oak leaf on a smooth pond with a faint teal-violet tint spread over the water round it, which stands for a very thin film under the words 'thin the oil was.' Note: the tint has almost no warm hues and lies as a soft diagonal band, so it reads as oil mainly with the narration."
+      },
+      "framing": {
+       "verdict": "PASS",
+       "evidence": "s27_a and s27_b: far bank with both oaks in roughly the top 19%, reflections down to about 60%, leaf about 35% of the width at about 44-46% of the height in front of the reflections. Clear 9:16 composition as planned. Note: the left crown comes about 40 px (at 540 wide) from the left edge, inside the plan's 60 px margin but not cut."
+      },
+      "contact": {
+       "verdict": "PASS",
+       "evidence": "s27_a and s27_b: no hands or bodies. The leaf has a dark outline and a soft dark reflection touching its lower edge; I see no gap, detached drop shadow or second ghost leaf at this size, so it reads as resting on the water."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "s27_a to s27_b: the leaf has drifted right and slightly down (left edge about x 117 to 146 on the 378 px wide still) and turned (stem sits steeper), the tint has shifted with it, the oak reflections stay put, and the far shoreline moves a couple of pixels, consistent with a slight push in."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s27_a and s27_b: the leaf with its stem and both oak crowns are wholly inside the frame with clear space on all sides. No faces or hands in the Shot."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s27_a, s27_b against reference_01.jpg: ink-outlined leaf and oaks, layered far bank (hills, tree line, grass, shore) and water receding with soft reflections, nothing placeholder. No characters are planned. Note for the human: the bottom 38% or so is a bare blue gradient, plainer than any reference frame; it is the smooth water the plan asks for."
+      },
+      "props_readable": {
+       "verdict": "PASS",
+       "evidence": "s27_a and s27_b: the dry oak leaf, the two bare oaks, the grassy far bank and the still water read at once; the blurred upside-down shapes sit directly under each trunk and read as reflections. Note: they are drawn far taller than the oaks themselves."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s27_a and s27_b: no faces, heads or arms, so none of the face or body faults can occur. Compared with s27_before (Franklin in profile filling the middle) and s27_after (a man at a lab bench indoors), neither neighbour looks nearly the same."
+      }
+     },
+     "review": "j11"
+    }
+   },
+   "tries": [],
+   "unclear": 0,
+   "status": "PASS",
+   "passed": {
+    "review": "j11",
+    "asked": "43597106c5874c00a75004b6b2826e7811604d6068636b2674feac0154f59a1c"
+   }
+  },
+  "s28": {
+   "judged": {
+    "b2cbc4e8f559513a302d271c48f2f8bced15d6ec777ed4d365814fa8d49b3c61": {
+     "verdict": "FAIL",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s28_a, s28_b: a new man in a dark suit, high collar and moustache, in profile, with shelves of bottles, a gas lamp and a window: a period laboratory."
+      },
+      "framing": {
+       "verdict": "PASS",
+       "evidence": "s28_a, s28_b: bust at the left, bottle shelves large at the upper right, face well clear of the edges."
+      },
+      "contact": {
+       "verdict": "PASS",
+       "evidence": "s28_a, s28_b: neck joins head to collar and body, bottles stand on the shelf boards, lamp is on a wall bracket; no hands shown."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "s28_a to s28_b: head moves forward and down about 20 px and the eye and brow lower."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s28_a, s28_b: head, face and all bottles are inside the frame; only the torso and the top of the window run off."
+      },
+      "look": {
+       "verdict": "FAIL",
+       "evidence": "s28_a and s28_b: the set is one flat frontal wall (window, shelves, lamp and panelling all on a single plane) with no bench, floor, corner, side wall or foreground object, so there is no real depth compared with reference_01. The plan has him look toward a bench, and none is visible. Director (put a bench or other depth layer in the plan's picture) and Builder (draw the room with depth)."
+      },
+      "props_readable": {
+       "verdict": "PASS",
+       "evidence": "s28_a, s28_b: bottles and flasks, shelves, gas lamp and window each read at once."
+      },
+      "human_review": {
+       "verdict": "FAIL",
+       "evidence": "s28_a and s28_b: the dark hair sits like a cap on the top and front of the head, leaving the back of the skull bare skin with a few thin loose strands drawn across it; it reads as a hairpiece slid forward, not short dark hair. Builder (cover the back of the head with hair and remove the stray strands)."
+      }
+     },
+     "review": "j05"
+    },
+    "e4fddb0aed7fcef2a1fc6d7108be3697ff335dc51f3ae9bc026d6f901dd75421": {
+     "verdict": "FAIL",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s28_a and s28_b: a moustached man in a dark suit stands in a laboratory with bottles, a gas lamp and a bench holding the tray he faces."
+      },
+      "framing": {
+       "verdict": "PASS",
+       "evidence": "s28_a and s28_b: his head is in the left third, the bench with tray and bottles is in the right foreground without covering his face, and the walls, shelves and corner line at about 70% of the width are behind. The tray is wholly inside and above 62% of the height."
+      },
+      "contact": {
+       "verdict": "PASS",
+       "evidence": "s28_a and s28_b: the tray, dropper bottle and jar rest on the bench top, the bottles stand on the shelves, and head, neck and body are joined. No hands or arms are drawn."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "From s28_a to s28_b his head dips and moves forward a little, his eyelid lowers toward the tray, the camera pushes in and glints appear on the tray and dropper bottle. The change is small but visible."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s28_a and s28_b: his face and head, the tray and both nearest bottles are wholly inside. Only the bench, shelves and his lower body run out of frame."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s28_a and s28_b against reference_01.jpg: ink-outlined flat character in a room with a corner, a receding side wall and floor, and a bench in front. The bench perspective is awkward: its top rises to the right while its front face falls to the right."
+      },
+      "props_readable": {
+       "verdict": "FAIL",
+       "evidence": "s28_a and s28_b: the tray of still water reads as a tablet or a framed picture. It is a flat white-bordered blue rectangle with a yellow angled line and a white stripe, with no visible depth, walls or water surface. Fix: Builder."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s28_a and s28_b: ear, moustache and hair stay on the head, the head has a neck, and no stray hand appears. In _b the eye has a lowered flat lid as he looks down, but it keeps its pupil and highlight and does not look dead. The Shot differs clearly from s28_before (leaf on the pond) and s28_after (the 1890 slate)."
+      }
+     },
+     "review": "j07"
+    },
+    "61e8fa63b827d4519d3a2a740fcfc62467064c0e871a703d2f48cff98a632490": {
+     "verdict": "PASS",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s28_a, s28_b: a Victorian man in a laboratory looks at a white tray of water, with a dropper bottle and jar beside it."
+      },
+      "framing": {
+       "verdict": "PASS",
+       "evidence": "s28_a, s28_b: bust in profile at the left third running off the bottom, bench with whole tray at the lower right running back diagonally, corner and shelves behind; three clear depth layers."
+      },
+      "contact": {
+       "verdict": "PASS",
+       "evidence": "s28_a, s28_b: tray, dropper bottle and jars rest on the bench with shadows, the shelf bottles stand on their shelves, the head joins neck and collar; no hands in the Shot."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "From s28_a to s28_b he leans in and lowers his eyelid toward the tray, and a glint appears on the dropper bottle."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s28_a, s28_b: face, hair and tray are whole; the torso runs off the bottom as planned."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s28_a, s28_b against reference_01.jpg: ink-outlined figure in a corner with a receding side wall and bench, giving real depth."
+      },
+      "props_readable": {
+       "verdict": "PASS",
+       "evidence": "s28_a, s28_b: window, gas lamp, shelves of flasks, bench with drawer, white tray of blue water, dropper bottle and jars read as what they are."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s28_a, s28_b: moustache, eye and ear sit on the head, hair covers the back of the head, the neck is visible, his face differs from the man in s23; different from s28_before (leaf on water) and s28_after (slate)."
+      }
+     },
+     "review": "j09"
+    }
+   },
+   "tries": [],
+   "unclear": 0,
+   "status": "PASS",
+   "passed": {
+    "review": "j09",
+    "asked": "d445ac7c86629eb274285d0eaa00e7c84f37d2f223aedb3fb34ca5a1a839e956"
+   }
+  },
+  "s29": {
+   "judged": {
+    "c17191e987624ace63abfdd2b7d3b5bb9c384626f1a4420084bb7ee0049ae53e": {
+     "verdict": "FAIL",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s29_a, s29_b: 1890 in big white figures on a slate standing on a lab bench."
+      },
+      "framing": {
+       "verdict": "PASS",
+       "evidence": "s29_a, s29_b: slate about 68% of the width, centred near 38% of the height; bottle and jar whole on the bench above the 62% line. 1890 is large and readable."
+      },
+      "contact": {
+       "verdict": "FAIL",
+       "evidence": "s29_a and s29_b, left of the dropper bottle: the glint is a yellow-tan spindle shape that sticks up well above the bottle into the air over the slate's left frame (in s29_b it tops out above the rubber bulb). It reads as a floating flame or leaf, not a highlight on glass. Builder (clip the glint to the bottle's glass)."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "s29_a to s29_b: slight push in (slate and props shift and grow) and the glint moves along the bottle."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s29_a, s29_b: slate, figures, bottle, jar and lamp are inside the frame; only the window and bench front run off."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s29 against reference_01: inked flat props; bench with a top surface, drawer front, contact shadows and the wall behind give depth."
+      },
+      "props_readable": {
+       "verdict": "PASS",
+       "evidence": "s29_a, s29_b: slate, amber dropper bottle, lidded glass jar, bench, gas lamp and window read at once."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s29_a, s29_b, s29_before, s29_after: no figures; a clear change from the bust before and the pond view after."
+      }
+     },
+     "review": "j05"
+    },
+    "5ff4a663cf4f8797b106a47c4a8e38aaf8ac2535e804568c46eed4d382d1f80a": {
+     "verdict": "PASS",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s29_a, s29_b: 1890 in big white figures on a slate on the lab bench."
+      },
+      "framing": {
+       "verdict": "PASS",
+       "evidence": "s29_a, s29_b: slate about 70% of the width in the upper middle, bottle and jar whole with their bases above the 62% line, no person or tray."
+      },
+      "contact": {
+       "verdict": "PASS",
+       "evidence": "s29_a, s29_b: slate, bottle and jar stand on the bench with contact shadows; nothing floats."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "From s29_a to s29_b the camera pushes in slightly and a cross-shaped glint appears on the dropper bottle."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s29_a, s29_b: slate, figures, bottle and jar are whole; only the background window and cabinet run off the edges."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s29_a, s29_b against reference_01.jpg: ink-outlined props layered on a bench in front of a wall, with a visible bench top and shadows. It is a front-on insert with shallow depth."
+      },
+      "props_readable": {
+       "verdict": "PASS",
+       "evidence": "s29_a, s29_b: slate, 1890, dropper bottle, lidded jar, gas lamp, window and cabinet read at once."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s29_a, s29_b: no faces or hands; different from s29_before (Rayleigh and tray) and s29_after (night pond)."
+      }
+     },
+     "review": "j09"
+    }
+   },
+   "tries": [],
+   "unclear": 0,
+   "status": "PASS",
+   "passed": {
+    "review": "j09",
+    "asked": "7c415a8f343ac4505163b4e74005a33bf7c804a7d627952b4006966792f3eaad"
+   }
+  },
+  "s41": {
+   "judged": {
+    "3b82a3b6db295a925fb5d8dcd64dfe7f18a7e72f78c4d546fa2f9da650938c53": {
+     "verdict": "PASS",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s41_a is night with moon and stars, s41_b amber with a low sun, over the same empty pond and oaks; the text says 100+ YEARS LATER."
+      },
+      "framing": {
+       "verdict": "PASS",
+       "evidence": "s41_a, s41_b: high wide view with the whole pond, path and oaks; text on two lines in the upper third, inside the frame and readable in both stills. The pond's near rim reaches about 67% of the height and the bottom third is mostly plain grass."
+      },
+      "contact": {
+       "verdict": "PASS",
+       "evidence": "s41_a, s41_b: trees, bushes and leaves sit on the ground; no figures."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "s41_a to s41_b: light changes from night to amber and the leaves change place."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s41_a, s41_b: the pond and the text are whole; only side trees and the path run off."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s41 against reference_01: inked flat scenery in clear perspective, path leading back past oaks to houses."
+      },
+      "props_readable": {
+       "verdict": "PASS",
+       "evidence": "s41_a, s41_b: pond with rim and reflections, oaks, path, houses, sun and moon read."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s41_a, s41_b, s41_before, s41_after: no faces; differs clearly from the slate before and Franklin after."
+      }
+     },
+     "review": "j05"
+    }
+   },
+   "tries": [],
+   "unclear": 0,
+   "status": "PASS",
+   "passed": {
+    "review": "j05",
+    "asked": "e8c6c3c4859a43ecebe1d06b7d80f227d00b7cd1cee45d6dc6e5f96f7bb5e2ee"
+   }
+  },
+  "s30": {
+   "judged": {
+    "ccf960226e5b69ffb8104986ceff3adcb87cb842d0175d7ba8d65f2d5aa0e64b": {
+     "verdict": "PASS",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s30_a, s30_b: Franklin on the bank swings the cane from a slant to upright and ends with a smile; pond and oaks behind, no post or board. The light is pale and reads more like overcast day than the planned dusk."
+      },
+      "framing": {
+       "verdict": "PASS",
+       "evidence": "s30_a, s30_b: Franklin whole at the right third, about 55% of the height, head, feet and whole cane inside."
+      },
+      "contact": {
+       "verdict": "PASS",
+       "evidence": "s30_a, s30_b: fist wraps the cane, sleeve joins the shoulder, feet stand on the grass with a shadow."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "s30_a to s30_b: cane angle changes from slanted to vertical, mouth goes from straight to a smile."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s30_a, s30_b: head, hand, cane and shoes are inside the frame."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s30 against reference_01: inked flat figure; grass, pond, path, oaks and houses in layers."
+      },
+      "props_readable": {
+       "verdict": "PASS",
+       "evidence": "s30_a, s30_b: banded cane, pond, path, gorse bush, oaks and house read."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s30_a, s30_b, s30_before, s30_after: glasses, nose and wig stay on the head, neck present; differs clearly from the pond view before and the ship after."
+      }
+     },
+     "review": "j05"
+    }
+   },
+   "tries": [],
+   "unclear": 0,
+   "status": "PASS",
+   "passed": {
+    "review": "j05",
+    "asked": "629411200b3f0156127e749770676a0f1c4285944a4322b10749a0420600889a"
+   }
+  },
+  "s31": {
+   "judged": {
+    "e2237012f095b5abbc60fd12e33416df0a5fed4869e7ae0217df30afbb3f0e64": {
+     "verdict": "PASS",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s31_a, s31_b: a sailing ship with small sailors aboard lies in calm water with its reflection while rough swell runs around."
+      },
+      "framing": {
+       "verdict": "PASS",
+       "evidence": "s31_a, s31_b: horizon near 41%, ship about 36% of the width at the left third, dusk sky; ship and reflection above the 62% line."
+      },
+      "contact": {
+       "verdict": "PASS",
+       "evidence": "s31_a, s31_b: hull sits in the water with the reflection joined under it; sailors stand on the deck."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "s31_a to s31_b: the calm area spreads wider around the hull and the reflection becomes clearer."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s31_a, s31_b: ship, masts, flag and sailors are all inside the frame."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s31 against reference_01: inked ship and figures on a sea that recedes to the horizon, with clear depth."
+      },
+      "props_readable": {
+       "verdict": "PASS",
+       "evidence": "s31_a, s31_b: ship, sails, sailors, swell, calm water and clouds read."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s31_a, s31_b, s31_before, s31_after: sailors are too small for face faults to show; differs clearly from Franklin before and the desk after."
+      }
+     },
+     "review": "j05"
+    }
+   },
+   "tries": [],
+   "unclear": 0,
+   "status": "PASS",
+   "passed": {
+    "review": "j05",
+    "asked": "db788047541f2e5ffe48c0db2deb97e39f4a8e5702d98b257d6688805594adbb"
+   }
+  },
+  "s32": {
+   "judged": {
+    "61b69819afaa0a051333969ee078ef207ce811f87cfd3ab55fbe35e9bca9592f": {
+     "verdict": "FAIL",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s32_a, s32_b: Franklin sits at a desk behind a flat page whose handwriting grows from two lines to about six, with an inkwell, quill and candle. It reads as something being written down. Noted for the human: no hand writes and the quill stays in the inkwell, as the plan asks."
+      },
+      "framing": {
+       "verdict": "PASS",
+       "evidence": "s32_a, s32_b: head on top, page in the middle (about 60% of the width, between 41% and 57% of the height), candle clear of the page, all above 62%. Noted: the inkwell (left, about 25-28 px of 378) and the candle holder (right, about 30-33 px) sit inside the plan's 60 px margin at 540 wide, and the view is closer to straight-on than 'looking down'."
+      },
+      "contact": {
+       "verdict": "PASS",
+       "evidence": "s32_a, s32_b: hands are hidden as planned, so nothing is held. Page, inkwell and candle holder rest on the desk top, the flame sits on the wick end, and head, neck and collar join."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "s32_a to s32_b: lines of writing are added, the flame changes shape and the camera pushes in about 3%. Noted: the pupils shift only very slightly, so the eyes following the lines can hardly be seen, and the head is upright, not bent."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s32_a, s32_b: face, page, inkwell with quill and candle are all wholly inside the frame."
+      },
+      "look": {
+       "verdict": "FAIL",
+       "evidence": "s32_a and s32_b, compared with reference_01: the frame is a stack of flat horizontal bands (wallpaper, wainscot, desk top, then a plain desk front filling about a third of the height, y 405-630 of 672), with the wall square to the camera and little depth. Franklin also has no readable shoulders or coat: below the neck (y 232-262) there is only a white collar block, narrower than his head, with thin dark curves beside it that blend into the wainscot, against the plan's 'chest-up, head and shoulders'. Clearly weaker than the reference. Builder: draw the coat and shoulders, look down on the desk and give the room depth."
+      },
+      "props_readable": {
+       "verdict": "PASS",
+       "evidence": "s32_a, s32_b: page with handwriting, blue inkwell with a white quill, lit candle in its holder, desk with drawers, window and panelled wall each read at once."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s32_a, s32_b: glasses, nose and hair sit in place, the neck is there, the eyes are wide open, there is no stray hand and only one person. Unlike s32_before (ship at sea) and s32_after (pond)."
+      }
+     },
+     "review": "j06"
+    },
+    "d98dbb374eea5fb8dbca59a764cb8e13205b18793c1f7cf93457e9bd8ed9fd24": {
+     "verdict": "FAIL",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "FAIL",
+       "evidence": "s32_a and s32_b: the words are 'and wrote down what', but nobody writes. Franklin sits upright facing the viewer, his head is not bent and he is not looking down at the page as planned, and the quill stands unused in the inkwell while lines of handwriting appear on the page by themselves. Fix: Director (show the act of writing, or at least head and eyes on the page); Builder for the head bend the plan already asks for."
+      },
+      "framing": {
+       "verdict": "FAIL",
+       "evidence": "s32_a, s32_b: the page is about 49% of the frame width, but it spans about 50% to 70% of the height (y 335 to 475 of 672). The plan wants it between 40% and 60% with everything that must be seen above 62% (y 417 here). In s32_b the last line of writing (about y 430) and the bottom of the page fall below that line. Fix: Builder."
+      },
+      "contact": {
+       "verdict": "PASS",
+       "evidence": "Looked at both stills: hands are hidden as planned; the candle holder, inkwell and page rest on the desk; the quill stands in the inkwell; the coat sits behind the desk and nothing passes through the body."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "s32_a to s32_b: a slow push in of about 3% (page and candle shift and grow), the handwriting grows from two lines to six and the candle flame changes. Franklin's pose, eyes and expression show no change, although the plan says his eyes follow the lines."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "Both stills: face, candle, page, inkwell and quill are wholly inside the frame. Only the window and the desk run off the edges."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "Compared both stills with reference_01.jpg: flat Franklin with a heavy ink outline behind a drawn desk, with panelled wall, window and floor giving depth; nothing placeholder."
+      },
+      "props_readable": {
+       "verdict": "PASS",
+       "evidence": "Both stills: desk, candle in its holder, page of handwriting, inkwell with quill, wall panelling and window each read at once. No cane."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "Both stills and s32_before.png and s32_after.png: glasses and nose stay in place on the head, a neck is visible above the collar, the eyes are wide open, no detached hand or arm, one character only, and the ship and pond Shots on either side look nothing like this one."
+      }
+     },
+     "review": "j10"
+    },
+    "a5e2c7d0a5f72032da44137fd82566b283c128500486181bf79183bcb0a317db": {
+     "verdict": "FAIL",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s32_a and s32_b show Franklin behind a desk with a quill on a flat page, one line of writing in s32_a and three in s32_b. He is writing something down."
+      },
+      "framing": {
+       "verdict": "PASS",
+       "evidence": "Looked at s32_a and s32_b. Head in the upper third, the page wholly inside the frame at about 42-58% of the height and about half the width, with the writing hand, nib and candle all above 60%. The writing action reads clearly. The empty lower part is failed under look."
+      },
+      "contact": {
+       "verdict": "FAIL",
+       "evidence": "s32_a and s32_b, x about 215-330, y about 228-315: the writing arm is one bent brown tube with a rounded stub for its upper end, beside the collar. It is not joined to any visible coat shoulder (the torso is only a narrow cream waistcoat), so it reads as a loose sausage-shaped sleeve laid over the picture. It is also on the viewer's right, while the plan asks for his near right arm coming down from the shoulder. The hand does hold the quill with its nib on the page. Fix: Builder."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "From s32_a to s32_b the hand, quill and nib move down and left to the third line, the writing grows from one line to three, and the camera pushes in slightly. The head and eyes do not move, although the plan says the eyes follow the nib."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "Looked at all four edges of s32_a and s32_b. Head, hand, quill, page, candle and inkwell are wholly inside the frame. Only the set's window and wall run off the edges."
+      },
+      "look": {
+       "verdict": "FAIL",
+       "evidence": "s32_a and s32_b, y about 390-672: about 40% of the frame is one flat, empty olive-green slab with no edge, grain, objects or depth. Behind it are a flat wall band and a blank white window that does not read as candlelight. This is clearly worse than reference_01.jpg. Fix: Director (the plan lets the bare desk top fill the frame below the page) and Builder (desk surface and room depth)."
+      },
+      "props_readable": {
+       "verdict": "FAIL",
+       "evidence": "s32_a and s32_b, x about 105-150 and 240-275, y about 195-280: the dark brown studded shape behind him cannot be told apart as chair or coat, so neither the chair nor his shoulders read. The inkwell (x about 285-340, y about 325-368) is a tilted navy lump with a gold strip that could be a pouch or a small box. The page, quill and candle read. Fix: Builder."
+      },
+      "human_review": {
+       "verdict": "FAIL",
+       "evidence": "s32_a and s32_b, x about 180-200, y about 187-220: the nose is a long outlined oval hanging below the glasses that reads as a gaping open mouth, and the real mouth is a tiny mark squeezed against the collar, so the face looks to be calling out in a Shot with no Dialogue Line. The head is not bent and the eyes look out at the viewer, not down at the page. The writing arm also has no shoulder behind it (see contact). The Shot differs clearly from s32_before and s32_after. Fix: Builder."
+      }
+     },
+     "review": "j12"
+    },
+    "19b64f7b18a39b6bc90b1d5587a5015c948a0b311f8853dcff69c89967b37ab3": {
+     "verdict": "PASS",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s32_a and s32_b: Franklin at a candlelit desk writes with a quill and the lines grow on the page."
+      },
+      "framing": {
+       "verdict": "PASS",
+       "evidence": "s32_a, s32_b: head and shoulders at the top, page about 47% of the width between about 42% and 58% of the height, cane and sealed letters below on the receding planks."
+      },
+      "contact": {
+       "verdict": "PASS",
+       "evidence": "s32_a, s32_b: the hand holds the quill over the page, the bent sleeve runs from the shoulder to the hand, and cane, papers, inkwell and candle rest on the desk. The arm in s32_b is a tight hook with a short forearm but still reads as a bent arm."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "Between s32_a and s32_b the hand moves down and left, one line of writing becomes two lines and the start of a third, and the flame changes. The eyes do not visibly follow the nib."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s32_a, s32_b: face, writing hand, page, quill, both ends of the cane and the letters are inside the frame."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s32_a, s32_b against reference_01.jpg: ink-outlined figure, carved chair, night window, panelled wall and a desk in perspective with warm light."
+      },
+      "props_readable": {
+       "verdict": "PASS",
+       "evidence": "s32_a, s32_b: quill, page, inkwell, candle, bamboo cane with cork, loose pages and red-sealed letter read."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s32_a, s32_b: spectacles sit on the face, nose and wig in place, head joined to the collar, lids lowered with pupils visible as in reading, hand on an arm. s32_before (ship) and s32_after (dusk pond) look clearly different."
+      }
+     },
+     "review": "j13"
+    }
+   },
+   "tries": [],
+   "unclear": 0,
+   "status": "PASS",
+   "passed": {
+    "review": "j13",
+    "asked": "4737ae089a349215ea61d5c2ed01ac7228a9aef9066a945d2688109aac8ca4b8"
+   }
+  },
+  "s42": {
+   "judged": {
+    "d264073ef07adbf5be21b56679cfff0c220041a2dcefb8e80ebff05679f807f0": {
+     "verdict": "FAIL",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s42_a, s42_b: a closing view in warm light with Franklin on the left bank facing right over the still pond, which reflects the trees. It works as the ending on 'happened.'"
+      },
+      "framing": {
+       "verdict": "PASS",
+       "evidence": "s42_a, s42_b: the whole pond with its far shore is inside the frame, and Franklin is about 36% of the height at the left third with a tree behind him. Noted: the near shore reaches about 65% of the height (plan: above 62%), the pond's right edge is about 20 px of 378 from the frame edge (inside the 60 px margin at 540), the bottom third is mostly grass (plan: little), and the tree behind him is partly off the left edge."
+      },
+      "contact": {
+       "verdict": "PASS",
+       "evidence": "s42_a, s42_b: the near fist overlaps the upright cane, the sleeve runs unbroken from shoulder to hand, and the feet and cane tip meet the ground."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "s42_a to s42_b: the leaves on the water move, a glint appears at the top of the cane and the camera eases in very slightly. Franklin holds his pose, as planned."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s42_a, s42_b: Franklin's face, hand, feet and the whole cane are well inside the frame. Only scenery (side trees, reeds) runs off the edges."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s42_a, s42_b, compared with reference_01: an outlined flat character in a layered set with foreground reeds, pond, rows of trees, hills and sky. Noted: softer brown outlines and a flatter, muted ochre palette than the reference and than Franklin in s32, and grass tufts that visibly repeat."
+      },
+      "props_readable": {
+       "verdict": "FAIL",
+       "evidence": "s42_a and s42_b: the cane reads as a yellow banded bamboo pole or measuring stick, not a walking cane, and no cork can be made out on its top (only a yellow tip in s42_a, under the glint in s42_b). The plan asks for a cane with its cork seated on top. Builder: draw a walking cane with a distinct cork."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s42_a, s42_b: in side view the glasses, nose and hair stay on the head, the head sits on the collar, the eye is open, the hand and arm belong to the body and there is only one person. Quite unlike s42_before (desk by candlelight)."
+      }
+     },
+     "review": "j06"
+    },
+    "de43dec5923ba9979ff652e02aee4cd3ce59321cf92f09fc5cfa01383d42a670": {
+     "verdict": "FAIL",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s42_a, s42_b: the closing view shows Franklin from the side on the left bank, holding the cane upright and facing a calm pond that mirrors the bare trees."
+      },
+      "framing": {
+       "verdict": "FAIL",
+       "evidence": "s42_a, s42_b: Franklin is about 36% of the height at the left third, but the whole pond does not sit in the safe area. Its near shore reaches about y 440 of 672 (65%, limit 62% or y 417) and its right bank is only about 16 px from the edge (about 23 px at 540 wide, limit 60). The bottom third of the frame is bare grass, tufts and reeds, although the plan asks for little bare grass below the pond. Fix: Builder."
+      },
+      "contact": {
+       "verdict": "PASS",
+       "evidence": "Both stills: the near fist overlaps and holds the cane, the cane's foot meets the ground beside his shoes, the cork sits on the collar at the top with no gap, and the sleeve joins the shoulder."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "s42_a to s42_b: the leaf on the pond moves from about x 219 to x 236, a glint lights the cork in s42_b, and there is a very slight push in as planned. Franklin holds still."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "Both stills: face, hand, cane, cork and the pond's banks are all inside the frame. Only the oak's outer branches and the reed clumps run off the edges."
+      },
+      "look": {
+       "verdict": "FAIL",
+       "evidence": "s42_a, s42_b against reference_01.jpg and s32: clearly worse. The frame is a low-contrast olive-brown wash; Franklin has only a thin, faded brown outline instead of the heavy ink outline of the reference and s32; the lower third is a near-flat slab of ground dotted with repeated tufts and two copied reed clumps, with little sense of depth. The sky is pale and does not read as amber dusk. Fix: Builder."
+      },
+      "props_readable": {
+       "verdict": "PASS",
+       "evidence": "Both stills: pond with reflected bare trees, oak, bamboo cane with its knob on top, reeds and fallen leaves can each be made out. The small dark red shape just right of the cane below the knob does not read as anything."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "Both stills and s42_before.png: glasses, nose and hair stay put on the profile head, the head sits on the collar, no heavy eyelid is visible, the hand joins an arm and body, one character only, and the desk Shot before looks entirely different."
+      }
+     },
+     "review": "j10"
+    },
+    "696669da3de2a4b80e467e2431387e9034fb3576e92cf5cad8f6dd0a16d296a6": {
+     "verdict": "PASS",
+     "checks": {
+      "shows_the_words": {
+       "verdict": "PASS",
+       "evidence": "s42_a and s42_b: at amber dusk Franklin stands by a bare oak with his cane, facing the still pond that mirrors the sky and trees."
+      },
+      "framing": {
+       "verdict": "PASS",
+       "evidence": "s42_a, s42_b: whole pond inside with its far shore and reflections, Franklin about 36% of the height at the left third, the foreground dressed with path, log, rocks and reeds; all that matters is above 62%."
+      },
+      "contact": {
+       "verdict": "PASS",
+       "evidence": "s42_a, s42_b: his fist closes on the planted cane, the sleeve runs to the shoulder, feet and cane tip meet the ground and the cap sits on the cane with no gap."
+      },
+      "motion": {
+       "verdict": "PASS",
+       "evidence": "Between s42_a and s42_b the leaves on the pond drift sideways and a glint lights the cane top, as planned. No push-in is visible between the two frames."
+      },
+      "no_cropping": {
+       "verdict": "PASS",
+       "evidence": "s42_a, s42_b: face, fist, cane and pond are wholly inside; only scenery meets the edges."
+      },
+      "look": {
+       "verdict": "PASS",
+       "evidence": "s42_a, s42_b against reference_01.jpg: ink-outlined figure and trees, sky, far woods, pond, path and foreground in clear layers."
+      },
+      "props_readable": {
+       "verdict": "PASS",
+       "evidence": "s42_a, s42_b: oak, pond, leaves, log and cane read. The cane top looks more like a rounded knob than the small cork of s20, and a small dark red shape beside the fist is unclear."
+      },
+      "human_review": {
+       "verdict": "PASS",
+       "evidence": "s42_a, s42_b: spectacles and wig in place, head on the collar, arm attached to the body. s42_before (candlelit desk) looks clearly different."
+      }
+     },
+     "review": "j13"
+    }
+   },
+   "tries": [],
+   "unclear": 0,
+   "status": "PASS",
+   "passed": {
+    "review": "j13",
+    "asked": "06c9be9124aec8f7f000ba8f6833de4ab3969690057ad7218910f54e20b77df6"
+   }
+  }
+ },
+ "open": {},
+ "human": [
+  "good with your suggestion",
+  "yes, fix the retry counting and retry the six"
+ ]
+}

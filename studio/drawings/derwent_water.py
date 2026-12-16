@@ -121,9 +121,63 @@ def pebbles():
     return image
 
 
+def point(index):
+    """1024 x 256: a wooded tongue of land or an islet seen across the water, standing on the bottom edge: a low rocky
+    shore with an uneven ink line, crowns of different sizes and a few pointed firs, so that no top or foot is ruled.
+    0 runs in from the left, 1 is a round islet, 2 runs in from the right."""
+    rng = random.Random(90 + index)
+    w, h = 1024, 256
+    image = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(image)
+
+    def bulk(u):  # how high the land stands at u (0 left, 1 right)
+        if index == 0:
+            return max(0.0, 1 - u ** 2.2) * (0.85 + 0.15 * math.sin(u * 17))
+        if index == 2:
+            return bulk_left(1 - u)
+        return max(0.0, math.sin(math.pi * min(1.0, max(0.0, (u - 0.02) / 0.96)))) ** 0.6 * (0.8 + 0.2 * math.sin(u * 13 + 1))
+
+    def bulk_left(u):
+        return max(0.0, 1 - u ** 1.8) * (0.85 + 0.15 * math.sin(u * 21 + 2))
+
+    trees = []
+    for _ in range(190):
+        x = rng.randint(6, w - 6)
+        tall = bulk(x / w)
+        if tall < 0.06:
+            continue
+        trees.append((x, h - 24 - rng.uniform(0, 1) ** 0.8 * tall * 150, rng.randint(14, 36) * (0.45 + 0.55 * tall),
+                      rng.random() < 0.28))
+    greens = ((52, 92, 56), (74, 112, 58), (40, 72, 52), (104, 124, 56), (132, 108, 52))
+    for x, y, r, fir in sorted(trees, key=lambda t: t[1]):
+        colour = _jitter(rng.choice(greens), 8, rng)
+        light = tuple(min(255, v + 44) for v in colour[:3]) + (255,)
+        if fir:
+            tip = [(x, y - r * 2.1), (x + r * 0.9, y + r * 0.7), (x - r * 0.9, y + r * 0.7)]
+            draw.polygon(tip, fill=colour, outline=INK, width=5)
+            draw.line([(x - 2, y - r * 1.6), (x - r * 0.45, y + r * 0.3)], fill=light, width=5)
+        else:
+            draw.ellipse([x - r, y - r, x + r, y + r], fill=colour, outline=INK, width=5)
+            draw.ellipse([x - r * 0.55, y - r * 0.75, x + r * 0.2, y - r * 0.1], fill=light)
+    edge = [(x, h - 34 - 16 * math.sin(x / 47 + index) - 10 * math.sin(x / 19)) for x in range(0, w + 1, 8)
+            if bulk(x / w) > 0.03]
+    if edge:  # the foot runs in and out in bays, so that no waterline is ruled
+        foot = [(x, h - 4 - 9 * (1 + math.sin(x / 37 + index)) - 4 * math.sin(x / 13)) for x, _ in edge]
+        edge = [(x, fy - (fy - y) * min(1.0, bulk(x / w) * 3)) for (x, y), (_, fy) in zip(edge, foot)]  # tapers to a tip
+        draw.polygon(edge + foot[::-1], fill=(104, 100, 86, 255), outline=INK, width=5)
+        for x, y in edge[::3]:
+            r = rng.randint(7, 15)
+            y = h - 20 - 10 * math.sin(x / 37 + index)
+            draw.ellipse([x - r, y - r * 0.6, x + r, y + r * 0.6], fill=_jitter((168, 160, 142), 14, rng),
+                         outline=INK, width=3)
+    return image
+
+
 def draw(folder):
     sky().save(folder / "derwent_water_sky.png")
     for i in range(3):
         fell(i).save(folder / f"derwent_water_fell_{i}.png")
         reeds(11 + i).save(folder / f"derwent_water_reeds_{i}.png")
     pebbles().save(folder / "derwent_water_pebbles.png")
+    for i in range(3):
+        point(i).save(folder / f"derwent_water_point_{i}.png")

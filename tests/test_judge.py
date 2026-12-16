@@ -264,6 +264,17 @@ class Judging(unittest.TestCase):
         self.assertEqual(len(self.waiting()), 1)
         self.assertEqual(self.read("judge.json")["human"], ["try once more"])
 
+    def test_a_revision_is_not_counted_as_a_retry_of_the_other_failed_shots(self):
+        self.judge()
+        self.answer(s1={"contact": {"verdict": "FAIL", "evidence": "the hand floats (Director)"}}, s2=self.FAIL)
+        self.judge()
+        for written in ("shots.json", "shot_plan.json"):  # the Builder's Revision, then the Director's
+            self.write("revision_request.md", "change some other Shot")
+            self.write(written, self.read(written))
+            self.judge()
+            tries = {shot: len(entry["tries"]) for shot, entry in self.read("judge.json")["shots"].items()}
+            self.assertEqual(tries, {"s1": 1, "s2": 1}, written)
+
     def test_a_pass_clears_the_tries(self):
         self.judge()
         self.answer(s1=self.FAIL)

@@ -270,7 +270,177 @@ def jar_solid():
     return image
 
 
+# The corner of the room, painted in the Shot's own screen pixels: u -30..570, v -55..1015, at twice the size.
+CORNER_U = 378  # where the back wall meets the side wall
+
+
+def _screen(image):
+    d = ImageDraw.Draw(image)
+
+    def at(u, v):
+        return ((u + 30) * 2, (v + 55) * 2)
+
+    def poly(points, fill, width=0):
+        p = [at(*q) for q in points]
+        d.polygon(p, fill=fill)
+        if width:
+            d.line(p + p[:2], fill=INK, width=width * 2, joint="curve")
+
+    def stroke(points, width, fill=INK):
+        d.line([at(*q) for q in points], fill=fill, width=int(width * 2), joint="curve")
+
+    return d, at, poly, stroke
+
+
+def corner_back():
+    """The back wall with the tall window and the gas lamp, and the side wall receding to the right with its shelves of
+    glass, smaller toward the corner."""
+    image = Image.new("RGBA", (1200, 2140), WALL)
+    d, at, poly, stroke = _screen(image)
+
+    def side(u, v):  # a height `v` at the corner, followed along the side wall out to u (lines meet at u 80, v 330)
+        return 330 + (v - 330) * (u - 80) / (CORNER_U - 80)
+
+    for u, v, r in ((40, 120, 60), (140, 420, 74), (300, 560, 50)):
+        d.ellipse([*at(u - r, v - r * 0.7), *at(u + r, v + r * 0.7)], fill=(206, 214, 202, 255))
+    # the tall window
+    poly([(206, -60), (334, -60), (334, 372), (206, 372)], FRAME, 4)
+    poly([(220, -60), (320, -60), (320, 358), (220, 358)], (206, 226, 240, 255), 3)
+    poly([(266, -60), (274, -60), (274, 358), (266, 358)], FRAME, 2)
+    for v in (78, 218):
+        poly([(220, v), (320, v), (320, v + 10), (220, v + 10)], FRAME, 2)
+    poly([(196, 372), (344, 372), (344, 392), (196, 392)], FRAME, 4)
+    # the back wall's panelling and floor
+    poly([(-30, 612), (CORNER_U, 612), (CORNER_U, 790), (-30, 790)], DADO)
+    for u in range(-10, CORNER_U, 44):
+        stroke([(u, 628), (u, 790)], 3, (62, 78, 72, 255))
+    stroke([(-30, 612), (CORNER_U, 612)], 9, (60, 76, 70, 255))
+    poly([(-30, 790), (CORNER_U, 790), (570, side(570, 790)), (570, 1015), (-30, 1015)], (116, 92, 70, 255), 3)
+    # the side wall, in shadow
+    poly([(CORNER_U, -60), (570, -60), (570, side(570, 790)), (CORNER_U, 790)], WALL_SHADE)
+    poly([(CORNER_U, 612), (570, side(570, 612)), (570, side(570, 790)), (CORNER_U, 790)], (72, 88, 80, 255))
+    stroke([(CORNER_U, 612), (570, side(570, 612))], 9, (48, 62, 58, 255))
+    stroke([(CORNER_U, -60), (CORNER_U, 790)], 6)
+    # three shelves on the side wall, with glass that grows toward the viewer
+    liquids = ((214, 150, 52, 255), (92, 150, 120, 255), (150, 82, 62, 255), (96, 126, 176, 255), (222, 196, 96, 255))
+    k = 0
+    for row, foot in enumerate((196, 320, 452)):
+        u0, u1 = 388, 548
+        x = u0 + 6
+        for n in range(4):
+            scale = (x - 80) / (CORNER_U - 80)
+            w, h = 22 * scale, (52, 40, 46, 34)[(n + row) % 4] * scale
+            y = side(x + w / 2, foot)
+            kind = (n + row) % 3
+            if kind == 0:  # a tall bottle
+                body = [(x + w * 0.34, y - h), (x + w * 0.66, y - h), (x + w * 0.66, y - h * 0.72), (x + w, y - h * 0.56),
+                        (x + w, y), (x, y), (x, y - h * 0.56), (x + w * 0.34, y - h * 0.72)]
+            elif kind == 1:  # a conical flask
+                body = [(x + w * 0.36, y - h), (x + w * 0.64, y - h), (x + w * 0.64, y - h * 0.62), (x + w * 1.1, y - 4),
+                        (x + w, y), (x, y), (x - w * 0.1, y - 4), (x + w * 0.36, y - h * 0.62)]
+            else:  # a squat jar
+                body = [(x + w * 0.2, y - h * 0.8), (x + w * 0.8, y - h * 0.8), (x + w, y - h * 0.62), (x + w, y), (x, y),
+                        (x, y - h * 0.62)]
+            poly(body, (206, 232, 242, 255))
+            top = min(p[1] for p in body)
+            level = y - (y - top) * 0.45
+            poly([(x + 2, level), (x + w - 2, level), (x + w - 1, y - 2), (x + 1, y - 2)], liquids[k % 5])
+            k += 1
+            stroke(body + body[:2], 2.5)
+            poly([(x + w * 0.3, top - 7 * scale), (x + w * 0.7, top - 7 * scale), (x + w * 0.66, top + 1), (x + w * 0.34, top + 1)],
+                 (176, 128, 84, 255), 2)
+            stroke([(x + w * 0.2, y - h * 0.4), (x + w * 0.2, y - 6)], 2, (255, 255, 255, 220))
+            x += w + 8 * scale
+        poly([(u0, side(u0, foot)), (u1, side(u1, foot)), (u1, side(u1, foot + 10)), (u0, side(u0, foot + 10))], (150, 106, 66, 255), 3)
+        for u in (398, 532):
+            stroke([(u, side(u, foot + 10)), (u, side(u, foot + 30)), (u + 14, side(u + 14, foot + 10))], 4)
+    # the gas lamp on the back wall
+    d.ellipse([*at(344, 414), *at(368, 438)], fill=BRASS, outline=INK, width=6)  # the plate on the wall
+    stroke([(356, 426), (356, 382)], 10)
+    stroke([(356, 426), (356, 382)], 5, BRASS)
+    d.ellipse([*at(341, 326), *at(371, 370)], fill=(255, 246, 200, 255), outline=INK, width=8)
+    poly([(347, 368), (365, 368), (362, 386), (350, 386)], BRASS, 3)
+    poly([(348, 316), (364, 316), (367, 328), (345, 328)], BRASS, 3)
+    poly([(356, 334), (363, 354), (356, 364), (349, 354)], (255, 178, 46, 255), 2)
+    return image
+
+
+def corner_front():
+    """The near end of the long bench, running away from the viewer toward the back of the room, with the white tray of
+    still water nearest, then the dropper bottle and a small jar."""
+    image = Image.new("RGBA", (1200, 2140), (0, 0, 0, 0))
+    d, at, poly, stroke = _screen(image)
+    wood, side, edge = (176, 130, 86, 255), (112, 76, 46, 255), (138, 94, 56, 255)
+    near, far = (270, 560), (470, 400)
+    # legs
+    for u, v0, v1, w in ((452, 430, 700, 16), (274, 590, 1015, 30), (540, 660, 1015, 36)):
+        poly([(u, v0), (u + w, v0), (u + w, v1), (u, v1)], side, 4)
+    # apron and drawer under the near end
+    poly([(284, 600), (600, 690), (600, 790), (284, 694)], (124, 84, 52, 255), 4)
+    poly([(330, 632), (510, 684), (510, 748), (330, 694)], (138, 96, 60, 255), 3)
+    d.ellipse([*at(412, 682), *at(428, 698)], fill=BRASS, outline=INK, width=6)
+    # the long side and the near lip
+    poly([near, far, (470, 420), (270, 594)], side, 4)
+    poly([near, (600, 655), (600, 694), (270, 594)], edge, 4)
+    poly([near, far, (600, 392), (600, 655)], wood, 4)
+    for a, b in (((324, 572), (486, 418)), ((420, 600), (540, 430)), ((520, 632), (596, 470))):
+        stroke([a, b], 2.5, (128, 88, 52, 255))
+    # contact shadows
+    shadows = Image.new("RGBA", image.size, (0, 0, 0, 0))
+    sd = ImageDraw.Draw(shadows)
+    sd.polygon([at(*q) for q in ((322, 578), (448, 618), (516, 540), (390, 512))], fill=(50, 30, 16, 160))
+    for u, v, rx in ((469, 480, 24), (437, 443, 18)):
+        sd.ellipse([*at(u - rx, v - 6), *at(u + rx, v + 7)], fill=(50, 30, 16, 170))
+    image.alpha_composite(shadows.filter(ImageFilter.GaussianBlur(8)))
+    d, at, poly, stroke = _screen(image)
+    # the tray: a deep white dish seen from above, its outer walls, a thick rim, the inner walls going down and the
+    # water lying well below the rim, holding the upside-down window
+    tl, tr, br, bl = (370, 476), (500, 504), (450, 578), (308, 540)
+    drop_ = 30
+    poly([bl, br, (br[0], br[1] + drop_), (bl[0], bl[1] + drop_)], (214, 216, 214, 255), 4)
+    poly([br, tr, (tr[0], tr[1] + drop_), (br[0], br[1] + drop_)], (178, 182, 184, 255), 4)
+    poly([tl, tr, br, bl], (248, 248, 242, 255), 4)
+    inner = [(374, 486), (486, 510), (446, 567), (324, 536)]
+    poly(inner, (150, 154, 160, 255), 4)  # the inside walls
+    stroke([inner[0], (376, 504)], 2.5, (112, 116, 124, 255))
+    water = [(376, 504), (478, 526), (446, 567), (324, 536)]
+    poly(water, (70, 132, 160, 255), 3)
+    poly([(392, 510), (426, 517), (392, 550), (362, 543)], (196, 226, 238, 255))  # the window, mirrored
+    stroke([(410, 513), (377, 547)], 3, (70, 132, 160, 255))
+    stroke([(378, 526), (410, 533)], 3, (70, 132, 160, 255))
+    for rx, ry, shade in ((25, 10, (224, 244, 250, 255)), (13, 5, (255, 255, 255, 255))):  # a ripple ring on the water
+        d.arc([*at(436 - rx, 536 - ry), *at(436 + rx, 536 + ry)], 0, 360, fill=shade, width=6)
+    stroke([(326, 536), (444, 566)], 3, (170, 214, 230, 255))
+    # the small jar further back, then the dropper bottle
+    poly([(424, 410), (450, 410), (454, 418), (454, 442), (450, 446), (424, 446), (420, 442), (420, 418)], (206, 232, 242, 255), 3)
+    poly([(422, 428), (452, 428), (452, 442), (422, 442)], (222, 196, 96, 255))
+    poly([(421, 400), (453, 400), (453, 412), (421, 412)], (150, 152, 160, 255), 3)
+    body = [(459, 420), (479, 420), (481, 430), (490, 440), (490, 480), (486, 484), (452, 484), (448, 480), (448, 440), (457, 430)]
+    poly(body, (168, 96, 42, 255), 3)
+    poly([(450, 446), (488, 446), (488, 468), (450, 468)], (246, 240, 220, 255), 2)
+    stroke([(455, 438), (455, 476)], 3, (255, 226, 190, 255))
+    poly([(458, 408), (480, 408), (480, 420), (458, 420)], (46, 42, 48, 255), 3)
+    poly([(462, 392), (469, 384), (476, 392), (475, 408), (463, 408)], (52, 46, 54, 255), 3)
+    return image
+
+
+def star():
+    image = canvas(160, 160)
+    shape(image, [(80, 4), (90, 68), (156, 80), (90, 92), (80, 156), (70, 92), (4, 80), (70, 68)], (255, 253, 228, 255), 5, round_=False)
+    return image
+
+
+def glow():
+    image = Image.new("RGBA", (256, 256), (0, 0, 0, 0))
+    ImageDraw.Draw(image).ellipse([56, 56, 200, 200], fill=(255, 232, 150, 160))
+    return image.filter(ImageFilter.GaussianBlur(24))
+
+
 def draw(folder):
+    corner_back().save(folder / "lab_bench_corner_back.png")
+    corner_front().save(folder / "lab_bench_corner_front.png")
+    save(star(), folder / "lab_bench_star.png")
+    glow().save(folder / "lab_bench_glow.png")
     wall().save(folder / "lab_bench_wall.png")
     wall_plain().save(folder / "lab_bench_wall_plain.png")
     save(lamp(), folder / "lab_bench_lamp.png")

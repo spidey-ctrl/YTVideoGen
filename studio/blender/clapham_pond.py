@@ -38,6 +38,7 @@ start of the Shot):
     dots    {"at": [x, y], "n": 5, "gap": 0.14, "r": 0.03}: small gold beads resting on the water in an even row along x
     film.strength  multiplies the film's opacity (default 1)
     film.sheen true: the film is one soft pale-gold sheen with a soft edge and a slow shimmer, no lanes or stripes
+    gold_edge  {"oval": [cx, cy, rx, ry], "width": 0.1}: a thin gold line round that water, the rim of an oil film
     mirror  true (with film): where the film lies the water turns glassy and pale, like a mirror of the sky
     soft_chop  true: the chop crests are thin pale lines with no dark ink (for low close views, where inked crests
             would read as black wave strokes)
@@ -505,6 +506,20 @@ def build(textures, place):
             reflectors += [ws.card_reflector(textures / "clapham_pond_treeline.png", 41.0, x, 60.0, 0.0, 9.4, ((140, 160, 170), 0.3))
                            for x in (-60.0, 0.0, 60.0)]
         inside = 1 - ws.smooth(np.hypot((mirror_sheet.x - POND[0]) / POND[2], (mirror_sheet.y - POND[1]) / POND[3]), 0.965, 0.995)
+
+    if place.get("gold_edge"):  # opt-in: a thin gold line round the smooth water, the edge of the film of oil
+        spec_g = place["gold_edge"]
+        cx_, cy_, rx_, ry_ = spec_g["oval"]
+        turns = np.linspace(0, math.tau, 145)
+        wob = 1 + 0.025 * np.sin(5 * turns + 1.0) + 0.015 * np.sin(11 * turns)
+        line_ = np.stack([cx_ + rx_ * wob * np.cos(turns), cy_ + ry_ * wob * np.sin(turns)], axis=1)
+        for label, half_w, colour, lift in (("shade", 0.6, "a9761e", 0.052), ("lit", 0.36, "ffd860", 0.055)):
+            rib = ws.Ribbons(f"{name}_gold_{label}", 1, len(turns), c.flat_material(f"{name}_gold_{label}", colour))
+            wide_ = float(spec_g.get("width", 0.1)) * half_w
+            v_ = np.empty((1, len(turns), 2, 3))
+            radial = np.stack([np.cos(turns), np.sin(turns)], axis=1)
+            v_[0, :, 0, :2], v_[0, :, 1, :2], v_[0, :, :, 2] = line_ - radial * wide_, line_ + radial * wide_, lift
+            rib.set(v_)
 
     glass_spec = place.get("glass") if calm is not None else None
     pane = None

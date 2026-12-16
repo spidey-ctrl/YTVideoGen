@@ -17,6 +17,7 @@ well ("long": true instead: the side bust drawn longer, bishop and traveller), t
 "body": [out, up] from where he stands, and a "pose": grip|cup|point|open|fist.
 
 Expressions: neutral, listening, intent, surprised, reading, smile, blink, down. Nobody speaks.
+Opt-in, the minister side views only: lowered (eyes cast well down), aghast (wide eyes, raised brows; the mouth stays as in lowered).
 """
 
 import math

@@ -178,6 +178,8 @@ def rig(textures, place, spec, extras=None):
         for start, wanted in place.get("cues", []):
             if t >= start - 1e-6:
                 cue = wanted
+        if expression == "blink" and place.get("no_blink"):  # opt-in: a still must not catch him with his eyes shut
+            expression = "neutral"
         if cue and expression != "blink":
             expression = cue
         facing = c.track(place.get("facing", "front"), t)
@@ -312,7 +314,8 @@ def rig(textures, place, spec, extras=None):
                 elbow = at_depth(shoulder + (right * ex + above * ez) * scale * grow, layer + 0.012)
                 turn_at = (elbow - (shoulder + end) * 0.125) / 0.75
                 path = bezier(shoulder, turn_at, turn_at, end)
-                widths = [(0.0, 0.082 * grow), (0.18, 0.078 * grow), (0.55, 0.062 * grow), (1.0, 0.043 * grow)]
+                widths = [(u, r * grow) for u, r in spec.get("shaped_widths",
+                                                             ((0.0, 0.082), (0.18, 0.078), (0.55, 0.062), (1.0, 0.043)))]
             paint(arm["sleeve"], arm["sleeve_ink"], path, spec["sleeve"] * 1.18 * grow * wider, spec["sleeve_taper"], layer + 0.012,
                   close=True, widths=widths)
             if place.get("cuffs") and not place.get("wrists"):

@@ -23,7 +23,11 @@ The floor is z 0 and the camera looks toward +y. Place settings (times in second
     plain     true (study): no bookshelves, books or chair: a bare wall, the window, the desk and the candle
     pedestal  true: a slim wooden stand carries the candle where it is
     front_panel  true (study): a panel closes the gap between the desk's pedestals
+    apron     metres the desk top reaches farther toward the viewer (0), so that its front is out of a close picture
     no_desk   true: no desk either
+    night     true (study): a night-blue window with the candle's reflection, and the daylight turned down
+    chair_back  [x, y, top_z, width] (study): a tall drawn chair back, for a man seated in front of it
+    planks    true (study): the desk top is dark planks drawn from above, seams running away, with a warm candle pool
 
 It publishes empties, updated every frame, for hands and for other assets (only those that the dressing has):
     <name>.desk_top  the middle of the desk's top       <name>.candle  the top of the candle
@@ -156,21 +160,21 @@ def _lamp(x, y, z, side, wall_mats):
     return flame
 
 
-def _desk_study(textures, rng, dx, dy, wood, mats, plain=False):
+def _desk_study(textures, rng, dx, dy, wood, mats, plain=False, apron=0.0):
     top_z = 0.76
     marks = {}
-    w.inked_box("desk_top", (1.9, 0.9, 0.07), (dx, dy, top_z - 0.035), wood, bevel=0.012)
+    w.inked_box("desk_top", (1.9, 0.9 + apron, 0.07), (dx, dy - apron / 2, top_z - 0.035), wood, bevel=0.012)
     for side, sx in (("left", -0.62), ("right", 0.62)):  # pedestals with drawers facing the viewer
-        w.inked_box(f"desk_{side}", (0.56, 0.8, 0.69), (dx + sx, dy, 0.345), wood, bevel=0.012)
+        w.inked_box(f"desk_{side}", (0.56, 0.8, 0.69), (dx + sx, dy - apron, 0.345), wood, bevel=0.012)
         for k in range(3):
             zc = 0.12 + k * 0.2
-            w.inked_box("drawer", (0.46, 0.03, 0.17), (dx + sx, dy - 0.41, zc + 0.05), wood, bevel=0.01, ink=0.004)
-            c.hull(c.cylinder("knob", 0.02, 0.03, (dx + sx, dy - 0.45, zc + 0.05), w.lit("knob", "c8a040", rough=0.3),
+            w.inked_box("drawer", (0.46, 0.03, 0.17), (dx + sx, dy - 0.41 - apron, zc + 0.05), wood, bevel=0.01, ink=0.004)
+            c.hull(c.cylinder("knob", 0.02, 0.03, (dx + sx, dy - 0.45 - apron, zc + 0.05), w.lit("knob", "c8a040", rough=0.3),
                               rotation=(math.pi / 2, 0, 0)), 0.003)
     w.inked_box("desk_modesty", (0.7, 0.05, 0.55), (dx, dy + 0.3, 0.35), wood, bevel=0.01, ink=0.005)
     # A leather inlay on the top, a stack of books and a pewter plate.
     leather = w.lit("desk_leather", "3a4a3a", rough=0.8, glow=0.15)
-    w.inked_box("inlay", (1.4, 0.62, 0.012), (dx, dy - 0.02, top_z + 0.004), leather, bevel=0.004, ink=0.003)
+    w.inked_box("inlay", (1.4, 0.62 + apron, 0.012), (dx, dy - 0.02 - apron / 2, top_z + 0.004), leather, bevel=0.004, ink=0.003)
     for k, (bw, bd, bh) in enumerate(() if plain else ((0.34, 0.24, 0.07), (0.3, 0.22, 0.06), (0.26, 0.2, 0.05))):
         w.inked_box("stack", (bw, bd, bh), (dx + 0.6 + 0.02 * (k % 2), dy + 0.05, top_z + 0.05 + sum((0.07, 0.06, 0.05)[:k])),
                     c.flat_material(f"stack{k}", BOOK_COLOURS[k]), bevel=0.006, ink=0.004)
@@ -197,12 +201,29 @@ def _study(textures, rng, place, wood, mats):
         w.inked_box("shelf_side", (0.06, 0.34, 2.3), (x, wall_y - 0.19, 1.15), wood, bevel=0.008, ink=0.005)
     if not plain:
         w.inked_box("shelf_top", (3.12, 0.38, 0.1), (-0.8, wall_y - 0.2, 2.32), wood, bevel=0.01, ink=0.005)
-    patch = _window(textures, 1.9, 1.85, 0.95, 1.42, wall_y, "window", wood)
-    marks = {"desk_top": (dx, dy, 0.76)} if place.get("no_desk") else _desk_study(textures, rng, dx, dy, wood, mats, plain)
+    night = bool(place.get("night"))
+    patch = _window(textures, 1.9, 1.85, 0.95, 1.42, wall_y, "window_night" if night else "window", wood)
+    if night:  # opt-in: no daylight: the sun and the air are turned down, and no patch of light lies on the floor
+        patch.hide_render = True
+        bpy.context.scene.world.node_tree.nodes["Background"].inputs["Strength"].default_value = 0.45
+        for light in ("window_sun", "front_fill"):
+            bpy.data.objects[light].data.energy *= 0.5
+    back = place.get("chair_back")  # opt-in: [x, y, z of its top, width]: a tall drawn chair back behind a seated man
+    if back:
+        x, y, top, width = back
+        high = width * 700 / 560
+        card = c.card("chair_tall", width, high, w.flat("chair_tall", textures / "study_room_chair.png"),
+                      location=(x, y, top - high / 2))
+        card.visible_shadow = False
+    marks = {"desk_top": (dx, dy, 0.76)} if place.get("no_desk") else _desk_study(textures, rng, dx, dy, wood, mats, plain, float(place.get("apron", 0.0)))
     if place.get("front_panel"):  # opt-in: the gap between the pedestals is closed, so that nothing shows under the desk
-        w.inked_box("front_panel", (0.7, 0.04, 0.69), (dx, dy - 0.38, 0.345), wood, bevel=0.01, ink=0.005)
+        w.inked_box("front_panel", (0.7, 0.04, 0.69), (dx, dy - 0.38 - float(place.get("apron", 0.0)), 0.345), wood, bevel=0.01, ink=0.005)
     if not plain:
         _chair(wood, dx, dy + 0.78)
+    if place.get("planks"):  # opt-in: the desk top is bare dark planks, drawn from above, with the candle's pool
+        y0, y1 = dy - 0.45 - float(place.get("apron", 0.0)), dy + 0.45
+        _plane([(dx - 0.95, y0, 0.771), (dx + 0.95, y0, 0.771), (dx + 0.95, y1, 0.771), (dx - 0.95, y1, 0.771)],
+               w.flat("desk_planks", textures / "study_room_desktop.png"), name="desk_planks")
     stand = place.get("stand")
     if stand:  # a small round table that carries a candle in the foreground, away from the desk
         sx_, sy_ = stand
@@ -394,7 +415,7 @@ def build(textures, place):
         if glow is not None:
             glow.data.energy = 40 * (0.9 + 0.1 * math.sin(t * 11))
         if patch is not None:
-            patch.hide_render = c.track(place.get("lamp", 1.0), t) < 0.05
+            patch.hide_render = bool(place.get("night")) or c.track(place.get("lamp", 1.0), t) < 0.05
         if extra:
             platen, bar_root, (px, py) = extra
             pulled = c.track(bar_spec, t)

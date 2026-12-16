@@ -5,11 +5,12 @@ The cane is yellow-green bamboo with dark brown rings at each joint (bold, so th
 thick ink line round it, in the same inked flat style as the characters.
 """
 
+import math
 import random
 
 from PIL import Image, ImageDraw, ImageFilter
 
-from studio.drawings.otto import INK, SS, box, canvas, curve, line, pts, save, shape
+from studio.drawings.otto import INK, SS, box, canvas, curve, line, pts, save, shape, smooth
 
 BAMBOO = (196, 202, 84, 255)
 BAMBOO_SHADE = (146, 160, 58, 255)
@@ -120,3 +121,102 @@ def draw(folder):
     glint().save(folder / "bamboo_cane_glint.png")
     save(drop(), folder / "bamboo_cane_drop.png")
     save(cork_loose(), folder / "bamboo_cane_cork.png")
+    save(gold_bead(), folder / "bamboo_cane_goldbead.png")
+    save(handle(), folder / "bamboo_cane_handle.png")
+    for k in range(SPILL_STEPS + 1):
+        save(spill(k / SPILL_STEPS), folder / f"bamboo_cane_spill_{k:02d}.png")
+
+
+SPILL_STEPS = 24
+OIL = (250, 200, 66, 168)  # see-through: the bamboo and the hollow show through it
+OIL_EDGE = (156, 100, 20, 235)
+OIL_GLOSS = (255, 244, 188, 215)
+
+
+def spill(p):
+    """400x960, 0.16 x 0.384 m: the open top of the cane, its mouth at (200, 200), at stage p (0..1): the cork
+    tips over to the left and stays seated on the rim with its foot in the mouth, which shows the dark hollow as a
+    crescent; then oil wells up as a low see-through dome, spills over the near lip and runs down the face of the top
+    joint to the first ring. The joint under it is about 62 px either side of the middle."""
+    part = lambda a, b: min(1.0, max(0.0, (p - a) / (b - a)))
+    tip, well, run = part(0.0, 0.2), part(0.08, 0.36), part(0.26, 1.0)
+    image = canvas(400, 960)
+    draw = ImageDraw.Draw(image)
+    draw.ellipse(box(128, 162, 272, 238), fill=BAMBOO, outline=INK, width=9 * SS)
+    draw.ellipse(box(142, 173, 258, 227), fill=(30, 18, 6, 255), outline=INK, width=5 * SS)
+    cork = canvas(400, 960)
+    cd = ImageDraw.Draw(cork)
+    cd.rounded_rectangle(box(142, 96, 206, 212), radius=16 * SS, fill=CORK, outline=INK, width=9 * SS)
+    cd.ellipse(box(142, 80, 206, 112), fill=(228, 188, 128, 255), outline=INK, width=8 * SS)
+    for x, y in ((158, 134), (186, 150), (166, 176), (192, 124), (158, 190)):
+        cd.ellipse(box(x - 5, y - 4, x + 5, y + 4), fill=CORK_DARK)
+    pivot = (144 * SS, 206 * SS)
+    image.alpha_composite(cork.rotate(44 * tip, center=pivot, resample=Image.BICUBIC))
+    # The near lip of the mouth, in front of the cork's foot, so that the foot is inside it.
+    draw = ImageDraw.Draw(image)
+    lip = [(200 + 72 * math.cos(a), 200 + 38 * math.sin(a)) for a in [math.pi * k / 24 for k in range(25)]]
+    inner = [(200 + 58 * math.cos(a), 200 + 27 * math.sin(a)) for a in [math.pi * k / 24 for k in range(25)]]
+    draw.polygon(pts(lip + inner[::-1]), fill=BAMBOO)
+    line(draw, lip, 9)
+    line(draw, inner, 5)
+    if well > 0:
+        # One wet body: a low dome on the right of the mouth, over the lip and down the front of the joint in a tongue
+        # that narrows to a thin run and ends in a small swelling, all inside the joint's own width.
+        w = well
+        end = 262 + (792 - 262) * run
+        def along(y):
+            return max(246.0, min(y, end - 18))
+        body = [(178, 205), (194, 204 - 26 * w), (222, 200 - 40 * w), (252, 204 - 30 * w), (270, 204), (268, 232)]
+        if run > 0:
+            body += [(252, along(262)), (240, along(300)), (236, along(400)), (236, along(end - 70)),
+                     (246, end - 30), (246, end - 6), (232, end + 6), (214, end + 2), (208, end - 16),
+                     (214, end - 40), (216, along(end - 80)), (214, along(380)), (212, along(300)), (204, along(264)),
+                     (188, 244)]
+        else:
+            body += [(248, 242), (224, 250), (196, 240)]
+        edge = smooth(body)
+        oil = Image.new("RGBA", image.size, (0, 0, 0, 0))
+        ImageDraw.Draw(oil).polygon(pts(edge), fill=OIL)
+        image.alpha_composite(oil)
+        draw = ImageDraw.Draw(image)
+        line(draw, edge + edge[:2], 5, OIL_EDGE)
+        shine = Image.new("RGBA", image.size, (0, 0, 0, 0))
+        sd = ImageDraw.Draw(shine)
+        line(sd, curve((198, 196 - 8 * w), (218, 184 - 16 * w), (246, 186 - 10 * w)), 8, OIL_GLOSS)
+        if run > 0.1:
+            line(sd, [(222, along(268)), (224, along(end - 60))], 7, OIL_GLOSS)
+            line(sd, curve((218, end - 30), (216, end - 14), (224, end - 8)), 6, OIL_GLOSS)
+        image.alpha_composite(shine)
+    return image
+
+def gold_bead():
+    """A round drop of gold oil, inked, with a white highlight: it stands on the open mouth of the cane."""
+    image = canvas(200, 200)
+    drop = [(44, 112), (56, 68), (100, 46), (144, 68), (156, 112), (138, 146), (100, 154), (62, 146)]
+    shape(image, drop, GOLD, 9, shade=(196, 128, 22, 255), light=GOLD_LIGHT)
+    draw = ImageDraw.Draw(image)
+    draw.ellipse(box(72, 70, 100, 92), fill=(255, 253, 235, 255))
+    return image
+
+
+def handle():
+    """320x640, 0.16 x 0.32 m: the head of a walking cane, its foot at the card's middle: a silver collar round the
+    top of the bamboo, a fat domed cork seated in it, and a leather cord with a tassel hanging at the side."""
+    image = canvas(320, 640)
+    leather = (132, 44, 36, 255)
+    draw = ImageDraw.Draw(image)
+    cord = curve((150, 318), (246, 318), (258, 390), (238, 470))
+    line(draw, cord, 20)
+    line(draw, cord, 9, leather)
+    tassel = [(224, 458), (254, 458), (276, 560), (254, 548), (240, 568), (226, 548), (206, 558)]
+    shape(image, tassel, leather, 9, shade=(84, 26, 22, 255), round_=False)
+    silver = (206, 208, 218, 255)
+    shape(image, [(98, 262), (222, 262), (214, 340), (106, 340)], silver, 11, shade=(128, 130, 150, 255),
+          light=(250, 250, 255, 255), round_=False)
+    cork = [(92, 262), (86, 206), (106, 164), (160, 148), (214, 164), (234, 206), (228, 262)]
+    shape(image, cork, CORK, 11, shade=CORK_DARK)
+    draw = ImageDraw.Draw(image)
+    for x, y in ((124, 196), (170, 182), (196, 222), (140, 232), (112, 240), (182, 248)):
+        draw.ellipse(box(x - 5, y - 5, x + 5, y + 5), fill=CORK_DARK)
+    line(draw, [(100, 280), (220, 280)], 6)
+    return image

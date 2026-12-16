@@ -262,3 +262,37 @@ Human's words after watching the animatic with batches 3-5 unbuilt: "yes, finish
 
 ## Result of batches 2-5 (2026-12-14)
 Built and judged once each (r11-r14): only s29 passes. 17 of 42 pass. Fail: s5 s6 s7 s9 s11 s13 s14 s15 s17 s21 s23 s24 s25 s26 s27 s28 s30 s31 s32 s36 s37 s39 s40 s41 s42. New animatic made; not approved. No fix rounds started; waiting for the human.
+
+# Retry (judge.json of 2026-12-14: s36, s27, s28 name the Director) - Director
+
+Only s36, s27 and s28 changed, and in each only `on_screen`, `action` and `framing`. Ids, words, start/end times, sets, assets, camera and every other Shot are unchanged. script.json and claims.json untouched. No new asset is needed. Each of the three has had one try, so none is STOP.
+
+- s36 ("gave travellers holy oil to"), shows_the_words FAIL: nothing showed "gave". The gift is now the flask changing sides with no hands: it starts on the barrel head in front of the bishop (35% of the width), he gives a clear 15-degree nod, then it slides at least 150 px to stand in front of the traveller (65%), whose eyes follow it and who smiles. Stills at 0.2 and 0.8 must show it on different sides. Plain sky between the heads so the rigging no longer reads as a ladder behind the flask.
+- s27 ("thin the oil was."), look FAIL: the plan ruled out every depth cue. It is now a slanting raised view across the mirror pond toward the far bank: far bank and two oaks at the top, their reflections and the reflected clouds running down the water and growing toward the camera, reed stems at the near lower-left corner. Still no patch edge, rings or ripple strokes; the leaf and faint rainbow tint as before. No blank lower half.
+- s28 ("Lord Rayleigh did that, in"), look FAIL: the set was one flat wall and the bench he looks toward was missing. Now three layers: the near end of the bench with the tray of water, dropper bottle and jar runs diagonally into the room at the lower right, Rayleigh in the middle, the room's corner behind with the shelf of bottles receding on the side wall and the window and lamp on the back wall. He looks down at the tray. The hair is now written as covering the whole head; the cap-like hairpiece was named for the Builder.
+
+Builder-only faults in the same judging, not plan content: s1, s3, s7, s9, s11, s18, s19, s20, s21, s23, s24, s29, s32, s39, s40, s42, and the s28 hair.
+
+# Revision (revision_request.md of 2026-12-14: s27 only) - Director
+
+Human's words: "good with your suggestion" (delete the cloud shapes and wavy strokes, rest the leaf flat on the water with a thin contact line, keep only a soft sky gradient, the oak reflections and the rainbow tint).
+
+Only s27 changed, and in it only `on_screen`, `action` and `framing`. Id, words, start/end times, set, assets, camera and every other Shot are unchanged. script.json and claims.json untouched. No new asset is needed.
+
+- s27 ("thin the oil was."): the reflected clouds (read as ice floes or torn paper) and the wavy strokes are gone, and so are the reeds, since the human asked to keep only the sky gradient, the oak reflections and the rainbow tint. The leaf now lies flat: foreshortened outline, a thin dark contact line along its whole edge, its reflection joined with no gap, no ghost copy. The far-bank oaks are whole with their crowns inside the frame (the j07 framing fault). The oak reflections now reach down to about 60% of the height and the sky gradient deepens below them, so the lower half is not a blank slab.
+
+# Retry (judge.json of 2026-12-14 22:10: s20 and s32 name the Director) - Director
+
+Only s20 and s32 changed, and in each only `on_screen`, `action` and `framing`. Ids, words, start/end times, sets, assets, camera and every other Shot are unchanged. script.json and claims.json untouched. No new asset is needed (franklin already holds a quill; bamboo_cane already has cork in/out and a bead at the rim). Neither Shot is STOP (no tries recorded).
+
+- s20 ("He carried oil in the hollow top of his cane,"), contact and props_readable FAIL (j08): the cork floated in the sky and the oil read as a brass knob. The Critic offered the Director a hand to draw the cork; Franklin's side view has only one near arm, already on the cane, so instead the cork never leaves the cane: it tips and leans on the rim with its foot still in the mouth, which opens a dark crescent of the hollow beside it. The oil is now a wet, see-through pale-gold dome that spills over and runs as one drip down to the first ring, at least 24 px across, with no ball, knob or highlight dot. His eyes follow the drip. This also answers j04 (hollow and oil not readable, cork vanished).
+- s32 ("and wrote down what"), shows_the_words FAIL (j10): nobody wrote. Franklin now writes: head bent about 20 degrees, eyes on the nib, his near right arm in a joined sleeve and cuff holds the quill on the page, and the handwriting appears only just behind the moving nib, line after line. The quill leaves the inkwell. Framing (j10) and look (j06) are drawn faults, but the plan now states them exactly: page bottom no lower than 58% (y 557 of 960), coat with both shoulders, desk front out of frame or under 10% of the height so the desk top, seen from above, fills the lower part.
+
+Builder-only faults in the same judging, not plan content: s23, s39, s40, s42.
+
+# Retry (judge.json of 2026-12-14 22:46: s32 names the Director) - Director
+
+Only s32 changed: its `on_screen`, its `framing`, and `bamboo_cane` added to its `assets`. Id, words, start/end times, set, action, camera and every other Shot are unchanged. script.json and claims.json untouched. No new asset is needed (bamboo_cane, letter and study_room already exist). s32 is FAIL with one try in judge.json, not STOP.
+
+- s32 ("and wrote down what"), look FAIL (j12, Fix: Director): the plan let the bare desk top fill the frame below the page, which rendered as a flat, empty olive slab over about 40% of the frame. The near desk top is now dressed and given depth: plank seams and grain receding toward Franklin, the whole cane lying flat and diagonal across it (64% to 82% of the height, with a contact shadow), a stack of earlier pages with a sealed letter beside it, the candle pool fading toward the near edge, and no stretch of plain wood larger than 15% of the frame. This also puts the Hero Object back in this Shot. The window is now night blue with the candle reflected in it, not blank white. The chair back is named and set apart in colour from the coat (props_readable, j12).
+- Builder faults in the same judging, plan unchanged for them: s32 contact (writing arm not joined to a shoulder), props_readable (inkwell shape), human_review (nose reads as an open mouth, head not bent; the plan already asks for the bent head and eyes on the page). Also s20, s23, s39, s40, s42.

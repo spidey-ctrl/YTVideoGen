@@ -50,6 +50,8 @@ The sea level is z = 0 and the camera looks toward +y. Place settings (times in 
                 brighten  (opt-in) keys 0..1: the sky lightens
                 crisp     (opt-in) no faint line at the top edge of each swell card
                 plain_caps (opt-in) storm swell with a lip of foam on its crests, not outlined white caps
+                          (glass.soft_mirror: a finely blurred mirror; glass.rows: keys 0..1, ripple rows that recede;
+                          glass.no_flecks: no spray flecks)
                 glass     (opt-in) paint the sea and sky pixel by pixel in place of the swell cards and sky card, with
                           depth: {"clear": keys 0..1 how far the sky opens, "depth": metres of the picture (behind
                           everything near)}, and for a calm area that mirrors the sky and the ship: {"u", "v", "w", "h":
@@ -446,6 +448,15 @@ def _painted_sea(rgb, eye, horizon, height, t, swell, flatten, look=sea_looks.LO
     return rgb
 
 
+def _blurred(picture, reach, axis):
+    """A box blur of `reach` pixels either way along one axis, with the edge pixels carried on."""
+    pad = [(0, 0)] * picture.ndim
+    pad[axis] = (reach + 1, reach)
+    total = np.cumsum(np.pad(picture, pad, mode="edge"), axis=axis, dtype=float)
+    size, span = picture.shape[axis], 2 * reach + 1
+    return (np.take(total, range(span, span + size), axis=axis) - np.take(total, range(0, size), axis=axis)) / span
+
+
 def build_flat(textures, place):
     name = place.get("name", "sea")
     camera_data = bpy.context.scene.camera.data
@@ -671,6 +682,9 @@ def build_flat(textures, place):
             if smear:  # opt-in: the mirrored sky drawn out up and down, so that its clouds are no hard dark shapes
                 glassy = sum(sky_of(az + 0.2 * np.sin(el * 5.0 - 1.6 * t), mirrored + smear * o)
                              for o in (-1.0, -0.6, -0.2, 0.2, 0.6, 1.0)) / 6.0
+            if glass.get("soft_mirror"):  # opt-in: the mirrored sky blurred, mostly up and down, so no steps or box shapes show
+                for axis_, share in ((0, 0.11), (1, 0.05), (0, 0.11), (1, 0.05)):
+                    glassy = _blurred(glassy, max(1, int(glassy.shape[axis_] * share)), axis_)
             near = np.clip((eye.v - (v0 - b)) / deep, 0, 1)
             glassy = gw.over(glassy, look["deep"], (0.22 + 0.56 * near ** 1.2) * float(glass.get("dark", 1.0)))  # opt-in: paler
             glassy = gw.over(glassy, look["edge"], edge * 0.45)  # the reflection fades toward the ripples
@@ -705,7 +719,23 @@ def build_flat(textures, place):
                 rgb = gw.dashes(rgb, eye, hull, look["hull"], 0.9)
             around = [(u0 + a * r * math.cos(q), v0 + b * r * math.sin(q), half, thick) for q, r, half, thick in flecks
                       if v0 + b * r * math.sin(q) > horizon + 8]
-            rgb = gw.dashes(rgb, eye, around, look["fleck"], 0.8)
+            if not glass.get("no_flecks"):
+                rgb = gw.dashes(rgb, eye, around, look["fleck"], 0.8)
+            if glass.get("rows"):  # opt-in: long low ripples in rows that crowd toward the horizon, so the calm water recedes
+                seeded = np.random.default_rng(31)
+                shown = float(c.track(glass["rows"], t))
+                pale, dark_ = [], []
+                drop = 9.0
+                while drop < 560.0:
+                    for _ in range(3):
+                        u_ = float(seeded.uniform(-60, 600)) + 6.0 * t
+                        half = drop * float(seeded.uniform(0.12, 0.34)) + 6.0
+                        v_ = horizon + drop * float(seeded.uniform(0.94, 1.08))
+                        pale.append((u_, v_, half, 0.7 + drop * 0.006))
+                        dark_.append((u_ + half * 0.3, v_ + 1.6 + drop * 0.014, half * 0.8, 0.7 + drop * 0.007))
+                    drop *= 1.17
+                rgb = gw.dashes(rgb, eye, dark_, look["deep"], 0.5 * shown)
+                rgb = gw.dashes(rgb, eye, pale, (214, 226, 232), 0.55 * shown)
             spots = [(u0 + ox * a, v0 + oy * b, size) for ox, oy, size in glass.get("glints", ())]
             rgb = gw.glints(rgb, eye, spots, t, inside)
         if "dim" in glass:

@@ -13,19 +13,31 @@ The `painted` setting (metres; a number may be keys over the Shot's clock):
     oaks    [{"at": [x, y], "w": 3, "h": 4, "file": 0, "sway": degrees, "mirror": true}]: painted_oak_<file>.png,
             standing
     reeds   [{"x": [a, b], "y": [c, d], "n": 60, "h": 0.6, "lean": 0.3, "seed": 1, "head": true}]
+            "mirror": true (opt-in) hangs a darker reflection of the bed in the water below it
     tufts   {"n": 500, "x": [a, b], "y": [c, d], "h": 0.12, "seed": 2}: grass tufts scattered on the land
     stones  [[x, y, radius], ...]
     path    [[x, y], ...] a dirt path's middle line; path_width
     leaves  [{"from": [x, y, z], "to": [x, y, z], "start": s, "time": s, "size": m, "spin": turns, "arc": m}]
     glints  [[x, y, pixels], ...] on the calm water
     clouds  [[bearing, height, half width, half depth], ...] in degrees; they are mirrored too
+    cloud_wave  (opt-in) degrees: how far the water draws the reflected clouds out sideways, with soft broken edges
+    cloud_speed  (opt-in) degrees a second the clouds drift toward the right (default 0.25)
 
 Opt-in (a Shot without them is unchanged):
     rainbow {"at": keys [u, v], "size": [ru, rv], "strength"}: a very faint rainbow tint on the water that fades away with
             no edge, in frame pixels
     sprites [{"file": texture name, "at": keys [u, v], "width": frame pixels, "angle": keys degrees, "squash": 0..1 (foreshortened, lying flat), "float": true (it lies
             on the water: a thin waterline and a soft reflection joined to its lower edge)}], drawn over the painting
+            "float": "flat" is a thing with no thickness to speak of (a leaf): a thin dark contact line along its whole
+            edge and a short soft smear of its colour below, joined to it, with no mirrored copy
+    mirror_long  an oak's own setting (with "mirror": false): {"to": v, "grow": 1.3, "soft": pixels}: its reflection
+            drawn long, from its foot down to frame row v, wider and softer toward the viewer, and still
     sparks  [{"at": keys [u, v], "size": keys pixels}]: four-pointed glints over the sprites
+            (a sprite's "width" and "squash" may be keys too)
+    sky, mirror  [[degrees of elevation, [r, g, b]], ...] in place of the day sky and what the calm water shows of it
+    tone    [r, g, b] multiplies the far wood, the land, the bank and the grass: the colour of the light
+    near_shade  [frame row, share]: darkens toward the foot of the frame, to that share of the light
+    sprite_zoom  {"about": [u, v], "by": keys}: the sprites and sparks grow about that point, as under a push-in
     dusk    keys 0..1 (in the place, not in `painted`): a warm amber light over everything in front of the camera too
 """
 
@@ -176,6 +188,28 @@ def _shrink(pixels, width):
     return pixels
 
 
+def _box(a, r):
+    """Box blur of a 2-d array by r cells each way, in both directions (0 outside)."""
+    for axis in (0, 1):
+        pad = [(r + 1, r) if i == axis else (0, 0) for i in range(a.ndim)]
+        total = np.cumsum(np.pad(a, pad), axis=axis)
+        n = a.shape[axis]
+        a = (np.take(total, range(2 * r + 1, 2 * r + 1 + n), axis=axis) - np.take(total, range(0, n), axis=axis)) / (2 * r + 1)
+    return a
+
+
+def _blur(pixels, radius):
+    """A soft copy of an RGBA picture, blurred without dark fringes (two box passes over premultiplied colour)."""
+    r = int(round(radius))
+    if r < 1:
+        return pixels
+    p = np.dstack([pixels[..., :3] * pixels[..., 3:], pixels[..., 3]]).astype(np.float64)
+    for _ in range(2):
+        p = np.dstack([_box(p[..., i], r) for i in range(4)])
+    p[..., :3] /= np.maximum(p[..., 3:], 1e-6)
+    return p.astype(np.float32)
+
+
 class Painting:
     """Paints one frame after another; `view` is a glass_water.View of the camera."""
 
@@ -243,15 +277,17 @@ class Painting:
         u, v = view.u, view.v
 
         # sky, clouds, the far wood
-        rgb = _ramp(el, SKY)
-        clouds = [(x + 0.25 * t, y, w, d) for x, y, w, d in spec.get("clouds", ())]
+        rgb = _ramp(el, spec.get("sky", SKY))
+        clouds = [(x + float(spec.get("cloud_speed", 0.25)) * t, y, w, d) for x, y, w, d in spec.get("clouds", ())]
         if clouds:
             body, base = gw.puffs(view, az, el, clouds)
             rgb = gw.over(rgb, (250, 250, 244), body * 0.95)
             rgb = gw.over(rgb, (214, 226, 234), base * 0.9)
         base_el = -math.degrees(math.atan2(eye[2], FAR))
         wood, cover = self.wood(az, el - base_el)
-        rgb = gw.over(rgb, wood, cover)
+        tone = np.array(spec.get("tone", (1.0, 1.0, 1.0)), dtype=float)  # opt-in: the colour of the light on the land
+        rgb = gw.over(rgb, wood * tone, cover)
+        sky_part = rgb
 
         # the ground
         x, y, hit = view.on_level(0.0)
@@ -261,7 +297,7 @@ class Painting:
         if self.path is not None:
             grass = self._path(grass, x, y)
         grass = gw.over(grass, (168, 188, 172), np.clip((dist - 14) / 50, 0, 0.45))
-        rgb = np.where(ground[..., None], grass, rgb)
+        rgb = np.where(ground[..., None], grass * tone, rgb)
 
         # shore and water
         s = self.shore(x, y)
@@ -272,10 +308,9 @@ class Painting:
         def band(upto):  # everything inside `upto` metres out from the water's edge
             return view.cover(view.pixels_from(np.where(ground, s - upto, 9.0))) * ground
 
-        rgb = gw.over(rgb, (88, 118, 52), band(earth_w + 0.09))
-        rgb = gw.over(rgb, (172, 146, 98), band(earth_w))
-        rgb = gw.over(rgb, (146, 120, 80), band(earth_w * 0.55))
-        rgb = gw.over(rgb, (92, 76, 50), band(0.05))
+        for colour, upto in (((88, 118, 52), earth_w + 0.09), ((172, 146, 98), earth_w), ((146, 120, 80), earth_w * 0.55),
+                             ((92, 76, 50), 0.05)):
+            rgb = gw.over(rgb, tone * colour, band(upto))
         water_a = view.cover(s_px) * ground
         rows = water_a.max(axis=1) > 0
         if rows.any():
@@ -285,6 +320,10 @@ class Painting:
         rgb = self._stones(rgb)
         rgb = self._things(rgb)
         rgb = self._leaves(rgb)
+        shade = spec.get("near_shade")  # opt-in: [frame row where it starts, share of light left at the foot]
+        if shade:
+            fall = np.clip((v - shade[0]) / (960 - shade[0]), 0, 1)
+            rgb = rgb * (1 - (1 - shade[1]) * fall)[..., None]
         rgb = self._sprites(rgb)
         return rgb
 
@@ -304,18 +343,24 @@ class Painting:
 
     def _sprites(self, rgb):
         view, t = self.view, self.t
+        push = self.spec.get("sprite_zoom")  # opt-in: the sprites and sparks grow about a point, as a camera pushing in
+        cu, cv = push["about"] if push else (0.0, 0.0)
+        zoom = float(c.track(push["by"], t)) if push else 1.0
         for item in self.spec.get("sprites", ()):
             picture = self.pictures[item["file"]]
             u0, v0 = c.track(item["at"], t)
-            wide = float(item["width"])
+            u0, v0 = cu + (u0 - cu) * zoom, cv + (v0 - cv) * zoom
+            wide = float(c.track(item["width"], t)) * zoom
             tall = wide * picture.shape[0] / picture.shape[1]
             turn = math.radians(float(c.track(item.get("angle", 0.0), t)))
             small = _shrink(picture, wide * view.k)
-            du, dv = view.u - u0, (view.v - v0) / float(item.get("squash", 1.0))  # flat things are seen foreshortened
+            du, dv = view.u - u0, (view.v - v0) / float(c.track(item.get("squash", 1.0), t))  # flat things are seen foreshortened
             x = (du * math.cos(turn) + dv * math.sin(turn)) / wide + 0.5
             y = 0.5 - (-du * math.sin(turn) + dv * math.cos(turn)) / tall
             colour, cover = gw.sample(small, x, y)
-            if item.get("float"):
+            if item.get("float") == "flat":  # opt-in: lies flat, so no mirrored copy
+                rgb = self._flat_float(rgb, colour, cover)
+            elif item.get("float"):
                 # the reflection hangs from the lower edge of the thing, column by column, so nothing gaps between them
                 solid = cover > 0.5
                 has = solid.any(axis=0)
@@ -341,6 +386,7 @@ class Painting:
             (u0, v0), size = c.track(spark["at"], t), float(c.track(spark["size"], t))
             if size <= 0.5:
                 continue
+            u0, v0, size = cu + (u0 - cu) * zoom, cv + (v0 - cv) * zoom, size * zoom
             du, dv = np.abs(view.u - u0), np.abs(view.v - v0)
             star = np.sqrt(du / size) + np.sqrt(dv / size) - 1.0
             rgb = gw.over(rgb, (255, 255, 246), np.clip(0.5 - view.pixels_from(star) * view.k, 0, 1))
@@ -386,10 +432,17 @@ class Painting:
         waver = (np.sin(v * 0.23 + 2.1 * t) * 0.6 + np.sin(v * 0.67 - 1.4 * t + u * 0.011) * 0.4)
         maz = az + 0.16 * waver
         high = down * float(spec.get("lift", 1.0)) + 0.07 * np.sin(u * 0.043 + v * 0.02 + 1.7 * t)
-        glass = _ramp(high, MIRROR)
+        glass = _ramp(high, spec.get("mirror", MIRROR))
         if clouds:
-            body, base = gw.puffs(view, maz, high, clouds)
-            glass = gw.over(glass, (196, 220, 234), body * float(spec.get("cloud_shine", 0.5)))
+            shine = float(spec.get("cloud_shine", 0.5))
+            wave = float(spec.get("cloud_wave", 0.0))
+            if wave:  # opt-in: the reflected clouds are drawn out in level slivers, with soft broken edges
+                ripple = np.sin(v * 0.29 + 2.0 * t) + 0.6 * np.sin(v * 0.71 - 1.3 * t + u * 0.012)
+                body = sum(gw.puffs(view, maz + wave * (ripple + shift), high + 0.25 * wave * shift, clouds)[0]
+                           for shift in (-1.2, -0.4, 0.4, 1.2)) / 4
+            else:
+                body = gw.puffs(view, maz, high, clouds)[0]
+            glass = gw.over(glass, (196, 220, 234), body * shine)
         # light drawn out in level strokes: the sky's clouds as the water stretches them
         for az0, el0, half, thick, strength in spec.get("streaks", ()):
             d = np.maximum(np.abs(high - el0 - 0.3 * np.sin(maz * 0.4 + az0)) - thick * np.clip(1 - ((maz - az0 - 0.3 * t) / half) ** 2, 0, 1),
@@ -399,6 +452,10 @@ class Painting:
         glass = gw.over(glass, wood * 0.72 + np.array((30, 66, 96)) * 0.28, cover)
         for oak in sorted((o for o in spec.get("oaks", ()) if o.get("mirror", True)), key=lambda o: -o["at"][1]):
             glass = self._oak(glass, oak, mirrored=True)
+
+        for oak in spec.get("oaks", ()):
+            if oak.get("mirror_long"):  # opt-in
+                glass = self._oak_long(glass, oak)
 
         out = view.pixels_from(field)
         inside, edge = self._edge(np.where(water_a > 0, out, 99.0), theta, t, float(spec.get("edge", 60.0)))
@@ -501,6 +558,60 @@ class Painting:
             picture = picture * 0.72 + np.array((26, 60, 92)) * 0.28
         return gw.over(rgb, picture, cover)
 
+    def _oak_long(self, rgb, oak):
+        """An oak's reflection as a painter draws it: upside down from its foot to a chosen frame row, growing wider
+        and softer toward the viewer, with no sway."""
+        view, long = self.view, oak["mirror_long"]
+        x0, y0 = oak["at"]
+        w, h = float(oak["w"]), float(oak["h"])
+        u0, foot = view.project((x0, y0, 0.0))
+        wide = view.f * w / np.linalg.norm(np.array((x0, y0, 0.0)) - view.eye)
+        # the picture's crown ends at 0.82 of its height: that is what reaches the chosen row
+        deep = (float(long["to"]) - foot) / 0.82
+        down = (view.v - foot) / deep
+        spread = 1 + (float(long.get("grow", 1.3)) - 1) * np.clip(down, 0, 1)
+        # less of the length goes to the bare trunk than to the crown, so that the crown is large and reads as an oak's
+        a, b = (view.u - u0) / (wide * spread) + 0.5, 0.82 * np.clip(down / 0.82, 0, 1.3) ** 0.7
+        pixels = _shrink(self.pictures[f"oak{int(oak.get('file', 0))}"], wide * view.k)
+        levels = [pixels] + [_blur(pixels, float(long.get("soft", 6.0)) * part * pixels.shape[1] / wide)
+                             for part in (0.5, 1.0)]
+        near = np.clip(down / 0.82, 0, 1) * 2  # 0 sharp at the bank, 2 softest at the crown's tip
+        picture, cover = np.zeros(view.u.shape + (3,)), np.zeros(view.u.shape)
+        for n, level in enumerate(levels):
+            share = np.clip(1 - np.abs(near - n), 0, 1)
+            colour, alpha = gw.sample(level, a, b)
+            cover += alpha * share
+            picture += colour * (alpha * share)[..., None]
+        picture /= np.maximum(cover, 1e-6)[..., None]
+        blue = 0.12 + 0.2 * np.clip(down, 0, 1)
+        picture = picture * (1 - blue[..., None]) + np.array((34, 84, 128)) * blue[..., None]
+        cover = cover * (down > 0) * (down < 1) * (1.0 - 0.14 * np.clip(down, 0, 1))
+        return gw.over(rgb, picture, cover)
+
+    def _flat_float(self, rgb, colour, cover):
+        """What a leaf lying on water shows where they meet: a short soft smear of itself below, joined to its lower
+        edge, and a thin dark line round the whole of it."""
+        view = self.view
+        step = lambda px: max(1, int(round(px * view.k)))
+        deep = step(16)
+        smear, tone = np.zeros_like(cover), np.zeros_like(colour)
+        for n in range(1, deep + 1):
+            moved = np.roll(cover, n, axis=0)
+            moved[:n] = 0
+            new = moved * (1 - 0.8 * (n - 1) / deep)
+            better = new > smear
+            smear = np.where(better, new, smear)
+            tone = np.where(better[..., None], np.roll(colour, n, axis=0), tone)
+        smear = _box(smear, step(2))
+        flat = (tone * (smear > 0)[..., None]).sum(axis=(0, 1)) / max((smear > 0).sum(), 1)  # one even colour, no veins
+        rgb = gw.over(rgb, flat * 0.4 + np.array((22, 46, 72)) * 0.6, smear * 0.7)
+        line = np.zeros_like(cover)
+        r = step(3.5)
+        for turn in np.linspace(0, math.tau, 24, endpoint=False):
+            dy, dx = int(round(r * math.sin(turn))), int(round(r * math.cos(turn)))
+            line = np.maximum(line, np.roll(np.roll(cover, dy, axis=0), dx, axis=1))
+        return gw.over(rgb, (16, 34, 54), line * 0.9)
+
     def _stones(self, rgb):
         view = self.view
         for x, y, r in self.spec.get("stones", ()):
@@ -558,7 +669,8 @@ class Painting:
                     rgb[rows, cols] = gw.over(rgb[rows, cols], colours[i % len(colours)], view.cover(d))
         return rgb
 
-    def _clump(self, rgb, x, y, height, count, rng, lean, sway, colours, width=0.014, spread=0.07, head=False):
+    def _clump(self, rgb, x, y, height, count, rng, lean, sway, colours, width=0.014, spread=0.07, head=False,
+               down=1.0):
         view, t = self.view, self.t
         blades, heads = [], []
         phase = rng.uniform(0, 6.3)
@@ -568,8 +680,8 @@ class Painting:
             tall = height * rng.uniform(0.55, 1.0)
             tip = off * 0.35 * tall + (lean + gust) * tall
             base = np.array(view.project((x + off * spread, y, 0.0)))
-            mid = np.array(view.project((x + off * spread + tip * 0.3, y, tall * 0.72)))
-            end = np.array(view.project((x + off * spread + tip, y, tall * (1 - 0.35 * min(abs(lean), 1.0)))))
+            mid = np.array(view.project((x + off * spread + tip * 0.3, y, down * tall * 0.72)))
+            end = np.array(view.project((x + off * spread + tip, y, down * tall * (1 - 0.35 * min(abs(lean), 1.0)))))
             px = max(1.0, view.f * width / max(np.linalg.norm(np.array((x, y, 0.0)) - view.eye), 0.3))
             blades.append((base, mid, end, px))
             if head and i % 3 == 0:
@@ -611,8 +723,10 @@ class Painting:
         keep = np.nonzero((d > 0.2) & (d < 0.3))[0][:int(spec.get("fringe", 700))]
         for i in keep:
             items.append((ys[i], 3, int(i), (xs[i], {"h": float(spec.get("fringe_h", 0.11))})))
-        greens = ((106, 142, 54), (132, 164, 66), (90, 124, 48))
-        reed_greens = ((128, 140, 62), (158, 160, 80), (176, 148, 82), (104, 122, 52))
+        tone = np.array(spec.get("tone", (1.0, 1.0, 1.0)), dtype=float)
+        shaded = lambda colours: tuple(tuple(np.array(colour) * tone) for colour in colours)
+        greens = shaded(((106, 142, 54), (132, 164, 66), (90, 124, 48)))
+        reed_greens = shaded(((128, 140, 62), (158, 160, 80), (176, 148, 82), (104, 122, 52)))
         for y, kind, seed, data in sorted(items, key=lambda it: (-it[0], it[1], it[2])):
             if kind == 0:
                 u0, v0 = view.project((data["at"][0], data["at"][1], 0.0))
@@ -630,6 +744,11 @@ class Painting:
             if not (-reach < u0 < 540 + reach and -reach < v0 < 960 + reach):
                 continue
             if kind == 1:
+                if bed.get("mirror"):  # opt-in: the clump hangs upside down in smooth water, darker and bluer
+                    dim = tuple(tuple(int(0.5 * a + 0.5 * b) for a, b in zip(green, (26, 56, 90))) for green in reed_greens)
+                    rgb = self._clump(rgb, x, y, height, int(bed.get("blades", 7)), np.random.default_rng(seed + 11),
+                                      float(bed.get("lean", 0.12)), float(bed.get("sway", 0.03)), dim,
+                                      float(bed.get("width", 0.014)), 0.08, down=-1.0)
                 rgb = self._clump(rgb, x, y, height, int(bed.get("blades", 7)), rng, float(bed.get("lean", 0.12)),
                                   float(bed.get("sway", 0.03)), reed_greens, float(bed.get("width", 0.014)), 0.08,
                                   bed.get("head", False) and rng.random() < 0.28)

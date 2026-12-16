@@ -11,7 +11,7 @@ oil_vessel_cork.png (a loose cork). The cards are 1000 px to the metre (see the 
 file, which knows where the held spot and the mouth are).
 """
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 from studio.drawings.otto import INK, SS, WHITE, box, canvas, curve, line, pts, save, shape, smooth
 
@@ -69,7 +69,7 @@ def flask(cork):
     return image
 
 
-def jar(stopper):
+def jar(stopper, plain=False):
     image = canvas(*JAR)
     body = [(130, 118), (250, 118), (270, 150), (324, 200), (352, 270), (330, 350), (260, 404), (190, 412), (120, 404),
             (50, 350), (28, 270), (56, 200), (110, 150)]
@@ -83,13 +83,22 @@ def jar(stopper):
     # bands round the belly and a green label with an olive sprig
     line(d, curve((46, 232), (190, 262), (334, 232)), 8, CLAY_DARK)
     line(d, curve((34, 330), (190, 366), (346, 330)), 8, CLAY_DARK)
-    label = [(112, 262), (268, 262), (268, 332), (112, 332)]
-    shape(image, label, OLIVE, 9, round_=False, shade=(56, 70, 30, 255))
-    d = ImageDraw.Draw(image)
-    line(d, curve((130, 310), (190, 292), (250, 306)), 5, RAG)
-    for k in range(4):
-        x = 150 + k * 28
-        d.ellipse(box(x - 8, 290 + (k % 2) * 10 - 6, x + 8, 290 + (k % 2) * 10 + 6), fill=RAG, outline=INK, width=3 * SS)
+    label = [] if plain else [(112, 262), (268, 262), (268, 332), (112, 332)]
+    if plain:  # a sprig of olive leaves and fruit painted on the clay: nothing that could read as a card stuck on
+        line(d, curve((110, 320), (176, 286), (262, 280)), 9, OLIVE)
+        for x, y, up in ((132, 302, 1), (160, 300, -1), (190, 284, 1), (218, 290, -1), (244, 276, 1)):
+            leaf = [(x, y), (x + 16, y - 24 * up), (x + 40, y - 34 * up), (x + 30, y - 12 * up)]
+            shape(image, leaf, OLIVE, 6, shade=(56, 70, 30, 255))
+        d = ImageDraw.Draw(image)
+        for x, y in ((150, 328), (206, 312)):
+            d.ellipse(box(x - 11, y - 14, x + 11, y + 14), fill=(60, 74, 36, 255), outline=INK, width=5 * SS)
+    else:
+        shape(image, label, OLIVE, 9, round_=False, shade=(56, 70, 30, 255))
+        d = ImageDraw.Draw(image)
+        line(d, curve((130, 310), (190, 292), (250, 306)), 5, RAG)
+        for k in range(4):
+            x = 150 + k * 28
+            d.ellipse(box(x - 8, 290 + (k % 2) * 10 - 6, x + 8, 290 + (k % 2) * 10 + 6), fill=RAG, outline=INK, width=3 * SS)
     # the wide neck with its rim
     shape(image, [(116, 96), (264, 96), (268, 130), (112, 130)], CLAY_LIGHT, 11, shade=CLAY_DARK)
     d = ImageDraw.Draw(image)
@@ -110,9 +119,27 @@ def cork_piece():
     return image
 
 
+def shadow():
+    """A soft dark contact shadow, to lie under a vessel's foot."""
+    image = Image.new("RGBA", (300, 80), (0, 0, 0, 0))
+    ImageDraw.Draw(image).ellipse([14, 16, 286, 64], fill=(28, 16, 10, 190))
+    return image.filter(ImageFilter.GaussianBlur(7))
+
+
+def glint():
+    """A four-pointed white star with a thin ink line, for a glint that blinks on the glass."""
+    image = canvas(160, 160)
+    star = [(80, 6), (92, 66), (154, 80), (92, 94), (80, 154), (68, 94), (6, 80), (68, 66)]
+    shape(image, star, (255, 252, 222, 255), 6, round_=False)
+    return image
+
+
 def draw(folder):
+    save(glint(), folder / "oil_vessel_glint.png")
+    shadow().save(folder / "oil_vessel_shadow.png")
     save(flask(True), folder / "oil_vessel_flask_cork.png")
     save(flask(False), folder / "oil_vessel_flask_open.png")
     save(jar(True), folder / "oil_vessel_jar_stopper.png")
     save(jar(False), folder / "oil_vessel_jar_open.png")
     save(cork_piece(), folder / "oil_vessel_cork.png")
+    save(jar(False, plain=True), folder / "oil_vessel_jar_plain.png")

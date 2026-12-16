@@ -16,6 +16,10 @@ Place settings (times in seconds from the start of the Shot; "keys" is one value
     backdrop  (opt-in, for a chest-up head) {"shelf": [x, y, z], "lamp": [x, y, z]}: a plain wall with the tall window
               only, the wall shelves and the gas lamp with a flickering flame where given (also "slate": [x, y, z] its
               bottom middle, with "slate_size"), and no bench or anything on it
+    corner    (opt-in) true: the room's corner in depth for a chest-up head, painted for a camera at (0.6, 0.6, 1.39)
+              looking level along +y at 35 mm: the back wall with window and lamp and the receding side wall with its
+              shelves behind the figure (at y 2.4), and the near end of the bench with tray, dropper bottle and jar in
+              front of him; the lamp's glow flickers and glints blink on the water and the glass
     still     (opt-in) true: a straight-on close insert for a camera at (1.0, 0.0, 1.5): the 1890 slate leaning on the
               wall, a dropper bottle and a jar standing on the bench with their shadows, the gas lamp; its light flickers
               and a glint runs along the bottle
@@ -104,7 +108,7 @@ def _still(textures, place, name, drawn, quiet):
         return obj, np.array(cols, dtype=np.float32)
 
     glows = [(glow("halo", 446, 130, 150, 150, 0.6, 0.015), 0.6), (glow("warm", 340, 330, 250, 200, 0.34, 0.05), 0.34)]
-    glint = glow("glint", 103, 520, 7, 44, 0.95, 0.06)[0]
+    glint = glow("glint", 103, 526, 6, 26, 0.95, 0.06)[0]
     home = glint.location.copy()
     star = [glow("star_up", 122, 500, 5, 26, 1.0, 0.07)[0], glow("star_side", 122, 500, 26, 5, 1.0, 0.07)[0]]
     homes = [part.location.copy() for part in star]
@@ -118,12 +122,49 @@ def _still(textures, place, name, drawn, quiet):
             colours[0, 3] = max(0.0, strength * flicker)
             obj.data.color_attributes["Col"].data.foreach_set("color", colours.ravel())
             obj.data.update()
-        rise = (share * 90) / per_metre  # the glint climbs the bottle, then a star flashes at its shoulder
+        rise = (share * 28) / per_metre  # the glint climbs the bottle, then a star flashes at its shoulder
         glint.location = home + Vector((0, 0, rise))
         flash = max(0.0, 1 - abs(share - 0.75) / 0.3)
         for part, where in zip(star, homes):
             part.hide_render = flash <= 0
             part.location = where
+        return None
+
+    return animate
+
+
+def _corner(textures, place, name, drawn, quiet):
+    """The corner plates and their lights, placed by the screen pixel they cover at the first camera position."""
+    eye, focal = Vector((0.6, 0.6, 1.39)), 960 * 35 / 36
+
+    def at(u, v, depth):
+        return eye + Vector(((u - 270) * depth / focal, depth, -(v - 480) * depth / focal))
+
+    def plate(label, depth):
+        quiet(c.card(f"{name}_{label}", 600 * depth / focal, 1070 * depth / focal, drawn(label), location=at(270, 480, depth)))
+
+    plate("corner_back", 3.2)
+    plate("corner_front", 1.5)
+
+    def light(label, file, u, v, depth, size):
+        mat = drawn(file)
+        mat.surface_render_method = "BLENDED"
+        return quiet(c.card(f"{name}_{label}", size * depth / focal, size * depth / focal, mat, location=at(u, v, depth)))
+
+    halo = light("halo", "glow", 356, 348, 3.15, 190)
+    stars = [(light("star_water", "star", 402, 522, 1.48, 34), 0.62, 0.28),
+             (light("star_bottle", "star", 456, 442, 1.48, 30), 0.82, 0.22),
+             (light("star_shelf", "star", 414, 212, 3.15, 26), 0.3, 0.22)]
+
+    def animate(view):
+        t = ws.clock(place, view)
+        share = view["p"]
+        flicker = 1.0 + 0.16 * math.sin(t * 17.0) * math.sin(t * 5.3 + 1.0) + 0.1 * math.sin(t * 9.1)
+        halo.scale = (flicker, 1, flicker)
+        for star, when, span in stars:
+            flash = max(0.0, 1 - abs(share - when) / span)
+            star.hide_render = flash <= 0.05
+            star.scale = (flash, 1, flash)
         return None
 
     return animate
@@ -141,6 +182,8 @@ def build(textures, place):
         obj.visible_shadow = False
         return obj
 
+    if place.get("corner"):
+        return _corner(textures, place, name, drawn, quiet)
     if place.get("still"):
         return _still(textures, place, name, drawn, quiet)
     if place.get("backdrop") is not None:

@@ -20,6 +20,10 @@ Opt-in (a Shot without them is unchanged):
     cloud_shadows  true: soft shadows slide over the fells
     reflect     0..1: how much the water's own pale colour covers the fells in the mirror (default 0.74)
     far_ragged  true: the far shore runs in and out in bays and points with bushes, not a ruled line
+    calm_break  metres the calm water's edge wanders, in level tongues (0)
+    points      [[file 0..2, x, y, width, height], ...] wooded points and islets in the lake, mirrored by the calm
+    mirror_res  [columns, rows, x0, x1] of the mirror (420, 300, -90, 90): finer for reflections with outlines
+    reflect_sky true: the drawn sky's clouds are reflected too
 
 It publishes <name>.patch, an empty on the middle of the calm patch, for air_marks.
 """
@@ -289,10 +293,31 @@ def build(textures, place):
         homes = np.stack([np.random.default_rng(9).uniform(-1, 1, stroke_n) * (3.0 + 0.7 * (d + shore_y - view_y)), shore_y + 0.5 + d], axis=1)
         strokes = ws.Strokes(name, homes, 1.0, dark="3a627e", pale="cfe2ee")
         strokes.length = strokes.length * (1 + 0.05 * (homes[:, 1] - shore_y))
+    broken = float(place.get("calm_break", 0.0))  # opt-in: the calm water's edge wanders, in level tongues
+
+    def calm_mask(x, y, t, soft):
+        if broken:
+            y = y + broken * (0.55 * np.sin(x * 0.55 + y * 0.21 + 0.7 * t) + 0.3 * np.sin(x * 1.7 - y * 0.6 + 2.0)
+                              + 0.25 * np.sin(x * 0.19 + 1.0))
+            x = x + broken * 0.8 * np.sin(y * 0.9 - t)
+        return ws.mirror_mask(calm or [], x, y, t, soft)
+
+    wooded = []  # opt-in: [[file, x, y, width, height], ...] wooded points and islets standing in the lake
+    for k, (file, x, y, wide, high) in enumerate(place.get("points", ())):
+        card = c.card(f"{name}_point{k}", wide, high, _cutout(textures, f"point_{int(file)}"), location=(x, y, high / 2))
+        card.visible_shadow = False
+        wooded.append((int(file), x, y, wide, high))
     if calm is not None:
-        mirror_sheet = ws.MirrorSheet(f"{name}_calm", -90.0, 90.0, shore_y + 0.3, 100.0, nx=420, ny=300, z=0.03,
+        columns, rows, left, right = place.get("mirror_res", [420, 300, -90.0, 90.0])
+        mirror_sheet = ws.MirrorSheet(f"{name}_calm", float(left), float(right), shore_y + 0.3, 100.0, nx=int(columns),
+                                      ny=int(rows), z=0.03,
                                       sky=((0, (228, 228, 214)), (10, (206, 222, 232)), (40, (160, 196, 224)), (90, (126, 176, 214))))
         reflectors = []
+        if place.get("reflect_sky"):  # opt-in: the drawn clouds lie in the water too
+            reflectors.append(ws.card_reflector(textures / "derwent_water_sky.png", 300, 0, 900, 160 - 225, 450))
+        for file, x, y, wide, high in wooded:
+            reflectors.append(ws.card_reflector(textures / f"derwent_water_point_{file}.png", y, x, wide, 0.0, high,
+                                                ((150, 184, 208), 0.12)))
         for index, (y, wide, high) in enumerate(((190, 640, 120), (150, 520, 88), (110, 420, 56))):
             reflectors.append(ws.card_reflector(textures / f"derwent_water_fell_{index}.png", y, index * 37 - 40, wide,
                                                 high * 0.5 - high * 0.30 + 2 * index - high / 2, high,
@@ -375,12 +400,12 @@ def build(textures, place):
                 ribbon.hide(True)
 
             def mask_at(x, y):
-                return ws.mirror_mask(calm or [], x, y, t, 0.8)
+                return calm_mask(x, y, t, 0.8)
 
             strokes.set(t, wind, mask_at)
         if mirror_sheet is not None:
             eye = view["camera"]
-            mirror_sheet.set(eye, ws.mirror_mask(calm, mirror_sheet.x, mirror_sheet.y, t, 1.2), reflectors, t)
+            mirror_sheet.set(eye, calm_mask(mirror_sheet.x, mirror_sheet.y, t, 1.2), reflectors, t)
 
         have = radius > 0.3
         glass.hide(not have)

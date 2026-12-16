@@ -151,6 +151,25 @@ def writing(halves):
     return image
 
 
+PEN_STEPS, PEN_LINES = 48, 3
+
+
+def pen(step):
+    """The page under a moving nib: PEN_LINES long lines written left to right, `step` of PEN_STEPS of the way
+    through. Nothing is written right of the nib or below its line. The nib's place is in studio/blender/letter.py."""
+    w, h = SIZES["open"]
+    image, _, _rng = _sheet(w, h, 7)
+    done = step / PEN_STEPS * PEN_LINES
+    for k in range(PEN_LINES):
+        share = min(1.0, done - k)
+        if share <= 0:
+            break
+        ink = canvas(w, h)
+        _squiggle_line(ImageDraw.Draw(ink), 80, 600, 190 + k * 170, random.Random(31 + k), height=54, width=16)
+        image.alpha_composite(ink.crop((0, 0, int((80 + 520 * share) * SS), h * SS)), (0, 0))
+    return image
+
+
 def printed():
     w, h = SIZES["printed"]
     image, draw, rng = _sheet(w, h, 9)
@@ -194,17 +213,18 @@ def quill():
     return image
 
 
-def inkpot():
+def inkpot(feather_in=True):
     """A squat dark glass ink pot with a brass collar and a quill stuck in it: 320 x 700."""
     w, h = SIZES["inkpot"]
     image = canvas(w, h)
-    feather = quill()
-    # The feather, tilted, stands out of the pot's neck.
-    rot = feather.rotate(12, expand=True, resample=3)
-    rot = rot.resize((rot.width * 46 // 100, rot.height * 46 // 100))
-    # Put the feather's foot (its bottom middle) in the neck of the pot, at (160, 440).
-    foot = (rot.width / 2 + 440 * 0.46 * math.sin(math.radians(12)) * SS, rot.height / 2 + 440 * 0.46 * math.cos(math.radians(12)) * SS)
-    image.alpha_composite(rot, (int(160 * SS - foot[0]), int(440 * SS - foot[1])))
+    if feather_in:
+        feather = quill()
+        # The feather, tilted, stands out of the pot's neck.
+        rot = feather.rotate(12, expand=True, resample=3)
+        rot = rot.resize((rot.width * 46 // 100, rot.height * 46 // 100))
+        # Put the feather's foot (its bottom middle) in the neck of the pot, at (160, 440).
+        foot = (rot.width / 2 + 440 * 0.46 * math.sin(math.radians(12)) * SS, rot.height / 2 + 440 * 0.46 * math.cos(math.radians(12)) * SS)
+        image.alpha_composite(rot, (int(160 * SS - foot[0]), int(440 * SS - foot[1])))
     body = [(40, 470), (60, 430), (260, 430), (280, 470), (296, 590), (270, 664), (160, 680), (50, 664), (24, 590)]
     shape(image, body, (44, 46, 82, 255), 16, shade=(18, 18, 40, 255), light=(120, 128, 190, 255))
     draw = ImageDraw.Draw(image)
@@ -217,8 +237,31 @@ def inkpot():
     return image
 
 
+def inkwell():
+    """400 x 400: a square clear glass inkwell standing upright: black ink to two thirds, a round brass neck and its
+    open mouth, so that it cannot be taken for a box or a pouch."""
+    image = canvas(400, 400)
+    body = [(50, 170), (100, 138), (300, 138), (350, 170), (356, 356), (330, 384), (70, 384), (44, 356)]
+    shape(image, body, (188, 214, 222, 255), 15, round_=False)
+    draw = ImageDraw.Draw(image)
+    draw.polygon(pts([(68, 236), (332, 236), (336, 350), (318, 366), (82, 366), (64, 350)]), fill=(24, 20, 34, 255))
+    line(draw, [(68, 236), (332, 236)], 9)
+    line(draw, [(94, 186), (96, 340)], 18, (246, 252, 255, 255))
+    line(draw, [(128, 190), (128, 214)], 10, (246, 252, 255, 255))
+    neck = [(140, 62), (260, 62), (252, 146), (148, 146)]
+    shape(image, neck, (222, 176, 66, 255), 12, round_=False, shade=(150, 108, 30, 255))
+    draw = ImageDraw.Draw(image)
+    draw.ellipse(box(126, 36, 274, 90), fill=(236, 196, 92, 255), outline=INK, width=11 * SS)
+    draw.ellipse(box(154, 49, 246, 78), fill=(20, 16, 28, 255), outline=INK, width=6 * SS)
+    return image
+
+
 def draw(folder):
     for name, make in (("folded", folded), ("half", half), ("open", opened), ("printed", printed), ("quill", quill),
                        ("inkpot", inkpot), ("page_a", lambda: page(6)), ("page_b", lambda: page(7)),
                        *((f"write_{n}", lambda n=n: writing(n)) for n in range(1, 15))):
         save(make(), folder / f"letter_{name}.png")
+    for k in range(PEN_STEPS + 1):
+        save(pen(k), folder / f"letter_pen_{k:02d}.png")
+    save(inkpot(False), folder / "letter_inkpot_empty.png")
+    save(inkwell(), folder / "letter_inkwell.png")

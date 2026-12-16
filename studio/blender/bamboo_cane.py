@@ -24,9 +24,16 @@ Place settings, "cane" view (times in seconds from the start of the Shot; "keys"
                 thread with soft rings, and "bend": metres the lower end of that thread is blown to screen right}; the stream's head follows it
                 down, and rings spread over the water where it lands
     bead        keys 0..1: a gold bead at the top rim
+    bead_style  "gold": the bead is a round drop of gold oil standing on the open mouth, not a sparkle
+    cork_hide_in  true: the loose cork of cork_at is drawn only once the cork is "out"
+    handle      size (1): a walking cane's head on the top: silver collar, big cork knob, cord and tassel
+    lie         {"foot": [x, y, z], "top": [x, y, z]}: the whole cane lies flat on a surface, with a contact shadow
     dim         (default 1) darkens the stick, e.g. 0.45 for a dark brown cane against bark
     scale       (default 1) a shorter cane, e.g. 0.7, for a close crop; hold is metres of the full cane and scales with it
     girth       how much fatter the cane is drawn than life (default 1), to make the open mouth read
+    spill       opt-in keys 0..1: the open top, on which the cork tips over and stays seated on the rim, then oil
+                wells out of the dark hollow as a see-through dome and runs down to the first ring (cork is ignored);
+                spill_wide (1) widens the top
     cork_at     [x, y, z] (and cork_size): where the cork that came out lies or is held, drawn there; keys fly it
     cork_spin   degrees per second the loose cork turns in the picture (default 0)
 
@@ -191,7 +198,12 @@ def _cane(textures, place):
     stick.visible_shadow = False
     grip, tip, mouth, joint, knock, knock2 = (c.empty(f"{name}.{label}") for label in ("grip", "tip", "mouth", "joint", "knock", "knock2"))
     drop = c.card(f"{name}_drop", 0.05, 0.075, drawn("bamboo_cane_drop"))
-    bead = c.card(f"{name}_bead", 0.09, 0.09, drawn("bamboo_cane_glint"))  # a soft sparkle, not a teardrop
+    gold_bead = place.get("bead_style") == "gold"
+    bead = c.card(f"{name}_bead", 0.09, 0.09, drawn("bamboo_cane_goldbead" if gold_bead else "bamboo_cane_glint"))  # a soft sparkle, not a teardrop
+    knob = None
+    if place.get("handle"):  # opt-in: a walking cane's head: a silver collar, a big cork and a cord with a tassel
+        knob = c.card(f"{name}_handle", 0.16, 0.32, drawn("bamboo_cane_handle"))
+        knob.visible_shadow = False
     loose_ink = c.card(f"{name}_loose_ink", 0.001, 0.001, c.flat_material(f"{name}_loose_ink", INK))
     loose = c.card(f"{name}_loose", 0.05, 0.0667, drawn("bamboo_cane_cork"))
     for obj in (loose_ink, loose):
@@ -209,6 +221,12 @@ def _cane(textures, place):
     for obj in (drop, bead, stream, stream_ink, *[o for pair in ripples for o in pair]):
         obj.visible_shadow = False
     hold = place.get("hold", GRIP_AT) * scale
+    if "lie" in place:
+        return _lying(place, root, stick, drawn)
+    spill = None
+    if "spill" in place:
+        spill = c.card(f"{name}_spill", 0.16, 0.384, drawn("bamboo_cane_spill_00"), None)
+        spill.visible_shadow = False
     glint = None
     if "glint" in place:
         glint = c.card(f"{name}_glint", 0.09, 0.09, drawn("bamboo_cane_glint"))
@@ -225,7 +243,7 @@ def _cane(textures, place):
         axis = turn @ axis_local
         foot_pos = reference if "tip" in place else reference - axis * hold
         root.matrix_world = Matrix.Translation(foot_pos) @ turn.to_4x4() @ Matrix.Rotation(tilt, 4, "Y")
-        stick.data.materials[0] = drawn(f"bamboo_cane_stick_{'open' if c.track(place.get('cork', 'in'), t) == 'out' else 'cork'}")
+        stick.data.materials[0] = drawn(f"bamboo_cane_stick_{'open' if spill is not None or c.track(place.get('cork', 'in'), t) == 'out' else 'cork'}")
         tip.location = foot_pos
         grip.location = foot_pos + axis * hold
         mouth_pos = foot_pos + axis * MOUTH_AT * scale
@@ -307,8 +325,14 @@ def _cane(textures, place):
             glint.hide_render = grow < 0.05
             glint.matrix_world = (Matrix.Translation(top + turn_toward(camera, top) * 0.05) @ Matrix.Rotation(yaw, 4, "Z")
                                   @ Matrix.Rotation(since * 1.5, 4, "Y") @ Matrix.Scale(grow, 4))
+        if knob is not None:
+            top = foot_pos + axis * LENGTH * scale
+            wide = float(place["handle"])
+            face_yaw = math.atan2(camera.x - top.x, -(camera.y - top.y))
+            knob.matrix_world = (Matrix.Translation(top + turn_toward(camera, top) * 0.02) @ Matrix.Rotation(face_yaw, 4, "Z")
+                                 @ Matrix.Rotation(tilt, 4, "Y") @ Matrix.Scale(wide, 4) @ Matrix.Translation((0, 0, -0.04)))
         spot = place.get("cork_at")
-        if spot is not None:
+        if spot is not None and not (place.get("cork_hide_in") and c.track(place.get("cork", "in"), t) == "in"):
             # The cork that came out of the top, lying or held where the Shot says.
             eye = Vector(c.track(spot, t))
             yawd = math.atan2(camera.x - eye.x, -(camera.y - eye.y))
@@ -317,13 +341,49 @@ def _cane(textures, place):
                 obj.matrix_world = (Matrix.Translation(eye + Vector((0, 0, 0.02)) + turn_toward(camera, eye) * (0.01 * k))
                                     @ Matrix.Rotation(yawd, 4, "Z") @ Matrix.Rotation(0.4 + math.radians(place.get("cork_spin", 0.0)) * t, 4, "Y")
                                     @ Matrix.Scale(place.get("cork_size", 1.0), 4))
+        if spill is not None:
+            top = foot_pos + axis * 0.968 * scale
+            face_yaw = math.atan2(camera.x - top.x, -(camera.y - top.y))
+            stage = round(24 * min(1.0, max(0.0, c.track(place["spill"], t))))
+            spill.data.materials[0] = drawn(f"bamboo_cane_spill_{stage:02d}")
+            spill.matrix_world = (Matrix.Translation(top + turn_toward(camera, top) * 0.012) @ Matrix.Rotation(face_yaw, 4, "Z")
+                                  @ Matrix.Rotation(tilt, 4, "Y") @ Matrix.Diagonal((place.get("girth", 1.0) / 1.3 * place.get("spill_wide", 1.0), 1, scale, 1))
+                                  @ Matrix.Translation((0, 0, -0.112)))
         size = c.track(place.get("bead", 0.0), t)
         bead.hide_render = size <= 0.02
         if not bead.hide_render:
-            eye = mouth_pos - axis * 0.03
+            eye = mouth_pos + axis * 0.008 * size + turn_toward(camera, mouth_pos) * 0.03 if gold_bead else mouth_pos - axis * 0.03
             yawd = math.atan2(camera.x - eye.x, -(camera.y - eye.y))
             bead.matrix_world = (Matrix.Translation(eye + Vector((0, 0, 0))) @ Matrix.Rotation(yawd, 4, "Z")
                                  @ Matrix.Scale(size * 0.7, 4))
+        return None
+
+    return animate
+
+
+def _lying(place, root, stick, drawn):
+    """opt-in "lie": {"foot": [x, y, z], "top": [x, y, z]}: the whole cane lies flat on a surface from foot to top, with
+    a soft dark line of contact shadow along it. It does nothing else."""
+    foot, top = Vector(place["lie"]["foot"]), Vector(place["lie"]["top"])
+    axis = top - foot
+    length = axis.length
+    axis.normalize()
+    across = axis.cross(Vector((0, 0, 1))).normalized()
+    half = CARD_W * place.get("girth", 1.0) / 2
+    stick.parent = None
+    stick.matrix_world = Matrix.Identity(4)
+    stick.data.materials[0] = drawn("bamboo_cane_stick_cork")
+    for vertex, (u, v) in zip(stick.data.vertices, ((-1, 0), (1, 0), (1, 1), (-1, 1))):
+        vertex.co = foot + across * (u * half) + axis * (v * length)
+    stick.data.update()
+    shade = c.flat_material(f"{stick.name}_shade", "1c100c")
+    under = Vector((0.012, -0.016, -0.0015))
+    ends = (foot + axis * 0.02 * length, foot + axis * 0.99 * length)
+    corners = [ends[0] - across * half * 0.62, ends[0] + across * half * 0.62, ends[1] + across * half * 0.62,
+               ends[1] - across * half * 0.62]
+    c.mesh_object(f"{stick.name}_contact", [p + under for p in corners], [(0, 1, 2, 3)], shade).visible_shadow = False
+
+    def animate(view):
         return None
 
     return animate

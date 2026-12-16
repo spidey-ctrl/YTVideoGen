@@ -175,9 +175,12 @@ def retried_in_vain(short: Path, checks: dict) -> bool:
     """Whether the role that fixes this failed Shot has written its file since the last judging.
 
     Asked of a Shot whose pictures and plan are still the ones that failed: that retry changed nothing,
-    and it counts as one all the same.
+    and it counts as one all the same. A file written for a Revision asked since then is not a retry:
+    the Revision may be about other Shots.
     """
     record, plan = short / "judge.json", short / "shot_plan.json"
+    if newer(short / "revision_request.md", record):
+        return False
     if "director" in retry_roles(checks):
         return newer(plan, record)
     # A newer plan means the Builder was working from the plan, not retrying this Shot.

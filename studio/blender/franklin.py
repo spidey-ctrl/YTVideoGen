@@ -23,8 +23,18 @@ value or [[seconds, value], ...]):
                       the side he faces (screen right for side_right) is his near arm, its shoulder at the middle
                       of his chest; the other arm is left out unless `hands` names it. Everything else (hands,
                       cane, cuffs) works as in front view.
+                  breeze_a / breeze_b  as wind_a / wind_b, with the neck-cloth ends tied in a knot at the collar
+                  bent         front-on with the head bent over something low: it sinks over the neck-cloth, the crown
+                      shows and the features sit low. For writing or reading at a desk
                   front_curl   front-on with tidy hair: it hangs close to the head and ends in curls, no flaps
                       (wind_a / wind_b and the side views use the same tidy hair)
+    shoulder_at [out, up] metres of the shoulder joints ([0.14, 0.42])
+    nod         keys: metres the head sinks toward the chest (0)
+    shaped_arm  true: a hand given "elbow_at": [right, up] (metres on screen from the shoulder) is on a bent sleeve
+    no_blink    true: he does not blink
+    shoulders   multiplies the width of his coat (1)
+    desk_coat   true: front-on at a desk, a broad-shouldered coat with the left upper arm drawn in; the writing arm is
+                hand "left" (screen left is his right), starting inside the shoulder. sleeve_color (hex) sets the arm's cloth
     true_coat   true: with side_left the side coat is mirrored too (buttons and waistcoat in front)
     lean, bob, tilt   keys: body lean to screen right, body lift, head tilt
     hands       {"left": keys, "right": keys}, screen left and right. Each value is a hand:
@@ -47,11 +57,13 @@ In side_right / side_left only: musing (eyes up, a brow lifted) and puzzled (mus
 
 import bpy  # noqa: F401  (the rig runs inside Blender)
 
+import common as c
 import scholar
 
 # The face boxes of the sideways faces, for the rig's caption-clearing corners.
 scholar.FACINGS.update({"front_curl": 0, "profile_right": 150, "profile_left": -150, "wind_a": 0, "wind_b": 0,
-                        "three_quarter_right": 40, "three_quarter_left": -40, "side_right": 70, "side_left": -70})
+                        "three_quarter_right": 40, "three_quarter_left": -40, "side_right": 70, "side_left": -70,
+                        "breeze_a": 0, "breeze_b": 0, "bent": 0})
 SIDE = {"side_right": 1, "side_left": -1}
 scholar.PRESET_POSE.update({"@chest": "fist", "@chin": "fist", "@brow": "open"})
 
@@ -123,11 +135,33 @@ def build(textures, place):
         spec = {**FRANKLIN, "hips": FRANKLIN["hips"] - SIT_DROP, "legs": None,
                 "presets": {k: (x, z - SIT_DROP) for k, (x, z) in FRANKLIN["presets"].items()}}
     name = place["name"]
+    if place.get("shaped_arm"):  # opt-in: a hand with "elbow_at" gets a bent sleeve from the shoulder through that elbow
+        spec["shaped"], spec["shoulder_up"] = True, 0.36
+        spec["shaped_widths"] = ((0.0, 0.058), (0.3, 0.056), (0.6, 0.05), (1.0, 0.04))
+
+    if place.get("desk_coat"):  # opt-in: a broad-shouldered coat for a man sitting at a desk, seen from in front
+        spec.update({"torso_px": (900, 740), "torso_file": "coat_desk", "soft_shoulder": True})
+    if "sleeve_color" in place:  # opt-in: so that an arm reads against the coat behind it
+        spec["sleeve_color"] = place["sleeve_color"]
 
     def extras(ctx):
         if seated:
             for i in range(2):  # shoes belong to a standing man
                 bpy.data.objects[f"{name}_shoe{i}"].hide_render = True
-        return _sideways(ctx, spec, seated)
+        if "shoulder_at" in place:  # opt-in: [out, up] of the shoulder joint, e.g. lower for a man who stoops
+            spec["shoulder_out"], spec["shoulder_up"] = place["shoulder_at"]
+        if "shoulders" in place:  # opt-in: a broader coat, for a chest-up man whose shoulders must read
+            ctx["torso"].scale = (float(place["shoulders"]), 1.0, 1.0)
+        before, after = _sideways(ctx, spec, seated)
+        if "nod" not in place:
+            return before, after
+
+        def nodded(state):  # opt-in: the head (keys: metres) sinks toward the chest, over the collar
+            after(state)
+            head = ctx["head"]
+            head.location.z -= c.track(place["nod"], state["t"])
+            head.location.y -= 0.02
+
+        return before, nodded
 
     return scholar.rig(textures, {**place}, spec, extras)

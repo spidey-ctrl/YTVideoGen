@@ -19,8 +19,11 @@ Place settings (times in seconds from the start of the Shot; "keys" is one value
     drop     {"at", "to_z", "width", "drop_size", "ring_size", "sideways"} as the cane's (the stream runs
              from the mouth and rings spread where it lands)
     bead     keys 0..1: a gold bead gathering at the rim
+    plain    (opt-in) true: the open jar wears a painted olive sprig in place of the green label
     size     scale (default 1; the flask is 0.46 m tall, the jar 0.42 m, bold for the screen)
     cork_at  [x, y, z]: a loose cork drawn there, e.g. held in the other hand
+    shadow   (opt-in) true: a soft contact shadow under the flask's foot, moving with it
+    glint    (opt-in) keys: size of a white star that blinks on the glass (0 hides it)
 
 It publishes empties: <name>.grip (the held spot on the neck), <name>.mouth, <name>.base (the middle of the
 belly), <name>.left and <name>.right (the sides of the belly, for a second hand to touch).
@@ -86,6 +89,15 @@ def build(textures, place):
                for k in range(2)]
     loose = c.card(f"{name}_loose", 0.06, 0.08, drawn("oil_vessel_cork"))
     loose.hide_render = True
+    contact = star = None
+    if place.get("shadow"):
+        soft = drawn("oil_vessel_shadow")
+        soft.surface_render_method = "BLENDED"
+        contact = c.card(f"{name}_contact", 0.3, 0.08, soft)
+        contact.visible_shadow = False
+    if place.get("glint") is not None:
+        star = c.card(f"{name}_star", 0.09, 0.09, drawn("oil_vessel_glint"))
+        star.visible_shadow = False
     for obj in (drop, bead, stream, stream_ink, *[o for pair in ripples for o in pair]):
         obj.visible_shadow = False
 
@@ -110,7 +122,8 @@ def build(textures, place):
         world = root.matrix_world
         cork_out = c.track(place.get("cork", "in"), t) == "out"
         card.data.materials[0] = drawn("oil_vessel_flask_open" if cork_out else "oil_vessel_flask_cork") if item == "flask" \
-            else drawn("oil_vessel_jar_open" if cork_out else "oil_vessel_jar_stopper")
+            else drawn(("oil_vessel_jar_plain" if place.get("plain") else "oil_vessel_jar_open") if cork_out
+                       else "oil_vessel_jar_stopper")
         axis = turn @ Vector((math.sin(tilt), 0, math.cos(tilt)))
         mouth_local = _local(item, *MOUTHS[item])
         mouth_pos = world @ Vector((mouth_local[0], 0, mouth_local[1]))
@@ -162,6 +175,15 @@ def build(textures, place):
             eye = mouth_pos - axis * 0.02
             yawd = math.atan2(camera.x - eye.x, -(camera.y - eye.y))
             bead.matrix_world = Matrix.Translation(eye) @ Matrix.Rotation(yawd, 4, "Z") @ Matrix.Scale(size_b * 0.6, 4)
+        if contact is not None:  # the flask's foot is 276 card pixels below the held neck
+            foot = at - Vector((0, 0, 0.274 * size))
+            contact.matrix_world = Matrix.Translation(foot + turn @ Vector((0, 0.006, 0))) @ turn.to_4x4() \
+                @ Matrix.Scale(size, 4)
+        if star is not None:
+            twinkle = float(c.track(place["glint"], t))
+            star.hide_render = twinkle <= 0.02
+            spot_local = _local(item, 92, 290)
+            star.matrix_world = world @ Matrix.Translation((spot_local[0], -0.01, spot_local[1])) @ Matrix.Scale(max(twinkle, 0.02), 4)
         spot = place.get("cork_at")
         loose.hide_render = spot is None
         if spot is not None:

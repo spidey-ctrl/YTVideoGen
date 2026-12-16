@@ -180,7 +180,35 @@ def _eye(image, x, y, k, expression, w=1.0, side=False, look=0):
         draw.arc(box(x - rx, y - ry, x + rx, y + ry), 0, 180, fill=INK, width=7 * SS)
 
 
-BROW_LIFT = {"neutral": (0, 0), "listening": (-14, -18), "intent": (2, 30), "surprised": (-36, -42),
+# Opt-in side faces, drawn only for the people who need them: eyes cast well down, and open disbelief.
+STRONG = {"minister": ("lowered", "aghast")}
+
+
+def _strong_eye(image, x, y, k, expression):
+    draw = ImageDraw.Draw(image)
+    rx, ry, r = k["eye"]
+    rx *= 0.82
+    if expression == "aghast":
+        rx, ry, r = rx * 1.3, ry * 1.6, r * 0.62
+        draw.ellipse(box(x - rx, y - ry, x + rx, y + ry), fill=WHITE, outline=INK, width=8 * SS)
+        draw.ellipse(box(x + 4 - r, y - r, x + 4 + r, y + r), fill=INK)
+        return
+    # lowered: the lid hangs over most of the eye and the pupil sits at its foot, looking down and forward
+    rx, ry = rx * 1.15, ry * 1.1
+    draw.ellipse(box(x - rx, y - ry, x + rx, y + ry), fill=WHITE, outline=INK, width=7 * SS)
+    draw.ellipse(box(x + 6 - r, y + ry - 2 * r, x + 6 + r, y + ry - 1), fill=INK)
+    cover = Image.new("L", image.size, 0)
+    cd = ImageDraw.Draw(cover)
+    cd.ellipse(box(x - rx, y - ry, x + rx, y + ry), fill=255)
+    cd.rectangle(box(0, y + 1, 800, 900), fill=0)
+    image.paste(k["skin"], mask=cover)
+    draw = ImageDraw.Draw(image)
+    line(draw, [(x - rx, y + 1), (x + rx, y + 1)], 10)
+    draw.arc(box(x - rx, y - ry, x + rx, y + ry), 180, 360, fill=INK, width=6 * SS)
+
+
+BROW_LIFT = {"lowered": (6, 8), "aghast": (-58, -76),
+             "neutral": (0, 0), "listening": (-14, -18), "intent": (2, 30), "surprised": (-36, -42),
              "reading": (4, 4), "smile": (-12, -12), "blink": (0, 0), "down": (2, 0)}  # (outer, inner)
 
 
@@ -361,8 +389,10 @@ def _hair_front(image, k, view, x):
         elif kind == "fringe":
             mass = [(-60, -150), (-170, -140), (-224, -30), (-214, 90), (-160, 130), (-100, 90), (-66, 0), (-30, -60)]
         elif kind == "parted":
-            mass = [(176, -130), (120, -236), (-10, -276), (-150, -230), (-200, -120), (-150, -60), (-80, -44), (-60, 30),
-                    (-30, -40), (30, -120), (110, -140)]
+            # short hair over the whole skull: the parting, a sideburn before the ear and the back down to the nape
+            mass = [(176, -130), (120, -238), (-10, -282), (-150, -250), (-226, -156), (-240, -30), (-222, 70),
+                    (-172, 134), (-108, 138), (-74, 84), (-78, 10), (-56, -42), (-8, -46), (4, 40), (28, 42),
+                    (32, -50), (60, -112), (110, -140)]
         elif kind == "tousled":
             mass = [(170, -96), (176, -168), (210, -190), (120, -240), (130, -276), (20, -262), (-30, -300), (-90, -250),
                     (-170, -260), (-176, -196), (-238, -150), (-206, -90), (-246, -20), (-196, 30), (-204, 90), (-120, 70),
@@ -561,19 +591,25 @@ def _profile(k, expression):
         _beard(image, k, face, CX, "side")
     ey = CY - 14
     ex = CX + 118
-    _eye(image, ex, ey, k, expression, 1.0, side=True, look=8)
+    if any(expression in names for names in STRONG.values()):
+        _strong_eye(image, ex, ey, k, expression)
+    else:
+        _eye(image, ex, ey, k, expression, 1.0, side=True, look=8)
     draw = ImageDraw.Draw(image)
     outer, inner = BROW_LIFT[expression]
     tilt = k["brow_tilt"]
     lift = k["eye"][1] + 34
     a, b = (ex - 62, ey - lift + outer - tilt), (ex + 50, ey - lift + inner + tilt)
+    if expression == "aghast":  # the furrowed forehead of a man who will not have it
+        for k_, up in enumerate((52, 76)):
+            line(draw, curve((ex - 46 + 10 * k_, ey - lift - up), (ex, ey - lift - up - 12), (ex + 36 - 6 * k_, ey - lift - up)), 6, k["shade"])
     mid = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2 - 12)
     line(draw, curve(a, mid, b), k["brow_w"] + 11)
     line(draw, curve(a, mid, b), k["brow_w"] - 3, k["brow"])
     fx, fy = CX + 190, CY + 164  # the corner of the lips at the front
     reach = k["mouth_w"] + 34
     lift_ = -18 if expression == "smile" else 14 if expression == "intent" else 2
-    line(draw, curve((fx, fy), (fx - reach * 0.55, fy + 8), (fx - reach, fy + lift_)), 10)
+    line(draw, curve((fx, fy), (fx - reach * 0.55, fy + 8), (fx - reach, fy + lift_)), 10)  # nobody speaks: it stays shut
     if k.get("cheek_lines"):
         line(draw, curve((CX + 140, CY + 108), (CX + 100, CY + 140), (CX + 88, CY + 188)), 5, k["shade"])
     if k.get("freckles"):
@@ -869,6 +905,12 @@ def barrel():
 
 def draw(folder):
     save(barrel(), folder / "figure_barrel.png")
+    for person, expressions in STRONG.items():
+        for expression in expressions:
+            for view in ("side_right", "side_left"):
+                picture = head(person, expression, view)
+                for mouth in ("closed", "open"):
+                    save(picture, folder / f"figure_{person}_head_{view}_{expression}_{mouth}.png")
     for person in PEOPLE:
         for view in VIEWS:
             for expression in EXPRESSIONS:
@@ -889,7 +931,7 @@ def draw(folder):
             else:
                 save(picture, folder / f"figure_{person}_coat_bust_{name}_right.png")
                 save(ImageOps.mirror(picture), folder / f"figure_{person}_coat_bust_{name}_left.png")
-        if person in ("bishop", "traveller"):  # the side bust drawn longer, for a small head high in the frame
+        if person in ("bishop", "traveller", "rayleigh"):  # the side bust drawn longer, for a small head high in the frame
             long_one = bust(person, "side", 1400)
             save(long_one, folder / f"figure_{person}_coat_long_side_right.png")
             save(ImageOps.mirror(long_one), folder / f"figure_{person}_coat_long_side_left.png")

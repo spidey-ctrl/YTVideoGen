@@ -292,6 +292,28 @@ def rail_open():
     return image
 
 
+def rail_gate():
+    """rail_open with the gap framed as a gangway: a capped rail end and a tall newel post with a ball cap."""
+    image = rail_open()
+    draw = ImageDraw.Draw(image)
+
+    def beam(x0, y0, x1, y1, face, width=7):
+        draw.rounded_rectangle(box(x0, y0, x1, y1), radius=7 * SS, fill=face, outline=INK, width=width * SS)
+
+    beam(278, 326, 301, 386, WOOD_LIGHT)  # the near end of the rail is capped, clear of the oil
+    for x in (476,):
+        beam(x, 286, x + 44, 850, WOOD)
+        line(draw, [(x + 11, 312), (x + 11, 830)], 6, WOOD_LIGHT)
+        line(draw, [(x + 34, 312), (x + 34, 830)], 7, WOOD_DARK)
+        beam(x - 7, 272, x + 51, 298, WOOD_LIGHT)
+        draw.ellipse(box(x - 1, 226, x + 45, 274), fill=WOOD, outline=INK, width=7 * SS)
+        draw.ellipse(box(x + 8, 234, x + 22, 248), fill=WOOD_LIGHT)
+    for k, y in enumerate(range(822, 960, 44)):  # the deck planks lie over the feet of the posts
+        beam(-20, y, 560, y + 46, (150, 106, 66, 255) if k % 2 else (168, 120, 76, 255), 5)
+        line(draw, [(90 + 170 * (k % 3), y), (90 + 170 * (k % 3), y + 46)], 5)
+    return image
+
+
 def stone():
     rng = random.Random(51)
     image = Image.new("RGBA", (512, 512), (150, 148, 150, 255))
@@ -567,6 +589,49 @@ def cask():
     return image
 
 
+def cask_wide():
+    """900x1200: a broad cask seen close, its wide head a shelf to set things on and slide them along; the foot is
+    left out of the frame."""
+    image = canvas(900, 1200)
+    body = [(20, 70), (880, 70), (896, 240), (900, 560), (870, 940), (830, 1200), (70, 1200), (30, 940), (0, 560), (4, 240)]
+    d = shape(image, body, (148, 100, 58, 255), 15, shade=WOOD_DARK, light=WOOD_LIGHT)
+    for x in (150, 300, 450, 600, 750):
+        line(d, curve((x, 112), (x + (x - 450) * 0.16, 600), (x, 1200)), 5, WOOD_DARK)
+    for y in (190, 560, 960):
+        line(d, curve((8, y), (450, y + 44), (892, y)), 30, INK)
+        line(d, curve((8, y), (450, y + 44), (892, y)), 18, (96, 98, 106, 255))
+    d.ellipse(box(20, 12, 880, 132), fill=(178, 128, 78, 255), outline=INK, width=13 * SS)
+    d.ellipse(box(60, 26, 840, 118), outline=WOOD_DARK, width=6 * SS)
+    for x in (230, 390, 540, 690):
+        line(d, [(x, 30 + abs(x - 450) * 0.05), (x, 116 - abs(x - 450) * 0.05)], 4, WOOD_DARK)
+    return image
+
+
+def edge_rig():
+    """540x960, laid over the whole frame: a mast at each far edge with short shrouds that run outward, so that the
+    sky between two heads stays plain."""
+    image = canvas(540, 960)
+    d = ImageDraw.Draw(image)
+    for mast, out in ((14, -1), (522, 1)):
+        for foot in (mast + out * 34, mast + out * 62):
+            line(d, [(mast, 110), (foot, 720)], 9)
+            line(d, [(mast, 110), (foot, 720)], 4, ROPE)
+        line(d, [(mast, 960), (mast, 0)], 26)
+        line(d, [(mast, 960), (mast, 0)], 16, WOOD)
+        line(d, [(mast - 4, 960), (mast - 4, 0)], 4, WOOD_LIGHT)
+    return image
+
+
+def bulwark():
+    """540x960, laid over the whole frame: the top plank of the ship's side along its foot, nearest the viewer."""
+    image = canvas(540, 960)
+    shape(image, [(-20, 912), (560, 912), (560, 990), (-20, 990)], WOOD, 8, round_=False)
+    d = ImageDraw.Draw(image)
+    line(d, [(0, 922), (540, 922)], 7, WOOD_LIGHT)
+    line(d, [(0, 946), (540, 946)], 4, WOOD_DARK)
+    return image
+
+
 def coil():
     """300x150: a flat coil of rope."""
     image = canvas(300, 150)
@@ -586,6 +651,7 @@ def draw(folder):
     save(ship_afloat(crew=False), folder / "ship_at_sea_ship_storm_nocrew_afloat.png")
     save(boat_afloat(), folder / "ship_at_sea_boat_afloat.png")
     save(rail_open(), folder / "ship_at_sea_rail_open.png")
+    save(rail_gate(), folder / "ship_at_sea_rail_gate.png")
     rigging_clean().save(folder / "ship_at_sea_rigging_clean.png")
     save(boat(), folder / "ship_at_sea_boat.png")
     stone().save(folder / "ship_at_sea_stone.png")
@@ -605,3 +671,6 @@ def draw(folder):
     save(barrel(), folder / "ship_at_sea_barrel.png")
     save(coil(), folder / "ship_at_sea_coil.png")
     save(cask(), folder / "ship_at_sea_cask.png")
+    save(cask_wide(), folder / "ship_at_sea_cask_wide.png")
+    save(edge_rig(), folder / "ship_at_sea_edge_rig.png")
+    save(bulwark(), folder / "ship_at_sea_bulwark.png")
