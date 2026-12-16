@@ -22,7 +22,7 @@
     {"shot": "s12", "offset": 0.10, "kind": "water_sub", "duration": 1.95, "gain": 0.52},
     {"shot": "s13", "offset": 0.05, "kind": "gas_hiss", "duration": 1.50, "gain": 0.45},
     {"shot": "s13", "offset": 0.40, "kind": "pickaxe_clink", "duration": 1.80, "gain": 0.65},
-    {"shot": "s14", "offset": 0.00, "kind": "explosion_boom", "duration": 2.45, "gain": 0.92},
+    {"shot": "s14", "offset": 0.00, "kind": "explosion_boom", "duration": 2.45, "gain": 0.23},
     {"shot": "s16", "offset": 0.08, "kind": "door_knock", "duration": 0.80, "gain": 0.62},
     {"shot": "s18", "offset": 0.25, "kind": "hood_whoosh", "duration": 0.50, "gain": 0.55},
     {"shot": "s20", "offset": 0.10, "kind": "hero_swell", "duration": 1.40, "gain": 0.45},
