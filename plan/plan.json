@@ -554,6 +554,35 @@
    ],
    "hero_object": "a bamboo walking cane",
    "short": "story_03"
+  },
+  {
+   "id": "manhole_cover_geometry",
+   "title": "Why Manhole Covers Are Never Square",
+   "niche": "Old trick, hidden science",
+   "status": "scripted",
+   "history": [
+    {
+     "status": "idea",
+     "on": "2026-12-17"
+    },
+    {
+     "status": "shortlisted",
+     "on": "2026-12-17"
+    },
+    {
+     "status": "chosen",
+     "on": "2026-12-17"
+    },
+    {
+     "status": "scripted",
+     "on": "2026-12-17"
+    }
+   ],
+   "hero_object": "a square manhole cover and its hole",
+   "protagonist": "a city worker on a street at night (find a real person or a clear dramatized worker to follow)",
+   "mechanism": "A square cover tilted toward its diagonal is narrower across than the square hole's side, so it slips through; a circle has the same width in every direction and can never fit through its own opening. Shown as the diagonal vs constant width.",
+   "hook": "A square manhole cover can fall into its own hole, and a round one physically never can.",
+   "short": "story_05"
   }
  ],
  "niches": [
