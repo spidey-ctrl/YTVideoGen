@@ -120,7 +120,9 @@ class GeminiTTS(unittest.TestCase):
                 mock.patch.object(gemini_tts, "load_dotenv"), \
                 mock.patch("google.genai.Client") as client_cls:
             gemini_tts.make_client()
-        client_cls.assert_called_once_with(api_key="test-key", http_options={"api_version": "v1beta"})
+        client_cls.assert_called_once_with(
+            api_key="test-key",
+            http_options={"api_version": "v1beta", "timeout": gemini_tts.REQUEST_TIMEOUT_MS})
 
     def test_missing_key_is_a_clear_error_and_nothing_is_hardcoded(self):
         with mock.patch.dict(os.environ, {}, clear=True), \

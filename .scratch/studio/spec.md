@@ -72,9 +72,12 @@ Each Dialogue Line, narration line and Shot is produced as its own file with a s
   request. Kokoro stays as the optional local fallback (`--engine kokoro`).
 - `tts_script.json` holds the Gemini voices, styles, inline tags, phonetic spellings and tight
   120-220 ms pauses. Raw Gemini clips are cached in `shorts/<id>/vo_lines/`.
+- Every Voiceover master (either engine): high-pass 80 Hz, +3 dB presence at 3 kHz, pink-noise
+  room tone 18 dB under the voice (low-pass 8 kHz), two-pass loudnorm to -14 LUFS / -1.5 dBTP /
+  LRA 7, 48 kHz.
 - Very short lines are synthesised together with neighbouring text and then split, because Kokoro is weak on short input.
 - Music and effects under the voice throughout, from libraries that allow commercial use. Effects land on actions.
-- Final mix: stereo, -14 LUFS.
+- Final mix: stereo, 48 kHz, AAC 192 kbps, -14 LUFS.
 
 ### Picture
 

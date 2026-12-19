@@ -32,6 +32,7 @@ from pathlib import Path
 import soundfile
 from dotenv import load_dotenv
 
+from studio import voice_master
 from studio.config import REPO_ROOT, find_ffmpeg, find_ffprobe
 from studio.measure import loudness
 
@@ -103,15 +104,22 @@ def load_tts_script(short: Path) -> dict:
 
 
 
+REQUEST_TIMEOUT_MS = 90000
+
+
 def make_client():
-    """A v1beta Google AI Studio client, with the key from the environment or .env."""
+    """A v1beta Google AI Studio client, with the key from the environment or .env.
+
+    The timeout stops one stalled request from hanging the whole Voiceover run.
+    """
     load_dotenv(REPO_ROOT / ".env")
     key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not key:
         raise ValueError("GEMINI_API_KEY is not set. Put it in .env or the environment; "
                          "never write it in a code file.")
     from google import genai
-    return genai.Client(api_key=key, http_options={"api_version": "v1beta"})
+    return genai.Client(api_key=key, http_options={"api_version": "v1beta",
+                                                    "timeout": REQUEST_TIMEOUT_MS})
 
 
 def _status_code(error: Exception):
@@ -203,15 +211,8 @@ def concat(parts: list, path: Path) -> None:
 
 
 def master(joined: Path, path: Path) -> None:
-    """Light compression and YouTube Shorts loudness normalisation."""
-    done = subprocess.run(
-        [find_ffmpeg(), "-y", "-v", "error", "-i", str(joined), "-af",
-         "acompressor=threshold=-20dB:ratio=3:attack=5:release=60,"
-         "loudnorm=I=-14:TP=-1.5:LRA=7",
-         "-ar", str(SAMPLE_RATE), "-ac", "1", "-c:a", "pcm_s16le", str(path)],
-        capture_output=True, text=True)
-    if done.returncode != 0:
-        raise RuntimeError(f"ffmpeg could not master the voiceover: {done.stderr.strip()}")
+    """High-pass, presence lift, room tone and two-pass loudnorm, shared with Kokoro."""
+    voice_master.master_voice(joined, path)
 
 
 def duration(path: Path) -> float:

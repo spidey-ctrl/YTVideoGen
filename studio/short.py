@@ -27,7 +27,7 @@ from pathlib import Path
 import numpy as np
 import soundfile
 
-from studio import art, captions, check, gemini_tts, library, soundtrack, versions
+from studio import art, captions, check, gemini_tts, library, soundtrack, versions, voice_master
 from studio.config import (CHARACTER_VOICES, FPS, HEIGHT, NARRATOR_VOICE, OUT_DIR, PACE_MAX, PACE_MIN,
                            REPO_ROOT, VOICE_SPEED, WIDTH, find_ffmpeg)
 from studio.render import encode_frames_to_mp4, run_blender_script
@@ -40,7 +40,7 @@ SHOT_SCRIPT = STUDIO / "blender" / "shot.py"
 SHARED_SOURCES = [SHOT_SCRIPT, STUDIO / "blender" / "common.py", STUDIO / "render.py"]
 # A change to any of these means a made Short is out of date.
 ALL_SOURCES = [STUDIO / f"{name}.py" for name in
-               ("art", "render", "short", "library", "tts", "gemini_tts", "captions", "config", "soundtrack")] \
+               ("art", "render", "short", "library", "tts", "gemini_tts", "voice_master", "captions", "config", "soundtrack")] \
     + sorted(path for path in (STUDIO / "blender").glob("*.py") if path.name != "look_test.py") \
     + sorted((STUDIO / "drawings").glob("*.py")) \
     + [library.INDEX, captions.FONT_FILE]
@@ -272,7 +272,11 @@ class Run:
             print(f"{pace:.2f} words per second: speaking every line again at a corrected speed", flush=True)
             self.save_state()
 
-        self.write("voiceover.wav", _wav(whole.audio, tts.SAMPLE_RATE))
+        with tempfile.TemporaryDirectory() as scratch:
+            raw = Path(scratch) / "voiceover_raw.wav"
+            raw.write_bytes(_wav(whole.audio, tts.SAMPLE_RATE))
+            done = voice_master.master_voice(raw, Path(scratch) / "voiceover.wav")
+            self.write("voiceover.wav", done.read_bytes())
         self.write("words.json", json.dumps(words, indent=1).encode())
         self.state["outputs"] += [f"lines/{line['id']}.{kind}" for line in lines for kind in ("wav", "json")]
         self.state["outputs"] += ["voiceover.wav", "words.json"]
