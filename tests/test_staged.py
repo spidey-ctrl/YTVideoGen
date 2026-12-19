@@ -73,8 +73,10 @@ class Staged(unittest.TestCase):
             json.dumps({"characters": {"man": "man"}, "shots": shots}), encoding="utf-8")
 
     def command(self, module="studio.short", *extra):
+        engine = ["--engine", "kokoro"] if module == "studio.short" else []
         return subprocess.run(
-            [sys.executable, "-m", module, str(self.short), *extra, "--out", str(self.out), "--scale", "0.2"],
+            [sys.executable, "-m", module, str(self.short), *extra, "--out", str(self.out), "--scale", "0.2",
+             *engine],
             cwd=self.studio, capture_output=True, text=True)
 
     def test_a_placed_asset_is_drawn_rendered_and_kept_clear_of_captions(self):

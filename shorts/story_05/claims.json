@@ -1,0 +1,73 @@
+{
+  "claims": [
+    {
+      "id": "c1",
+      "claim": "A square (rectangular) manhole cover can fall through its own opening, whereas a circular manhole cover will not fall through its own circular opening.",
+      "lines": ["n1", "n8", "n10", "n12"],
+      "sources": [
+        "https://figurethis.nctm.org/challenges/c04/answer.htm",
+        "https://en.wikipedia.org/wiki/Manhole_cover"
+      ],
+      "support": "NCTM Figure This!: \"A circular manhole cover typically will not fall into the hole because its width is the same all around. A rectangular manhole cover, however, could fall through the hole when it is tipped upward... Because a square is a rectangle, the same reasoning applies to squares.\" Wikipedia, Manhole cover: \"A round manhole cover cannot fall through its circular opening, whereas a square manhole cover might fall in if it were inserted diagonally in the hole.\""
+    },
+    {
+      "id": "c2",
+      "claim": "A manhole cover rests on a narrow lip, so the opening underneath is a smaller square than the cover.",
+      "lines": ["n7"],
+      "sources": [
+        "https://figurethis.nctm.org/challenges/c04/answer.htm",
+        "https://en.wikipedia.org/wiki/Manhole_cover"
+      ],
+      "support": "NCTM Figure This!: \"A manhole cover rests on a small lip inside the hole.\" Wikipedia, Manhole cover: \"The existence of a 'lip' holding up the lid means that the underlying hole is smaller than the cover\" and \"A manhole cover sits on a metal base, with a smaller inset rim which fits the cover.\""
+    },
+    {
+      "id": "c3",
+      "claim": "The diagonal of a square is longer than its side; for a unit square the diagonal is the square root of 2, about 1.4, so the diagonal is about 1.4 times the side.",
+      "lines": ["n6", "n8"],
+      "sources": [
+        "https://mathworld.wolfram.com/Square.html",
+        "https://figurethis.nctm.org/challenges/c04/answer.htm"
+      ],
+      "support": "Wolfram MathWorld, Square: \"The length of the polygon diagonal of the unit square is sqrt(2), sometimes known as Pythagoras's constant.\" NCTM Figure This!: \"the diagonal of a rectangle is always longer than either of the sides.\""
+    },
+    {
+      "id": "c4",
+      "claim": "A square cover tilted corner-first passes through its own square opening, because the opening's diagonal is longer than the cover's side, as long as the lip is small.",
+      "lines": ["n4", "n8"],
+      "sources": [
+        "https://figurethis.nctm.org/challenges/c04/answer.htm",
+        "https://en.wikipedia.org/wiki/Manhole_cover"
+      ],
+      "support": "NCTM Figure This!: \"As a result, rectangular covers can always be dropped through their corresponding holes if the lips are small. Because a square is a rectangle, the same reasoning applies to squares.\" Wikipedia, Manhole cover: \"a square manhole cover might fall in if it were inserted diagonally in the hole.\""
+    },
+    {
+      "id": "c5",
+      "claim": "A circle has the same width in every direction, equal to its diameter, and the opening is narrower than that diameter, so no angle lets a round cover through its own opening.",
+      "lines": ["n9", "n10", "n12"],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Curve_of_constant_width",
+        "https://figurethis.nctm.org/challenges/c04/answer.htm"
+      ],
+      "support": "Wikipedia, Curve of constant width: \"a curve of constant width is a simple closed curve in the plane whose width (the distance between parallel supporting lines) is the same in all directions... Circles have constant width, equal to their diameter. On the other hand, squares do not: supporting lines parallel to two opposite sides of the square are closer together than supporting lines parallel to a diagonal.\" NCTM Figure This!: \"A manhole cover rests on a small lip inside the hole. A circular manhole cover typically will not fall into the hole because its width is the same all around.\" Wikipedia, Manhole cover: \"the underlying hole is smaller than the cover.\""
+    },
+    {
+      "id": "c6",
+      "claim": "Other shapes besides the circle have constant width, known as shapes of constant width; the Reuleaux triangle is a standard example and is a rounded triangle formed from three circular arcs.",
+      "lines": ["n11"],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Curve_of_constant_width",
+        "https://en.wikipedia.org/wiki/Reuleaux_triangle"
+      ],
+      "support": "Wikipedia, Curve of constant width: \"Standard examples are the circle and the Reuleaux triangle... there are other shapes of constant width. A standard example is the Reuleaux triangle, the intersection of three circles, each centered where the other two circles cross.\" Wikipedia, Reuleaux triangle: \"A Reuleaux triangle is a curved triangle with constant width... Because its width is constant, the Reuleaux triangle is one answer to the question 'Other than a circle, what shape can a manhole cover be made so that it cannot fall down through the hole?'\""
+    },
+    {
+      "id": "c7",
+      "claim": "Manhole covers are often made of cast iron.",
+      "lines": ["n2"],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Manhole_cover"
+      ],
+      "support": "Wikipedia, Manhole cover: \"Manhole covers are often made out of cast iron, concrete or a combination of the two.\""
+    }
+  ]
+}

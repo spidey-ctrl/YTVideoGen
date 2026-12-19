@@ -62,7 +62,7 @@ class Revisions(unittest.TestCase):
     def command(cls, *extra):
         return subprocess.run(
             [sys.executable, "-m", "studio.short", str(cls.short), "--out", str(cls.out),
-             "--scale", "0.15", *extra], cwd=cls.studio, capture_output=True, text=True)
+             "--scale", "0.15", "--engine", "kokoro", *extra], cwd=cls.studio, capture_output=True, text=True)
 
     def setUp(self):
         self.assertEqual(self.first.returncode, 0, self.first.stdout + self.first.stderr)

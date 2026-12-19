@@ -1,0 +1,48 @@
+{
+  "short": "story_05",
+  "inputs": "07d0314359db053f27f7ab80ea1ea9528e46ae6e61d5e497d2e01d25b66a8bb7",
+  "out": "C:\\Users\\Pavan\\Documents\\anti meth\\YTVideoGen\\out\\story_05",
+  "speed_scale": 0.96,
+  "stages": {
+    "voiceover": {
+      "verdict": "PASS",
+      "words_per_second": 3.49,
+      "seconds": 60.18
+    }
+  },
+  "outputs": [
+    "lines/n1.wav",
+    "lines/n1.json",
+    "lines/n2.wav",
+    "lines/n2.json",
+    "lines/d1.wav",
+    "lines/d1.json",
+    "lines/d2.wav",
+    "lines/d2.json",
+    "lines/n3.wav",
+    "lines/n3.json",
+    "lines/n4.wav",
+    "lines/n4.json",
+    "lines/d3.wav",
+    "lines/d3.json",
+    "lines/n5.wav",
+    "lines/n5.json",
+    "lines/n6.wav",
+    "lines/n6.json",
+    "lines/n7.wav",
+    "lines/n7.json",
+    "lines/n8.wav",
+    "lines/n8.json",
+    "lines/n9.wav",
+    "lines/n9.json",
+    "lines/n10.wav",
+    "lines/n10.json",
+    "lines/n11.wav",
+    "lines/n11.json",
+    "lines/n12.wav",
+    "lines/n12.json",
+    "voiceover.wav",
+    "words.json"
+  ],
+  "next_step": "run"
+}

@@ -1,0 +1,114 @@
+{
+  "voices": {
+    "Narrator": "Charon",
+    "Worker": "Puck",
+    "Foreman": "Kore"
+  },
+  "lines": [
+    {
+      "id": "n1",
+      "speaker": "narrator",
+      "style": "clear, intriguing hook, steady and confident, brisk pace",
+      "text": "A square manhole cover CAN fall into its own hole. A round one physically NEVER can.",
+      "pause_after_ms": 180
+    },
+    {
+      "id": "n2",
+      "speaker": "narrator",
+      "style": "low, atmospheric storytelling, mysterious, brisk pace",
+      "text": "On a dark street, a city worker lifted a square iron cover.",
+      "pause_after_ms": 180
+    },
+    {
+      "id": "d1",
+      "speaker": "worker",
+      "style": "confident, casual, slightly smug",
+      "text": "Square lids can't fall in.",
+      "pause_after_ms": 140
+    },
+    {
+      "id": "d2",
+      "speaker": "foreman",
+      "style": "firm, instructional, quick and sure",
+      "text": "Turn it corner-first.",
+      "pause_after_ms": 130
+    },
+    {
+      "id": "n3",
+      "speaker": "narrator",
+      "style": "tense, focused observation, brisk pace",
+      "text": "He stood the cover up on its edge.",
+      "pause_after_ms": 150
+    },
+    {
+      "id": "n4",
+      "speaker": "narrator",
+      "style": "surprised, rising suspense, then hushed disbelief",
+      "text": "It tipped. <short pause> One corner dipped into the opening, and the whole heavy cover slid down the shaft.",
+      "pause_after_ms": 170
+    },
+    {
+      "id": "d3",
+      "speaker": "worker",
+      "style": "astonished, quiet disbelief",
+      "text": "<gasp> It's gone.",
+      "pause_after_ms": 180
+    },
+    {
+      "id": "n5",
+      "speaker": "narrator",
+      "style": "curious, baffled, rising inflection, brisk pace",
+      "text": "How did a lid wider than the hole just vanish?",
+      "pause_after_ms": 200
+    },
+    {
+      "id": "n6",
+      "speaker": "narrator",
+      "style": "clear, explanatory, patient and precise, brisk pace",
+      "text": "The cover only looked too big. A square's diagonal, from corner to corner, is about one point four times as long as its side.",
+      "pause_after_ms": 180
+    },
+    {
+      "id": "n7",
+      "speaker": "narrator",
+      "style": "clear, explanatory, steady, brisk pace",
+      "text": "The opening underneath is a smaller square, because the cover rests on a narrow lip.",
+      "pause_after_ms": 170
+    },
+    {
+      "id": "n8",
+      "speaker": "narrator",
+      "style": "clear, explanatory, building to realization, brisk pace",
+      "text": "But that opening's diagonal is longer than the cover's side. <short pause> Turn the cover corner-first, and it slides straight down.",
+      "pause_after_ms": 170
+    },
+    {
+      "id": "n9",
+      "speaker": "narrator",
+      "style": "calm, logical, slightly playful, brisk pace",
+      "text": "A circle has no corners to dip. Turn it any way you like, and its width is always the same: its diameter.",
+      "pause_after_ms": 170
+    },
+    {
+      "id": "n10",
+      "speaker": "narrator",
+      "style": "clear, reassuring, precise, brisk pace",
+      "text": "The opening is a little narrower than that diameter, so no angle lets a round cover through.",
+      "pause_after_ms": 180
+    },
+    {
+      "id": "n11",
+      "speaker": "narrator",
+      "style": "curious, delighted discovery, brisk pace",
+      "text": "Other shapes share that trick. They are called shapes of constant width, like the rounded ROO-loh triangle.",
+      "pause_after_ms": 200
+    },
+    {
+      "id": "n12",
+      "speaker": "narrator",
+      "style": "warm, conclusive payoff, confident, brisk pace",
+      "text": "A round cover is the same width every way you turn it. That is why the hole it guards can never swallow it.",
+      "pause_after_ms": 180
+    }
+  ]
+}

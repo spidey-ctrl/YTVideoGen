@@ -68,7 +68,10 @@ Each Dialogue Line, narration line and Shot is produced as its own file with a s
 
 ### Voice and audio
 
-- Kokoro, run locally. One male Narrator voice; each character has a different voice. Mouths move only during that character's Dialogue Line.
+- Gemini 3.8 Flash TTS (`gemini-3.8-flash-tts`) is the default Voiceover engine, one line per
+  request. Kokoro stays as the optional local fallback (`--engine kokoro`).
+- `tts_script.json` holds the Gemini voices, styles, inline tags, phonetic spellings and tight
+  120-220 ms pauses. Raw Gemini clips are cached in `shorts/<id>/vo_lines/`.
 - Very short lines are synthesised together with neighbouring text and then split, because Kokoro is weak on short input.
 - Music and effects under the voice throughout, from libraries that allow commercial use. Effects land on actions.
 - Final mix: stereo, -14 LUFS.

@@ -237,6 +237,8 @@ def main() -> int:
             print("Not approved: only a script that has passed, and been shown to the human, can be approved.")
             return 1
         print(f"Approved: {args.approve}")
+        print(f"Next: have the writer write {short / 'tts_script.json'} from the approved script, "
+              f"then run python -m studio.short {short} --voice")
         return 0
     if len(failed) >= TRIES:
         print(f'STOP: this script has failed {len(failed)} times. Show the human what failed and wait. '

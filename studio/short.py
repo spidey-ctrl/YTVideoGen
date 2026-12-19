@@ -27,7 +27,7 @@ from pathlib import Path
 import numpy as np
 import soundfile
 
-from studio import art, captions, check, library, soundtrack, versions
+from studio import art, captions, check, gemini_tts, library, soundtrack, versions
 from studio.config import (CHARACTER_VOICES, FPS, HEIGHT, NARRATOR_VOICE, OUT_DIR, PACE_MAX, PACE_MIN,
                            REPO_ROOT, VOICE_SPEED, WIDTH, find_ffmpeg)
 from studio.render import encode_frames_to_mp4, run_blender_script
@@ -40,7 +40,7 @@ SHOT_SCRIPT = STUDIO / "blender" / "shot.py"
 SHARED_SOURCES = [SHOT_SCRIPT, STUDIO / "blender" / "common.py", STUDIO / "render.py"]
 # A change to any of these means a made Short is out of date.
 ALL_SOURCES = [STUDIO / f"{name}.py" for name in
-               ("art", "render", "short", "library", "tts", "captions", "config", "soundtrack")] \
+               ("art", "render", "short", "library", "tts", "gemini_tts", "captions", "config", "soundtrack")] \
     + sorted(path for path in (STUDIO / "blender").glob("*.py") if path.name != "look_test.py") \
     + sorted((STUDIO / "drawings").glob("*.py")) \
     + [library.INDEX, captions.FONT_FILE]
@@ -137,8 +137,10 @@ def timeline(spoken: list, lines: list) -> tuple:
 
 
 class Run:
-    def __init__(self, short: Path, out: Path, scale: float):
+    def __init__(self, short: Path, out: Path, scale: float, engine: str = "gemini",
+                 force: bool = False, only_line: str = None):
         self.short, self.out, self.scale = short, out, scale
+        self.engine, self.force, self.only_line = engine, force, only_line
         self.name = short.name
         self.script = read_json(short / "script.json")
         shots = short / "shots.json"  # the Voiceover is made before there is one
@@ -156,7 +158,12 @@ class Run:
                       "stages": {}, "outputs": [], "next_step": "run"}
 
     def inputs(self) -> str:
-        return digest(self.script, self.shots, self.scale, *[path.read_bytes() for path in ALL_SOURCES])
+        parts = [self.script, self.shots, self.scale, self.engine,
+                 *[path.read_bytes() for path in ALL_SOURCES]]
+        tts_script = self.short / "tts_script.json"
+        if tts_script.is_file():
+            parts.append(tts_script.read_bytes())
+        return digest(*parts)
 
     # Files
 
@@ -208,11 +215,43 @@ class Run:
             raise Failed("voiceover", [f"cast {speaker!r} with one of {', '.join(CHARACTER_VOICES)}"])
         return voice
 
+    def gemini_key(self) -> str:
+        tts_script = self.short / "tts_script.json"
+        return digest(self.script, tts_script.read_bytes() if tts_script.is_file() else None,
+                      (STUDIO / "gemini_tts.py").read_bytes(), "gemini")
+
+    def voiceover_gemini(self) -> list:
+        """Voiceover through Google AI Studio; the master goes to shorts/<id>/vo_master.wav."""
+        key = self.gemini_key()
+        words_path = self.out / "words.json"
+        re_roll = self.force or self.only_line is not None
+        if not re_roll and self.current("voiceover.wav", key) and words_path.is_file():
+            words = read_json(words_path)
+            seconds = gemini_tts.duration(self.out / "voiceover.wav")
+        else:
+            self.unstamp("voiceover.wav")
+            try:
+                words, seconds, _ = gemini_tts.make_voiceover(
+                    self.short, self.out, force=self.force, only_line=self.only_line)
+            except Exception as error:
+                raise Failed("voiceover", [f"{type(error).__name__}: {error}"]) from error
+        self.seconds = seconds
+        pace = len(words) / seconds if seconds else 0.0
+        problems = [] if PACE_MIN <= pace <= PACE_MAX else [
+            f"{pace:.2f} words per second, outside {PACE_MIN}-{PACE_MAX}; adjust tts_script.json "
+            f"pauses/styles. Listen: {self.short / 'vo_master.wav'}"]
+        self.state["outputs"] += ["voiceover.wav", "words.json"]
+        self.stamp("voiceover.wav", key)
+        self.verdict("voiceover", problems, words_per_second=round(pace, 2), seconds=round(seconds, 2))
+        return words
+
     def voiceover(self) -> list:
         """One audio file per line, then the whole Voiceover and the time of every word.
 
         If the read is outside the spec's pace, every line is spoken again at a corrected speed.
         """
+        if self.engine == "gemini":
+            return self.voiceover_gemini()
         from studio import tts  # loads the speech model, which --status does not need
 
         lines = self.script["lines"]
@@ -516,40 +555,22 @@ class Run:
         self.state["outputs"].append(video)
         self.verdict("video", [], seconds=round(length, 2))
 
-    def pending(self) -> list:
-        """(what, why) a run would remake, found without making anything.
+    def pending_gemini(self) -> list:
+        tts_script = self.short / "tts_script.json"
+        words_path = self.out / "words.json"
+        current = (tts_script.is_file() and not (self.force or self.only_line is not None)
+                   and self.current("voiceover.wav", self.gemini_key()) and words_path.is_file())
+        if not current:
+            return [("voiceover", "its audio")] \
+                + [(f"Shot {shot['id']}", "timed once the new lines are spoken")
+                   for shot in self.shots["shots"]] \
+                + [("captions", "new lines"), ("video", "new lines")]
+        words = read_json(words_path)
+        self.seconds = gemini_tts.duration(self.out / "voiceover.wav")
+        return self.pending_from_words(words, [], self.shot_frames(words))
 
-        A changed line has not been spoken yet, so every Shot timed to it is listed.
-        """
-        from studio import tts
-
-        lines = self.script["lines"]
-        items, stale, spoken = [], [], []
-        for line in lines:
-            voice = self.voice_of(line["speaker"])
-            wav, record = self.out / f"lines/{line['id']}.wav", self.out / f"lines/{line['id']}.json"
-            if not (self.current(f"lines/{line['id']}.wav", self.line_key(line, voice)) and record.is_file()):
-                stale.append(line["id"])
-                items.append((f"line {line['id']}", "its audio"))
-            if wav.is_file() and record.is_file():
-                audio, _ = soundfile.read(wav, dtype="float32")
-                spoken.append(tts.Speech(audio, read_json(record)["words"]))
-
-        planned = None
-        if len(spoken) == len(lines):
-            whole, words = timeline(spoken, lines)
-            self.seconds = len(whole.audio) / tts.SAMPLE_RATE
-            try:
-                planned = self.shot_frames(words)
-            except Failed:
-                if not stale:
-                    raise
-        if planned is None:
-            items += [(f"Shot {shot['id']}", "timed once the new lines are spoken")
-                      for shot in self.shots["shots"]]
-            return items + [("captions", "new lines"), ("video", "new lines")]
-
-        keys = []
+    def pending_from_words(self, words: list, stale: list, planned: list) -> list:
+        items, keys = [], []
         with tempfile.TemporaryDirectory() as scratch:
             stamp = self.out / "textures" / "key"
             drawn = stamped(stamp, self.textures_key())
@@ -578,6 +599,42 @@ class Run:
             items.append(("video", "joined again from the above"))
         return items
 
+    def pending(self) -> list:
+        """(what, why) a run would remake, found without making anything.
+
+        A changed line has not been spoken yet, so every Shot timed to it is listed.
+        """
+        if self.engine == "gemini":
+            return self.pending_gemini()
+        from studio import tts
+
+        lines = self.script["lines"]
+        items, stale, spoken = [], [], []
+        for line in lines:
+            voice = self.voice_of(line["speaker"])
+            wav, record = self.out / f"lines/{line['id']}.wav", self.out / f"lines/{line['id']}.json"
+            if not (self.current(f"lines/{line['id']}.wav", self.line_key(line, voice)) and record.is_file()):
+                stale.append(line["id"])
+                items.append((f"line {line['id']}", "its audio"))
+            if wav.is_file() and record.is_file():
+                audio, _ = soundfile.read(wav, dtype="float32")
+                spoken.append(tts.Speech(audio, read_json(record)["words"]))
+
+        planned = None
+        if len(spoken) == len(lines):
+            whole, words = timeline(spoken, lines)
+            self.seconds = len(whole.audio) / tts.SAMPLE_RATE
+            try:
+                planned = self.shot_frames(words)
+            except Failed:
+                if not stale:
+                    raise
+        if planned is None:
+            items += [(f"Shot {shot['id']}", "timed once the new lines are spoken")
+                      for shot in self.shots["shots"]]
+            return items + [("captions", "new lines"), ("video", "new lines")]
+        return items + self.pending_from_words(words, stale, planned)
+
     def make(self) -> None:
         self.out.mkdir(parents=True, exist_ok=True)
         items = self.pending()
@@ -603,6 +660,9 @@ class Run:
         """What this version was made from, so that it can be restored."""
         for file in ("script.json", "shots.json"):
             self.write(f"made/{file}", (self.short / file).read_bytes())
+        tts_script = self.short / "tts_script.json"
+        if tts_script.is_file():
+            self.write("made/tts_script.json", tts_script.read_bytes())
         for path in ALL_SOURCES:
             self.write(f"made/sources/{path.relative_to(REPO_ROOT).as_posix()}", path.read_bytes())
         self.write("made/state.json", json.dumps(self.state, indent=2).encode())
@@ -667,11 +727,19 @@ def main() -> int:
     parser.add_argument("--approve-animatic", metavar="WORDS",
                         help="the human's words approving the animatic, Approval Stop 2")
     parser.add_argument("--voice", action="store_true", help="only make the Voiceover and word times")
+    parser.add_argument("--engine", choices=("gemini", "kokoro"), default="gemini",
+                        help="Voiceover engine: Google AI Studio Gemini (default) or --engine kokoro fallback")
+    parser.add_argument("--force", action="store_true", help="Gemini --voice: re-roll every line")
+    parser.add_argument("--line", metavar="ID", help="Gemini --voice: re-roll only this line id")
+    parser.add_argument("--dry-run", action="store_true", help="Gemini --voice: show the plan, call nothing")
     parser.add_argument("--status", action="store_true", help="only say what happens next")
     parser.add_argument("--plan", action="store_true", help="only list what a run would remake")
     parser.add_argument("--versions", action="store_true", help="list the earlier versions")
     parser.add_argument("--restore", type=int, metavar="N", help="put version N back")
     args = parser.parse_args()
+    if args.dry_run and not args.voice:
+        print("--dry-run is only for --voice")
+        return 1
     short = args.short.resolve()
     default_out = OUT_DIR / short.name / ("preview" if args.scale != 1.0 else "")
     out = (args.out or default_out).resolve()
@@ -714,7 +782,17 @@ def main() -> int:
         if refusal:
             print(refusal)
             return 1
-    run = Run(short, out, args.scale)
+    if args.voice and args.dry_run:
+        if args.engine != "gemini":
+            print("--dry-run is only for the Gemini engine")
+            return 1
+        try:
+            gemini_tts.make_voiceover(short, out, force=args.force, only_line=args.line, dry_run=True)
+        except (ValueError, RuntimeError) as error:
+            print(f"FAIL: {error}")
+            return 1
+        return 0
+    run = Run(short, out, args.scale, engine=args.engine, force=args.force, only_line=args.line)
 
     if args.voice:
         try:

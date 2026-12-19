@@ -42,7 +42,8 @@ def make_short(folder: Path, script=SCRIPT, shots=SHOTS) -> Path:
 
 def studio(short: Path, out: Path, *extra: str) -> subprocess.CompletedProcess:
     return subprocess.run(
-        [sys.executable, "-m", "studio.short", str(short), "--out", str(out), "--scale", "0.15", *extra],
+        [sys.executable, "-m", "studio.short", str(short), "--out", str(out), "--scale", "0.15",
+         "--engine", "kokoro", *extra],
         cwd=ROOT, capture_output=True, text=True,
     )
 

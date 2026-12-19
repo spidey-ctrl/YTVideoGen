@@ -1,0 +1,91 @@
+{
+  "hero_object": "a square manhole cover and its square hole",
+  "cast": {
+    "worker": "am_onyx",
+    "foreman": "am_eric"
+  },
+  "lines": [
+    {
+      "id": "n1",
+      "speaker": "narrator",
+      "text": "A square manhole cover can fall into its own hole. A round one physically never can."
+    },
+    {
+      "id": "n2",
+      "speaker": "narrator",
+      "text": "On a dark street, a city worker lifted a square iron cover.",
+      "dramatized": true
+    },
+    {
+      "id": "d1",
+      "speaker": "worker",
+      "text": "Square lids can't fall in.",
+      "dramatized": true
+    },
+    {
+      "id": "d2",
+      "speaker": "foreman",
+      "text": "Turn it corner-first.",
+      "dramatized": true
+    },
+    {
+      "id": "n3",
+      "speaker": "narrator",
+      "text": "He stood the cover up on its edge.",
+      "dramatized": true
+    },
+    {
+      "id": "n4",
+      "speaker": "narrator",
+      "text": "It tipped. One corner dipped into the opening, and the whole heavy cover slid down the shaft.",
+      "dramatized": true
+    },
+    {
+      "id": "d3",
+      "speaker": "worker",
+      "text": "It's gone.",
+      "dramatized": true
+    },
+    {
+      "id": "n5",
+      "speaker": "narrator",
+      "text": "How did a lid wider than the hole just vanish?",
+      "dramatized": true
+    },
+    {
+      "id": "n6",
+      "speaker": "narrator",
+      "text": "The cover only looked too big. A square's diagonal, from corner to corner, is about one point four times as long as its side."
+    },
+    {
+      "id": "n7",
+      "speaker": "narrator",
+      "text": "The opening underneath is a smaller square, because the cover rests on a narrow lip."
+    },
+    {
+      "id": "n8",
+      "speaker": "narrator",
+      "text": "But that opening's diagonal is longer than the cover's side. Turn the cover corner-first, and it slides straight down."
+    },
+    {
+      "id": "n9",
+      "speaker": "narrator",
+      "text": "A circle has no corners to dip. Turn it any way you like, and its width is always the same: its diameter."
+    },
+    {
+      "id": "n10",
+      "speaker": "narrator",
+      "text": "The opening is a little narrower than that diameter, so no angle lets a round cover through."
+    },
+    {
+      "id": "n11",
+      "speaker": "narrator",
+      "text": "Other shapes share that trick. They are called shapes of constant width, like the rounded Reuleaux triangle."
+    },
+    {
+      "id": "n12",
+      "speaker": "narrator",
+      "text": "A round cover is the same width every way you turn it. That is why the hole it guards can never swallow it."
+    }
+  ]
+}

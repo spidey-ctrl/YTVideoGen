@@ -36,7 +36,9 @@ The Channel Plan is `plan/plan.json`, read and changed with `python -m studio.pl
 
 A Story starts with the `writer`: three proposals in `shorts/<id>/proposals.md`, then, for the one the human picks, `script.json` and `claims.json`. Check it with `python -m studio.script shorts/<id>`, give the `critic` the `request.md` it names, and run the check again. On PASS, show the human the script and claim list: Approval Stop 1. Only their words go in `--approve "<words>"`. Until then `studio.short` refuses the Short and you start no `director` or `builder` work for it, and any change to either file needs approval again. Mark a script `"test": true` only for a test Short that tells no Story.
 
-After approval, `python -m studio.short shorts/<id> --voice` makes the Voiceover and word times, which the `director` needs for the Shot list.
+After approval, have the `writer` write `shorts/<id>/tts_script.json` from the approved script: a `voices` map from each role to a Gemini voice, and ordered `lines` with `id`, `speaker`, `style`, `text` and `pause_after_ms` (120–220 ms). Inline tags such as `<short pause>` and `<gasp>`, and phonetic spellings such as `ROO-loh`, go in `text`; `script.json` keeps the normal spelling for captions.
+
+Put `GEMINI_API_KEY` in the environment or a local `.env` (copy `.env.example`; `.env` is gitignored and must never be committed). Then `python -m studio.short shorts/<id> --voice --dry-run` shows the plan, and `python -m studio.short shorts/<id> --voice` makes the Voiceover (Gemini by default, `--engine kokoro` as fallback) and word times, which the `director` needs for the Shot list. Raw Gemini clips are cached in `shorts/<id>/vo_lines/<line>_raw.wav`; pass `--force` to re-roll every line or `--line <id>` to re-roll one. The master is `shorts/<id>/vo_master.wav`.
 
 The `director` writes the Shot plan to `shot_plan.json`. The `builder` makes the assets and turns the plan into the renderable `shots.json`, and looks at a frame with `python -m studio.still shorts/<id> <shot> --at 0.5`.
 

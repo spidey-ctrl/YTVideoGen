@@ -9,3 +9,5 @@ pillow
 opencv-python
 faster-whisper  # measures the pace of a video we have no script for
 en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
+google-genai>=2.25.0  # Gemini TTS for the default Voiceover (also needs FFmpeg)
+python-dotenv  # reads GEMINI_API_KEY from the environment or a local .env

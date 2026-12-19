@@ -148,7 +148,7 @@ class Script(unittest.TestCase):
         self.write({"test": True, "cast": {"man": "am_onyx"}, "lines": [
             {"id": "n1", "speaker": "narrator", "text": "The enemy was close, and he was still drilling."},
             {"id": "d1", "speaker": "man", "text": "Just three more holes."}]})
-        made = self.short_command("--voice")
+        made = self.short_command("--voice", "--engine", "kokoro")
         self.assertEqual(made.returncode, 0, made.stdout + made.stderr)
         words = json.loads((self.out / "words.json").read_text(encoding="utf-8"))
         self.assertEqual(len(words), 13)

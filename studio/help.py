@@ -32,30 +32,39 @@ HOW A SHORT IS MADE
   6. [you]   {PY} studio.script shorts/<id> --approve "<your words>"
                          (or the green tick in the Studio UI). Changing script.json or
                          claims.json afterwards needs approval again.
+  7. [agent] writer      approved script -> tts_script.json (Gemini voices, styles,
+                         inline tags, phonetic spellings, pauses of 120-220 ms).
 
  BUILD
-  7. [script] {PY} studio.short shorts/<id> --voice
+  8. [script] {PY} studio.gemini_tts shorts/<id> --dry-run
+                         shows the Gemini plan and calls nothing.
+  9. [script] {PY} studio.short shorts/<id> --voice
                          makes the Voiceover and word times (out/<id>/words.json).
-  8. [agent] director    approved script + words.json -> shot_plan.json (the Shot plan).
+                         Gemini by default; add --engine kokoro for the local fallback.
+                         GEMINI_API_KEY comes from the environment or local .env.
+                         Raw clips cache at shorts/<id>/vo_lines/<line>_raw.wav;
+                         --force re-rolls all, --line <id> re-rolls one.
+                         The master is shorts/<id>/vo_master.wav.
+ 10. [agent] director    approved script + words.json -> shot_plan.json (the Shot plan).
                          Each Shot lists its assets, so one asset change remakes only its Shots.
-  9. [agent] builder     makes the assets and animation, turns the plan into shots.json.
+ 11. [agent] builder     makes the assets and animation, turns the plan into shots.json.
                          Look at one frame: {PY} studio.still shorts/<id> <shot> --at 0.5
 
  APPROVAL STOP 2 - the animatic
- 10. [script] {PY} studio.short shorts/<id> --scale 0.35
+ 12. [script] {PY} studio.short shorts/<id> --scale 0.35
                          a quick low-size render. Show it to the human.
- 11. [you]   {PY} studio.short shorts/<id> --approve-animatic "<your words>"
+ 13. [you]   {PY} studio.short shorts/<id> --approve-animatic "<your words>"
 
  RENDER AND CHECK
- 12. [script] {PY} studio.short shorts/<id>
+ 14. [script] {PY} studio.short shorts/<id>
                          the full render. Voiceover, Shots, captions and video, each saved.
- 13. [script] {PY} studio.check shorts/<id>
+ 15. [script] {PY} studio.check shorts/<id>
                          measures the video and writes request.md for the critic.
- 14. [agent] critic      judges the rendered frames.
- 15. [script] run step 13 again for the verdict.
+ 16. [agent] critic      judges the rendered frames.
+ 17. [script] run step 15 again for the verdict.
 
  APPROVAL STOP 3 - the final Short
- 16. [you]   watch it, approve it, upload it. Agents never approve.
+ 18. [you]   watch it, approve it, upload it. Agents never approve.
 
  REVISIONS
   - Edit the script, Shot list or an asset, then:
